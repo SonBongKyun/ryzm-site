@@ -3,6 +3,8 @@
 
 Usage (from the repo root):
   python3 scripts/build_articles.py
+      WordPress collection is paused unless RYZM_FETCH_WORDPRESS=1.
+      Existing /articles and /notes pages stay as the archive.
   python3 scripts/build_articles.py --retemplate
       Re-render existing pages with the current template; no WordPress fetch.
   python3 scripts/build_articles.py --local-close /path/to/korea-close-YYYYMMDD --retemplate
@@ -857,6 +859,7 @@ HEADER = """<header>
       <a href="/#breaking">Breaking</a>
       <a href="/articles/"{act_articles}>Articles</a>
       <a href="/articles/frameworks/">Frameworks</a>
+      <a href="/briefs/"{act_briefs}>Briefs</a>
       <a href="/notes/"{act_notes}>Notes</a>
       <a href="/#calendar">Calendar</a>
     </nav>
@@ -881,6 +884,7 @@ FOOTER = """<footer>
     </div>
     <div class="footer-col" role="navigation" aria-label="Read">
       <div class="footer-h">Read</div>
+      <a href="/briefs/">Briefs</a>
       <a href="/notes/">Daily Briefs</a>
       <a href="/closes/">Market Closes</a>
       <a href="/articles/frameworks/">Frameworks</a>
@@ -1076,7 +1080,7 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
 """.format(title=esc(title), desc=esc(desc), canonical=canonical, og_type=og_type,
            extra_meta=extra_meta, favicons=FAVICON_LINKS, og_tags=og_tags, ld=ld, css=CSS,
            header=HEADER.format(**{"act_" + k: (' class="active"' if active == k else "")
-                                   for k in ("articles", "notes", "closes", "frameworks", "archive", "search")}),
+                                   for k in ("articles", "notes", "briefs", "closes", "frameworks", "archive", "search")}),
            body=body, footer=FOOTER)
 
 
@@ -1516,6 +1520,7 @@ def update_llms(arts, url_map):
                         ("- Priced-In Bubble Map (cross-market tension tool): %s/priced-in-map/" % SITE, "- Regime Dial (live macro regime tool): "),
                         ("- About: %s/about/" % SITE, "- Articles (full text on this site): "),
                         ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: "),
+                        ("- Korea Bridge briefs (full text on this site): %s/briefs/" % SITE, "- Daily briefs (full text on this site): "),
                         ("- Regime Ledger (public readings and JSON): %s/regime/" % SITE, "- Daily briefs (full text on this site): "),
                         ("- Subscribe (free weekly brief): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
         if line not in s:
@@ -1559,6 +1564,29 @@ def write_section(out_dir, manifest, items, render_one, render_list, with_relate
         f.write("\n")
 
 
+def load_korea_briefs():
+    """Read /briefs/manifest.json written by scripts/build_briefs.py. Empty if PR-3 has no briefs yet."""
+    path = os.path.join(ROOT, "briefs", "manifest.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    out = []
+    for it in data.get("items") or []:
+        out.append({
+            "slug": it.get("slug"),
+            "path": it.get("path") or ("/briefs/%s/" % it.get("slug")),
+            "title": it.get("title") or "",
+            "date": it.get("date") or "",
+            "modified": it.get("modified") or it.get("date") or "",
+            "desc": it.get("desc") or "",
+            "type": "Brief",
+            "tags": it.get("tags") or [],
+            "categories": ["Korea Bridge"],
+        })
+    return out
+
+
 def write_sitemap(arts, briefs=(), about_lastmod=None):
     today = datetime.now().astimezone().strftime("%Y-%m-%d")
     newest = max([a["modified"][:10] for a in arts] + [today])
@@ -1577,8 +1605,12 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
         urls.append((SITE + "/about/", about_lastmod, None))
     if briefs:
         urls.append((SITE + "/notes/", max(b["modified"][:10] for b in briefs), "daily"))
+    korea = load_korea_briefs()
+    if korea:
+        urls.append((SITE + "/briefs/", max(b["modified"][:10] for b in korea), "daily"))
     urls += [(SITE + a["path"], a["modified"][:10], None) for a in arts]
     urls += [(SITE + b["path"], b["modified"][:10], None) for b in briefs]
+    urls += [(SITE + b["path"], b["modified"][:10], None) for b in korea]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lm, cf in urls:
@@ -1662,7 +1694,7 @@ def featured_articles(arts, n=3):
 
 def write_rss(arts, briefs):
     """Write /rss.xml and an identical /feed.xml with the 30 newest articles and briefs."""
-    items = list(arts) + list(briefs)
+    items = list(arts) + list(briefs) + load_korea_briefs()
     items.sort(key=lambda a: a["date"], reverse=True)
     items = items[:30]
 
@@ -1728,7 +1760,7 @@ def write_subscribe():
       <li><strong>New frameworks.</strong> Reusable notes for reading rates, funding and FX.</li>
       <li><strong>Sourced numbers.</strong> Every figure comes with its source and date.</li>
     </ul>
-    <p class="page-lead small">You can also read the <a href="/notes/">Daily Briefs</a>, <a href="/closes/">Market Closes</a> or the <a href="/rss.xml">RSS feed</a>.</p>
+    <p class="page-lead small">You can also read the <a href="/briefs/">Korea Bridge briefs</a>, the <a href="/notes/">Daily Briefs</a>, <a href="/closes/">Market Closes</a> or the <a href="/rss.xml">RSS feed</a>.</p>
   </div>
 </main>""" % subscribe_form("sub-email-page", big=True)
     out_dir = os.path.join(ROOT, "subscribe")
@@ -1754,7 +1786,8 @@ def update_home_panels(arts, briefs, path=None):
         <h2>{title}</h2>
         <p>{desc}</p>
       </a>
-      <a class="panel-more" href="/notes/">All briefs</a>
+      <a class="panel-more" href="/notes/">All daily briefs</a>
+      <a class="panel-more" href="/briefs/">Korea Bridge briefs</a>
     </article>
     <!-- /home-latest-brief -->""".format(
             path=b["path"], iso=b["date"], date=fmt_date(b["date"]),
@@ -1909,6 +1942,8 @@ def close_kind(a):
 
 
 def content_kind(a):
+    if (a.get("path") or "").startswith("/briefs/") or a.get("type") == "Brief":
+        return "Brief"
     if a.get("type") == "Daily Brief" or (a.get("path") or "").startswith("/notes/"):
         return "Daily Brief"
     if "Frameworks" in (a.get("categories") or []):
@@ -2244,7 +2279,7 @@ def write_v2_pages(arts, briefs):
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(html_out)
     items = []
-    for a in list(arts) + list(briefs):
+    for a in list(arts) + list(briefs) + load_korea_briefs():
         items.append({
             "kind": content_kind(a), "title": a["title"], "url": a["path"], "date": a["date"],
             "date_label": fmt_date(a["date"]), "summary": a.get("desc") or "",
@@ -2782,6 +2817,12 @@ def main():
             folder, a["path"], a["type"], a["category"]))
     if retemplate_flag:
         return retemplate()
+    if os.environ.get("RYZM_FETCH_WORDPRESS") != "1":
+        print("WordPress collection is paused (strategy reset 2026-11-28).")
+        print("/articles and /notes stay as archived pages. Set RYZM_FETCH_WORDPRESS=1 to fetch.")
+        if close_folders:
+            print("Ingested local Close folders are on disk. Re-run with --retemplate to render them.")
+        return 0
     posts = fetch_posts()
     chosen = sorted([p for p in posts if is_article(p)], key=lambda p: p["date"], reverse=True)
     brief_posts = sorted([p for p in posts if is_brief(p)], key=lambda p: p["date"], reverse=True)

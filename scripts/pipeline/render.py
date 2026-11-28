@@ -194,6 +194,8 @@ def main():
     ledger.build_page()
     from pipeline import tools_pages  # standalone SSG tool pages (/regime-dial/, /priced-in-map/)
     tools_pages.build_all(state)
+    import build_briefs  # refresh /briefs embeds from the same snapshot
+    build_briefs.build_all(state)
     if "--no-html" not in sys.argv:
         write_summary(state)
     if state["compass"] and state["regime"]["drivers"]:
