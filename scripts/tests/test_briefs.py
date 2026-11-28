@@ -1,10 +1,13 @@
 """Tests for the /briefs Markdown builder."""
+import base64
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
 import build_briefs
+import render_share_card
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = ROOT / "content" / "briefs" / "dollar-liquidity-and-the-won-2026-11-28.md"
@@ -42,7 +45,14 @@ class BriefBuilderTests(unittest.TestCase):
         page = PAGE.read_text(encoding="utf-8")
         self.assertIn('rel="canonical" href="https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/"', page)
         self.assertIn('data-provider="substack"', page)
-        self.assertIn("https://ryzm.app/assets/og/regime-dial.png", page)
+        self.assertIn(
+            "https://ryzm.app/assets/og/briefs/dollar-liquidity-and-the-won-2026-11-28.png",
+            page,
+        )
+        self.assertNotIn("regime-dial.png", page)
+        self.assertIn('property="og:image:alt"', page)
+        self.assertIn('name="twitter:description"', page)
+        self.assertIn('property="article:published_time" content="2026-11-28T09:00:00+09:00"', page)
         self.assertIn('href="/briefs/" class="active"', page)
         self.assertNotIn("\u2014", page)
         self.assertNotIn("\u2013", page)
@@ -70,6 +80,19 @@ class BriefBuilderTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/briefs/"', home)
         self.assertIn("Korea Bridge briefs", home)
+
+    def test_share_card_png_is_1200x630(self):
+        rel = "assets/og/briefs/dollar-liquidity-and-the-won-2026-11-28.png"
+        raw = base64.b64decode((ROOT / (rel + ".b64")).read_text(encoding="utf-8"))
+        self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(struct.unpack(">II", raw[16:24]), (1200, 630))
+        self.assertLess(len(raw), 900_000)
+        item = build_briefs._parse_front_matter(SAMPLE.read_text(encoding="utf-8"), str(SAMPLE))
+        lines = render_share_card.card_lines(item)
+        self.assertEqual(len(lines), 3)
+        self.assertIn("1,333.90", lines[2])
+        with self.assertRaises(ValueError):
+            render_share_card.card_lines({"card": "bad \u2013 dash"})
 
 
 if __name__ == "__main__":

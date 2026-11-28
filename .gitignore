@@ -8,3 +8,4 @@
 __pycache__/
 *.pyc
 assets/og/*.png
+assets/og/briefs/*.png
