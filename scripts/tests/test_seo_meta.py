@@ -107,10 +107,47 @@ class SeoMetaChecks(unittest.TestCase):
             self.assertNotIn('data-provider="pending"', text, f"{rel}: disabled pending subscribe form")
 
     def test_subscribe_and_regime_have_live_substack_form(self):
-        for rel in ("index.html", "subscribe/index.html", "regime/index.html"):
+        for rel in ("index.html", "subscribe/index.html", "regime/index.html", "regime-dial/index.html", "priced-in-map/index.html"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('data-provider="substack"', text, f"{rel}: missing live Substack form")
             self.assertIn('action="https://ryzm6121.substack.com/subscribe"', text, f"{rel}: missing Substack action")
+
+    def test_tool_pages_ssg_svg_prose_faq_og_and_redirects(self):
+        cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+        redir_map = {r.get("source"): (r.get("destination"), r.get("permanent")) for r in (cfg.get("redirects") or [])}
+        self.assertEqual(redir_map.get("/macro-compass"), ("/regime-dial/", True))
+        self.assertEqual(redir_map.get("/macro-compass/"), ("/regime-dial/", True))
+
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        for url in ("https://ryzm.app/regime-dial/", "https://ryzm.app/priced-in-map/"):
+            self.assertIn(url, sitemap)
+            self.assertIn(url, llms)
+
+        checks = [
+            ("regime-dial/index.html", 'id="compass-svg"', 'class="cmp-needle"', "assets/og/regime-dial.png"),
+            ("priced-in-map/index.html", 'id="bubble-svg"', 'class="bm-b ', "assets/og/priced-in-map.png"),
+        ]
+        for rel, svg_marker, shape_marker, og_rel in checks:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn(svg_marker, text, f"{rel}: missing SVG element")
+            self.assertIn(shape_marker, text, f"{rel}: missing pre-rendered SVG shapes")
+            self.assertIn("https://ryzm.app/" + og_rel, text, f"{rel}: missing page-specific OG image")
+            self.assertTrue((ROOT / (og_rel + ".b64")).is_file(), f"missing {og_rel}.b64")
+
+            m = re.search(r'<article class="tool-prose">(.*?)</article>', text, re.S)
+            self.assertIsNotNone(m, f"{rel}: missing tool-prose")
+            plain = re.sub(r"<[^>]+>", " ", m.group(1))
+            words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'/+-]*", plain)
+            self.assertGreaterEqual(len(words), 500, f"{rel}: prose too short ({len(words)} words)")
+
+            graph = []
+            for lm in JSONLD_RE.finditer(text):
+                doc = json.loads(lm.group(1))
+                graph.extend(doc.get("@graph", [doc]))
+            types = {node.get("@type") for node in graph}
+            self.assertIn("SoftwareApplication", types, f"{rel}: missing SoftwareApplication JSON-LD")
+            self.assertIn("FAQPage", types, f"{rel}: missing FAQPage JSON-LD")
 
 
 if __name__ == "__main__":

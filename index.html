@@ -63,7 +63,7 @@
    "name": "RYZM Regime Dial",
    "applicationCategory": "FinanceApplication",
    "operatingSystem": "Web",
-   "url": "https://ryzm.app/#cockpit",
+   "url": "https://ryzm.app/regime-dial/",
    "description": "Public macro regime gauge plotting US rate pressure against global dollar liquidity flow from sourced market data, updated daily.",
    "isAccessibleForFree": true,
    "offers": {
@@ -81,7 +81,7 @@
    "name": "RYZM Priced-In Bubble Map",
    "applicationCategory": "FinanceApplication",
    "operatingSystem": "Web",
-   "url": "https://ryzm.app/#cockpit",
+   "url": "https://ryzm.app/priced-in-map/",
    "description": "Interactive market tension and priced-in stress map across US Treasuries, dollar funding, credit, FX, Korea and semiconductors.",
    "isAccessibleForFree": true,
    "offers": {
@@ -975,13 +975,13 @@
 
   <div class="ck-grid">
     <div class="ck-compass">
-      <div class="ck-panel-h"><h3>Regime Dial</h3><span class="cap">US rates and funding regime</span></div>
+      <div class="ck-panel-h"><h3><a href="/regime-dial/">Regime Dial</a></h3><span class="cap"><a href="/regime-dial/">Methodology &amp; FAQ &rarr;</a></span></div>
       <svg id="compass-svg" viewBox="0 0 300 300" role="img" aria-labelledby="regime-name" focusable="false"></svg>
       <div class="cmp-legend"><span class="lg-now">Now</span><span class="lg-ghost">1W ago</span><span class="lg-vals" id="ghost-note"></span></div>
       <div class="cmp-cap">US rates and funding regime</div>
     </div>
     <div class="ck-map">
-      <div class="ck-panel-h"><h3>Priced-In &amp; Tension Map</h3><span class="ck-tag" id="map-tag" title="Positions are deterministic scores computed from sourced price history; they are model proxies, not measured positioning.">Sourced prices &middot; model scores</span></div>
+      <div class="ck-panel-h"><h3><a href="/priced-in-map/">Priced-In &amp; Tension Map</a></h3><span class="ck-tag" id="map-tag" title="Positions are deterministic scores computed from sourced price history; they are model proxies, not measured positioning."><a href="/priced-in-map/">Full tool &amp; FAQ &rarr;</a></span></div>
       <div class="bm-wrap"><svg id="bubble-svg" role="group" aria-label="Priced-in and tension bubble map. Select a bubble for details."></svg></div>
       <div class="tt-wrap">
         <div class="tt-head">Top Tension Signals</div>
@@ -1056,7 +1056,7 @@
 
   <p class="ck-error" id="cockpit-error" hidden>Live dashboard data could not load; the reading shown is the last published one.</p>
   <div class="ck-fine">
-    <span class="ck-fine-txt">Not a forecast or investment advice &middot; <span id="data-stamp">Compass: computed from the market snapshot.</span> &middot; Bubble scores: model proxies &middot; Scenarios and sliders: illustrative &middot; <a href="/regime/">Regime ledger</a> &middot; <a href="/data/dashboard_state.json">Data</a></span>
+    <span class="ck-fine-txt">Not a forecast or investment advice &middot; <span id="data-stamp">Compass: computed from the market snapshot.</span> &middot; Bubble scores: model proxies &middot; Scenarios and sliders: illustrative &middot; <a href="/regime-dial/">Regime Dial</a> &middot; <a href="/priced-in-map/">Priced-In Map</a> &middot; <a href="/regime/">Regime ledger</a> &middot; <a href="/data/dashboard_state.json">Data</a></span>
   </div>
 </section>
 <!-- /ryzm-dash -->
@@ -1763,6 +1763,8 @@
       <a href="/closes/">Market Closes</a>
       <a href="/articles/frameworks/">Frameworks</a>
       <a href="/articles/">All articles</a>
+      <a href="/regime-dial/">Regime Dial</a>
+      <a href="/priced-in-map/">Priced-In Map</a>
       <a href="/regime/">Regime ledger</a>
       <a href="/archive/">Archive</a>
     </div>

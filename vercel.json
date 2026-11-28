@@ -26,6 +26,26 @@
       ],
       "destination": "https://ryzm.app/:path*",
       "permanent": true
+    },
+    {
+      "source": "/macro-compass",
+      "destination": "/regime-dial/",
+      "permanent": true
+    },
+    {
+      "source": "/macro-compass/",
+      "destination": "/regime-dial/",
+      "permanent": true
+    },
+    {
+      "source": "/priced-in-bubble-map",
+      "destination": "/priced-in-map/",
+      "permanent": true
+    },
+    {
+      "source": "/priced-in-bubble-map/",
+      "destination": "/priced-in-map/",
+      "permanent": true
     }
   ],
   "rewrites": [
