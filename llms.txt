@@ -8,6 +8,7 @@
 - Articles (full text on this site): https://ryzm.app/articles/
 - About: https://ryzm.app/about/
 - Daily briefs (full text on this site): https://ryzm.app/notes/
+- Korea Bridge briefs (full text on this site): https://ryzm.app/briefs/
 - Regime Ledger (public readings and JSON): https://ryzm.app/regime/
 - Subscribe (free weekly brief): https://ryzm.app/subscribe/
 - Updated daily (Feed, Breaking, Articles, Notes). Every number links to its primary source.
@@ -66,6 +67,12 @@ Full text on ryzm.app. Index: https://ryzm.app/articles/
 - [FX Hedging Costs: Why Dollar Funding Matters for Korea](https://ryzm.app/articles/fx-hedging-costs-korea/) (Oct 11, 2026, Framework): A dollar asset yielding 5% is not automatically a 5% investment for a won-based investor. The cash flows arrive in one currency and the investor’s spending or liabilities may sit in another. The…
 - [SOFR vs IORB: Reading Dollar Funding Pressure](https://ryzm.app/articles/sofr-vs-iorb-dollar-funding/) (Oct 11, 2026, Framework): The level of SOFR tells you what overnight Treasury financing costs. Its relationship to IORB helps frame why. The spread is useful, but calling every positive reading a dollar shortage turns a…
 - [What Is the Treasury Term Premium? Reading a Bond Selloff](https://ryzm.app/articles/treasury-term-premium-explained/) (Oct 11, 2026, Framework): A higher Treasury yield does not, by itself, mean the market expects a more hawkish Federal Reserve. First separate the expected path of short rates from the price investors place on carrying…
+
+## Briefs
+
+Korea Bridge briefs on ryzm.app. Index: https://ryzm.app/briefs/
+
+- [Dollar liquidity tightened while the US 10-year eased](https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/) (Nov 28, 2026): Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.
 
 ## Reference
 
