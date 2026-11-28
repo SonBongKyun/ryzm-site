@@ -150,7 +150,7 @@ def build_page():
 <section class="ledger">
   <h1 class="title">Regime Ledger</h1>
   <p class="lead">Every published reading of the RYZM Regime Dial, kept in order. Each row is what the dial showed at that snapshot: the regime, rate pressure and liquidity flow on a &minus;50 to +50 scale, and the signals under the most tension.</p>
-  <p class="fine">A record of readings, not forecasts. Scores are computed from sourced market data with published formulas. <a href="/#cockpit">Current reading</a> &middot; <a href="/data/regime_ledger.json">Data (JSON)</a></p>
+  <p class="fine">A historical archive of readings, not forecasts. Scores are computed from sourced market data with published formulas. <a href="/regime-dial/">Live Regime Dial</a> &middot; <a href="/priced-in-map/">Priced-In Map</a> &middot; <a href="/data/regime_ledger.json">Data (JSON)</a></p>
   <table>
     <thead><tr><th>Snapshot</th><th>Regime</th><th>Rates</th><th>Liquidity</th><th>Highest tension</th></tr></thead>
     <tbody>

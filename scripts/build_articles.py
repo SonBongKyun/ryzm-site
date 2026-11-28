@@ -885,6 +885,8 @@ FOOTER = """<footer>
       <a href="/closes/">Market Closes</a>
       <a href="/articles/frameworks/">Frameworks</a>
       <a href="/articles/">All articles</a>
+      <a href="/regime-dial/">Regime Dial</a>
+      <a href="/priced-in-map/">Priced-In Map</a>
       <a href="/regime/">Regime ledger</a>
       <a href="/archive/">Archive</a>
     </div>
@@ -1510,7 +1512,9 @@ def update_llms(arts, url_map):
         s = f.read()
     s = patch_links(s, url_map, False)
     s = re.sub(r"^- .*ryzm9\.wordpress\.com.*\n?", "", s, flags=re.M)
-    for line, after in (("- About: %s/about/" % SITE, "- Articles (full text on this site): "),
+    for line, after in (("- Regime Dial (live macro regime tool): %s/regime-dial/" % SITE, "- Home: "),
+                        ("- Priced-In Bubble Map (cross-market tension tool): %s/priced-in-map/" % SITE, "- Regime Dial (live macro regime tool): "),
+                        ("- About: %s/about/" % SITE, "- Articles (full text on this site): "),
                         ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: "),
                         ("- Regime Ledger (public readings and JSON): %s/regime/" % SITE, "- Daily briefs (full text on this site): "),
                         ("- Subscribe (free weekly brief): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
@@ -1565,7 +1569,9 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
             urls.append((SITE + cat_href(c), cat_mod, "weekly"))
     urls += [(SITE + "/closes/", newest, "daily"), (SITE + "/archive/", newest, "daily"),
              (SITE + "/search/", today, None), (SITE + "/membership/", today, None),
-             (SITE + "/community-guidelines/", today, None), (SITE + "/regime/", today, "daily")]
+             (SITE + "/community-guidelines/", today, None),
+             (SITE + "/regime-dial/", today, "daily"), (SITE + "/priced-in-map/", today, "daily"),
+             (SITE + "/regime/", today, "daily")]
     urls += [(SITE + "/llms.txt", today, None), (SITE + "/subscribe/", today, None)]
     if about_lastmod:
         urls.append((SITE + "/about/", about_lastmod, None))

@@ -103,7 +103,7 @@
   var C = 150, R = 130, cmp = {};
   function toXY(x, y) { var m = Math.sqrt(x * x + y * y), k = m > 50 ? 50 / m : 1; return [C + (x * k) / 50 * R, C - (y * k) / 50 * R]; }
   function buildCompass() {
-    var svg = $('compass-svg'); svg.textContent = '';
+    var svg = $('compass-svg'); if (!svg) return; svg.textContent = '';
     svg.setAttribute('viewBox', '2 2 296 296');
     var defs = el('defs', {}, svg), cp = el('clipPath', { id: 'cmp-clip' }, defs);
     el('circle', { cx: C, cy: C, r: R }, cp);
@@ -162,6 +162,7 @@
   /* the needle shows `needle` (it chases `state`, so it sweeps in from the 1W-ago reading on load);
      the zone lights up where the needle is; the readout text follows `state` (the real reading) */
   function drawCompass() {
+    if (!cmp.nl) return quadrantOf(state.x, state.y);
     var p = toXY(needle.x, needle.y);
     cmp.nl.setAttribute('d', needlePath(p[0], p[1]));
     ['tip', 'halo'].forEach(function (k) { cmp[k].setAttribute('cx', p[0].toFixed(2)); cmp[k].setAttribute('cy', p[1].toFixed(2)); });
@@ -176,6 +177,7 @@
     return quadrantOf(state.x, state.y);
   }
   function drawGhost() {
+    if (!cmp.ghost) return;
     if (!ghost) { cmp.ghost.style.display = 'none'; return; }
     cmp.ghost.style.display = '';
     var p = toXY(ghost.x, ghost.y), dx = p[0] - C, dy = p[1] - C, L = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -227,7 +229,7 @@
     lg.parentNode.insertBefore(box, lg);
   }
   function buildBubbles() {
-    var svg = $('bubble-svg'); svg.textContent = '';
+    var svg = $('bubble-svg'); if (!svg) return; svg.textContent = '';
     var w = Math.max(280, Math.round(svg.parentNode.clientWidth || 520));
     var narrow = w < 460;
     W = w; H = narrow ? Math.round(clamp(w * 1.0, 300, 420)) : Math.round(clamp(parseFloat(getComputedStyle(svg.parentNode).getPropertyValue('--bm-h')) || 300, 180, 420));
@@ -324,6 +326,7 @@
   }
   /* settled: real anchor + exact spot. moving: centered on the label's own box so a glide never swaps anchors */
   function applyLabels(settled) {
+    if (!bm.nodes) return;
     bm.nodes.forEach(function (n) {
       if (!n.lab) return;
       if (settled) { n.lc.x = n.lab.cx; n.lc.y = n.lab.y; n.t.setAttribute('x', n.lab.x.toFixed(1)); n.t.setAttribute('y', n.lab.y.toFixed(1)); n.t.setAttribute('text-anchor', n.lab.an); }
@@ -484,29 +487,33 @@
     if (fromUser && window.innerWidth < 900) { var d = $('asset-panel'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }
   }
   function renderDetail() {
+    if (!bm.nodes || !$('asset-panel')) return;
     var n = null; bm.nodes.forEach(function (x) { if (x.b.id === selected) n = x; });
     if (!n || !n.m) return;
     var m = n.m;
     put($('ap-name'), n.b.label); put($('ap-group'), n.b.group);
     var ap = $('asset-panel'); if (ap) ap.setAttribute('data-node', nodeKey(n.b));
-    $('ap-group').setAttribute('title', NODE_NAMES[nodeKey(n.b)] || '');
-    $('ap-ex').hidden = !n.b.example;
-    var src = $('ap-src'); src.textContent = '';
-    if (n.b.metric_value != null) {
-      var nb = function (t) { return String(t).replace(/ /g, '\u00a0'); };
-      src.appendChild(document.createTextNode(nb(n.b.metric_value) + (n.b.delta ? ' \u00b7 ' + nb(n.b.delta) : '') + (n.b.published_at ? ' \u00b7 ' + nb(md(n.b.published_at)) : '') +
-        (n.b.range_label && n.b.range_label !== '1-year' ? ' \u00b7 ' + nb(n.b.range_label + ' range') : '') + '\u00a0\u00b7 '));
-      if (n.b.source_url) { var a = document.createElement('a'); a.href = n.b.source_url; a.rel = 'noopener'; a.target = '_blank'; a.textContent = n.b.stale ? 'source (cached)' : 'source'; src.appendChild(a); }
+    if ($('ap-group')) $('ap-group').setAttribute('title', NODE_NAMES[nodeKey(n.b)] || '');
+    if ($('ap-ex')) $('ap-ex').hidden = !n.b.example;
+    var src = $('ap-src');
+    if (src) {
+      src.textContent = '';
+      if (n.b.metric_value != null) {
+        var nb = function (t) { return String(t).replace(/ /g, '\u00a0'); };
+        src.appendChild(document.createTextNode(nb(n.b.metric_value) + (n.b.delta ? ' \u00b7 ' + nb(n.b.delta) : '') + (n.b.published_at ? ' \u00b7 ' + nb(md(n.b.published_at)) : '') +
+          (n.b.range_label && n.b.range_label !== '1-year' ? ' \u00b7 ' + nb(n.b.range_label + ' range') : '') + '\u00a0\u00b7 '));
+        if (n.b.source_url) { var a = document.createElement('a'); a.href = n.b.source_url; a.rel = 'noopener'; a.target = '_blank'; a.textContent = n.b.stale ? 'source (cached)' : 'source'; src.appendChild(a); }
+      }
     }
-    $('ap-read').textContent = n.b.read || n.b.note || '';
+    put($('ap-read'), n.b.read || n.b.note || '');
     put($('ap-heat'), Math.round(m.heat)); put($('ap-flow'), sgn(m.flow)); put($('ap-tension'), Math.round(m.tension));
     bar('ap-heat-bar', m.heat); bar('ap-tension-bar', m.tension);
     drawList();
     var fb = $('ap-flow-bar'), f = clamp(m.flow, -60, 60) / 60;
-    fb.style.transform = 'scaleX(' + Math.abs(f) + ')'; fb.className = 'ap-fill ap-flow ' + (f < 0 ? 'neg' : 'pos');
+    if (fb) { fb.style.transform = 'scaleX(' + Math.abs(f) + ')'; fb.className = 'ap-fill ap-flow ' + (f < 0 ? 'neg' : 'pos'); }
     var flags = []; if (m.heat >= 80) flags.push('Priced-in 80+'); if (m.tension >= 75) flags.push('High tension');
-    var st = $('ap-status'); st.textContent = flags.join(' \u00b7 '); st.hidden = !flags.length;
-    $('ap-room').setAttribute('data-slot', n.b.slot || '');
+    var st = $('ap-status'); if (st) { st.textContent = flags.join(' \u00b7 '); st.hidden = !flags.length; }
+    if ($('ap-room')) $('ap-room').setAttribute('data-slot', n.b.slot || '');
   }
 
   /* ---------------- readouts & controls ---------------- */
@@ -521,11 +528,14 @@
     if (rs) rs.hidden = live;
     root.classList.toggle('is-sim', !live);
     if (stEl) stEl.classList.toggle('is-sim', !live);
-    if (live) { put(tag, 'Sourced \u00b7 snapshot ' + (data.snapshotStamp || '')); tag.className = 'rg-mode'; }
-    else { put(tag, activeScenario === 'custom' ? 'Simulated position \u00b7 sliders' : 'Illustrative scenario'); tag.className = 'rg-mode sim'; }
+    if (tag) {
+      if (live) { put(tag, 'Sourced \u00b7 snapshot ' + (data.snapshotStamp || '')); tag.className = 'rg-mode'; }
+      else { put(tag, activeScenario === 'custom' ? 'Simulated position \u00b7 sliders' : 'Illustrative scenario'); tag.className = 'rg-mode sim'; }
+    }
   }
   function syncSliders(px, py) {
     var r = $('sl-rates'), l = $('sl-liq');
+    if (!r || !l) return;
     r.value = Math.round(py); l.value = Math.round(px);
     put($('sl-rates-v'), sgn(py)); put($('sl-liq-v'), sgn(px));
     r.style.setProperty('--p', (+r.value + 50) + '%'); l.style.setProperty('--p', (+l.value + 50) + '%');
@@ -581,23 +591,29 @@
   function pressed(id) { [].forEach.call(document.querySelectorAll('#scenario-pills button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false'); }); }
   function setScenario(id, o) {
     var s = null; data.scenarios.forEach(function (x) { if (x.id === id) s = x; }); if (!s) return;
-    activeScenario = id; touched = id !== 'current'; pressed(id); $('scenario-note').textContent = s.note || ''; animateTo(s.x, s.y, o);
+    activeScenario = id; touched = id !== 'current'; pressed(id); put($('scenario-note'), s.note || ''); animateTo(s.x, s.y, o);
   }
   function buildControls() {
-    var wrap = $('scenario-pills'); wrap.textContent = '';
-    data.scenarios.forEach(function (s) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'sc-pill'; b.setAttribute('data-id', s.id);
-      b.setAttribute('aria-pressed', 'false'); b.textContent = s.label; b.addEventListener('click', function () { setScenario(s.id); }); wrap.appendChild(b);
-    });
+    var wrap = $('scenario-pills');
+    if (wrap) {
+      wrap.textContent = '';
+      data.scenarios.forEach(function (s) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'sc-pill'; b.setAttribute('data-id', s.id);
+        b.setAttribute('aria-pressed', 'false'); b.textContent = s.label; b.addEventListener('click', function () { setScenario(s.id); }); wrap.appendChild(b);
+      });
+    }
+    var rEl = $('sl-rates'), lEl = $('sl-liq');
     function onSlide() {
-      var y = +$('sl-rates').value, x = +$('sl-liq').value;
+      var y = +rEl.value, x = +lEl.value;
       activeScenario = 'custom'; touched = true; pressed('');
-      $('scenario-note').textContent = 'Custom position from the sliders (illustrative).';
+      put($('scenario-note'), 'Custom position from the sliders (illustrative).');
       syncSliders(x, y);
       animateTo(x, y, { ts: 55, tn: 80, sync: false });
     }
-    $('sl-rates').addEventListener('input', onSlide); $('sl-liq').addEventListener('input', onSlide);
-    [$('sl-rates'), $('sl-liq')].forEach(function (s) { s.disabled = false; });
+    if (rEl && lEl) {
+      rEl.addEventListener('input', onSlide); lEl.addEventListener('input', onSlide);
+      [rEl, lEl].forEach(function (s) { s.disabled = false; });
+    }
     var rs = $('ck-reset'); if (rs) rs.addEventListener('click', function () { setScenario('current'); var p = document.querySelector('#scenario-pills [data-id="current"]'); if (p) p.focus(); });
   }
 
@@ -620,15 +636,15 @@
     state.x = tgt.x = base.x; state.y = tgt.y = base.y;
     needle.x = reduce || !ghost ? base.x : ghost.x; needle.y = reduce || !ghost ? base.y : ghost.y;
     buildCompass(); drawGhost(); buildControls(); buildNodeLegend(); buildBubbles(); buildList();
-    $('ghost-note').textContent = ghost ? '1W ago: rates ' + sgn(ghost.y, 1) + ' \u00b7 liq. ' + sgn(ghost.x, 1) : 'n/a';
+    put($('ghost-note'), ghost ? '1W ago: rates ' + sgn(ghost.y, 1) + ' \u00b7 liq. ' + sgn(ghost.x, 1) : 'n/a');
     var hist = (trends.series || []).filter(function (s) { return s.available && s.history && s.history.length; }).map(function (s) { return s.history[s.history.length - 1].date; }).sort();
     var p = reg.pipeline || {}, nStale = 0; for (var k in (p.nodes || {})) if (p.nodes[k].status !== 'ok') nStale++;
     /* the compass is recomputed from the ticker; the bubbles come from the last pipeline run: show both when they differ */
     var bubbleStamp = (reg.compass && reg.compass.snapshot_stamp) || reg.as_of || '';
     var stampText = !bubbleStamp || bubbleStamp === data.snapshotStamp ? 'Snapshot ' + data.snapshotStamp
       : 'Compass: snapshot ' + data.snapshotStamp + ' \u00b7 Bubbles: snapshot ' + bubbleStamp;
-    $('data-stamp').textContent = stampText + (hist.length ? ' \u00b7 history to ' + md(hist[hist.length - 1]) : '') +
-      (nStale ? ' \u00b7 ' + nStale + ' signal group' + (nStale > 1 ? 's' : '') + ' on cached data' : '') + (trends._cached || reg._cached ? ' \u00b7 cached copy' : '');
+    put($('data-stamp'), stampText + (hist.length ? ' \u00b7 history to ' + md(hist[hist.length - 1]) : '') +
+      (nStale ? ' \u00b7 ' + nStale + ' signal group' + (nStale > 1 ? 's' : '') + ' on cached data' : '') + (trends._cached || reg._cached ? ' \u00b7 cached copy' : ''));
     render(true);
     root.classList.add('is-ready');
     setTimeout(function () { setScenario('current', { ts: 80, tn: 230 }); }, reduce ? 0 : 350);
@@ -636,7 +652,7 @@
     if (rmq && rmq.addEventListener) rmq.addEventListener('change', function (e) { reduce = e.matches; if (reduce) settle(); });
     document.addEventListener('click', function (e) { if (bm.tipFor && !(e.target.closest && e.target.closest('.bm-b'))) hideTip(null, true); });
     var rt = null, lw = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { buildBubbles(); }, 120); });
-    $('ap-room').addEventListener('click', function () { $('ap-room-note').textContent = 'Not open yet'; });
+    if ($('ap-room')) $('ap-room').addEventListener('click', function () { put($('ap-room-note'), 'Not open yet'); });
   }
   var hist = load('/data/snapshot_history.json', 'ryzm.hist.v3').catch(function () { return null; });
   Promise.all([load('/data/dashboard_state.json', 'ryzm.state.v3'), hist])

@@ -3,6 +3,8 @@
 > RYZM is an English-language market framework site. It tracks rates, funding, FX, and credit, with Korea as the bridge between US liquidity and the global semiconductor cycle. RYZM publishes frameworks and sourced notes, not forecasts or trading signals.
 
 - Home: https://ryzm.app/
+- Regime Dial (live macro regime tool): https://ryzm.app/regime-dial/
+- Priced-In Bubble Map (cross-market tension tool): https://ryzm.app/priced-in-map/
 - Articles (full text on this site): https://ryzm.app/articles/
 - About: https://ryzm.app/about/
 - Daily briefs (full text on this site): https://ryzm.app/notes/

@@ -101,6 +101,10 @@ body { background: var(--bg); }
 .ryzm-dash .ck-kicker { font-size: 11px; }
 .ryzm-dash .ck-title { font-size: 22px; }
 .ryzm-dash .ck-tag, .ryzm-dash .sc-note { font-size: 11px; }
+.ryzm-dash .ck-panel-h h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.ryzm-dash .ck-panel-h h3 a:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ryzm-dash .ck-panel-h .cap a, .ryzm-dash .ck-tag a { color: var(--accent-ink); text-decoration: none; }
+.ryzm-dash .ck-panel-h .cap a:hover, .ryzm-dash .ck-tag a:hover { text-decoration: underline; }
 .ryzm-dash .sc-pill { min-height: 30px; font-size: 12px; background: none; }
 .ryzm-dash .sl-scale span, .ryzm-dash .bm-axl, .ryzm-dash .cmp-cap { font-size: 10.5px !important; }
 .ryzm-dash .rg-name { font-size: 26px; }
