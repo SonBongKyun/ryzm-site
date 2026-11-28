@@ -868,6 +868,8 @@ HEADER = """<header>
 # X (@Goeun_6121) is intentionally absent: the account is suspended.
 # No RYZM YouTube channel URL has been verified yet; add it here when it is.
 SOCIAL_LINKS = [
+    ("Bluesky", "https://bsky.app/profile/ryzm.app"),
+    ("Substack", "https://ryzm6121.substack.com/"),
     ("Instagram", "https://www.instagram.com/ryzm_6121/"),
 ]
 
@@ -883,6 +885,7 @@ FOOTER = """<footer>
       <a href="/closes/">Market Closes</a>
       <a href="/articles/frameworks/">Frameworks</a>
       <a href="/articles/">All articles</a>
+      <a href="/regime/">Regime ledger</a>
       <a href="/archive/">Archive</a>
     </div>
     <div class="footer-col" role="navigation" aria-label="Site">
@@ -904,23 +907,25 @@ FOOTER = """<footer>
 </footer>""" % "\n".join('      <a href="%s" rel="noopener" target="_blank">%s</a>' % (u, n) for n, u in SOCIAL_LINKS)
 
 # Email provider endpoint for the in-site form. Empty = provider not chosen yet:
-# the form renders disabled and says so. Set to the provider's form action URL
-# (for example a Buttondown, MailerLite or Kit embed endpoint) to switch it on.
-SUBSCRIBE_ACTION = ""
+# the form renders disabled and says so. Currently routed to Substack (GET
+# pre-fills the reader's email on the Substack subscribe screen).
+SUBSCRIBE_ACTION = "https://ryzm6121.substack.com/subscribe"
+SUBSCRIBE_PROVIDER = "substack"
+SUBSCRIBE_METHOD = "get"
 
 
 def subscribe_form(uid, big=False):
     live = bool(SUBSCRIBE_ACTION)
-    attrs = (' action="%s" method="post" target="_blank"' % esc(SUBSCRIBE_ACTION)) if live else ""
+    attrs = (' action="%s" method="%s" target="_blank"' % (esc(SUBSCRIBE_ACTION), esc(SUBSCRIBE_METHOD))) if live else ""
     dis = "" if live else " disabled"
-    status = ("One email a week. Unsubscribe any time." if live else
+    status = ("One email a week via Substack. Free, unsubscribe any time." if live else
               "Sign-up opens soon. We are setting up the email service, so no address is collected yet.")
     return """<form class="sub-form%s" data-provider="%s"%s>
       <label class="sr-only" for="%s">Email address</label>
       <input type="email" id="%s" name="email" placeholder="you@example.com" autocomplete="email" required%s>
       <button type="submit"%s>Get the free weekly brief</button>
     </form>
-    <p class="sub-status">%s</p>""" % (" sub-form-lg" if big else "", "live" if live else "pending",
+    <p class="sub-status">%s</p>""" % (" sub-form-lg" if big else "", SUBSCRIBE_PROVIDER if live else "pending",
                                         attrs, uid, uid, dis, dis, status)
 
 
@@ -944,9 +949,11 @@ def korea_based(text):
 
 
 def rewrite_subscribe_hrefs(text):
-    """Point in-site copy at /subscribe/; the WordPress URL stays only on /subscribe/ itself."""
+    """Point in-site copy at /subscribe/ and /articles/ instead of legacy WordPress URLs."""
     text = (text or "").replace(WP_SUBSCRIBE, "/subscribe/")
     text = text.replace('<a href="/subscribe/" target="_blank" rel="noopener">', '<a href="/subscribe/">')
+    text = text.replace('https://ryzm9.wordpress.com/research/', '/articles/')
+    text = text.replace('<a href="/articles/" target="_blank" rel="noopener">', '<a href="/articles/">')
     return text
 
 
@@ -1502,8 +1509,11 @@ def update_llms(arts, url_map):
     with open(path, encoding="utf-8") as f:
         s = f.read()
     s = patch_links(s, url_map, False)
+    s = re.sub(r"^- .*ryzm9\.wordpress\.com.*\n?", "", s, flags=re.M)
     for line, after in (("- About: %s/about/" % SITE, "- Articles (full text on this site): "),
-                        ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: ")):
+                        ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: "),
+                        ("- Regime Ledger (public readings and JSON): %s/regime/" % SITE, "- Daily briefs (full text on this site): "),
+                        ("- Subscribe (free weekly brief): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
         if line not in s:
             s = re.sub(r"^(%s.*)$" % re.escape(after), lambda m: m.group(1) + "\n" + line, s, count=1, flags=re.M)
     lines = ["## Articles", "",
@@ -1712,7 +1722,7 @@ def write_subscribe():
       <li><strong>New frameworks.</strong> Reusable notes for reading rates, funding and FX.</li>
       <li><strong>Sourced numbers.</strong> Every figure comes with its source and date.</li>
     </ul>
-    <p class="page-lead small">Until sign-up opens, follow along with the <a href="/notes/">Daily Briefs</a>, <a href="/closes/">Market Closes</a> or the <a href="/rss.xml">RSS feed</a>.</p>
+    <p class="page-lead small">You can also read the <a href="/notes/">Daily Briefs</a>, <a href="/closes/">Market Closes</a> or the <a href="/rss.xml">RSS feed</a>.</p>
   </div>
 </main>""" % subscribe_form("sub-email-page", big=True)
     out_dir = os.path.join(ROOT, "subscribe")
