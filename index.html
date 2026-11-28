@@ -54,8 +54,44 @@
    "isPartOf": {
     "@id": "https://ryzm.app/#website"
    },
-   "dateModified": "2026-11-23",
+   "dateModified": "2026-11-28",
    "inLanguage": "en-US"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ryzm.app/#regime-dial",
+   "name": "RYZM Regime Dial",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Web",
+   "url": "https://ryzm.app/#cockpit",
+   "description": "Public macro regime gauge plotting US rate pressure against global dollar liquidity flow from sourced market data, updated daily.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "creator": {
+    "@id": "https://ryzm.app/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ryzm.app/#priced-in-map",
+   "name": "RYZM Priced-In Bubble Map",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Web",
+   "url": "https://ryzm.app/#cockpit",
+   "description": "Interactive market tension and priced-in stress map across US Treasuries, dollar funding, credit, FX, Korea and semiconductors.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "creator": {
+    "@id": "https://ryzm.app/#org"
+   }
   },
   {
    "@type": "ItemList",
@@ -1702,9 +1738,16 @@
   <div class="subscribe-inner">
     <div>
       <h2>Get the weekly RYZM brief</h2>
-      <p>New frameworks and the week’s key changes, by email. Free.</p>
+      <p>New frameworks and the week’s key changes in US rates, dollar funding, FX and Korea. Free.</p>
     </div>
-    <a class="btn-subscribe" href="/subscribe/">Subscribe</a>
+    <div class="sub-box">
+      <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
+        <label class="sr-only" for="sub-email-home">Email address</label>
+        <input type="email" id="sub-email-home" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Get the free weekly brief</button>
+      </form>
+      <p class="sub-status">One email a week via Substack. Free, unsubscribe any time.</p>
+    </div>
   </div>
 </aside>
 
@@ -1735,6 +1778,8 @@
     </div>
     <div class="footer-col" role="navigation" aria-label="Follow">
       <div class="footer-h">Follow</div>
+      <a href="https://bsky.app/profile/ryzm.app" rel="noopener" target="_blank">Bluesky</a>
+      <a href="https://ryzm6121.substack.com/" rel="noopener" target="_blank">Substack</a>
       <a href="https://www.instagram.com/ryzm_6121/" rel="noopener" target="_blank">Instagram</a>
     </div>
   </div>

@@ -4,3 +4,6 @@
 /apple-touch-icon.png
 .vercel
 .env*
+
+__pycache__/
+*.pyc

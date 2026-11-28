@@ -6,7 +6,8 @@
 - Articles (full text on this site): https://ryzm.app/articles/
 - About: https://ryzm.app/about/
 - Daily briefs (full text on this site): https://ryzm.app/notes/
-- Blog with daily briefs and news notes: https://ryzm9.wordpress.com/
+- Regime Ledger (public readings and JSON): https://ryzm.app/regime/
+- Subscribe (free weekly brief): https://ryzm.app/subscribe/
 - Updated daily (Feed, Breaking, Articles, Notes). Every number links to its primary source.
 
 ## Active frameworks
