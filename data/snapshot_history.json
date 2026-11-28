@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-11-28T15:31+09:00",
- "snapshot_stamp": "Nov 28 15:30 KST",
+ "generated_at": "2026-11-28T22:33+09:00",
+ "snapshot_stamp": "Nov 28 22:32 KST",
  "errors": [],
  "stale_series": [],
  "series": [
@@ -14,7 +14,7 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-09-01",
@@ -267,7 +267,7 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-09-01",
@@ -520,7 +520,7 @@
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-08-31",
@@ -773,7 +773,7 @@
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-09-01",
@@ -1026,7 +1026,7 @@
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-09-02",
@@ -1279,7 +1279,7 @@
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-09-07",
@@ -1532,7 +1532,7 @@
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "available": true,
    "stale": false,
-   "last_success": "2026-11-28T15:31+09:00",
+   "last_success": "2026-11-28T22:33+09:00",
    "history": [
     {
      "date": "2026-09-01",
