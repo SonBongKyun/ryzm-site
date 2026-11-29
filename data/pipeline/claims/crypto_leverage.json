@@ -1,42 +1,18 @@
 {
  "node_id": "crypto_leverage",
- "generated_at": "2026-11-28T22:45+09:00",
+ "generated_at": "2026-11-30T08:45+09:00",
  "items": [
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.0071%/8h",
-   "delta": "vs 0.0012% prior 16:00 UTC",
-   "priced_in_score": 45,
-   "momentum_score": -10,
-   "tension_score": 40,
-   "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0071% per eight hours at 08:00 UTC on Nov. 28, 2026, with a mark price of about $59,817, up from 0.0012% at 16:00 UTC on Nov. 27, according to Binance funding data.",
-   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=4",
-   "published_at": "2026-11-28"
-  },
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "Spot bitcoin ETF flows",
-   "metric_value": "-$5.39bn",
-   "delta": "Nov MTD to Nov 25",
-   "priced_in_score": 70,
-   "momentum_score": -30,
-   "tension_score": 70,
-   "claim": "US spot bitcoin ETFs have lost a net $5.39 billion in November 2026 through Nov. 25, the largest monthly outflow since their January 2024 debut, CoinDesk reported, citing SoSoValue data.",
-   "source_url": "https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help",
-   "published_at": "2026-11-26"
-  },
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "Bitcoin options expiry and liquidations",
-   "metric_value": "$478M",
-   "delta": "BTC $62,125 to $58,719 on Nov 27",
-   "priced_in_score": 55,
-   "momentum_score": -20,
-   "tension_score": 60,
-   "claim": "Bitcoin fell from an intraday high of $62,125 to $58,719 on Nov. 27, 2026 as roughly $7 billion of Deribit options expired, and crypto market liquidations reached $478 million, Investing.com reported.",
-   "source_url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180",
-   "published_at": "2026-11-28"
-  }
+  {"node_id": "crypto_leverage", "asset_or_theme": "BTC leverage (perp funding)", "metric_value": "0.0070%/8h", "delta": "vs 0.0032% 24h earlier",
+   "priced_in_score": 45, "momentum_score": 5, "tension_score": 40,
+   "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0070% per eight hours at 16:00 UTC on Nov. 29, 2026, up from 0.0032% a day earlier.",
+   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=4", "published_at": "2026-11-29"},
+  {"node_id": "crypto_leverage", "asset_or_theme": "ETH leverage (perp funding)", "metric_value": "0.0061%/8h", "delta": "vs 0.0022% 24h earlier",
+   "priced_in_score": 45, "momentum_score": 5, "tension_score": 40,
+   "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0061% per eight hours at 16:00 UTC on Nov. 29, 2026, up from 0.0022% a day earlier.",
+   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=4", "published_at": "2026-11-29"},
+  {"node_id": "crypto_leverage", "asset_or_theme": "Spot bitcoin ETF flows", "metric_value": "-$389.03M", "delta": "8th straight day of outflows",
+   "priced_in_score": 70, "momentum_score": -30, "tension_score": 70,
+   "claim": "US spot bitcoin ETFs had net outflows of $389.03 million on Nov. 27, 2026, an eighth straight trading day of withdrawals, per SoSoValue data.",
+   "source_url": "https://www.tokenpost.com/news/investing/64033", "published_at": "2026-11-28"}
  ]
 }
