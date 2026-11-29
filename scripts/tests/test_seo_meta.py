@@ -20,6 +20,9 @@ def iter_html_pages():
     for p in sorted(ROOT.rglob("*.html")):
         if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts):
             continue
+        # Search Console ownership files are plain text, not pages.
+        if p.parent == ROOT and re.fullmatch(r"google[0-9a-f]+\.html", p.name):
+            continue
         yield p
 
 
