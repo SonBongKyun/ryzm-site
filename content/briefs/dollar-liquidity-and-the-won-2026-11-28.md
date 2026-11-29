@@ -4,7 +4,8 @@ date: 2026-11-28
 description: Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.
 category: Korea Bridge
 tags: Korea Bridge, USD/KRW, Dollar Liquidity, KOSPI
-og: /assets/og/regime-dial.png
+og: /assets/og/briefs/dollar-liquidity-and-the-won-2026-11-28.png
+card: DXY +1.9% in 20 sessions; US 10-year -11 bp in 20 sessions; USD/KRW 1,333.90 on Nov 28
 ---
 
 ## A tighter dollar, easier long rates

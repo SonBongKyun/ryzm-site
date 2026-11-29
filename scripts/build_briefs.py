@@ -132,6 +132,7 @@ def _parse_front_matter(text, path):
         "category": meta.get("category") or "Korea Bridge",
         "tags": tags,
         "og": meta.get("og") or "/og-image.png",
+        "card": meta.get("card") or "",
         "body": body,
     }
 
@@ -325,7 +326,7 @@ def _iso_dt(iso):
     return iso[:10] + "T09:00:00+09:00"
 
 
-def _prepare_shell(url, title, desc, og_image, og_type="article"):
+def _prepare_shell(url, title, desc, og_image, og_type="article", published=None):
     shell = open(SHELL, encoding="utf-8").read()
     head, rest = shell.split("<main>", 1)
     _old_main, tail = rest.split("</main>", 1)
@@ -340,6 +341,28 @@ def _prepare_shell(url, title, desc, og_image, og_type="article"):
         r"\g<1>%s\g<2>" % og_full,
         head,
     )
+    alt = html.escape(title)
+    if 'property="og:image:alt"' not in head:
+        head = head.replace(
+            '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="%s">' % alt,
+            1,
+        )
+    if 'name="twitter:description"' not in head:
+        head = head.replace(
+            '<meta name="twitter:title" content="%s">' % html.escape(title),
+            '<meta name="twitter:title" content="%s">\n'
+            '<meta name="twitter:description" content="%s">' % (html.escape(title), html.escape(desc)),
+            1,
+        )
+    if published and 'property="article:published_time"' not in head:
+        head = head.replace(
+            '<meta property="og:type" content="%s">' % og_type,
+            '<meta property="og:type" content="%s">\n'
+            '<meta property="article:published_time" content="%s">' % (og_type, html.escape(published)),
+            1,
+        )
     head = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>', "", head, flags=re.S)
     head = head.replace("</head>", BRIEF_CSS + "\n</head>", 1)
     return head, tail
@@ -383,6 +406,18 @@ def load_briefs():
         briefs.append(item)
     briefs.sort(key=lambda b: (b["date"], b["slug"]), reverse=True)
     return briefs
+
+
+def _require_og_asset(og):
+    """A brief that points at /assets/...png must have the committed base64."""
+    if not og.startswith("/assets/") or not og.endswith(".png"):
+        return
+    rel = og.lstrip("/") + ".b64"
+    path = os.path.join(ROOT, rel)
+    if not os.path.isfile(path):
+        raise ValueError(
+            "missing share card %s. Run: uv run --with pillow python3 scripts/render_share_card.py" % rel
+        )
 
 
 def _activate_briefs_nav(page):
@@ -579,6 +614,8 @@ def sync_search(briefs):
 def build_all(state=None):
     state = state or c.read_json(os.path.join(c.DATA, "dashboard_state.json")) or {}
     briefs = load_briefs()
+    for b in briefs:
+        _require_og_asset(b["og"])
     patch_chrome()
     os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -594,7 +631,9 @@ def build_all(state=None):
     for b in briefs:
         url = SITE + b["path"]
         title = "%s · RYZM Briefs" % b["title"]
-        head, tail = _prepare_shell(url, title, b["description"], b["og"], og_type="article")
+        head, tail = _prepare_shell(
+            url, title, b["description"], b["og"], og_type="article", published=_iso_dt(b["date"]),
+        )
         body_html, has_embeds = render_markdown(b["body"], state)
         og_full = b["og"] if b["og"].startswith("http") else (SITE + (b["og"] if b["og"].startswith("/") else "/" + b["og"]))
         ld = {

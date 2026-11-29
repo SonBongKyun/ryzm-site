@@ -4,7 +4,8 @@ long-form English methodology/FAQ copy, and structured data:
   - /priced-in-map/index.html
 
 Also generates self-contained 1200x630 HTML share cards (with ryzm.app watermark)
-for crisp PNG OG/social snapshot rendering.
+for the two tool pages. Brief share cards are a separate authoring step:
+scripts/render_share_card.py writes assets/og/briefs/<slug>.png.b64.
 
 Called by scripts/pipeline/render.py on every dashboard refresh; can also be run
 standalone:  python3 scripts/pipeline/tools_pages.py
