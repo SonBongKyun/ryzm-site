@@ -1776,7 +1776,10 @@ def update_home_panels(arts, briefs, path=None):
         s = f.read()
     if not briefs and not arts:
         return False
-    if briefs:
+    if load_korea_briefs():
+        # scripts/build_briefs.py owns this panel once Korea Bridge briefs exist.
+        pass
+    elif briefs:
         b = sorted(briefs, key=lambda x: x["date"], reverse=True)[0]
         brief_html = """    <!-- home-latest-brief -->
     <article class="home-panel" aria-labelledby="latest-brief-title">

@@ -574,6 +574,7 @@
   .brief-title { font-family: var(--serif); font-size: clamp(28px, 4.2vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 12px; color: var(--text); }
   .brief-desc { font-size: 17.5px; line-height: 1.55; color: var(--text-2); margin: 0 0 14px; }
   .brief-meta { font-family: var(--mono); font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .brief-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .brief-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .brief-tag { font-family: var(--mono); font-size: 11px; color: var(--text-muted); background: var(--surface-2); padding: 3px 9px; border-radius: 999px; }
   .brief-body { max-width: 68ch; font-size: 16.5px; line-height: 1.75; color: var(--text-2); }
@@ -717,5 +718,6 @@
   </div>
   <div class="footer-fine">Market data is delayed and may be revised. RYZM reads market structure; nothing here is a forecast or investment advice.</div>
 </footer>
+<script data-ryzm-nav>(function(){var a=document.querySelector("header nav a.active");if(!a)return;var n=a.parentNode;if(n.scrollWidth<=n.clientWidth)return;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
 </html>

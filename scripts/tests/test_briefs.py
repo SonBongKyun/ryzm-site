@@ -79,7 +79,17 @@ class BriefBuilderTests(unittest.TestCase):
 
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/briefs/"', home)
-        self.assertIn("Korea Bridge briefs", home)
+        self.assertIn("Daily briefs archive", home)
+        latest = home.split("<!-- home-latest-brief -->", 1)[1].split("<!-- /home-latest-brief -->", 1)[0]
+        self.assertIn('href="/briefs/dollar-liquidity-and-the-won-2026-11-28/"', latest)
+        self.assertNotIn("RYZM Daily Brief |", latest)
+        self.assertNotIn("ap-room", home)
+
+        page = (ROOT / "briefs" / "dollar-liquidity-and-the-won-2026-11-28" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('By <a href="/about/">RYZM</a>', page)
+        self.assertIn('href="/regime-dial/">RYZM Regime Dial</a>', page)
+        self.assertIn('"logo"', page)
+        self.assertIn("data-ryzm-nav", page)
 
     def test_share_card_png_is_1200x630(self):
         rel = "assets/og/briefs/dollar-liquidity-and-the-won-2026-11-28.png"

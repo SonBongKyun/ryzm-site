@@ -33,6 +33,29 @@ OUT_DIR = os.path.join(ROOT, "briefs")
 MANIFEST = os.path.join(OUT_DIR, "manifest.json")
 SHELL = os.path.join(ROOT, "about", "index.html")
 SITE = "https://ryzm.app"
+
+ORG_LD = {
+    "@type": "Organization",
+    "@id": SITE + "/#org",
+    "name": "RYZM",
+    "url": SITE + "/",
+    "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
+}
+
+TOOLS_RELATED = (
+    '<section class="brief-related"><h2>Read it on the live tools</h2><ul>'
+    '<li><a href="/regime-dial/">RYZM Regime Dial</a><span>Rates vs dollar liquidity</span></li>'
+    '<li><a href="/priced-in-map/">RYZM Priced-In Bubble Map</a><span>Crowding and tension</span></li>'
+    '<li><a href="/regime/">Regime Ledger</a><span>Every past reading</span></li>'
+    '</ul></section>'
+)
+
+# Keeps the current page's link in view in the horizontally scrolling mobile header.
+NAV_SCRIPT = (
+    '<script data-ryzm-nav>(function(){var a=document.querySelector("header nav a.active");'
+    'if(!a)return;var n=a.parentNode;if(n.scrollWidth<=n.clientWidth)return;'
+    'n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>'
+)
 SUBSTACK_ACTION = "https://ryzm6121.substack.com/subscribe"
 
 BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
@@ -46,6 +69,7 @@ BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
   .brief-title { font-family: var(--serif); font-size: clamp(28px, 4.2vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 12px; color: var(--text); }
   .brief-desc { font-size: 17.5px; line-height: 1.55; color: var(--text-2); margin: 0 0 14px; }
   .brief-meta { font-family: var(--mono); font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .brief-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .brief-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .brief-tag { font-family: var(--mono); font-size: 11px; color: var(--text-muted); background: var(--surface-2); padding: 3px 9px; border-radius: 999px; }
   .brief-body { max-width: 68ch; font-size: 16.5px; line-height: 1.75; color: var(--text-2); }
@@ -478,6 +502,8 @@ def patch_chrome(root=None):
                 text = text.replace(arch_old, arch_new, 1)
             if sub_old in text and "Korea Bridge briefs" not in text:
                 text = text.replace(sub_old, sub_new, 1)
+            if "data-ryzm-nav" not in text and "<header>" in text and "</body>" in text:
+                text = text.replace("</body>", NAV_SCRIPT + "\n</body>", 1)
             if text != orig:
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(text)
@@ -611,12 +637,54 @@ def sync_search(briefs):
         f.write("\n")
 
 
+HOME_LATEST_RE = re.compile(r"    <!-- home-latest-brief -->.*?    <!-- /home-latest-brief -->", re.S)
+
+
+def update_home_latest(briefs, path=None):
+    """Point the home page Latest Brief panel at the newest Korea Bridge brief."""
+    if not briefs:
+        return False
+    path = path or os.path.join(ROOT, "index.html")
+    if not os.path.exists(path):
+        return False
+    b = sorted(briefs, key=lambda x: x["date"], reverse=True)[0]
+    block = (
+        "    <!-- home-latest-brief -->\n"
+        '    <article class="home-panel" aria-labelledby="latest-brief-title">\n'
+        '      <div class="section-title" id="latest-brief-title">Latest Brief</div>\n'
+        '      <a class="panel-feature" href="%s">\n'
+        '        <div class="meta"><time datetime="%s">%s</time><span class="cat-label">%s</span></div>\n'
+        "        <h2>%s</h2>\n"
+        "        <p>%s</p>\n"
+        "      </a>\n"
+        '      <a class="panel-more" href="/briefs/">All briefs</a>\n'
+        '      <a class="panel-more" href="/notes/">Daily briefs archive</a>\n'
+        "    </article>\n"
+        "    <!-- /home-latest-brief -->"
+    ) % (
+        b["path"],
+        html.escape(_iso_dt(b["date"])),
+        html.escape(_fmt_date(b["date"])),
+        html.escape(b.get("category") or "Korea Bridge"),
+        html.escape(b["title"]),
+        html.escape(b.get("description") or b.get("desc") or ""),
+    )
+    text = open(path, encoding="utf-8").read()
+    new, n = HOME_LATEST_RE.subn(lambda _m: block, text, count=1)
+    if not n or new == text:
+        return False
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+    return True
+
+
 def build_all(state=None):
     state = state or c.read_json(os.path.join(c.DATA, "dashboard_state.json")) or {}
     briefs = load_briefs()
     for b in briefs:
         _require_og_asset(b["og"])
     patch_chrome()
+    update_home_latest(briefs)
     os.makedirs(OUT_DIR, exist_ok=True)
 
     # Prune deleted slugs cleanly while keeping index.html and manifest.json
@@ -649,8 +717,8 @@ def build_all(state=None):
             "articleSection": b["category"],
             "keywords": b["tags"],
             "inLanguage": "en-US",
-            "author": {"@id": SITE + "/#org"},
-            "publisher": {"@id": SITE + "/#org"},
+            "author": ORG_LD,
+            "publisher": ORG_LD,
         }
         tags_html = (
             '<div class="brief-tags">%s</div>'
@@ -667,6 +735,7 @@ def build_all(state=None):
                 for x in others
             )
             rel_html = '<section class="brief-related"><h2>More RYZM Briefs</h2><ul>%s</ul></section>' % rel_items
+        rel_html += TOOLS_RELATED
 
         embed_js = '<script src="/assets/js/brief-embeds.js" defer></script>' if has_embeds else ""
         main = """<main>
@@ -677,6 +746,7 @@ def build_all(state=None):
       <h1 class="brief-title">%s</h1>
       <p class="brief-desc">%s</p>
       <div class="brief-meta">
+        <span>By <a href="/about/">RYZM</a></span>
         <span>Published %s</span>
         <span>%d min read</span>
         <span>Not a forecast or investment advice</span>

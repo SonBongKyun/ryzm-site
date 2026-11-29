@@ -595,6 +595,7 @@
     color: var(--accent-ink);
   }
   .panel-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .panel-more + .panel-more { margin-top: 0; }
 
   /* ---------- main ---------- */
   main { max-width: var(--wrap); margin: 0 auto; padding: 8px 28px 32px; }
@@ -1049,7 +1050,6 @@
             <div class="ap-m"><div class="k" title="Flow momentum: 20-session move, scaled">Momentum</div><div class="v" id="ap-flow">&middot;</div><div class="ap-track ap-flow-track"><span class="ap-fill ap-flow pos" id="ap-flow-bar"></span></div></div>
             <div class="ap-m"><div class="k">Tension</div><div class="v" id="ap-tension">&middot;</div><div class="ap-track"><span class="ap-fill" id="ap-tension-bar"></span></div></div>
           </div>
-          <div class="ap-room-row"><button type="button" class="ap-room" id="ap-room" title="Analysis room: coming later">Analysis room</button><span class="ap-room-note" id="ap-room-note">Coming later</span></div>
         </div>
       </div>
     </div>
@@ -1128,13 +1128,13 @@
     <!-- home-latest-brief -->
     <article class="home-panel" aria-labelledby="latest-brief-title">
       <div class="section-title" id="latest-brief-title">Latest Brief</div>
-      <a class="panel-feature" href="/notes/ryzm-daily-brief-2026-11-27/">
-        <div class="meta"><time datetime="2026-11-27T13:36:12+09:00">Nov 27, 2026</time></div>
-        <h2>RYZM Daily Brief | BOK rate decision and ECB leadership candidates | November 27, 2026</h2>
-        <p>The Bank of Korea raised the Base Rate by 25 basis points from 3.00% to 3.25% on 26 November, with five members supporting the hike and two favoring a hold. It lifted its 2026 and 2027 growth…</p>
+      <a class="panel-feature" href="/briefs/dollar-liquidity-and-the-won-2026-11-28/">
+        <div class="meta"><time datetime="2026-11-28T09:00:00+09:00">Nov 28, 2026</time><span class="cat-label">Korea Bridge</span></div>
+        <h2>Dollar liquidity tightened while the US 10-year eased</h2>
+        <p>Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.</p>
       </a>
-      <a class="panel-more" href="/notes/">All daily briefs</a>
-      <a class="panel-more" href="/briefs/">Korea Bridge briefs</a>
+      <a class="panel-more" href="/briefs/">All briefs</a>
+      <a class="panel-more" href="/notes/">Daily briefs archive</a>
     </article>
     <!-- /home-latest-brief -->
     <!-- home-featured-research -->
@@ -1941,5 +1941,6 @@ document.querySelectorAll('.filter-btn').forEach(function(btn){
 </script>
 <script src="/assets/js/dashboard.js" defer></script>
 <script src="/assets/js/refresh.js" defer></script>
+<script data-ryzm-nav>(function(){var a=document.querySelector("header nav a.active");if(!a)return;var n=a.parentNode;if(n.scrollWidth<=n.clientWidth)return;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
 </html>
