@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-11-28T22:35+09:00",
- "run_id": "20261128T2233",
- "as_of": "Nov 28 22:32 KST",
+ "generated_at": "2026-11-30T08:38+09:00",
+ "run_id": "20261130T0837",
+ "as_of": "Nov 30 08:36 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,15 +65,15 @@
   }
  ],
  "compass": {
-  "x": -26.2,
+  "x": -28.1,
   "y": -3.8,
   "rate_pressure": -3.8,
-  "liquidity_flow": -26.2,
-  "angle": -171.7,
-  "magnitude": 26.4,
+  "liquidity_flow": -28.1,
+  "angle": -172.2,
+  "magnitude": 28.3,
   "quadrant": "safe_haven",
   "quadrant_label": "Safe-Haven Bond Crowding",
-  "as_of_data": "2026-11-27",
+  "as_of_data": "2026-11-29",
   "inputs": {
    "US2Y": {
     "change": 2.0,
@@ -112,12 +112,12 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 1.931,
+    "change": 2.11,
     "unit": "pct",
-    "end": 104.01,
-    "end_date": "2026-11-27",
-    "base": 102.04,
-    "base_date": "2026-10-28",
+    "end": 104.03,
+    "end_date": "2026-11-29",
+    "base": 101.88,
+    "base_date": "2026-10-29",
     "end_from_snapshot": true
    }
   },
@@ -125,14 +125,14 @@
    "US2Y": 0.0333,
    "US10Y": -0.11,
    "SOFR": 0.0,
-   "DXY": -0.5793,
+   "DXY": -0.633,
    "ONRRP": -0.0014
   },
-  "snapshot_stamp": "Nov 28 22:32 KST",
+  "snapshot_stamp": "Nov 30 08:36 KST",
   "prev_needle": {
-   "x": -29.5,
+   "x": -26.5,
    "y": -7.9,
-   "as_of": "2026-11-19",
+   "as_of": "2026-11-20",
    "source": "recomputed_5_sessions_back"
   },
   "stale": false
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 1.931,
+    "change": 2.11,
     "unit": "pct",
-    "from_date": "2026-10-28",
-    "to_date": "2026-11-27",
-    "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
+    "from_date": "2026-10-29",
+    "to_date": "2026-11-29",
+    "text": "DXY +2.1% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US10Y",
@@ -183,7 +183,7 @@
    }
   ],
   "note": {
-   "text": "The KOSPI rose 4.34% to close at 4,915.68 on November 27, 2026, as foreign investors bought a net 1.13 trillion won of local shares.",
+   "text": "The KOSPI rose 4.34% to 4,915.68 on November 27, 2026, on net foreign buying of 1.13 trillion won.",
    "source_url": "https://en.yna.co.kr/view/AEN20261127006000320",
    "kind": "verified_claim"
   }
@@ -207,23 +207,23 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,333.90",
+    "metric_value": "1,333.20",
     "delta": "+0.6% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 94.8,
-    "flow": -5.7,
-    "tension": 54.3,
-    "priced_in_score": 94.8,
-    "momentum_score": -5.7,
-    "tension_score": 54.3,
-    "concentration": 54.3,
-    "disagreement": 54.3,
-    "claim": "USD/KRW at 1,333.90 on Nov 28; +0.6% over 20 sessions; 5% of its 1-year range.",
+    "priced_in": 95.1,
+    "flow": -5.2,
+    "tension": 55.6,
+    "priced_in_score": 95.1,
+    "momentum_score": -5.2,
+    "tension_score": 55.6,
+    "concentration": 55.6,
+    "disagreement": 55.6,
+    "claim": "USD/KRW at 1,333.20 on Nov 29; +0.6% over 20 sessions; 5% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [],
     "source": "Yahoo Finance (KRW=X)",
     "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-    "published_at": "2026-11-28",
+    "published_at": "2026-11-29",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -257,7 +257,7 @@
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
-      "claim": "The KOSPI rose 4.34% to close at 4,915.68 on November 27, 2026, as foreign investors bought a net 1.13 trillion won of local shares.",
+      "claim": "The KOSPI rose 4.34% to 4,915.68 on November 27, 2026, on net foreign buying of 1.13 trillion won.",
       "source_url": "https://en.yna.co.kr/view/AEN20261127006000320",
       "published_at": "2026-11-27"
      }
@@ -296,7 +296,13 @@
     "disagreement": 25.8,
     "claim": "Samsung + SK hynix at 188.5 (1y ago = 100) on Nov 27; -21.1% over 20 sessions; 26% of its 1-year range.",
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
-    "notes": [],
+    "notes": [
+     {
+      "claim": "Korea's semiconductor output fell 7.4% on-month in October 2026 on lower memory production, official data showed.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261130001651320",
+      "published_at": "2026-11-30"
+     }
+    ],
     "source": "Yahoo Finance (005930.KS, 000660.KS)",
     "source_url": "https://finance.yahoo.com/quote/000660.KS/",
     "published_at": "2026-11-27",
@@ -310,41 +316,6 @@
      "flow_y": -0.05
     },
     "slot": "analysis:memory",
-    "detail_url": null
-   },
-   {
-    "id": "eth_lev",
-    "label": "ETH leverage (perp funding)",
-    "short": "ETH Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "0.53 bp/8h",
-    "delta": "-0.16 bp/8h (20 sessions)",
-    "range_label": "166-day",
-    "priced_in": 75.4,
-    "flow": -8.1,
-    "tension": 55.8,
-    "priced_in_score": 75.4,
-    "momentum_score": -8.1,
-    "tension_score": 55.8,
-    "concentration": 55.8,
-    "disagreement": 55.8,
-    "claim": "ETH perp funding at 0.53 bp/8h on Nov 28; -0.16 bp/8h over 20 sessions; 75% of its 166-day range.",
-    "read": "The higher-beta read on crypto leverage.",
-    "notes": [],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-11-28",
-    "score_method": "deterministic",
-    "stale": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:eth_lev",
     "detail_url": null
    },
    {
@@ -368,7 +339,7 @@
     "read": "Long-end yields mix policy, inflation and term premium.",
     "notes": [
      {
-      "claim": "The 10-year Treasury par yield rose to 4.94% on November 27, 2026 from 4.85% on November 25, while the 2-year yield rose to 4.69% from 4.61%, according to Treasury daily yield curve data.",
+      "claim": "The 10-year Treasury par yield rose to 4.94% on November 27, 2026 from 4.85% on November 25, and the 2-year rose to 4.69% from 4.61%.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
       "published_at": "2026-11-27"
      }
@@ -424,55 +395,96 @@
     "detail_url": null
    },
    {
-    "id": "sox",
-    "label": "US semiconductors (SOX)",
-    "short": "US Semis",
-    "group": "Equities",
-    "node_id": "asia_early_signal",
-    "metric_value": "9,186.71",
-    "delta": "-20.2% (20 sessions)",
-    "range_label": "1-year",
-    "priced_in": 31.4,
-    "flow": -30.4,
-    "tension": 36.6,
-    "priced_in_score": 31.4,
-    "momentum_score": -30.4,
-    "tension_score": 36.6,
-    "concentration": 36.6,
-    "disagreement": 36.6,
-    "claim": "PHLX Semiconductor at 9,186.71 on Nov 27; -20.2% over 20 sessions; 31% of its 1-year range.",
-    "read": "The funding-sensitive end of US tech. It leads Korean chip flows.",
-    "notes": [],
-    "source": "Yahoo Finance (^SOX)",
-    "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
-    "published_at": "2026-11-27",
+    "id": "eth_lev",
+    "label": "ETH leverage (perp funding)",
+    "short": "ETH Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "0.58 bp/8h",
+    "delta": "+0.92 bp/8h (20 sessions)",
+    "range_label": "166-day",
+    "priced_in": 78.0,
+    "flow": 36.3,
+    "tension": 42.4,
+    "priced_in_score": 78.0,
+    "momentum_score": 36.3,
+    "tension_score": 42.4,
+    "concentration": 42.4,
+    "disagreement": 42.4,
+    "claim": "ETH perp funding at 0.58 bp/8h on Nov 29; +0.92 bp/8h over 20 sessions; 78% of its 166-day range.",
+    "read": "The higher-beta read on crypto leverage.",
+    "notes": [
+     {
+      "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0061% per eight hours at 16:00 UTC on Nov. 29, 2026, up from 0.0022% a day earlier.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=4",
+      "published_at": "2026-11-29"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2026-11-29",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
     "sens": {
-     "priced_in_x": 0.3,
+     "priced_in_x": 0.35,
      "priced_in_y": -0.1,
-     "flow_x": 0.35,
+     "flow_x": 0.4,
      "flow_y": -0.1
     },
-    "slot": "analysis:sox",
+    "slot": "analysis:eth_lev",
+    "detail_url": null
+   },
+   {
+    "id": "usd",
+    "label": "US dollar (DXY)",
+    "short": "DXY",
+    "group": "FX",
+    "node_id": "rates_funding",
+    "metric_value": "104.03",
+    "delta": "+2.1% (20 sessions)",
+    "range_label": "1-year",
+    "priced_in": 96.4,
+    "flow": 31.0,
+    "tension": 37.2,
+    "priced_in_score": 96.4,
+    "momentum_score": 31.0,
+    "tension_score": 37.2,
+    "concentration": 37.2,
+    "disagreement": 37.2,
+    "claim": "DXY at 104.03 on Nov 29; +2.1% over 20 sessions; 96% of its 1-year range.",
+    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
+    "notes": [],
+    "source": "Yahoo Finance (DX-Y.NYB)",
+    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "published_at": "2026-11-29",
+    "score_method": "deterministic",
+    "stale": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": -0.25,
+     "priced_in_y": 0.2,
+     "flow_x": -0.3,
+     "flow_y": 0.2
+    },
+    "slot": "analysis:usd",
     "detail_url": null
    }
   ]
  },
  "top_tension": [
-  "eth_lev",
   "krw",
   "us10y",
   "hy",
-  "sox",
+  "eth_lev",
+  "usd",
   "kospi",
   "memory"
  ],
  "editorial_items": [
   {
    "asset_or_theme": "SOFR repo funding",
-   "claim": "The Secured Overnight Financing Rate was 3.95% on November 25, 2026, up from 3.92% on November 20, on volume of $3.145 trillion, according to the New York Fed.",
+   "claim": "The Secured Overnight Financing Rate was 3.95% on November 25, 2026, up from 3.92% on November 20, on volume of $3.145 trillion.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
    "published_at": "2026-11-25",
    "score_method": "llm"
@@ -507,29 +519,15 @@
   },
   {
    "asset_or_theme": "Bank of Korea base rate",
-   "claim": "The Bank of Korea raised its Base Rate by 25 basis points to 3.25% on November 26, 2026, citing stronger growth, above-target inflation and financial stability risks.",
+   "claim": "The Bank of Korea raised its Base Rate by 25 basis points to 3.25% on November 26, 2026.",
    "source_url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?menuNo=400069&nttId=11067086",
    "published_at": "2026-11-26",
    "score_method": "llm"
   },
   {
-   "asset_or_theme": "Tokyo core CPI (BOJ)",
-   "claim": "Tokyo's core CPI excluding fresh food rose 2.9% from a year earlier in mid-November 2026, up from 2.6% in October, while headline CPI rose 2.8%, according to Japan's Statistics Bureau.",
-   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040525998",
-   "published_at": "2026-11-27",
-   "score_method": "llm"
-  },
-  {
    "asset_or_theme": "Spot bitcoin ETF flows",
-   "claim": "US spot bitcoin ETFs have lost a net $5.39 billion in November 2026 through Nov. 25, the largest monthly outflow since their January 2024 debut, CoinDesk reported, citing SoSoValue data.",
-   "source_url": "https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help",
-   "published_at": "2026-11-26",
-   "score_method": "llm"
-  },
-  {
-   "asset_or_theme": "Bitcoin options expiry and liquidations",
-   "claim": "Bitcoin fell from an intraday high of $62,125 to $58,719 on Nov. 27, 2026 as roughly $7 billion of Deribit options expired, and crypto market liquidations reached $478 million, Investing.com reported.",
-   "source_url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180",
+   "claim": "US spot bitcoin ETFs had net outflows of $389.03 million on Nov. 27, 2026, an eighth straight trading day of withdrawals, per SoSoValue data.",
+   "source_url": "https://www.tokenpost.com/news/investing/64033",
    "published_at": "2026-11-28",
    "score_method": "llm"
   }
@@ -538,7 +536,7 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -26.2,
+   "x": -28.1,
    "y": -3.8,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -574,25 +572,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-11-28T22:33+09:00",
+    "generated_at": "2026-11-30T08:37+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-11-28T22:33+09:00",
+    "generated_at": "2026-11-30T08:37+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-11-28T22:33+09:00",
+    "generated_at": "2026-11-30T08:37+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-11-28T22:33+09:00",
+    "generated_at": "2026-11-30T08:37+09:00",
     "items": 2
    }
   },
