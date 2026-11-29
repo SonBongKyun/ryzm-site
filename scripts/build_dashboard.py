@@ -87,7 +87,6 @@ BLOCK = """<!-- ryzm-dash -->
             <div class="ap-m"><div class="k" title="Flow momentum: 20-session move, scaled">Momentum</div><div class="v" id="ap-flow">&middot;</div><div class="ap-track ap-flow-track"><span class="ap-fill ap-flow pos" id="ap-flow-bar"></span></div></div>
             <div class="ap-m"><div class="k">Tension</div><div class="v" id="ap-tension">&middot;</div><div class="ap-track"><span class="ap-fill" id="ap-tension-bar"></span></div></div>
           </div>
-          <div class="ap-room-row"><button type="button" class="ap-room" id="ap-room" title="Analysis room: coming later">Analysis room</button><span class="ap-room-note" id="ap-room-note">Coming later</span></div>
         </div>
       </div>
     </div>
