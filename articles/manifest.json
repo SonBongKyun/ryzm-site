@@ -2,6 +2,8 @@
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
   "korea-close-november-30-2026",
+  "understanding-koreas-foreign-investor-flows",
+  "why-does-usd-krw-matter-for-global-investors",
   "korea-close-november-27-2026",
   "us-close-november-27-2026",
   "korea-close-november-26-2026",
@@ -59,6 +61,38 @@
    ],
    "wp_categories": [
     "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "understanding-koreas-foreign-investor-flows",
+   "path": "/articles/understanding-koreas-foreign-investor-flows/",
+   "title": "Understanding Korea's Foreign Investor Flows",
+   "date": "2026-11-30T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Korea"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "why-does-usd-krw-matter-for-global-investors",
+   "path": "/articles/why-does-usd-krw-matter-for-global-investors/",
+   "title": "Why Does USD/KRW Matter for Global Investors?",
+   "date": "2026-11-30T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Korea"
+   ],
+   "wp_categories": [
+    "Framework Note"
    ],
    "source": "local"
   },

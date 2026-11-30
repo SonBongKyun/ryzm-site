@@ -3,8 +3,46 @@
  "site": "https://ryzm.app",
  "name": "RYZM framework notes",
  "description": "Framework notes on how US rates, dollar funding and FX reach Korean markets. Not forecasts.",
- "count": 6,
+ "count": 8,
  "items": [
+  {
+   "slug": "understanding-koreas-foreign-investor-flows",
+   "title": "Understanding Korea's Foreign Investor Flows",
+   "summary": "How foreign investors shape KOSPI leadership, semiconductor flows, program sidecars, and USD/KRW, backed by FSS, KRX, and BOK 2026 data.",
+   "url": "https://ryzm.app/articles/understanding-koreas-foreign-investor-flows/",
+   "path": "/articles/understanding-koreas-foreign-investor-flows/",
+   "date": "2026-11-30T09:00:00+09:00",
+   "modified": "2026-11-30T09:00:00+09:00",
+   "tags": [
+    "Korea",
+    "FX",
+    "Rates",
+    "Funding"
+   ],
+   "topics": [
+    "Korea"
+   ],
+   "type": "Framework"
+  },
+  {
+   "slug": "why-does-usd-krw-matter-for-global-investors",
+   "title": "Why Does USD/KRW Matter for Global Investors?",
+   "summary": "How USD/KRW acts as a global barometer of dollar funding, NDF hedging, semiconductor trade cycles, and cross-border flows, with primary 2026 data.",
+   "url": "https://ryzm.app/articles/why-does-usd-krw-matter-for-global-investors/",
+   "path": "/articles/why-does-usd-krw-matter-for-global-investors/",
+   "date": "2026-11-30T09:00:00+09:00",
+   "modified": "2026-11-30T09:00:00+09:00",
+   "tags": [
+    "FX",
+    "Funding",
+    "Korea",
+    "Rates"
+   ],
+   "topics": [
+    "Korea"
+   ],
+   "type": "Framework"
+  },
   {
    "slug": "how-to-read-a-bank-of-korea-decision-rates-financial-stability-won",
    "title": "How to Read a Bank of Korea Decision: Policy Rates, Financial Stability, and the Won",
