@@ -96,3 +96,12 @@ class RegressionProperties(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SubscribePromise(unittest.TestCase):
+    def test_no_weekly_cadence_promise(self):
+        # The list receives several Substack posts a week; pages must not promise one email a week.
+        for p in html_pages():
+            text = visible_text(p.read_text(encoding="utf-8")).lower()
+            for phrase in ("one email a week", "weekly ryzm brief", "free weekly brief"):
+                self.assertNotIn(phrase, text, f"{p.relative_to(ROOT)}: promises '{phrase}'")

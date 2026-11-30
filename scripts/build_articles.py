@@ -897,7 +897,7 @@ FOOTER = """<footer>
     <div class="footer-col" role="navigation" aria-label="Site">
       <div class="footer-h">Site</div>
       <a href="/about/">About</a>
-      <a href="/subscribe/">Free weekly brief</a>
+      <a href="/subscribe/">Free market brief</a>
       <a href="/membership/">Membership</a>
       <a href="/community-guidelines/">Community guidelines</a>
       <a href="/search/">Search</a>
@@ -924,12 +924,12 @@ def subscribe_form(uid, big=False):
     live = bool(SUBSCRIBE_ACTION)
     attrs = (' action="%s" method="%s" target="_blank"' % (esc(SUBSCRIBE_ACTION), esc(SUBSCRIBE_METHOD))) if live else ""
     dis = "" if live else " disabled"
-    status = ("One email a week via Substack. Free, unsubscribe any time." if live else
+    status = ("Sent by email via Substack. Free, unsubscribe any time." if live else
               "Sign-up opens soon. We are setting up the email service, so no address is collected yet.")
     return """<form class="sub-form%s" data-provider="%s"%s>
       <label class="sr-only" for="%s">Email address</label>
       <input type="email" id="%s" name="email" placeholder="you@example.com" autocomplete="email" required%s>
-      <button type="submit"%s>Get the free weekly brief</button>
+      <button type="submit"%s>Get the free market brief</button>
     </form>
     <p class="sub-status">%s</p>""" % (" sub-form-lg" if big else "", SUBSCRIBE_PROVIDER if live else "pending",
                                         attrs, uid, uid, dis, dis, status)
@@ -938,9 +938,9 @@ def subscribe_form(uid, big=False):
 SUBSCRIBE = """<aside class="subscribe" aria-label="Email subscription">
   <div class="subscribe-inner">
     <div>
-      <div class="sub-kicker">Free weekly brief</div>
-      <h2>Get the weekly RYZM brief</h2>
-      <p>New frameworks and the week’s key changes in US rates, dollar funding, FX and Korea. One email a week. Free.</p>
+      <div class="sub-kicker">Free market brief</div>
+      <h2>Get RYZM by email</h2>
+      <p>New frameworks and the latest key changes in US rates, dollar funding, FX and Korea. By email. Free.</p>
     </div>
     <div class="sub-box">
     %s
@@ -1524,7 +1524,7 @@ def update_llms(arts, url_map):
                         ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: "),
                         ("- Korea Bridge briefs (full text on this site): %s/briefs/" % SITE, "- Daily briefs (full text on this site): "),
                         ("- Regime Ledger (public readings and JSON): %s/regime/" % SITE, "- Daily briefs (full text on this site): "),
-                        ("- Subscribe (free weekly brief): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
+                        ("- Subscribe (free market brief): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
         if line not in s:
             s = re.sub(r"^(%s.*)$" % re.escape(after), lambda m: m.group(1) + "\n" + line, s, count=1, flags=re.M)
     lines = ["## Articles", "",
@@ -1743,7 +1743,7 @@ def write_subscribe():
     """In-site subscribe page with the pluggable email form (see SUBSCRIBE_ACTION)."""
     url = SITE + "/subscribe/"
     title = "Subscribe · RYZM"
-    desc = "Get the weekly RYZM brief by email. New frameworks and the week's key changes. Free."
+    desc = "Get RYZM market reads by email. New frameworks and the latest key changes. Free."
     ld = jsonld({
         "@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url,
         "name": "Subscribe to RYZM", "description": desc, "inLanguage": "en-US",
@@ -1752,8 +1752,8 @@ def write_subscribe():
     body = """<main>
   <div class="page-head subscribe-page">
     <div class="section-title">Subscribe</div>
-    <h1 class="page-title">The free weekly RYZM brief</h1>
-    <p class="page-lead">One email a week with new frameworks and the week’s key changes in US rates, dollar funding, FX and Korean markets. Free, no forecasts.</p>
+    <h1 class="page-title">The free RYZM market brief</h1>
+    <p class="page-lead">Market reads by email: new frameworks and the latest key changes in US rates, dollar funding, FX and Korean markets. Free, no forecasts.</p>
     <div class="sub-page-box">
     %s
     </div>
@@ -2249,7 +2249,7 @@ def write_membership():
       <div class="tier-name" id="tier-free">Free</div>
       <div class="tier-price">$0</div>
       <ul>
-        <li>The weekly RYZM brief by email</li>
+        <li>RYZM market reads by email</li>
         <li>The live Regime Dial, bubble map and Regime Ledger</li>
         <li>Daily briefs, market closes and framework notes</li>
       </ul>
@@ -2268,8 +2268,8 @@ def write_membership():
   </div>
   <p class="page-lead small tiers-note">No payment is taken on this site yet. Pro is planned; nothing here is a forecast, signal or investment advice.</p>"""
     _simple_page("membership", "Membership · RYZM",
-                 "RYZM Free and planned Pro membership: weekly brief, dashboard history, deep notes and alerts. Pricing coming soon.",
-                 "Free now, Pro planned", "Start with the free weekly brief. Pro adds dashboard history, deep notes and alerts once it opens.",
+                 "RYZM Free and planned Pro membership: free market brief, dashboard history, deep notes and alerts. Pricing coming soon.",
+                 "Free now, Pro planned", "Start with the free market brief. Pro adds dashboard history, deep notes and alerts once it opens.",
                  inner, "Membership")
 
 
