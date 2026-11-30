@@ -1,65 +1,65 @@
 {
- "run_id": "20261130T0837",
+ "run_id": "20261130T1534",
  "verdicts": [
+  {
+   "claim_id": "5c7b587986b1",
+   "verdict": "keep",
+   "reason": "Re-fetched Yonhap Nov 30: at an FSC-chaired meeting, major financial firms agreed to begin injecting committed capital into a stabilization fund worth around 11 tn won."
+  },
   {
    "claim_id": "b30636ce12bc",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap (LEAD) Nov 30: chip production down 7.4% on-month in October on lower memory (DRAM) output."
-  },
-  {
-   "claim_id": "b444262f5daf",
-   "verdict": "keep",
-   "reason": "Re-fetched Yonhap Nov 27: KOSPI +4.34% to 4,915.68, foreign net buying 1.13 trillion won."
+   "reason": "Re-fetched Yonhap Nov 30: semiconductor production down 7.4% in October on lower memory (DRAM) output."
   },
   {
    "claim_id": "e872b44069ea",
    "verdict": "keep",
-   "reason": "Re-fetched BOK release (Nov 26): Base Rate raised 25 bp from 3.00% to 3.25%."
+   "reason": "Re-fetched BOK release dated 2026-11-26: Base Rate raised 25 bp from 3.00% to 3.25%."
   },
   {
-   "claim_id": "9e7749e07db6",
+   "claim_id": "95f160aba33e",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate API: 0.00006961 at 2026-11-29 16:00 UTC vs 0.00003174 at 2026-11-28 16:00 UTC."
+   "reason": "Re-fetched Binance fundingRate API: BTCUSDT 0.00006536 at 2026-11-30 00:00 UTC vs 0.00006056 at 2026-11-29 00:00 UTC."
   },
   {
-   "claim_id": "f6dba1d28728",
+   "claim_id": "b2163d43befc",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate API: 0.00006078 at 2026-11-29 16:00 UTC vs 0.00002226 at 2026-11-28 16:00 UTC."
+   "reason": "Re-fetched Binance fundingRate API: ETHUSDT 0.00003506 at 2026-11-30 00:00 UTC vs 0.00007807 at 2026-11-29 00:00 UTC."
   },
   {
    "claim_id": "0116edb8d4e4",
    "verdict": "keep",
-   "reason": "Re-fetched TokenPost Nov 28 article: $389.03M net outflows on Nov 27, eighth consecutive day, per SoSoValue."
+   "reason": "Re-fetched TokenPost: $389.03M net outflows on Nov 27, eighth consecutive day, per SoSoValue; Farside matches (389.0)."
   },
   {
    "claim_id": "91d23dd97a4d",
    "verdict": "keep",
-   "reason": "Re-fetched BEA Oct 2026 personal income release (Nov 25): PCE +3.8% y/y, core +3.3%."
+   "reason": "Re-fetched BEA release (Nov 25): October PCE +3.8% y/y, core +3.3%."
   },
   {
    "claim_id": "1e9da14d4855",
    "verdict": "keep",
-   "reason": "Re-fetched BEA Q3 second estimate (Nov 25): 4.3% annual rate, upward revision of 0.9 pt from 3.4%."
+   "reason": "Re-fetched BEA release (Nov 25): Q3 real GDP 4.3% annual rate, up 0.9 pp from the advance estimate (3.4%)."
   },
   {
    "claim_id": "eb4b2af01f64",
    "verdict": "keep",
-   "reason": "Re-fetched DOL weekly claims PDF: 189,000 week ending Nov 21, down 13,000."
+   "reason": "Re-fetched DOL release (Nov 25): initial claims 189,000 for week ending Nov 21, down 13,000."
   },
   {
    "claim_id": "138a1790ad29",
    "verdict": "keep",
-   "reason": "Re-fetched Treasury yield curve: 10Y 4.94% on 11/27 vs 4.85% on 11/25; 2Y 4.69% vs 4.61%."
+   "reason": "Re-fetched Treasury par yield table: 10Y 4.85 (11/25) -> 4.94 (11/27); 2Y 4.61 -> 4.69."
   },
   {
    "claim_id": "2c215ffaa817",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed SOFR API: 3.95% on Nov 25 (vol $3,145bn) vs 3.92% on Nov 20."
+   "reason": "Re-fetched NY Fed API: SOFR 3.95% on 2026-11-25 (vol $3,145bn) vs 3.92% on 2026-11-20."
   },
   {
    "claim_id": "62945f9eb236",
    "verdict": "keep",
-   "reason": "Re-fetched TreasuryDirect 7-year auction result (Nov 25): high yield 4.708%, bid-to-cover 106.92bn/44.00bn = 2.43."
+   "reason": "Re-fetched TreasuryDirect results 11/25/2026: 7-year note high yield 4.708%, bid-to-cover 2.43 on ~$44bn."
   }
  ]
 }
