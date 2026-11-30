@@ -1,0 +1,761 @@
+# RYZM
+
+> RYZM is an English-language market framework site. It tracks rates, funding, FX, and credit, with Korea as the bridge between US liquidity and the global semiconductor cycle. RYZM publishes frameworks and sourced notes, not forecasts or trading signals.
+
+- Home: https://ryzm.app/
+- Regime Dial (live macro regime tool): https://ryzm.app/regime-dial/
+- Priced-In Bubble Map (cross-market tension tool): https://ryzm.app/priced-in-map/
+- Articles (full text on this site): https://ryzm.app/articles/
+- About: https://ryzm.app/about/
+- Daily briefs (full text on this site): https://ryzm.app/notes/
+- Korea Bridge briefs (full text on this site): https://ryzm.app/briefs/
+- Full text of reference pages for AI assistants: https://ryzm.app/llms-full.txt
+- Regime Ledger (public readings and JSON): https://ryzm.app/regime/
+- Subscribe (free weekly brief): https://ryzm.app/subscribe/
+- Updated daily (Feed, Breaking, Articles, Notes). Every number links to its primary source.
+
+This file holds the full text of RYZM's reference pages: About, the two tools, every Korea Bridge brief and every Frameworks article. The page index is https://ryzm.app/llms.txt. Cite the page URL given under each heading. Numbers carry their own dates; RYZM does not publish forecasts or trading signals.
+
+## About RYZM
+
+URL: https://ryzm.app/about/
+Type: About
+Published: 2026-10-15
+Updated: 2026-11-21
+
+RYZM is an independent, Korea-based macro research publication focused on interest rates, liquidity, market structure and the channels linking global markets to Korea.
+
+### How we work
+
+Rates first. Structure first. Our notes distinguish market prices from mechanisms, and expectations from positioning, balance-sheet constraints and financing conditions. We state observation dates and flag uncertainty when evidence is incomplete.
+
+### Our core coverage
+
+US Treasury rates and duration; dollar funding, repo and reserves; foreign exchange and hedging costs; and their impact on Korean bonds, the won and capital flows. Crypto appears when stablecoins, collateral or flows change market plumbing.
+
+### Editorial standards
+
+Analysis is for information and education, not investment advice or personalized trade signals. Data points should be dated and sources linked when available. Views may change as evidence changes.
+
+[Explore the research archive](https://ryzm.app/articles/) or [subscribe for updates](https://ryzm.app/subscribe/).
+
+---
+
+## RYZM Regime Dial
+
+URL: https://ryzm.app/regime-dial/
+Type: Tool
+
+### Current Regime Summary
+
+Snapshot: Nov 30 08:36 KST (data through 2026-11-29)
+
+Safe-Haven Bond Crowding: Rate pressure stands at -3.8 and liquidity flow stands at -28.1 on a -50 to +50 scale (1W ago: rates -7.9, liquidity -26.5).
+
+Primary 20-session drivers: DXY +2.1% in 20 sessions: tighter dollar liquidity. US 10Y −11 bp in 20 sessions: less rate pressure. US 2Y +2 bp in 20 sessions: more rate pressure.
+
+Yields ease while dollar liquidity tightens, so money crowds into bonds. The KOSPI rose 4.34% to 4,915.68 on November 27, 2026, on net foreign buying of 1.13 trillion won.
+
+### What the Regime Dial reads
+
+The RYZM Regime Dial plots US rate pressure on the vertical axis against global dollar liquidity on the horizontal axis. Both axes run from -50 to +50 based on 20-session changes in public market series, showing whether bond yields and dollar funding reinforce or offset each other.
+
+Each of the four quadrants maps a distinct transmission channel into Korean assets, where USD/KRW, Korean Treasury yields, KOSPI foreign flows, and memory chips react early to dollar funding shifts:
+
+- Liquidity Rally (liquidity >= 0, rate pressure < 0): Easing US yields and expanding dollar liquidity lift risk appetite. Foreign capital reaches Korea more easily, softening USD/KRW pressure and broadening KOSPI gains.
+
+- Selective Growth (liquidity >= 0, rate pressure >= 0): Risk appetite holds even as US yields climb. Flows narrow toward earnings-backed themes like Samsung Electronics and SK hynix while rate-sensitive sectors lag.
+
+- Stagflation Defense (liquidity < 0, rate pressure >= 0): Rising US rate pressure meets contracting dollar liquidity. Funding stress transmits directly into USD/KRW weakness, higher Korean yield pressure, and foreign equity outflows.
+
+- Safe-Haven Bond Crowding (liquidity < 0, rate pressure < 0): US yields ease while dollar liquidity tightens. Money crowds into sovereign bonds while trade-sensitive currencies such as the won stay under funding strain.
+
+### Methodology
+
+All scores are deterministic and calculated from public data using published formulas with no manual overrides.
+
+The vertical axis (rate_pressure) weights 20-observation basis-point changes across three US benchmarks: US 2-year Treasury yield (50%), US 10-year Treasury yield (30%), and SOFR (20%). The weighted move is divided by 30 bp and scaled onto -50 to +50 with 50 * tanh(...).
+
+The horizontal axis (liquidity_flow) combines the 20-observation percentage move in DXY (60% weight, scaled by 2%) and the 20-observation dollar change in the Federal Reserve ON RRP facility (40% weight, scaled by $50 billion), negated and compressed with 50 * tanh(...). A softer dollar and a lower ON RRP balance read as easier liquidity. When ON RRP sits near zero, that term is close to inert and DXY drives most horizontal movement.
+
+Endpoints come from the RYZM market snapshot (US Treasury daily par yield curve, NY Fed SOFR and ON RRP, and Yahoo Finance DXY). A muted ghost needle shows the reading roughly one week earlier from archived weekly snapshots or five sessions back. The pipeline refreshes three times daily at 08:40, 15:40, and 22:40 KST. Every reading is archived in the [Regime Ledger](https://ryzm.app/regime/) and published in [/data/dashboard_state.json](https://ryzm.app/data/dashboard_state.json).
+
+### Limitations
+
+The Regime Dial measures recent market structure. It makes no forecasts, timing calls, or investment recommendations. Daily public feeds can lag across market holidays or official release schedules. If a required input (US 2Y, US 10Y, or DXY) fails to load, the dial retains the last valid published reading and marks it stale. Interactive scenario presets and axis sliders are illustrative stress tests linked to the [Priced-In Bubble Map](https://ryzm.app/priced-in-map/), carrying no implied odds.
+
+### Frequently Asked Questions
+
+### What do the -50 to +50 scores mean on the Regime Dial?
+
+Zero marks a flat 20-session balance. Positive rate pressure means US yields and SOFR rose over the past 20 observations, while negative readings mean they eased. Positive liquidity flow reflects a weaker dollar or falling ON RRP balance, and negative values reflect tighter dollar funding.
+
+### Why does a US macro dial track Korea transmission?
+
+Korea sits at the intersection of US rate sensitivity, global trade, and AI semiconductor supply chains. Foreign equity flows, KOSPI leadership, and USD/KRW often register shifts in dollar funding before broader regional indexes respond.
+
+### What is the 1W ago ghost needle?
+
+The ghost needle marks where the dial stood roughly one week earlier, drawn from archived weekly snapshots or recomputed five sessions back. Comparing it against the live needle shows whether pressure is building or unwinding inside a quadrant.
+
+### How often does the Regime Dial update?
+
+The pipeline refreshes three times daily at 08:40, 15:40, and 22:40 KST using the latest market snapshot. Because official feeds such as US Treasury yields, SOFR, and ON RRP post once per US business day, intraday updates hold steady until new official data clears.
+
+### Are the scenario presets and sliders predictions?
+
+No. Inflation Re-acceleration Shock, Yen Carry Unwind / Liquidity Crunch, and Rate Cuts / Liquidity Surge are illustrative coordinates. They let readers inspect directional tension shifts if rates and liquidity move to another quadrant.
+
+---
+
+## RYZM Priced-In Bubble Map
+
+URL: https://ryzm.app/priced-in-map/
+Type: Tool
+Updated: 2026-11-30
+
+### Current Tension Snapshot
+
+Snapshot: Nov 30 08:36 KST (data through 2026-11-29) · Backdrop: Safe-Haven Bond Crowding
+
+Highest tension signals: KRW (tension 56, priced-in 95%, flow -5), US 10Y (tension 48, priced-in 28%, flow +14), HY Credit (tension 46, priced-in 0%, flow -40).
+
+Signals in the 75+ Crowded Zone: KRW (95%), ETH Lev (78%), DXY (96%).
+
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Safe-Haven Bond Crowding (rates -3.8, liquidity -28.1).
+
+### What the Priced-In Bubble Map reads
+
+The RYZM Priced-In Bubble Map shows where market pricing sits near its recent range extreme, which way 20-session momentum is moving, and where stress is building across linked macro assets. Every bubble is computed deterministically from public price, yield, spread, or funding-rate history.
+
+The chart plots up to seven bubbles from a 12-series pool spanning four groups: Rates and funding (US 2Y, US 10Y, DXY), Credit and macro (US high-yield OAS, US investment-grade OAS), Asia early signal (USD/KRW, KOSPI, Korean memory chips, USD/JPY yen carry, US semiconductors SOX), and Crypto leverage (BTC and ETH perpetual funding). Three Korea transmission series are always pinned: Korean won (USD/KRW), KOSPI, and an equal-weight memory index of Samsung Electronics and SK hynix. The remaining slots fill automatically by highest tension, choosing the highest-tension asset from each other group first to preserve cross-market coverage.
+
+Each bubble encodes three readings:
+
+- Priced-in (horizontal axis, 0 to 100): Position inside the trailing one-year range (or available span when shorter). Scores of 75 or higher sit in the shaded Crowded Zone.
+
+- Flow momentum (vertical axis, -50 to +50): Direction and speed of the 20-session move. Readings above +12 render as solid inflow, below -12 as hatched outflow, and -12 to +12 as neutral.
+
+- Tension (bubble size, 0 to 100): Larger circles mark sharper recent speed or wider divergence between a crowded range position and recent direction.
+
+### Methodology
+
+Scores are calculated from up to 250 trailing observations per series (minimum 45). Public inputs come from the US Treasury par yield curve, FRED ICE BofA spreads, Yahoo Finance closes, and Binance USD-M perpetual funding history. Verified news claims may attach to matching bubbles as notes, while unmapped themes stay separate as editorial items so plotted bubbles stay strictly price-based.
+
+Each series carries an orientation (+1 or -1) so higher values represent inflow as labeled. KOSPI, memory chips, US semiconductors, DXY, USD/JPY, and crypto funding use +1. USD/KRW, US 2Y, US 10Y, and credit spreads use -1, flipping the horizontal scale to 100 - range position so lower yields, tighter spreads, or a firmer won read higher. Series covering fewer than 330 calendar days show their exact span, such as 167 days.
+
+Flow momentum scales the 20-session z-score (z20) via 50 * tanh(orientation * z20 / 2). Tension combines 60% move speed from the larger of the 5-session and 20-session z-scores (100 * (1 - exp(-max(|z5|, |z20|) / 1.5))) with 40% divergence (2 * |priced_in - 50|) when a stretched level moves against its range extreme. A pulsing ring activates when priced_in >= 80 (crowded) or tension >= 75 (stretched).
+
+### How to read alongside the Regime Dial
+
+Check the [RYZM Regime Dial](https://ryzm.app/regime-dial/) first for the US rates and dollar liquidity backdrop, then read the Priced-In Bubble Map to see which markets have absorbed that regime and which diverge. In Safe-Haven Bond Crowding or Stagflation Defense, comparing USD/KRW, US 10Y, high-yield credit, and US semiconductors shows whether currency strain or credit widening is leading Korean equities. Past readings sit in the [Regime Ledger](https://ryzm.app/regime/).
+
+### Frequently Asked Questions
+
+### Do bubble scores measure real investor positioning or fund flows?
+
+No. Every score is a deterministic proxy built from public prices, yields, spreads, and perpetual funding rates. The map tracks stretched pricing relative to recent range and volatility without claiming private positioning data.
+
+### What does a pulsing ring around a bubble mean?
+
+A pulsing ring triggers under a fixed rule: priced-in at 80 or above (crowded) or tension at 75 or above (stretched). It flags elevated structural stress for closer reading and gives no reversal or trading signal.
+
+### Why are USD/KRW, KOSPI, and Korean memory chips always shown?
+
+RYZM maps how US rates and dollar liquidity transmit into Korea. Pinning those three assets keeps Korea transmission visible in every snapshot while the other four slots rotate toward the highest-tension global signals.
+
+### Why do bubbles shift when I use a scenario preset or slider?
+
+Live bubble size equals the tension score from 0 to 100. Scenario presets and Regime Dial sliders apply fixed illustrative sensitivities to show directional movement; those sensitivities are illustrative assumptions, never econometric betas.
+
+### Why does crypto funding sometimes display a range shorter than one year?
+
+A series is labeled 1-year only when fetched history covers at least 330 calendar days. Because exchange funding endpoints cap returned 8-hour records, ETH or BTC funding shows its exact covered span whenever shorter.
+
+---
+
+## Dollar liquidity tightened while the US 10-year eased
+
+URL: https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/
+Type: Korea Bridge brief
+Published: 2026-11-28
+
+Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.
+
+
+### A tighter dollar, easier long rates
+
+The RYZM Regime Dial snapshot at Nov 28, 15:30 KST sits in Safe-Haven Bond Crowding. Liquidity flow is -26.2 and rate pressure is -3.8. The published quadrant line is specific: yields ease while dollar liquidity tightens, so money crowds into bonds. This brief uses the figures already on the public dashboard and the sources attached to those figures. It maps the last 20 sessions. It does not say where prices go next.
+
+(Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
+
+The 20-session window behind that needle runs mostly from Oct 28 to Nov 27. Three inputs are worth keeping separate.
+
+The dollar index rose 1.9 percent, from 102.04 to 104.01. On the dial that is the main liquidity driver. A higher dollar index is scored as tighter dollar liquidity. The US 10-year par yield fell 11 bp, from 5.05 percent to 4.94 percent. That is less rate pressure at the long end. The US 2-year rose 2 bp, from 4.67 percent to 4.69 percent. SOFR was unchanged at 3.95 percent on the Nov 25 print. The overnight reverse repo balance moved from $0.176 billion on Oct 28 to $0.35 billion on Nov 27, a small change next to the dollar move.
+
+A second window is stored on the same dashboard, and it does not match the 20-session change. The US Treasury daily par yield curve shows the 10-year at 4.94 percent on Nov 27, up from 4.85 percent on Nov 25, and the 2-year at 4.69 percent, up from 4.61 percent. Both windows are in the file. They answer different questions. The dial uses the longer window. The Treasury note records the latest two sessions.
+
+### Where Korea sits on the same map
+
+The Priced-In Bubble Map scores seven markets from the same snapshot. Tension is a model score built from public prices. It is not a count of positions. The three highest tension scores are the Korean won at 54, the US 10-year at 48, and US high-yield credit at 46.
+
+(Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
+
+USD/KRW was 1,333.90 on Nov 28, up 0.6 percent over 20 sessions. That print is the Yahoo Finance KRW=X series stored on the dashboard. The map's priced-in score for the won is 94.8 out of 100, the highest of the seven bubbles, and the flow score is -5.7. The 20-session price change is 0.6 percent. The priced-in score is 94.8. In this framework a high priced-in score means the won is already near the stressed end of its own one-year price history, even when the last 20 sessions barely moved the rate.
+
+The KOSPI closed at 4,915.68 on Nov 27. Over 20 sessions the index is down 14.2 percent, with a priced-in score of 19.2 and a flow score of -21.1. The shape is the reverse of the won: a large recent decline, and a level that is no longer near the top of its one-year range. The same dashboard carries a Yonhap report on the Nov 27 session itself. The KOSPI rose 4.34 percent that day to 4,915.68, and foreign investors bought a net 1.13 trillion won of local shares. The 20-session drop and the one-day rebound are both on the record.
+
+The dashboard's Samsung Electronics and SK hynix series, set to 100 a year earlier, stood at 188.5 on Nov 27, down 21.1 percent over 20 sessions, with a priced-in score of 26.5. The PHLX Semiconductor Index was 9,186.71 on Nov 27, down 20.2 percent over 20 sessions. The map treats US semiconductors as the funding-sensitive end of US tech and as the series that leads Korean chip flows. Both chip series gave back a large part of the prior run in the same window in which the dollar index rose.
+
+The US high-yield option-adjusted spread was 3.77 percent on Nov 26, up 51 bp over 20 sessions. The source on the dashboard is FRED series BAMLH0A0HYM2 (ICE BofA). Tension is 45.6. Wider spreads are the credit leg of the same 20-session mix. The dial records that credit and the dollar moved while the 20-session long yield eased. It does not turn that record into a view on equities.
+
+### How the framework reads the mix
+
+Safe-Haven Bond Crowding is the quadrant where dollar liquidity is tighter and rate pressure is lower. For Korea, the transmission this site tracks is mechanical.
+
+Dollar funding shows up in the won. The won's priced-in score is already high, so the map already places the currency near the top of its own range. The last 20 sessions paired a 1.9 percent rise in the dollar index with a 0.6 percent rise in USD/KRW. That gap is the observation.
+
+Korean equities and the memory pair absorbed the larger price decline. Their priced-in scores sit at 19.2 and 26.5, so the map does not describe them as crowded at the highs. The Nov 27 foreign net buy is a one-session fact on top of a 20-session drawdown. The [Korea Close for Nov 27](https://ryzm.app/articles/korea-close-november-27-2026/) records that session.
+
+The long-end yield path splits by window. Over 20 sessions the 10-year is lower by 11 bp. Over the last two reported Treasury sessions it is higher, from 4.85 percent to 4.94 percent. The two numbers stay separate because the needle uses only the longer window.
+
+The [Regime Dial](https://ryzm.app/regime-dial/) page publishes the formulas. The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) publishes the bubble scores. Past readings stay in the [Regime Ledger](https://ryzm.app/regime/). The scores refresh when the dashboard pipeline runs, at 08:40, 15:40, and 22:40 KST.
+
+### Sources
+
+- Regime Dial and bubble scores: ryzm.app dashboard snapshot, Nov 28, 15:30 KST. Compass inputs are dated from Oct 28 to Nov 27, and the USD/KRW print is dated Nov 28.
+- US Treasury daily par yield curve, Nov 25 to Nov 27: [Treasury.gov](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611).
+- KOSPI session of Nov 27 and the foreign net buy: [Yonhap](https://en.yna.co.kr/view/AEN20261127006000320).
+- USD/KRW, KOSPI, the Samsung and SK hynix series, and the PHLX Semiconductor Index: Yahoo Finance series stored on the dashboard (KRW=X, ^KS11, 005930.KS, 000660.KS, ^SOX).
+- US high-yield option-adjusted spread: [FRED BAMLH0A0HYM2](https://fred.stlouisfed.org/series/BAMLH0A0HYM2).
+
+---
+
+## How to Read a Bank of Korea Decision: Policy Rates, Financial Stability, and the Won
+
+URL: https://ryzm.app/articles/how-to-read-a-bank-of-korea-decision-rates-financial-stability-won/
+Type: Framework
+Published: 2026-11-25
+
+A Bank of Korea (BOK) rate decision is rarely a single-variable call on headline inflation. The Monetary Policy Board weighs price stability against financial stability, mainly household leverage and Seoul housing, while the US policy rate sets the cost of dollar funding and FX hedging. So Korea Treasury Bond (KTB) yields and USD/KRW often move less on the decision itself than on the vote split, the three-month conditional rate outlook and the revisions to the quarterly Economic Outlook.
+
+Data as of November 24, 2026 (KST). Figures cite official releases or the named market source. This is a reading framework, not a forecast or a trade signal.
+
+### Why doesn’t the BOK set rates on headline inflation alone?
+
+The BOK’s mandate is price stability, with attention to financial stability. In practice the board works under two constraints, and inflation and household leverage do not always point the same way.
+
+The policy path into the November 26, 2026 meeting: after cutting the Base Rate to 2.50% in May 2025, the board hiked 25 basis points to 2.75% on July 16, 2026 and to 3.00% on August 27, 2026, then held at 3.00% on October 22, 2026 to assess the effect of the two hikes ([Bank of Korea Base Rate history](https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643); Bank of Korea Monetary Policy Decision, October 22, 2026).
+
+The two domestic constraints:
+
+- Inflation is easing at the headline, core is not. Consumer prices rose 2.8% year on year in October 2026 (+0.2% month on month), down from 2.9% in September as farm prices fell. Core inflation, excluding food and energy, was also 2.8% (+0.4% month on month), well above the 2.0% target (Ministry of Data and Statistics, Consumer Price Index in October 2026, November 3, 2026).
+
+- Household credit growth is slowing, the stock is not shrinking. Preliminary BOK data put household credit at a record ₩2,030.5 trillion at the end of Q3 2026, up ₩9.8 trillion on the quarter, the smallest gain since Q1 2025. Household loans rose ₩4.7 trillion to ₩1,896.8 trillion and sales credit rose ₩5.0 trillion to ₩133.7 trillion. Inside loans, housing-related lending still grew ₩9.6 trillion while other loans, including unsecured and margin lending, fell ₩4.9 trillion (Bank of Korea, Household Credits in Q3 2026 (preliminary), November 18, 2026).
+
+That balance sheet is why an equity selloff alone rarely moves the BOK. The KOSPI fell 5.21% to 4,869.96 on November 20, with sell-side sidecars on both boards. The policy response on November 22 was a stock-market stabilization fund and looser buyback limits, not a rate signal (see our [Korea Close for November 20](https://ryzm.app/articles/korea-close-november-20-2026/) and [Daily Brief for November 23](https://ryzm.app/notes/ryzm-daily-brief-2026-11-23/)). Korean household wealth sits mostly in housing, not equities, so the board’s financial-stability lens tracks apartment prices and mortgage growth first ([The BOK’s Second Job](https://ryzm.app/articles/the-boks-second-job-october-22-2026/)).
+
+### How does the BOK-Fed rate gap reach USD/KRW and KTB yields?
+
+Domestic constraints set the BOK’s bias. US rates and dollar funding set the outer boundary. Since October 29, 2026 the Fed’s target range has been 3.75% to 4.00%, with interest on reserve balances at 3.90% and the overnight reverse repo rate at 3.75% ([Federal Reserve implementation note, October 28, 2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm)). Against a 3.00% Base Rate, the top of the Fed range is 100 basis points higher, or 87.5 basis points at the midpoint.
+
+The gap reaches Korean markets through two channels.
+
+- Front end and hedging. On November 20, 2026 the US Treasury par curve closed at 4.63% (2-year), 4.65% (3-year) and 4.92% (10-year) ([US Treasury daily par yield curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611)). The same day in Seoul, the 3-year KTB closed at 3.642% and the 10-year at 3.857% (Yonhap closing table, cited in our [Korea Close, November 20](https://ryzm.app/articles/korea-close-november-20-2026/)). That puts Treasuries about 101 basis points above KTBs at 3 years and 106 basis points above at 10 years. The 3-year KTB itself sits about 64 basis points above the Base Rate, so the front end already prices more tightening or a higher terminal rate. Any change in the expected won rate path moves the rate differential inside FX swap points and dollar hedging costs ([FX hedging costs](https://ryzm.app/articles/fx-hedging-costs-korea/)).
+
+- Trade flows against capital flows. Rate differentials do not set spot USD/KRW on their own. As laid out in our [dollar-liquidity framework](https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/), Korea’s chip-led current account surplus, about $340.7 billion from January to September 2026 (Bank of Korea, preliminary balance of payments), supplies dollars to the onshore market, while residents’ overseas portfolio investment and foreign equity selling pull dollars back out. On November 20, USD/KRW closed at 1,336.2 at the 15:30 Seoul close, 6.2 won weaker on the day (Yonhap, cited in our [Korea Close, November 20](https://ryzm.app/articles/korea-close-november-20-2026/)).
+
+A BOK decision moves the won leg of the rate differential and the forward curve right away. Its effect on spot USD/KRW depends on which is pulling harder that day: Treasury yields, the dollar swap basis, or equity and trade flows.
+
+### Four things to read on decision day
+
+At the quarterly outlook meetings (February, May, August and November), the rate is only the first line. Most of the repricing risk sits in four places.
+
+- The vote split. A unanimous decision signals comfort with the current setting. One or two dissents, for a hike during a hold or for a pause during a hike, tend to reprice the 3-year KTB at once because they show how close the board is to its next move.
+
+- The three-month conditional outlook. At the press conference the Governor says how many of the six other board members see room to hold, hike or cut over the next three months under current assumptions. With the 3-year KTB already well above 3.00%, a change in that count often matters more than the decision.
+
+- Outlook revisions. On November 26 the BOK revises its August 2026 projections: real GDP growth of 3.3% in 2026 and 2.9% in 2027, headline CPI of 2.7% and 2.3%, and core CPI of 2.5% in both years (Bank of Korea, Economic Outlook, August 27, 2026). Read growth and inflation together. A chip-driven growth upgrade with sticky core CPI narrows the room to pause. Softer inflation with weaker domestic demand widens it.
+
+- Financial-stability wording. Watch how the statement describes the Q3 slowdown in household credit (+₩9.8 trillion) against continued housing-related borrowing (+₩9.6 trillion) and Seoul apartment prices. If the board calls the slowdown temporary or not enough, the financial-stability constraint still binds even if headline CPI cools.
+
+### How the market tells you which signal mattered
+
+Do not guess the outcome in advance. Read the joint move in the 3-year KTB, the 3s10s KTB curve and USD/KRW after the statement and the press conference.
+
+Market pattern after the BOK What is being priced Channel in control
+
+KTB 3Y up, 3s10s flatter, USD/KRW down Hawkish repricing: a higher terminal rate or more hike-leaning guidance than expected Domestic policy path
+
+KTB 3Y down, 3s10s steeper, USD/KRW up Dovish shift: the front end prices out hikes while the long end follows Treasuries and [term premium](https://ryzm.app/articles/treasury-term-premium-explained/) Wider US-Korea front-end gap
+
+KTB 3Y and 10Y down, USD/KRW up Risk-off: global equity or tech stress outweighs domestic tightening risk (the November 20 pattern) Global risk appetite and equity outflows
+
+KTB curve flat on the day, FX forward points move first Rate broadly as priced; pressure is in year-end dollar balance sheets and the cross-currency basis Dollar funding ([SOFR vs IORB](https://ryzm.app/articles/sofr-vs-iorb-dollar-funding/))
+
+A falling 3-year KTB with a stronger won points to easing domestic inflation pressure. A falling 3-year KTB with a weaker won usually means external risk aversion is doing the work.
+
+### What to watch over the next two weeks
+
+Each meeting sits inside a run of US and Korean data that resets both sides of the spread.
+
+- November 25, 22:30 KST. US Q3 GDP (second estimate) and October personal income and outlays, including PCE ([BEA release schedule](https://www.bea.gov/news/schedule)). Resets US growth and inflation expectations hours before the BOK meets.
+
+- November 26. BOK Monetary Policy Board decision and November Economic Outlook ([BOK meeting schedule](https://www.bok.or.kr/eng/main/contents.do?menuNo=400020)). Check the vote split, the three-month guidance and the revisions to 3.3% growth and 2.7% CPI for 2026.
+
+- December 1. Korea November exports and imports (Ministry of Trade, Industry and Resources). Tests whether chip export receipts still offset equity outflows.
+
+- December 2, 08:00 KST. Korea November CPI ([Ministry of Data and Statistics release schedule](https://mods.go.kr/menu.es?mid=b70203020000)). First check on whether core CPI (2.8% in October) starts to follow the headline lower.
+
+- December 4, 22:30 KST. US November employment report ([BLS release schedule](https://www.bls.gov/schedule/news_release/empsit.htm)). Sets the dollar side of the differential ahead of the Fed.
+
+- December 8. BOK October balance of payments ([BOK statistical release calendar](https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=200775)). Shows whether residents’ overseas portfolio outflows absorbed the goods surplus.
+
+- December 10, 04:00 KST. FOMC decision and Summary of Economic Projections, December 8-9 meeting ([FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)). Resets the US rate path and the longer-run neutral rate into 2027.
+
+### Sources
+
+- Bank of Korea, [Base Rate history](https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643) (accessed November 24, 2026)
+
+- Bank of Korea, [Monetary Policy Board meeting schedule (2026)](https://www.bok.or.kr/eng/main/contents.do?menuNo=400020)
+
+- Bank of Korea, Monetary Policy Decision, October 22, 2026
+
+- Bank of Korea, Economic Outlook, August 27, 2026
+
+- Bank of Korea, Household Credits in Q3 2026 (preliminary), November 18, 2026
+
+- Bank of Korea, Balance of Payments (preliminary), September 2026, November 5, 2026
+
+- Ministry of Data and Statistics, Consumer Price Index in October 2026, November 3, 2026; [2026 CPI release schedule](https://mods.go.kr/menu.es?mid=b70203020000)
+
+- Federal Reserve, [Implementation Note, October 28, 2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm); [FOMC calendars](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
+
+- US Department of the Treasury, [Daily Treasury Par Yield Curve Rates, November 2026](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611)
+
+- US Bureau of Economic Analysis, [2026 release schedule](https://www.bea.gov/news/schedule)
+
+- US Bureau of Labor Statistics, [Employment Situation release schedule](https://www.bls.gov/schedule/news_release/empsit.htm)
+
+- Yonhap News Agency, Seoul market closing reports, November 20, 2026
+
+- RYZM: [Korea Close, November 20, 2026](https://ryzm.app/articles/korea-close-november-20-2026/), [How Does US Dollar Liquidity (SOFR and the Fed’s Reverse Repo) Move USD/KRW?](https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/), [The BOK’s Second Job](https://ryzm.app/articles/the-boks-second-job-october-22-2026/)
+
+RYZM Framework. Independent market commentary, not personalized investment advice. No trade signals.
+
+---
+
+## How Does US Dollar Liquidity (SOFR and the Fed’s Reverse Repo) Move USD/KRW?
+
+URL: https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/
+Type: Framework
+Published: 2026-11-21
+
+US dollar liquidity reaches the Korean won through the price of borrowing dollars. With the Fed’s overnight reverse repo facility nearly empty, shifts in Treasury cash and bill supply now hit bank reserves and repo rates like SOFR directly, and that cost flows into the FX swaps Korean banks, insurers and investors use to get dollars. Korea’s chip-export surplus works the other way as a source of dollars, so USD/KRW always reflects both channels at once.
+
+Data as of November 20, 2026 (KST). Every figure links to the primary release it came from. This is a reading framework, not a forecast or a trade signal.
+
+### What do SOFR and the Fed’s reverse repo facility measure?
+
+SOFR, the Secured Overnight Financing Rate, is the volume-weighted median rate on overnight cash loans backed by Treasury collateral. On November 19, 2026, it printed 3.91% on $3,161 billion of transactions, with the 1st to 99th percentile range running from 3.85% to 3.98% ([New York Fed](https://www.newyorkfed.org/markets/reference-rates/sofr)).
+
+The Fed sets a corridor around that market. Since October 29, 2026, the federal funds target range has been 3.75% to 4.00%. Interest on reserve balances (IORB) is 3.90%, the overnight reverse repo (ON RRP) offering rate is 3.75% and the standing repo rate is 4.00% ([Federal Reserve implementation note, October 28, 2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm)). The ON RRP is the floor, where money funds can park cash at the Fed. The standing repo facility is the ceiling, where dealers can borrow from the Fed.
+
+That puts SOFR at 3.91%, 1 basis point above IORB and 9 basis points below the ceiling. Our [SOFR vs IORB guide](https://ryzm.app/articles/sofr-vs-iorb-dollar-funding/) explains how to read that spread without treating it as an alarm.
+
+### Why does an empty reverse repo facility matter for dollar funding?
+
+The ON RRP used to work as a shock absorber. When the Treasury pulled cash out of markets by issuing bills or building up its account at the Fed, money funds could move money out of the ON RRP to buy those bills, and bank reserves barely moved.
+
+That buffer is now close to zero. ON RRP take-up was $401 million on November 20, 2026, from two counterparties ([New York Fed](https://www.newyorkfed.org/markets/desk-operations/reverse-repo)). In the Fed’s H.4.1 balance sheet for the week ended November 18, the non-foreign portion of reverse repos averaged $298 million, down about $1.65 billion from a year earlier ([Federal Reserve H.4.1, November 19, 2026](https://www.federalreserve.gov/releases/h41/current/default.htm)).
+
+Without that buffer, Treasury cash moves now pass through to reserves much more directly. The same H.4.1 shows the Treasury General Account averaging $916.6 billion and reserve balances averaging $2.98 trillion, up $91 billion from a year earlier. The Fed’s own Treasury bill holdings averaged $580.7 billion, up $385.2 billion over the year. That fits the bill purchases its directive allows “to maintain an ample level of reserves.”
+
+In practice, a tax date, a large bill auction or quarter-end balance-sheet limits can now push SOFR toward the top of the corridor faster than when the RRP was large. On November 20, the standing repo facility lent just $1 million, so the ceiling was barely tested ([New York Fed](https://www.newyorkfed.org/markets/desk-operations/repo)).
+
+### How does tighter dollar funding reach USD/KRW?
+
+Korean institutions rarely borrow in the US repo market directly. They get dollars mostly through FX swaps and forwards. They hand over won today, receive dollars, and reverse the trade later. The price of that swap is tied to the interest-rate gap between the two currencies, plus a cross-currency basis that widens when dollars are scarce relative to demand.
+
+That gives US funding conditions two routes into the won.
+
+- The rate route. When US overnight rates are higher than Korean rates, won-based investors pay more to hold hedged dollar assets. The Bank of Korea’s base rate was 3.00% as of November 2026 ([BOK ECOS, series 722Y001](https://ecos.bok.or.kr/)), against a Fed range topping out at 4.00%.
+
+- The scarcity route. When dollar balance sheets get tight at month-end, quarter-end or year-end, the basis can widen even if policy rates don’t move. Banks then charge more to supply swap dollars, and some hedging demand spills into the spot market.
+
+Our [FX hedging reference](https://ryzm.app/articles/fx-hedging-costs-korea/) walks through the hedged-return formula. The key point for this framework is that funding pressure shows up first in forward points and the basis. It reaches the spot USD/KRW rate only later, if at all.
+
+### How do Korea’s chip and HBM exports supply dollars to the won market?
+
+The other channel runs the opposite way. Exporters earn dollars, and when they convert them, they sell dollars for won.
+
+That supply is at record levels. Korea’s exports were $115.28 billion in October 2026, up 93.7% from a year earlier. Semiconductors made up $56.44 billion of that, up 259.4% and about 49% of the total. The monthly trade surplus was $42.50 billion ([Korea’s trade and industry ministry, November 1, 2026](https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172360/view)). The ministry credited the chip gain to Big Tech AI spending, which kept both prices and volumes high. Its fixed-price series for DDR5 16Gb memory rose from $40.0 in June to $50.0 in October. In the first ten days of November, chip exports were $16.6 billion, up 331.2% and 49.7% of all exports ([Korea Customs Service, November 11, 2026](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156788682)).
+
+A note on HBM: neither customs nor the trade ministry reports high-bandwidth memory as a separate line. HBM sits inside the semiconductor and memory totals, so any HBM-specific export figure you see is an estimate, not an official count.
+
+Trade flows feed the current account. Korea’s current-account surplus was $61.46 billion in September 2026, compared with $14.22 billion in September 2025, with a goods surplus of $62.75 billion. From January to September 2026, the surplus totaled about $340.7 billion ([BOK ECOS, series 301Y013](https://ecos.bok.or.kr/)).
+
+### Which channel is moving USD/KRW now?
+
+Put the two together. The Seoul market average rate was ₩1,330.8 per dollar on November 20, 2026, against ₩1,465.0 a year earlier ([BOK ECOS, series 731Y001](https://ecos.bok.or.kr/)). That is about 134 won fewer per dollar.
+
+On the November data, the funding channel shows a corridor with no RRP cushion and SOFR just above IORB, but no visible stress at the ceiling. The trade channel shows record dollar earnings. The data are consistent with a won driven more by trade supply than by US funding stress over the past year. They don’t prove it. A current-account surplus becomes spot supply only when exporters convert, and residents’ overseas investment sends dollars back out.
+
+The framework’s job is to spot which channel moves first when the balance shifts.
+
+### What variables should you watch?
+
+- Daily: SOFR versus IORB and ON RRP take-up from the [New York Fed](https://www.newyorkfed.org/markets/reference-rates/sofr). SOFR sitting above IORB for a sustained stretch, with an empty RRP, points to tighter reserves.
+
+- Weekly: reserves, the TGA and Fed bill holdings in the [H.4.1](https://www.federalreserve.gov/releases/h41/current/default.htm). The next release is November 27, a day late because of Thanksgiving ([Fed calendar](https://www.federalreserve.gov/newsevents/2026-november.htm)).
+
+- Year-end dollar balance sheets. Watch whether USD/KRW forward points and the swap basis move without any change in policy rates.
+
+- November 26: the BOK rate decision, which resets the won side of the rate gap.
+
+- Customs’ November 1 to 20 trade data, due Monday, November 23, and the trade ministry’s full November data on December 1.
+
+- December 8: BOK October balance of payments ([BOK release calendar](https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=200775)), including residents’ overseas portfolio investment, the main route by which export dollars leave again.
+
+- December 8 to 9: FOMC ([Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)), including any change to the standing repo or ON RRP settings.
+
+### Sources
+
+- Federal Reserve, implementation note, October 28, 2026
+
+- Federal Reserve, H.4.1, week ended November 18, 2026 (released November 19)
+
+- New York Fed, SOFR, November 19, 2026; ON RRP and standing repo results, November 20, 2026
+
+- Korea’s trade and industry ministry, “October 2026 Exports and Imports,” November 1, 2026
+
+- Korea Customs Service, “November 1 to 10, 2026 Exports and Imports (preliminary),” November 11, 2026
+
+- Bank of Korea ECOS: base rate (722Y001), USD/KRW market average rate (731Y001), balance of payments (301Y013), retrieved November 21, 2026
+
+RYZM Framework. Independent market commentary, not personalized investment advice. No trade signals.
+
+---
+
+## RYZM Framework Note | How US rates and dollar funding reach Korea | November 20, 2026
+
+URL: https://ryzm.app/articles/ryzm-framework-note-how-us-rates-and-dollar-funding-reach-korea-november-20-2026/
+Type: Framework
+Published: 2026-11-20
+
+Sources checked November 20, 2026 at 20:30 KST.
+
+This note maps how four things connect: US rates, dollar funding, the won and Korean assets. It is a reading framework. It is not a forecast, a trade signal or a view on where any price goes next.
+
+### The chain in one line
+
+US policy rates set the price of dollars. Funding markets decide what it costs, and how easy it is, to get those dollars for a given term. USD/KRW is where Korea’s dollar supply and demand meet. Korean stocks and Korean government bonds (KTBs) are where foreign money comes in or goes out. A move in any one of these can start in any of the others, so the job is to find where it started, not to assume it.
+
+### 1. Rates: the gap is an input, not a verdict
+
+On October 28 the Federal Reserve kept the federal funds target range at 3.75% to 4.00% and the interest rate on reserve balances (IORB) at 3.90% ([Fed implementation note](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm)). On October 22 the Bank of Korea held its base rate at 3.00%, after raising it in July and August ([BOK October minutes](https://www.bok.or.kr/eng/bbs/E0001620/view.do?depth=400007&menuNo=400021&nttId=11066451&oldMenuNo=400022&pageIndex=1&pageUnit=10&programType=newsDataEng)).
+
+The policy-rate gap matters mostly through hedging. Covered interest parity ties the USD/KRW forward rate to the interest-rate gap for the same maturity. So a won-based investor who hedges a dollar asset pays, or earns, roughly that gap, plus or minus the cross-currency basis. Our [FX hedging reference guide](https://ryzm.app/articles/fx-hedging-costs-korea/) works through the formula. The point here: a wider or narrower gap changes what hedged returns look like on both sides. It does not, on its own, decide which way money flows.
+
+### 2. Funding: the price of dollars versus access to them
+
+Funding is the second layer. In the US, overnight dollar rates such as SOFR, compared with IORB, show whether cash is tight inside the system ([SOFR vs IORB guide](https://ryzm.app/articles/sofr-vs-iorb-dollar-funding/)). In Korea, the same pressure shows up in the FX swap market. A short-dated swap basis that moves on its own, with no change in rates, points to demand for dollars over a set term, not to a change in policy.
+
+Korea has a public channel that sits between these markets. The foreign-exchange authorities and the National Pension Service agreed to extend their FX swap facility, capped at $65 billion, through end-2026 ([BOK, December 15, 2025](https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=10095154)). When the pension fund gets dollars through the swap rather than in the spot market, its dollar demand leaves the spot market. Reported reserves fall while the swap is open and come back when it matures. That is why a change in reserves is not, by itself, a measure of intervention. End-October reserves were $443.16 billion ([BOK, November 4](https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11066257)).
+
+### 3. FX: where gross flows net out
+
+USD/KRW nets out flows moving in opposite directions. In September, Korea’s current-account surplus was $61.46 billion. In the same month, residents’ overseas portfolio investment rose by $16.63 billion and foreigners’ portfolio investment in Korea fell by $13.81 billion, mainly in equities ([BOK September balance of payments briefing](https://www.bok.or.kr/portal/bbs/B0000170/view.do?depth=200060&menuNo=200060&nttId=11066313&oldMenuNo=201151&programType=multiCont&relate=Y)). A record trade surplus and a weaker won can both be true at once. The financial account explains the difference.
+
+### 4. Korea bridge: two foreign books, not one
+
+Foreign equity and foreign bond flows answer to different drivers and do not have to move together. In October, foreigners net sold 25.978 trillion won of listed Korean stocks and net invested 7.375 trillion won in listed bonds. Foreign holdings of listed bonds reached 330.3 trillion won, or 11.3% of the outstanding total ([FSS data via Yonhap, November 20](https://www.yna.co.kr/view/AKR20261119169500002)).
+
+Part of that bond demand had a mechanical source. FTSE Russell added Korean government bonds to its World Government Bond Index in eight equal monthly steps, from the April 2026 index profiles through the November 2026 profiles ([FTSE Russell](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/fixed-income-country-classification-march-2026-results.pdf)). With the phase-in done, there is no more monthly index step to explain foreign KTB buying. Any later flow has to be explained by something else, such as hedged yield, reserve-manager allocation or relative value.
+
+### Illustration: November 20
+
+Our [Korea Close for November 20](https://ryzm.app/articles/korea-close-november-20-2026/) shows the two books moving apart in a single session. The KOSPI fell 5.21% to 4,869.96 and foreigners net sold 1,141.1 billion won of KOSPI cash shares. USD/KRW was 1,336.2 at the 15:30 Seoul close, 6.2 won weaker. The 3-year KTB yield fell 7.4 bp to 3.642% and the 10-year fell 8.5 bp to 3.857%. Foreigners bought 12,541 three-year KTB futures contracts. In this framework, that is risk reduction in equities with demand for duration on the other side. It describes one session. It does not say anything about the next one.
+
+### How to read a move
+
+- Rates-led? Did the Fed or BOK path, or the policy-rate gap, change first?
+
+- Funding-led? Did short-dated swap pricing or US overnight rates move without a rate catalyst?
+
+- Flow-led? Do KRX and FSS data show foreign selling or buying, and in which book: cash equities, futures or bonds?
+
+- Structural? Was an index step, a pension-fund hedging operation or a reserves item involved?
+
+A move with no supporting evidence in any of these layers stays unexplained. It does not get a label by default.
+
+### Data to check
+
+- November 25 (US): Federal Reserve Beige Book ([Fed calendar](https://www.federalreserve.gov/newsevents/2026-november.htm)).
+
+- November 26: Bank of Korea Monetary Policy Board rate decision.
+
+- November 27 (US): Fed H.4.1 balance sheet, moved from the 26th for Thanksgiving ([Fed calendar](https://www.federalreserve.gov/newsevents/2026-november.htm)).
+
+- Early December: BOK end-November FX reserves (the October figures were released November 4).
+
+- December 8, 08:00 KST: BOK October balance of payments, preliminary ([BOK release calendar](https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=200775)).
+
+- December 8-9 (US): FOMC meeting, with a Summary of Economic Projections ([Fed calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)). The decision falls on December 10 KST.
+
+- Next FSS monthly report: November foreign securities investment (the October report came out November 20).
+
+- Daily: KRX investor flows after the 15:30 close, the Seoul Money Brokerage 15:30 reference rate, and NY Fed SOFR.
+
+- End-2026: the current term of the BOK-NPS FX swap arrangement ends.
+
+### Sources
+
+- Federal Reserve, Implementation Note, October 28, 2026. [https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm)
+
+- Federal Reserve, FOMC meeting calendars (2026-2027). [https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
+
+- Federal Reserve, Calendar: November 2026. [https://www.federalreserve.gov/newsevents/2026-november.htm](https://www.federalreserve.gov/newsevents/2026-november.htm)
+
+- Bank of Korea, Minutes of the Monetary Policy Board Meeting (October 2026), posted November 10, 2026. [https://www.bok.or.kr/eng/bbs/E0001620/view.do?depth=400007&menuNo=400021&nttId=11066451&oldMenuNo=400022&pageIndex=1&pageUnit=10&programType=newsDataEng](https://www.bok.or.kr/eng/bbs/E0001620/view.do?depth=400007&menuNo=400021&nttId=11066451&oldMenuNo=400022&pageIndex=1&pageUnit=10&programType=newsDataEng)
+
+- Bank of Korea, “외환당국, 국민연금과 650억달러 한도의 외환스왑 거래를 2026년말까지 연장하기로 합의,” December 15, 2025. [https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=10095154](https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=10095154)
+
+- Bank of Korea, “2026년 10월말 외환보유액,” November 4, 2026. [https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11066257](https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11066257)
+
+- Bank of Korea, September 2026 balance of payments (preliminary) press briefing, November 5, 2026. [https://www.bok.or.kr/portal/bbs/B0000170/view.do?depth=200060&menuNo=200060&nttId=11066313&oldMenuNo=201151&programType=multiCont&relate=Y](https://www.bok.or.kr/portal/bbs/B0000170/view.do?depth=200060&menuNo=200060&nttId=11066313&oldMenuNo=201151&programType=multiCont&relate=Y)
+
+- Bank of Korea, statistics release calendar, December 2026. [https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=200775](https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=200775)
+
+- Yonhap News Agency, “외국인 10월 국내 주식 26조원 팔았다…2개월째 순매도,” November 20, 2026, citing the FSS “2026년 10월 외국인 증권투자 동향.” [https://www.yna.co.kr/view/AKR20261119169500002](https://www.yna.co.kr/view/AKR20261119169500002)
+
+- FTSE Russell, Fixed Income Country Classification, March 2026 results. [https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/fixed-income-country-classification-march-2026-results.pdf](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/fixed-income-country-classification-march-2026-results.pdf)
+
+- RYZM, Korea Close | November 20, 2026 (sourced to Yonhap, Korea Exchange data and Seoul Money Brokerage). [https://ryzm.app/articles/korea-close-november-20-2026/](https://ryzm.app/articles/korea-close-november-20-2026/)
+
+Framework note. Independent market commentary, not personalized investment advice. No trade signals.
+
+---
+
+## FX Hedging Costs: Why Dollar Funding Matters for Korea
+
+URL: https://ryzm.app/articles/fx-hedging-costs-korea/
+Type: Framework
+Published: 2026-10-11
+Updated: 2026-11-20
+
+RYZM REFERENCE / FX & KOREA BRIDGE
+
+A dollar asset yielding 5% is not automatically a 5% investment for a won-based investor. The cash flows arrive in one currency and the investor’s spending or liabilities may sit in another. The hedge belongs in the return calculation, not in a footnote.
+
+In this guide: Cash flows · Worked example · The basis · Korea evidence · Desk framework · Sources
+
+### Start with the currency cash flows
+
+An FX swap exchanges two currencies now and reverses the exchange on agreed terms later. Covered interest parity describes the no-arbitrage relationship between spot and forward exchange rates and matched-maturity interest rates, under comparable risks and frictionless access. A cross-currency basis measures a departure from that relationship. [Source: BIS explanation of covered interest parity.](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis)
+
+For a fully hedged, single-payment example, define S as today’s spot rate in won per US dollar and F as the agreed forward rate in the same units. Let RUSD be the dollar return over exactly the hedge period, not a quoted yield from a different horizon.
+
+Hedged won return = (1 + RUSD) × F / S − 1.
+
+This expression assumes the entire known dollar maturity payment is sold forward for the same maturity. It excludes default, transaction costs and taxes. Coupon payments arriving on other dates require their own cash-flow treatment; a hedge on principal alone is not the same calculation.
+
+### A worked example with every amount visible
+
+Hypothetical one-year example, not a market quote. Start with ₩1,000,000. At S = ₩1,000 per dollar, that buys $1,000. A zero-coupon dollar asset pays $1,050 at the end of one year. Assume the investor sells that entire $1,050 payment forward at F = ₩980 per dollar.
+
+The contracted won receipt is $1,050 × ₩980 = ₩1,029,000. The won return is therefore 2.90%, before the excluded costs and risks. Equivalently, 1.05 × 0.98 − 1 = 0.029. Subtracting a rounded 2% hedge cost from 5% would give 3.00%, close but not exact.
+
+For a frictionless comparison with a matched one-year won rate of 3% and a dollar rate of 5%, the parity forward ratio would be 1.03 / 1.05, or approximately 0.980952. Substitution into the same formula gives exactly 3%. The hypothetical ratio of 0.98 sits slightly below that benchmark. Whether a tradable difference survives in reality depends on comparable credit terms, collateral, bid-ask spreads and access.
+
+### Why the cross-currency basis can persist
+
+BIS research connects persistent deviations from covered interest parity with demand for currency hedges and the cost of using intermediary balance sheets to take the other side. A non-zero basis therefore need not imply a financial crisis or a freely available arbitrage. [Source: BIS hedging-demand and arbitrage framework.](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis)
+
+Before interpreting the sign, identify the quotation convention, the leg carrying the spread and the maturity. Report the implied dollar borrowing cost relative to a named benchmark. That is less ambiguous than assuming that every negative number on every terminal means the same thing.
+
+### The Korea bridge: historical evidence, not a current alarm
+
+A December 2021 BIS study of emerging Asia describes how long-term foreign assets can be hedged with much shorter instruments. During March 2020, it reports particularly acute pressure in the Korean won’s three-month FX swap basis relative to the longer one-year segment. Dollar demand associated with margin calls at Korean securities firms added to that episode’s funding pressure. [Source: BIS, Outward portfolio investment and dollar funding in emerging Asia.](https://www.bis.org/publ/qtrpdf/r_qt2112d.htm)
+
+The lesson is about maturity and cash needs. Hedging exchange-rate exposure does not eliminate the need to replace an expiring contract or fund an interim payment. BIS research on FX swap obligations similarly highlights how short maturities create recurring dollar rollover requirements that are not well captured by standard debt statistics. [Source: BIS analysis of FX swap payment obligations.](https://www.bis.org/publ/qtrpdf/r_qt2212h.htm)
+
+In April 2020, BIS researchers also described dollar funding costs as reflecting both demand and supply conditions, with intermediaries’ reduced capacity amplifying pressure. That historical account is evidence for a transmission mechanism, not proof of a shortage in Korea today. [Source: BIS Bulletin 1, April 2020.](https://www.bis.org/publications/bulletin-1-dollar-funding-costs-during-covid-19-crisis-through-lens-fx-swap-market)
+
+### RYZM desk framework: identify who needs which dollars
+
+Our interpretation framework: begin with the investor’s liability currency, the asset cash flows, the hedge ratio and the dates on which hedges expire. Then compare an all-in hedged return with a same-horizon domestic alternative. Keep currency hedging separate from duration, credit and collateral risks.
+
+For market monitoring, ask whether a move is concentrated in short tenors, whether bid-ask spreads deteriorate, and whether observed flows or cash demands support the proposed explanation. A weaker won alone cannot establish a shortage of dollars in the swap market. An unchanged spot rate cannot establish that replacing a hedge is cheap.
+
+A funding-stress interpretation should be reconsidered when the basis move is temporary, trading conditions remain orderly or evidence of urgent cash demand is absent. The goal is to identify a mechanism and its limits, not attach a crisis label to a currency chart.
+
+### Does a three-month hedge lock a ten-year return?
+
+No. A three-month contract fixes the exchange terms for the amount and dates specified in that contract. Repeatedly rolling it leaves future hedge prices unknown. A long-term bond held with short-term currency hedges still needs a separate analysis of rollover costs and changes in the bond’s price.
+
+### Sources and scope
+
+Reference guide. Sources reviewed 11 October 2026. Historical papers are used to explain mechanisms, not to describe current market conditions. Numerical examples are hypothetical; no live market levels are asserted. Institutional publications may express their authors’ views, not the institution’s policy position.
+
+[BIS: Covered interest parity lost, understanding the cross-currency basis](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis) (September 2016).
+
+[BIS: Outward portfolio investment and dollar funding in emerging Asia](https://www.bis.org/publ/qtrpdf/r_qt2112d.htm) (December 2021).
+
+[BIS: Dollar debt in FX swaps and forwards, huge, missing and growing](https://www.bis.org/publ/qtrpdf/r_qt2212h.htm) (2022-12-05).
+
+[BIS Bulletin 1: Dollar funding costs during the Covid-19 crisis](https://www.bis.org/publications/bulletin-1-dollar-funding-costs-during-covid-19-crisis-through-lens-fx-swap-market) (2020-04-01).
+
+### Continue with RYZM
+
+[Foreign exchange and hedging](https://ryzm9.wordpress.com/category/fx/) · [Korea bridge](https://ryzm9.wordpress.com/category/korea-bridge/) · [Dollar funding and liquidity](https://ryzm9.wordpress.com/category/funding-liquidity/)
+
+[Subscribe to new WordPress notes](https://ryzm9.wordpress.com/#subscribe). Independent market commentary, not personalized investment advice.
+
+---
+
+## SOFR vs IORB: Reading Dollar Funding Pressure
+
+URL: https://ryzm.app/articles/sofr-vs-iorb-dollar-funding/
+Type: Framework
+Published: 2026-10-11
+Updated: 2026-11-20
+
+RYZM REFERENCE / FUNDING & LIQUIDITY
+
+The level of SOFR tells you what overnight Treasury financing costs. Its relationship to IORB helps frame why. The spread is useful, but calling every positive reading a dollar shortage turns a diagnostic into an alarm that never switches off.
+
+In this guide: Two rates · Calculation · Date alignment · Context · Desk framework · Sources
+
+### SOFR and IORB measure different things
+
+SOFR, the Secured Overnight Financing Rate, measures the cost of borrowing cash overnight against Treasury collateral. The New York Fed calculates it as a transaction-volume-weighted median across specified repo markets. It is not a quote for every borrower and it is not an unsecured bank credit rate. [Source: New York Fed SOFR definition.](https://www.newyorkfed.org/markets/reference-rates/sofr)
+
+IORB is the interest rate the Federal Reserve pays on reserve balances held by eligible institutions. It is an administered policy rate, determined by the Board, rather than a median of market transactions. The two rates have different counterparties and economic roles. [Source: Federal Reserve IORB documentation.](https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm)
+
+### How to calculate SOFR minus IORB
+
+Spread in basis points = (SOFR in percent minus IORB in percent) × 100. If inputs are decimals such as 0.04 rather than percentages such as 4.00, multiply their difference by 10,000 instead.
+
+Hypothetical example: SOFR of 4.02% and IORB of 4.00% produce a spread of +2 basis points. After a policy-rate change, readings of 3.77% and 3.75% also produce +2 basis points. SOFR fell 25 basis points, but this relative funding measure did not change.
+
+The comparison strips out a common level shift in that example. It does not strip out every difference between the markets. A +2 basis point spread is neither +2% nor a measurement of the total dollars available to the financial system.
+
+### Match effective dates, not the time you opened the page
+
+The daily SOFR is published one business day after its value date. The Federal Reserve’s IORB table can display the rate effective on the next business day. Pairing the two most recently displayed values without checking their effective dates can create a false spread, especially around policy changes and holidays. [Source: New York Fed publication methodology.](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates) [Source: Federal Reserve update convention.](https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm)
+
+Our data record should therefore contain the observation date, publication date, units, source URL and any revision flag. A Seoul timestamp records when the analysis was prepared; it must not silently replace the US market observation date.
+
+### A positive spread needs context
+
+Federal Reserve research treats repo rates relative to IORB as one of several indicators of reserve conditions. Its framework also considers effective federal funds pricing, the responsiveness of rates to changes in reserves and money-market volatility. Competition for reserves and the costs of deploying bank balance sheets both enter the analysis. [Source: Federal Reserve market-indicator framework, January 2025.](https://www.federalreserve.gov/econres/notes/feds-notes/market-based-indicators-on-the-road-to-ample-reserves-20250131.html)
+
+Quarter-end is a separate test case. In a June 2025 note, Federal Reserve researchers describe how some dealers reduce intermediation around reporting dates, increasing repo intermediation spreads and rates. A move that reverses after a reporting date deserves a different explanation from persistent pressure on ordinary days. That does not make calendar effects irrelevant; their changing size can also be informative. [Source: Federal Reserve quarter-end analysis.](https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html)
+
+### RYZM desk framework: persistence, breadth and quantities
+
+Our interpretation framework: examine whether the spread remains elevated outside settlement or reporting dates, whether adjacent markets move with it, and what happens to volumes. One unusually high observation warrants checking the data before declaring a system-wide condition.
+
+The New York Fed publishes transaction volumes and percentile rates alongside its Treasury repo reference rates. A volume-weighted median can conceal a more expensive tail of transactions, so the distribution is a useful companion to the headline. Compare equivalent percentiles over the same dates rather than treating one tail print as the market’s typical rate. [Source: New York Fed calculation methodology.](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates)
+
+A broad reserve-scarcity explanation is weaker when the spread normalises immediately, nearby indicators remain stable, or the movement can be explained by a shift in the transactions entering the benchmark. It becomes more credible when multiple indicators show persistent pressure. These are tests to investigate, not fixed trading thresholds.
+
+### What this spread cannot establish
+
+It cannot identify a bank in trouble. SOFR summarises secured transactions; it is not a bank solvency test. It cannot, on its own, diagnose Korean dollar funding. For that question, specify the borrower, currency, tenor and hedge instrument rather than extending a US overnight statistic to every offshore balance sheet.
+
+The practical rule is to keep the claim no larger than the evidence: which funding market became more expensive, relative to what benchmark, and for how long?
+
+### Sources and scope
+
+Reference guide. Sources reviewed 11 October 2026. Historical papers are used to explain mechanisms, not to describe current market conditions. Numerical examples are hypothetical; no live market levels are asserted. Institutional publications may express their authors’ views, not the institution’s policy position.
+
+[New York Fed: Secured Overnight Financing Rate](https://www.newyorkfed.org/markets/reference-rates/sofr) (Reference-rate methodology).
+
+[Federal Reserve: Interest on Reserve Balances](https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm) (Policy-tool documentation).
+
+[New York Fed: Additional Information about Reference Rates](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates) (Reference-rate methodology).
+
+[Federal Reserve: Market-Based Indicators on the Road to Ample Reserves](https://www.federalreserve.gov/econres/notes/feds-notes/market-based-indicators-on-the-road-to-ample-reserves-20250131.html) (2025-01-31).
+
+[Federal Reserve: What Happens on Quarter-Ends in the Repo Market](https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html) (2025-06-06).
+
+### Continue with RYZM
+
+[Funding and liquidity](https://ryzm9.wordpress.com/category/funding-liquidity/) · [FX and hedging costs](https://ryzm9.wordpress.com/category/fx/) · [Korea bridge](https://ryzm9.wordpress.com/category/korea-bridge/)
+
+[Subscribe to new WordPress notes](https://ryzm9.wordpress.com/#subscribe). Independent market commentary, not personalized investment advice.
+
+---
+
+## What Is the Treasury Term Premium? Reading a Bond Selloff
+
+URL: https://ryzm.app/articles/treasury-term-premium-explained/
+Type: Framework
+Published: 2026-10-11
+Updated: 2026-11-20
+
+RYZM REFERENCE / RATES & BONDS
+
+A higher Treasury yield does not, by itself, mean the market expects a more hawkish Federal Reserve. First separate the expected path of short rates from the price investors place on carrying duration. That distinction changes the questions worth asking after a bond selloff.
+
+In this guide: Definition · Worked example · Model limits · Desk framework · Sources
+
+### What is the Treasury term premium?
+
+The term premium is the part of a bond yield associated with compensation for bearing interest-rate risk rather than the expected average short rate over its life. The New York Fed’s ACM framework estimates those components using a five-factor term-structure model and zero-coupon Treasury yields. It is a model decomposition, not a separately traded security. [Source: New York Fed methodology.](https://libertystreeteconomics.newyorkfed.org/2014/05/treasury-term-premia-1961-present/)
+
+Fitted yield = expected average short rate + estimated term premium.
+
+The terms must come from a consistent model and maturity. Definitions can differ: the Federal Reserve’s Kim-Wright documentation includes a convexity component within its reported term premium. A fitted zero-coupon yield should not casually be mixed with a quoted coupon-bond yield. [Source: Federal Reserve definitions and model caveats.](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm)
+
+### A worked example: the same selloff, a different explanation
+
+Hypothetical example, not current market data. Suppose a model-fitted 10-year yield rises from 4.00% to 4.25%. Over the same interval, its estimated term premium rises from 0.50% to 0.85%.
+
+At the start, the implied expected-average-short-rate component is 4.00% minus 0.50%, or 3.50%. At the end, it is 4.25% minus 0.85%, or 3.40%. The fitted yield rose 25 basis points even though this expectations component fell 10 basis points. The premium rose 35 basis points.
+
+That arithmetic supports a narrow statement: within this model, the premium component more than accounts for the fitted yield increase. It does not establish which event caused the premium to change. It also does not mean the next meeting is pricing exactly 10 basis points of easing; this is an average over ten years.
+
+### The model is not a label for the cause
+
+A close fit to observed yields does not guarantee precise estimates of unobservable expectations. The Federal Reserve explicitly discusses estimation uncertainty, survey inputs and the sensitivity of results to model specification. Compare like-for-like observations and retain the data vintage used in an analysis. [Source: Federal Reserve model Q&A.](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm)
+
+Nor is the term premium simply a fiscal-risk gauge. Interest-rate uncertainty, the value of bonds as a hedge and shifts in the supply of duration available to investors can matter. Federal Reserve asset purchases are one example of a mechanism that can affect term premiums. These are candidate explanations, not an automatic diagnosis of any particular trading day. [Source: Federal Reserve discussion of long-term rates, 2013.](https://www.federalreserve.gov/newsevents/speech/bernanke20130301a.htm)
+
+A negative premium is possible. Investors may accept a lower expected return on a long bond when its hedging benefits are valuable. The word premium therefore does not guarantee a positive number. [Source: Federal Reserve discussion, 2019.](https://www.federalreserve.gov/newsevents/speech/clarida20191112a.htm)
+
+### RYZM desk framework: test the explanation
+
+Our interpretation framework: record the maturity, yield convention, observation dates and source first. Then compare the fitted-yield change with the model’s expectations and premium changes. Do not splice components from different providers to make the arithmetic fit.
+
+Use near-term policy pricing as a cross-check, not as a substitute for the ten-year average. Even OIS forward rates can contain risk premiums; they are not an unfiltered survey of what investors believe. [Source: Federal Reserve analysis of policy expectations.](https://www.federalreserve.gov/econres/notes/feds-notes/shadow-rate-model-of-intermediate-term-policy-rate-expectations-20171004.html)
+
+An explanation becomes less persuasive when the dates do not align, the result depends on one model, or a supposedly premium-led move is accompanied by a large repricing of the expected-rate component. Report those tensions instead of smoothing them away. A decomposition earns its place by narrowing the question, not by removing uncertainty.
+
+### Two common confusions
+
+Is the 10-year minus 2-year spread the term premium? No. That spread compares two yields. The premium decomposition compares one maturity’s fitted yield with its own expected short-rate component. The two calculations answer different questions.
+
+Does a higher premium identify a buying opportunity? Not on its own. It describes a component of a yield estimate, not a forecast of the investor’s holding-period return. Our use of the measure is diagnostic, not a trade signal.
+
+### Sources and scope
+
+Reference guide. Sources reviewed 11 October 2026. Historical papers are used to explain mechanisms, not to describe current market conditions. Numerical examples are hypothetical; no live market levels are asserted. Institutional publications may express their authors’ views, not the institution’s policy position.
+
+[New York Fed: Treasury Term Premia, 1961-Present](https://libertystreeteconomics.newyorkfed.org/2014/05/treasury-term-premia-1961-present/) (2014-05-12).
+
+[Federal Reserve: Three-Factor Nominal Term Structure Model](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm) (Methodology page).
+
+[Federal Reserve: Long-Term Interest Rates](https://www.federalreserve.gov/newsevents/speech/bernanke20130301a.htm) (2013-03-01).
+
+[Federal Reserve: Monetary Policy, Price Stability, and Equilibrium Bond Yields](https://www.federalreserve.gov/newsevents/speech/clarida20191112a.htm) (2019-11-12).
+
+[Federal Reserve: A Shadow Rate Model of Intermediate-Term Policy Rate Expectations](https://www.federalreserve.gov/econres/notes/feds-notes/shadow-rate-model-of-intermediate-term-policy-rate-expectations-20171004.html) (2017-10-04).
+
+### Continue with RYZM
+
+[Interest rates and bonds](https://ryzm9.wordpress.com/category/rates-bonds/) · [Dollar funding and liquidity](https://ryzm9.wordpress.com/category/funding-liquidity/)
+
+[Subscribe to new WordPress notes](https://ryzm9.wordpress.com/#subscribe). Independent market commentary, not personalized investment advice.

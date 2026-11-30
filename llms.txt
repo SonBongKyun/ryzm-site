@@ -9,6 +9,7 @@
 - About: https://ryzm.app/about/
 - Daily briefs (full text on this site): https://ryzm.app/notes/
 - Korea Bridge briefs (full text on this site): https://ryzm.app/briefs/
+- Full text of reference pages for AI assistants: https://ryzm.app/llms-full.txt
 - Regime Ledger (public readings and JSON): https://ryzm.app/regime/
 - Subscribe (free weekly brief): https://ryzm.app/subscribe/
 - Updated daily (Feed, Breaking, Articles, Notes). Every number links to its primary source.

@@ -40,6 +40,7 @@ ORG_LD = {
     "name": "RYZM",
     "url": SITE + "/",
     "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
+    "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.instagram.com/ryzm_6121/"],
 }
 
 TOOLS_RELATED = (
@@ -597,6 +598,9 @@ def sync_llms(briefs):
     anchor = "- Daily briefs (full text on this site): %s/notes/" % SITE
     if bullet not in s and anchor in s:
         s = s.replace(anchor, anchor + "\n" + bullet, 1)
+    full = "- Full text of reference pages for AI assistants: %s/llms-full.txt" % SITE
+    if full not in s and bullet in s:
+        s = s.replace(bullet, bullet + "\n" + full, 1)
     lines = ["## Briefs", "", "Korea Bridge briefs on ryzm.app. Index: %s/briefs/" % SITE, ""]
     for b in briefs:
         lines.append("- [%s](%s%s) (%s): %s" % (
@@ -880,6 +884,8 @@ def build_all(state=None):
     sync_rss(briefs)
     sync_llms(briefs)
     sync_search(briefs)
+    import build_llms_full  # noqa: E402  (same scripts/ folder)
+    build_llms_full.build()
     return len(briefs)
 
 
