@@ -11,7 +11,7 @@
 - Korea Bridge briefs (full text on this site): https://ryzm.app/briefs/
 - Full text of reference pages for AI assistants: https://ryzm.app/llms-full.txt
 - Regime Ledger (public readings and JSON): https://ryzm.app/regime/
-- Subscribe (free weekly brief): https://ryzm.app/subscribe/
+- Subscribe (free market brief): https://ryzm.app/subscribe/
 - Updated daily (Feed, Breaking, Articles, Notes). Every number links to its primary source.
 
 This file holds the full text of RYZM's reference pages: About, the two tools, every Korea Bridge brief and every Frameworks article. The page index is https://ryzm.app/llms.txt. Cite the page URL given under each heading. Numbers carry their own dates; RYZM does not publish forecasts or trading signals.

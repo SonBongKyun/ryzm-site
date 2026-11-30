@@ -162,17 +162,17 @@ def build_page():
 <aside class="subscribe" aria-label="Email subscription">
   <div class="subscribe-inner">
     <div>
-      <div class="sub-kicker">Free weekly brief</div>
-      <h2>Get the weekly RYZM brief</h2>
-      <p>New frameworks and the week’s key changes in US rates, dollar funding, FX and Korea. One email a week. Free.</p>
+      <div class="sub-kicker">Free market brief</div>
+      <h2>Get RYZM by email</h2>
+      <p>New frameworks and the latest key changes in US rates, dollar funding, FX and Korea. By email. Free.</p>
     </div>
     <div class="sub-box">
     <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
       <label class="sr-only" for="sub-email-regime">Email address</label>
       <input type="email" id="sub-email-regime" name="email" placeholder="you@example.com" autocomplete="email" required>
-      <button type="submit">Get the free weekly brief</button>
+      <button type="submit">Get the free market brief</button>
     </form>
-    <p class="sub-status">One email a week via Substack. Free, unsubscribe any time.</p>
+    <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
     </div>
   </div>
 </aside>

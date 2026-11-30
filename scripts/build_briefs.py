@@ -397,17 +397,17 @@ def _subscribe_block(uid):
     return """<aside class="subscribe" aria-label="Email subscription">
   <div class="subscribe-inner">
     <div>
-      <div class="sub-kicker">Free weekly brief</div>
-      <h2>Get the weekly RYZM brief</h2>
-      <p>Korea Bridge analysis, US dollar funding mechanics, and RYZM frameworks. One email a week. Free.</p>
+      <div class="sub-kicker">Free market brief</div>
+      <h2>Get RYZM by email</h2>
+      <p>Korea Bridge analysis, US dollar funding mechanics, and RYZM frameworks. By email. Free.</p>
     </div>
     <div class="sub-box">
       <form class="sub-form" data-provider="substack" action="%s" method="get" target="_blank">
         <label class="sr-only" for="%s">Email address</label>
         <input type="email" id="%s" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Get the free weekly brief</button>
+        <button type="submit">Get the free market brief</button>
       </form>
-      <p class="sub-status">One email a week via Substack. Free, unsubscribe any time.</p>
+      <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
     </div>
   </div>
 </aside>""" % (SUBSTACK_ACTION, uid, uid)
