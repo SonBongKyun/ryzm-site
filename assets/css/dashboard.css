@@ -754,3 +754,90 @@
   .ryzm-dash .bm-b .bm-c { transform: none !important; transition: none; }
   .ryzm-dash .bm-tip { transition: none; transform: none; }
 }
+
+/* ===================================================================
+   v3 legibility layer (2026-11-30). Last in the file on purpose: it sets
+   a type floor (no dashboard text below 11px on screen), darker secondary
+   text, a larger compass, heavier needle and clearer quadrants. Earlier
+   rules stay for structure; sizes and contrast are decided here.
+   =================================================================== */
+.ryzm-dash[data-theme="paper"] { --rd-text-muted: #565b56; --rd-hair: #d6d0c3; }
+.ryzm-dash { padding: 18px 22px 14px; }
+.ryzm-dash .ck-title { font-size: 22px; }
+.ryzm-dash .ck-subtitle, .ryzm-dash .ck-head .ck-subtitle { font-size: 13px; }
+.ryzm-dash .ck-tag, .ryzm-dash .ck-mode, .ryzm-dash .ck-panel-h .ck-tag, .ryzm-dash .ck-fine-txt .ck-tag { font-size: 11px; letter-spacing: 0.08em; }
+.ryzm-dash .ck-panel-h h3 { font-size: 12px; letter-spacing: 0.12em; color: var(--rd-ink); }
+.ryzm-dash .ck-panel-h .cap { font-size: 12px; }
+.ryzm-dash .ck-kicker { font-size: 11px; letter-spacing: 0.1em; }
+
+/* controls */
+.ryzm-dash .sc-pill { font-size: 12px; min-height: 32px; padding: 0 10px; }
+.ryzm-dash .ck-head .sc-row, .ryzm-dash .sc-row { flex-wrap: wrap; max-width: 100%; }
+.ryzm-dash .ck-head > * { min-width: 0; }
+.ryzm-dash .ck-head { row-gap: 10px; }
+.ryzm-dash .ck-slider label { font-size: 13px; }
+.ryzm-dash .ck-slider output { font-size: 15px; font-weight: 600; }
+.ryzm-dash .sl-scale, .ryzm-dash .ck-slider .sl-scale { font-size: 11px; letter-spacing: 0.06em; color: var(--rd-text-2); }
+.ryzm-dash .sc-note, .ryzm-dash .ck-controls .sc-note { font-size: 12px; color: var(--rd-text-2); }
+
+/* compass: larger, heavier, clearer */
+@media (min-width: 981px) {
+  .ryzm-dash .ck-grid { grid-template-columns: 276px minmax(0, 1fr) 300px; }
+  .ryzm-dash #compass-svg { max-width: 262px; }
+}
+.ryzm-dash #compass-svg { max-width: 300px; }
+.ryzm-dash .cmp-bezel { stroke-width: 1.6; }
+.ryzm-dash .cmp-face { stroke-width: 1.2; }
+.ryzm-dash .cmp-q.q-liquidity_rally { fill: color-mix(in srgb, #2f6f62 5%, transparent); }
+.ryzm-dash .cmp-q.q-selective_growth { fill: color-mix(in srgb, #b08a2e 5%, transparent); }
+.ryzm-dash .cmp-q.q-stagflation_defense { fill: color-mix(in srgb, #9a4a3a 5%, transparent); }
+.ryzm-dash .cmp-q.q-safe_haven { fill: color-mix(in srgb, #3b5f86 5%, transparent); }
+.ryzm-dash .cmp-q.on { fill: color-mix(in srgb, var(--rd-accent) 17%, transparent); }
+.ryzm-dash .cmp-ring { stroke: var(--rd-ink); stroke-opacity: 0.18; stroke-dasharray: 2 4; }
+.ryzm-dash .cmp-axis { stroke-opacity: 0.55; stroke-width: 1; }
+.ryzm-dash .cmp-ax { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; fill: var(--rd-text-2); }
+.ryzm-dash .cmp-ql { font-size: 12.5px; font-weight: 600; fill: var(--rd-text-2); }
+.ryzm-dash .cmp-ql.on { fill: var(--rd-accent-ink); font-weight: 700; }
+.ryzm-dash .cmp-needle { stroke-width: 3; }
+.ryzm-dash .cmp-tip { r: 6px; stroke-width: 1.5; }
+.ryzm-dash .cmp-halo { r: 14px; stroke-opacity: 0.7; stroke-width: 1; }
+.ryzm-dash .cmp-hub { r: 7px; stroke-width: 2; }
+.ryzm-dash .cmp-ghost line, .ryzm-dash .cmp-trail { stroke-opacity: 0.5; stroke-width: 1.4; }
+.ryzm-dash .cmp-ghost-t { font-size: 11px; font-weight: 600; fill: var(--rd-text-2); }
+.ryzm-dash .cmp-legend, .ryzm-dash .cmp-legend .lg-now, .ryzm-dash .cmp-legend .lg-ghost { font-size: 11.5px; color: var(--rd-text-2); }
+.ryzm-dash .cmp-legend .lg-vals, .ryzm-dash .cmp-cap { font-size: 12px; color: var(--rd-text-2); }
+
+/* priced-in map */
+.ryzm-dash .bm-tick { font-size: 11.5px; fill: var(--rd-text-2); }
+.ryzm-dash .bm-axl { font-size: 11px; letter-spacing: 0.08em; fill: var(--rd-text-2); }
+.ryzm-dash .bm-crowd text { font-size: 10.5px; font-weight: 600; }
+.ryzm-dash .bm-label { font-size: 12px; font-weight: 600; }
+.ryzm-dash .bm-b .bm-c { stroke-width: 1.6; }
+.ryzm-dash .bm-b.tone-in .bm-c { fill-opacity: 0.45; }
+.ryzm-dash .bm-b.tone-flat .bm-c { stroke-opacity: 0.8; }
+.ryzm-dash .bm-legend, .ryzm-dash .bm-nodes { font-size: 12px; color: var(--rd-text-2); }
+
+/* reading + asset panel */
+.ryzm-dash .rg-mode { font-size: 11px; color: var(--rd-text-2); }
+.ryzm-dash .rg-name { font-size: 23px; }
+.ryzm-dash .rg-nums dt { font-size: 12.5px; color: var(--rd-text-2); }
+.ryzm-dash .rg-nums dd { font-size: 15px; font-weight: 600; }
+.ryzm-dash .rg-drivers li { font-size: 13px; line-height: 1.5; color: var(--rd-text); }
+.ryzm-dash .rg-read { font-size: 13.5px; }
+.ryzm-dash .rg-note { font-size: 12.5px; color: var(--rd-text-2); -webkit-line-clamp: 3; }
+.ryzm-dash .ap-kicker, .ryzm-dash .ap-status, .ryzm-dash .ap-chip, .ryzm-dash .tt-head { font-size: 11px; color: var(--rd-text-2); }
+.ryzm-dash .ap-m .k { font-size: 11px; letter-spacing: 0.08em; color: var(--rd-text-2); }
+.ryzm-dash .ap-src, .ryzm-dash .tt-name small { font-size: 11.5px; }
+.ryzm-dash .ck-fine, .ryzm-dash .ck-fine-txt { font-size: 12px; color: var(--rd-text-2); line-height: 1.5; }
+.ryzm-dash .bm-tip .tp-v, .ryzm-dash .bm-tip .tp-x { font-size: 11.5px; }
+
+@media (max-width: 980px) {
+  .ryzm-dash { padding: 14px 14px 10px; }
+  .ryzm-dash #compass-svg { max-width: 300px; }
+  .ryzm-dash .sl-scale, .ryzm-dash .ck-slider .sl-scale { font-size: 10.5px; }
+  .ryzm-dash .ck-kicker { font-size: 10.5px; }
+}
+.ryzm-dash .ck-side .rg-name, .ryzm-dash .rg-static .rg-name, .ryzm-dash .rg-name { font-size: 22px; line-height: 1.15; }
+@media (min-width: 981px) { .ryzm-dash .ck-map { --bm-h: 330; } }
+.ryzm-dash .sl-scale, .ryzm-dash .ck-slider .sl-scale { gap: 8px; }
+.ryzm-dash.tool-dial .sl-scale, .ryzm-dash.tool-dial .ck-slider .sl-scale { font-size: 10px; letter-spacing: 0.02em; }
