@@ -198,6 +198,8 @@ def main():
     build_briefs.build_all(state)
     if "--no-html" not in sys.argv:
         write_summary(state)
+        from pipeline import market_read  # home "Today's market read" block, same snapshot
+        market_read.build(state)
     if state["compass"] and state["regime"]["drivers"]:
         draft(state)
     print("RENDERED", state["regime"]["label"], "bubbles=%d" % len(state["bubble_map"]["bubbles"]),
