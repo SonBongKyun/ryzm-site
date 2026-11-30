@@ -212,3 +212,5 @@ body:not(.tab-mode) #calendar .calendar-item + .calendar-item { border-left: 1px
   .market-read dd strong { font-size: 17px; }
 }
 @media (max-width: 720px) { .intro .intro-cta { display: flex; flex: 1 1 100%; max-width: 100%; } }
+/* v3: the mobile summary compass is the first chart a phone visitor sees; keep it readable */
+@media (max-width: 720px) { .ryzm-dash.is-summary #compass-svg { max-width: 300px; } }
