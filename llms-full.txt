@@ -48,13 +48,13 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Nov 30 08:36 KST (data through 2026-11-29)
+Snapshot: Nov 30 22:30 KST (data through 2026-11-30)
 
-Safe-Haven Bond Crowding: Rate pressure stands at -3.8 and liquidity flow stands at -28.1 on a -50 to +50 scale (1W ago: rates -7.9, liquidity -26.5).
+Safe-Haven Bond Crowding: Rate pressure stands at -2.5 and liquidity flow stands at -30.9 on a -50 to +50 scale (1W ago: rates -7.6, liquidity -26.5).
 
-Primary 20-session drivers: DXY +2.1% in 20 sessions: tighter dollar liquidity. US 10Y −11 bp in 20 sessions: less rate pressure. US 2Y +2 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +2.4% in 20 sessions: tighter dollar liquidity. US 10Y −11 bp in 20 sessions: less rate pressure. US 2Y +2 bp in 20 sessions: more rate pressure.
 
-Yields ease while dollar liquidity tightens, so money crowds into bonds. The KOSPI rose 4.34% to 4,915.68 on November 27, 2026, on net foreign buying of 1.13 trillion won.
+Yields ease while dollar liquidity tightens, so money crowds into bonds. Korean financial firms agreed on November 30, 2026 to start paying into a stock market stabilization fund of about 11 trillion won.
 
 ### What the Regime Dial reads
 
@@ -116,13 +116,13 @@ Updated: 2026-11-30
 
 ### Current Tension Snapshot
 
-Snapshot: Nov 30 08:36 KST (data through 2026-11-29) · Backdrop: Safe-Haven Bond Crowding
+Snapshot: Nov 30 22:30 KST (data through 2026-11-30) · Backdrop: Safe-Haven Bond Crowding
 
-Highest tension signals: KRW (tension 56, priced-in 95%, flow -5), US 10Y (tension 48, priced-in 28%, flow +14), HY Credit (tension 46, priced-in 0%, flow -40).
+Highest tension signals: KRW (tension 61, priced-in 96%, flow -3), US 10Y (tension 48, priced-in 28%, flow +14), HY Credit (tension 46, priced-in 0%, flow -40).
 
-Signals in the 75+ Crowded Zone: KRW (95%), ETH Lev (78%), DXY (96%).
+Signals in the 75+ Crowded Zone: KRW (96%), DXY (100%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Safe-Haven Bond Crowding (rates -3.8, liquidity -28.1).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Safe-Haven Bond Crowding (rates -2.5, liquidity -30.9).
 
 ### What the Priced-In Bubble Map reads
 
@@ -179,6 +179,7 @@ A series is labeled 1-year only when fetched history covers at least 330 calenda
 URL: https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/
 Type: Korea Bridge brief
 Published: 2026-11-28
+Updated: 2026-11-30
 
 Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.
 
@@ -201,7 +202,7 @@ The Priced-In Bubble Map scores seven markets from the same snapshot. Tension is
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
-USD/KRW was 1,333.90 on Nov 28, up 0.6 percent over 20 sessions. That print is the Yahoo Finance KRW=X series stored on the dashboard. The map's priced-in score for the won is 94.8 out of 100, the highest of the seven bubbles, and the flow score is -5.7. The 20-session price change is 0.6 percent. The priced-in score is 94.8. In this framework a high priced-in score means the won is already near the stressed end of its own one-year price history, even when the last 20 sessions barely moved the rate.
+USD/KRW was 1,333.90 on Nov 28, up 0.6 percent over 20 sessions. That print is the Yahoo Finance KRW=X series stored on the dashboard. The map's priced-in score for the won is 94.8 out of 100, the highest of the seven bubbles, and the flow score is -5.7. The 20-session price change is 0.6 percent. For USD/KRW the map inverts the range, because a lower dollar-won rate means a firmer won. At 1,333.90 the rate sat at 5 percent of its one-year range, so the priced-in score of 94.8 places the won near the strong end of its own one-year history, even as the dollar index rose.
 
 The KOSPI closed at 4,915.68 on Nov 27. Over 20 sessions the index is down 14.2 percent, with a priced-in score of 19.2 and a flow score of -21.1. The shape is the reverse of the won: a large recent decline, and a level that is no longer near the top of its one-year range. The same dashboard carries a Yonhap report on the Nov 27 session itself. The KOSPI rose 4.34 percent that day to 4,915.68, and foreign investors bought a net 1.13 trillion won of local shares. The 20-session drop and the one-day rebound are both on the record.
 
@@ -213,13 +214,17 @@ The US high-yield option-adjusted spread was 3.77 percent on Nov 26, up 51 bp ov
 
 Safe-Haven Bond Crowding is the quadrant where dollar liquidity is tighter and rate pressure is lower. For Korea, the transmission this site tracks is mechanical.
 
-Dollar funding shows up in the won. The won's priced-in score is already high, so the map already places the currency near the top of its own range. The last 20 sessions paired a 1.9 percent rise in the dollar index with a 0.6 percent rise in USD/KRW. That gap is the observation.
+Dollar funding usually shows up in the won first. This time it did not: the last 20 sessions paired a 1.9 percent rise in the dollar index with a 0.6 percent rise in USD/KRW, and the won stayed near the strong end of its one-year range. That gap is the observation.
 
 Korean equities and the memory pair absorbed the larger price decline. Their priced-in scores sit at 19.2 and 26.5, so the map does not describe them as crowded at the highs. The Nov 27 foreign net buy is a one-session fact on top of a 20-session drawdown. The [Korea Close for Nov 27](https://ryzm.app/articles/korea-close-november-27-2026/) records that session.
 
 The long-end yield path splits by window. Over 20 sessions the 10-year is lower by 11 bp. Over the last two reported Treasury sessions it is higher, from 4.85 percent to 4.94 percent. The two numbers stay separate because the needle uses only the longer window.
 
 The [Regime Dial](https://ryzm.app/regime-dial/) page publishes the formulas. The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) publishes the bubble scores. Past readings stay in the [Regime Ledger](https://ryzm.app/regime/). The scores refresh when the dashboard pipeline runs, at 08:40, 15:40, and 22:40 KST.
+
+### Correction
+
+Nov 30, 2026: An earlier version said the won's high priced-in score placed it near the stressed end of its one-year range. The score is inverted for USD/KRW. At 1,333.90 on Nov 28 the rate was at 5 percent of its one-year range, the won's strong end. Two sentences were corrected; no figures changed.
 
 ### Sources
 

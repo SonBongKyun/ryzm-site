@@ -1,6 +1,7 @@
 ---
 title: Dollar liquidity tightened while the US 10-year eased
 date: 2026-11-28
+updated: 2026-11-30
 description: Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.
 category: Korea Bridge
 tags: Korea Bridge, USD/KRW, Dollar Liquidity, KOSPI
@@ -26,7 +27,7 @@ The Priced-In Bubble Map scores seven markets from the same snapshot. Tension is
 
 {{priced-in-map}}
 
-USD/KRW was 1,333.90 on Nov 28, up 0.6 percent over 20 sessions. That print is the Yahoo Finance KRW=X series stored on the dashboard. The map's priced-in score for the won is 94.8 out of 100, the highest of the seven bubbles, and the flow score is -5.7. The 20-session price change is 0.6 percent. The priced-in score is 94.8. In this framework a high priced-in score means the won is already near the stressed end of its own one-year price history, even when the last 20 sessions barely moved the rate.
+USD/KRW was 1,333.90 on Nov 28, up 0.6 percent over 20 sessions. That print is the Yahoo Finance KRW=X series stored on the dashboard. The map's priced-in score for the won is 94.8 out of 100, the highest of the seven bubbles, and the flow score is -5.7. The 20-session price change is 0.6 percent. For USD/KRW the map inverts the range, because a lower dollar-won rate means a firmer won. At 1,333.90 the rate sat at 5 percent of its one-year range, so the priced-in score of 94.8 places the won near the strong end of its own one-year history, even as the dollar index rose.
 
 The KOSPI closed at 4,915.68 on Nov 27. Over 20 sessions the index is down 14.2 percent, with a priced-in score of 19.2 and a flow score of -21.1. The shape is the reverse of the won: a large recent decline, and a level that is no longer near the top of its one-year range. The same dashboard carries a Yonhap report on the Nov 27 session itself. The KOSPI rose 4.34 percent that day to 4,915.68, and foreign investors bought a net 1.13 trillion won of local shares. The 20-session drop and the one-day rebound are both on the record.
 
@@ -38,13 +39,17 @@ The US high-yield option-adjusted spread was 3.77 percent on Nov 26, up 51 bp ov
 
 Safe-Haven Bond Crowding is the quadrant where dollar liquidity is tighter and rate pressure is lower. For Korea, the transmission this site tracks is mechanical.
 
-Dollar funding shows up in the won. The won's priced-in score is already high, so the map already places the currency near the top of its own range. The last 20 sessions paired a 1.9 percent rise in the dollar index with a 0.6 percent rise in USD/KRW. That gap is the observation.
+Dollar funding usually shows up in the won first. This time it did not: the last 20 sessions paired a 1.9 percent rise in the dollar index with a 0.6 percent rise in USD/KRW, and the won stayed near the strong end of its one-year range. That gap is the observation.
 
 Korean equities and the memory pair absorbed the larger price decline. Their priced-in scores sit at 19.2 and 26.5, so the map does not describe them as crowded at the highs. The Nov 27 foreign net buy is a one-session fact on top of a 20-session drawdown. The [Korea Close for Nov 27](/articles/korea-close-november-27-2026/) records that session.
 
 The long-end yield path splits by window. Over 20 sessions the 10-year is lower by 11 bp. Over the last two reported Treasury sessions it is higher, from 4.85 percent to 4.94 percent. The two numbers stay separate because the needle uses only the longer window.
 
 The [Regime Dial](/regime-dial/) page publishes the formulas. The [Priced-In Bubble Map](/priced-in-map/) publishes the bubble scores. Past readings stay in the [Regime Ledger](/regime/). The scores refresh when the dashboard pipeline runs, at 08:40, 15:40, and 22:40 KST.
+
+## Correction
+
+Nov 30, 2026: An earlier version said the won's high priced-in score placed it near the stressed end of its one-year range. The score is inverted for USD/KRW. At 1,333.90 on Nov 28 the rate was at 5 percent of its one-year range, the won's strong end. Two sentences were corrected; no figures changed.
 
 ## Sources
 
