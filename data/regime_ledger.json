@@ -226,6 +226,51 @@
     "text": "Korean financial firms agreed on November 30, 2026 to start paying into a stock market stabilization fund of about 11 trillion won.",
     "source_url": "https://en.yna.co.kr/view/AEN20261130005900320"
    }
+  },
+  {
+   "date": "2026-11-30",
+   "snapshot_stamp": "Dec 1 07:53 KST",
+   "recorded_at": "2026-12-01T08:35+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -31.8,
+   "y": 9.5,
+   "stale": false,
+   "drivers": [
+    "DXY +2.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +13 bp in 20 sessions: more rate pressure.",
+    "US 10Y −5 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 43,
+     "priced_in": 35,
+     "flow": -19,
+     "delta": "-11.7% (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 41,
+     "priced_in": 100,
+     "flow": 35,
+     "delta": "+2.5% (20 sessions)"
+    },
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 39,
+     "priced_in": 67,
+     "flow": -20,
+     "delta": "-0.35 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "Korean financial firms agreed on November 30, 2026 to start paying into a stock market stabilization fund of about 11 trillion won.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261130005900320"
+   }
   }
  ]
 }
