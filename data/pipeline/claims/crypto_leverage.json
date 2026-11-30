@@ -1,29 +1,29 @@
 {
  "node_id": "crypto_leverage",
- "generated_at": "2026-11-30T22:35+09:00",
+ "generated_at": "2026-12-01T08:40+09:00",
  "items": [
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.0049%/8h",
-   "delta": "vs 0.0041% 24h earlier",
-   "priced_in_score": 45,
-   "momentum_score": 5,
+   "metric_value": "0.0040%/8h",
+   "delta": "vs 0.0070% 24h earlier",
+   "priced_in_score": 40,
+   "momentum_score": -10,
    "tension_score": 40,
-   "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0049% per eight hours at 08:00 UTC on Nov. 30, 2026, up from 0.0041% a day earlier.",
-   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=4",
+   "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0040% per eight hours at 16:00 UTC on Nov. 30, 2026, down from 0.0070% a day earlier.",
+   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=6",
    "published_at": "2026-11-30"
   },
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "ETH leverage (perp funding)",
-   "metric_value": "0.0074%/8h",
-   "delta": "vs 0.0034% 24h earlier",
-   "priced_in_score": 50,
-   "momentum_score": 10,
+   "metric_value": "0.0043%/8h",
+   "delta": "vs 0.0061% 24h earlier",
+   "priced_in_score": 45,
+   "momentum_score": -10,
    "tension_score": 40,
-   "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0074% per eight hours at 08:00 UTC on Nov. 30, 2026, up from 0.0034% a day earlier.",
-   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=4",
+   "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0043% per eight hours at 16:00 UTC on Nov. 30, 2026, down from 0.0061% a day earlier.",
+   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=6",
    "published_at": "2026-11-30"
   },
   {
