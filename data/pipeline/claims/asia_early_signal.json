@@ -1,8 +1,9 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-11-30T15:40+09:00",
+ "generated_at": "2026-11-30T22:35+09:00",
  "items": [
   {
+   "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
    "metric_value": "~11 tn won",
    "delta": "fund contributions begin",
@@ -11,8 +12,7 @@
    "tension_score": 60,
    "claim": "Korean financial firms agreed on November 30, 2026 to start paying into a stock market stabilization fund of about 11 trillion won.",
    "source_url": "https://en.yna.co.kr/view/AEN20261130005900320",
-   "published_at": "2026-11-30",
-   "node_id": "asia_early_signal"
+   "published_at": "2026-11-30"
   },
   {
    "node_id": "asia_early_signal",

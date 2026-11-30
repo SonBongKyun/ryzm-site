@@ -1,6 +1,6 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-11-30T15:40+09:00",
+ "generated_at": "2026-11-30T22:35+09:00",
  "items": [
   {
    "node_id": "rates_funding",
@@ -17,14 +17,14 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "SOFR repo funding",
-   "metric_value": "3.95%",
-   "delta": "+3 bp vs Nov 20",
+   "metric_value": "3.98%",
+   "delta": "+3 bp vs Nov 25",
    "priced_in_score": 65,
-   "momentum_score": 5,
-   "tension_score": 40,
-   "claim": "The Secured Overnight Financing Rate was 3.95% on November 25, 2026, up from 3.92% on November 20, on volume of $3.145 trillion.",
+   "momentum_score": 10,
+   "tension_score": 45,
+   "claim": "The Secured Overnight Financing Rate was 3.98% on November 27, 2026, up from 3.95% on November 25, on volume of $3.110 trillion.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
-   "published_at": "2026-11-25"
+   "published_at": "2026-11-27"
   },
   {
    "node_id": "rates_funding",
