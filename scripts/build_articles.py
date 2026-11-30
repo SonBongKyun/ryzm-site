@@ -1084,7 +1084,9 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
            body=body, footer=FOOTER)
 
 
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "RYZM", "url": SITE + "/"}
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "RYZM", "url": SITE + "/",
+       "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
+       "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.instagram.com/ryzm_6121/"]}
 
 
 def fix_wp_link_text(body):
