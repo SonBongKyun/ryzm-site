@@ -125,8 +125,9 @@ PYTHONPATH=scripts python3 -m unittest discover -s scripts/tests
 ```
 
 * Writes `data/dashboard_state.json`, appends `data/compass_history.json`,
-  rewrites only the `<!-- regime-summary -->` block in `index.html` (regime
-  label, 3 drivers, 1 note, JSON-LD), refreshes `/regime-dial/`, `/priced-in-map/`,
+  rewrites only the `<!-- regime-summary -->` and `<!-- market-read -->` blocks in
+  `index.html` (regime label, 3 drivers, 1 note, JSON-LD; the five-line "Today's
+  market read"), refreshes `/regime-dial/`, `/priced-in-map/`,
   and any `/briefs/` page whose embed uses that snapshot, and writes the unpublished draft
   `data/pipeline/drafts/briefing-latest.md`.
 
@@ -138,7 +139,7 @@ Commit only these paths (one commit, message `Dashboard refresh (<date> <HH:MM> 
 index.html  data/snapshot.json  data/snapshot_history.json  data/dashboard_state.json
 data/compass_history.json  data/nodes/  data/pipeline/
 data/regime_ledger.json  regime/index.html  regime-dial/index.html  priced-in-map/index.html
-briefs/
+briefs/  llms.txt  llms-full.txt  rss.xml  feed.xml  sitemap.xml  search-index.json
 ```
 
 When writing through the GitHub API, send file content by file path, never inline, so

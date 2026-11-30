@@ -181,3 +181,34 @@ body:not(.tab-mode) #calendar .calendar-item + .calendar-item { border-left: 1px
   .footer-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
 }
+
+/* ---------- Today's market read (scripts/pipeline/market_read.py) ---------- */
+.market-read { max-width: var(--wrap); margin: 0 auto 18px; padding: 0 28px; }
+.market-read .mr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 18px; border-top: 1px solid var(--text); padding-top: 12px; }
+.market-read h2 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); margin: 0; }
+.market-read .mr-stamp { font-family: var(--mono); font-size: 12px; color: var(--text-2); margin: 0; }
+.market-read .mr-stamp a, .market-read dd a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.market-read .mr-grid { margin: 8px 0 0; }
+.market-read .mr-row { display: grid; grid-template-columns: 180px 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.market-read dt { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.market-read dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text); max-width: 82ch; }
+.market-read dd strong { font-family: var(--serif); font-size: 18px; font-weight: 500; }
+@media (max-width: 720px) {
+  .market-read { padding: 0 16px; }
+  .market-read .mr-row { grid-template-columns: 1fr; gap: 2px; }
+  .market-read dd { font-size: 15.5px; }
+}
+@media (min-width: 1000px) {
+  .market-read .mr-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  .market-read .mr-row { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
+  .market-read .mr-row:first-child { grid-column: 1 / -1; grid-template-columns: 180px 1fr; align-items: baseline; }
+  .market-read dd { font-size: 15.5px; }
+}
+.market-read .mr-row { align-content: start; }
+@media (max-width: 720px) {
+  .intro .intro-cta { flex-wrap: wrap; row-gap: 10px; }
+  .market-read .mr-row { padding: 8px 0; }
+  .market-read dd { font-size: 15px; }
+  .market-read dd strong { font-size: 17px; }
+}
+@media (max-width: 720px) { .intro .intro-cta { display: flex; flex: 1 1 100%; max-width: 100%; } }
