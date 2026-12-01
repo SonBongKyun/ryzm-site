@@ -81,7 +81,8 @@ class BriefBuilderTests(unittest.TestCase):
         self.assertIn('href="/briefs/"', home)
         self.assertIn("Daily briefs archive", home)
         latest = home.split("<!-- home-latest-brief -->", 1)[1].split("<!-- /home-latest-brief -->", 1)[0]
-        self.assertIn('href="/briefs/dollar-liquidity-and-the-won-2026-11-28/"', latest)
+        newest = max(json.loads((ROOT / "briefs" / "manifest.json").read_text(encoding="utf-8"))["items"], key=lambda x: x["date"])
+        self.assertIn('href="%s"' % newest["path"], latest)
         self.assertNotIn("RYZM Daily Brief |", latest)
         self.assertNotIn("ap-room", home)
 
