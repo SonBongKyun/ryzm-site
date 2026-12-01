@@ -271,6 +271,51 @@
     "text": "Korean financial firms agreed on November 30, 2026 to start paying into a stock market stabilization fund of about 11 trillion won.",
     "source_url": "https://en.yna.co.kr/view/AEN20261130005900320"
    }
+  },
+  {
+   "date": "2026-12-01",
+   "snapshot_stamp": "Dec 1 15:33 KST",
+   "recorded_at": "2026-12-01T15:37+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -32.6,
+   "y": 9.5,
+   "stale": false,
+   "drivers": [
+    "DXY +2.6% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +13 bp in 20 sessions: more rate pressure.",
+    "US 10Y −5 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 43,
+     "priced_in": 35,
+     "flow": -19,
+     "delta": "-11.7% (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 42,
+     "priced_in": 100,
+     "flow": 36,
+     "delta": "+2.6% (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 34,
+     "priced_in": 91,
+     "flow": 27,
+     "delta": "+0.61 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "South Korea's semiconductor exports rose 264.9% on-year to a record $62.98 billion in November 2026, about 51.8% of total exports, the trade ministry said.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261201034353003"
+   }
   }
  ]
 }
