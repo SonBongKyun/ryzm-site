@@ -1,42 +1,42 @@
 {
- "node_id": "crypto_leverage",
- "generated_at": "2026-12-01T08:40+09:00",
- "items": [
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.0040%/8h",
-   "delta": "vs 0.0070% 24h earlier",
-   "priced_in_score": 40,
-   "momentum_score": -10,
-   "tension_score": 40,
-   "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0040% per eight hours at 16:00 UTC on Nov. 30, 2026, down from 0.0070% a day earlier.",
-   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=6",
-   "published_at": "2026-11-30"
-  },
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "ETH leverage (perp funding)",
-   "metric_value": "0.0043%/8h",
-   "delta": "vs 0.0061% 24h earlier",
-   "priced_in_score": 45,
-   "momentum_score": -10,
-   "tension_score": 40,
-   "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0043% per eight hours at 16:00 UTC on Nov. 30, 2026, down from 0.0061% a day earlier.",
-   "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=6",
-   "published_at": "2026-11-30"
-  },
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "Spot bitcoin ETF flows",
-   "metric_value": "-$389.03M",
-   "delta": "8th straight day of outflows",
-   "priced_in_score": 70,
-   "momentum_score": -30,
-   "tension_score": 70,
-   "claim": "US spot bitcoin ETFs had net outflows of $389.03 million on Nov. 27, 2026, an eighth straight trading day of withdrawals, per SoSoValue data.",
-   "source_url": "https://www.tokenpost.com/news/investing/64033",
-   "published_at": "2026-11-28"
-  }
- ]
+  "node_id": "crypto_leverage",
+  "generated_at": "2026-12-01T15:45+09:00",
+  "items": [
+    {
+      "node_id": "crypto_leverage",
+      "asset_or_theme": "BTC leverage (perp funding)",
+      "metric_value": "0.0091%/8h",
+      "delta": "vs 0.0040% at prior settlement",
+      "priced_in_score": 50,
+      "momentum_score": 15,
+      "tension_score": 30,
+      "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0091% per eight hours at 00:00 UTC on Dec. 1, 2026, up from 0.0040% at the prior settlement.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=6",
+      "published_at": "2026-12-01"
+    },
+    {
+      "node_id": "crypto_leverage",
+      "asset_or_theme": "ETH leverage (perp funding)",
+      "metric_value": "0.0083%/8h",
+      "delta": "vs 0.0043% at prior settlement",
+      "priced_in_score": 50,
+      "momentum_score": 15,
+      "tension_score": 30,
+      "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0083% per eight hours at 00:00 UTC on Dec. 1, 2026, up from 0.0043% at the prior settlement.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=6",
+      "published_at": "2026-12-01"
+    },
+    {
+      "node_id": "crypto_leverage",
+      "asset_or_theme": "BTC open interest (Binance)",
+      "metric_value": "105,980 BTC",
+      "delta": "+6.5% d/d",
+      "priced_in_score": 45,
+      "momentum_score": 20,
+      "tension_score": 40,
+      "claim": "Open interest in Binance's BTCUSDT perpetual rose to 105,980 BTC (about $6.32 billion) in the Dec. 1, 2026 00:00 UTC daily reading, from 99,558 BTC a day earlier.",
+      "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1d&limit=3",
+      "published_at": "2026-12-01"
+    }
+  ]
 }
