@@ -1,8 +1,26 @@
 {
  "slugs": [
+  "stagflation-defense-won-divergence-2026-12-01",
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "stagflation-defense-won-divergence-2026-12-01",
+   "path": "/briefs/stagflation-defense-won-divergence-2026-12-01/",
+   "title": "The Regime Dial entered Stagflation Defense, yet USD/KRW sits near its one-year low",
+   "date": "2026-12-01T09:00:00+09:00",
+   "modified": "2026-12-01T09:00:00+09:00",
+   "desc": "DXY hit 100% of its 1-year range and US 2Y reached 4.74%, putting RYZM in Stagflation Defense, yet USD/KRW sits at 1,325.30 near its 1-year low.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "USD/KRW",
+    "Dollar Liquidity",
+    "KOSPI",
+    "Semiconductors"
+   ],
+   "og": "/assets/og/briefs/stagflation-defense-won-divergence-2026-12-01.png"
+  },
   {
    "slug": "dollar-liquidity-and-the-won-2026-11-28",
    "path": "/briefs/dollar-liquidity-and-the-won-2026-11-28/",

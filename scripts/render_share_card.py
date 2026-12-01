@@ -173,7 +173,16 @@ def main():
     briefs = build_briefs.load_briefs()
     if not briefs:
         raise SystemExit("no briefs in content/briefs")
+    # A card freezes the chart as of its brief. Only draw missing cards unless --force or slugs are given.
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    force = "--force" in sys.argv[1:]
     for item in briefs:
+        if args and item["slug"] not in args:
+            continue
+        existing = os.path.join(ROOT, og_rel(item["slug"]) + ".b64") if not og_rel(item["slug"]).endswith(".b64") else os.path.join(ROOT, og_rel(item["slug"]))
+        if os.path.exists(existing) and not (force or args):
+            print("KEEP", item["slug"])
+            continue
         path, size = write_card(item)
         print("SHARE", item["slug"], size, path)
 
