@@ -406,6 +406,51 @@
     "text": "South Korea's semiconductor exports rose 264.9% on-year to a record $62.98 billion in November 2026, about 51.8% of total exports, the trade ministry said.",
     "source_url": "https://www.yna.co.kr/view/AKR20261201034353003"
    }
+  },
+  {
+   "date": "2026-12-02",
+   "snapshot_stamp": "Dec 3 08:00 KST",
+   "recorded_at": "2026-12-03T08:36+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -34.2,
+   "y": 28.0,
+   "stale": false,
+   "drivers": [
+    "DXY +2.9% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +28 bp in 20 sessions: more rate pressure.",
+    "US 10Y +12 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 46,
+     "priced_in": 4,
+     "flow": -30,
+     "delta": "+27 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 44,
+     "priced_in": 100,
+     "flow": 38,
+     "delta": "+2.9% (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 43,
+     "priced_in": 26,
+     "flow": -9,
+     "delta": "-5.9% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "South Korea's semiconductor exports rose 264.9% on-year to a record $62.98 billion in November 2026, about 51.8% of total exports, the trade ministry said.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261201034353003"
+   }
   }
  ]
 }
