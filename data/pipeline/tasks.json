@@ -1,6 +1,6 @@
 {
- "run_id": "20261202T1535",
- "generated_at": "2026-12-02T15:35+09:00",
+ "run_id": "20261202T2235",
+ "generated_at": "2026-12-02T22:35+09:00",
  "procedure": "scripts/pipeline/ROUTINE.md",
  "schema": "scripts/pipeline/schema/item.schema.json",
  "verify_log": "data/pipeline/verify_log.json",
@@ -11,21 +11,21 @@
    "context": [
     {
      "asset_or_theme": "US 2Y Treasury",
-     "metric_value": "4.74%",
-     "delta": "+13 bp (20 sessions)",
-     "published_at": "2026-11-30",
+     "metric_value": "4.84%",
+     "delta": "+28 bp (20 sessions)",
+     "published_at": "2026-12-01",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
     },
     {
      "asset_or_theme": "US 10Y Treasury",
-     "metric_value": "4.93%",
-     "delta": "-5 bp (20 sessions)",
-     "published_at": "2026-11-30",
+     "metric_value": "5.06%",
+     "delta": "+12 bp (20 sessions)",
+     "published_at": "2026-12-01",
      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
     },
     {
      "asset_or_theme": "US dollar (DXY)",
-     "metric_value": "104.71",
+     "metric_value": "104.75",
      "delta": "+2.8% (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
@@ -62,29 +62,29 @@
    "context": [
     {
      "asset_or_theme": "Korean won (USD/KRW)",
-     "metric_value": "1,325.70",
-     "delta": "-1.3% (20 sessions)",
+     "metric_value": "1,328.30",
+     "delta": "-1.1% (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/"
     },
     {
      "asset_or_theme": "KOSPI",
-     "metric_value": "5,324.64",
-     "delta": "-6.3% (20 sessions)",
+     "metric_value": "5,348.86",
+     "delta": "-5.9% (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://finance.yahoo.com/quote/%5EKS11/"
     },
     {
      "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-     "metric_value": "208.7 (1y ago = 100)",
-     "delta": "-9.5% (20 sessions)",
+     "metric_value": "210.2 (1y ago = 100)",
+     "delta": "-8.8% (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://finance.yahoo.com/quote/000660.KS/"
     },
     {
      "asset_or_theme": "Yen carry (USD/JPY)",
-     "metric_value": "160.81",
-     "delta": "+1.5% (20 sessions)",
+     "metric_value": "161.17",
+     "delta": "+1.7% (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://finance.yahoo.com/quote/JPY%3DX/"
     },
@@ -105,15 +105,15 @@
    "context": [
     {
      "asset_or_theme": "BTC leverage (perp funding)",
-     "metric_value": "0.21 bp/8h",
-     "delta": "-0.41 bp/8h (20 sessions)",
+     "metric_value": "0.22 bp/8h",
+     "delta": "-0.40 bp/8h (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history"
     },
     {
      "asset_or_theme": "ETH leverage (perp funding)",
-     "metric_value": "0.60 bp/8h",
-     "delta": "+0.08 bp/8h (20 sessions)",
+     "metric_value": "0.55 bp/8h",
+     "delta": "+0.04 bp/8h (20 sessions)",
      "published_at": "2026-12-02",
      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history"
     }
