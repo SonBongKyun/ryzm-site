@@ -106,10 +106,10 @@ body > header .header-top { max-width: none; height: 58px; padding: 0 16px; gap:
 .logo, a.logo { font-family: var(--sans); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); }
 .logo span { color: var(--ink) !important; font-weight: 900; }
 .logo::before {
-  width: 26px; height: 26px; border-radius: 6px; margin-right: 10px; box-shadow: none;
-  background: var(--ink) !important;
-  border: 2px solid var(--ink);
+  width: 32px; height: 32px; border-radius: 0; margin-right: 10px; box-shadow: none; border: 0;
+  background: url("/assets/img/ryzm-mark.png") center / contain no-repeat !important;
 }
+.logo::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin: 9px 0 0 2px; align-self: center; }
 body > header nav {
   border: 0 !important; border-radius: 0 !important; background: none !important; padding: 0; gap: 0;
   font-family: var(--sans); font-size: 14.5px; font-weight: 500; color: var(--text-2);
@@ -417,3 +417,30 @@ body:has(> section.market-read) #frameworks, body:has(> section.market-read) > .
 .footer-brand p { font-weight: 400 !important; letter-spacing: 0 !important; font-family: var(--sans) !important; }
 #frameworks { margin-top: 8px; }
 #close-list { padding-top: 16px !important; } #close-list .month { position: static !important; background: none !important; }
+
+/* ---------- v5: Today's market read fits the first screen ---------- */
+.intro { padding: 22px 0 14px !important; }
+.intro::after { margin-bottom: 10px !important; }
+.intro h1 { font-size: clamp(36px, 4.8vw, 60px) !important; line-height: .92 !important; }
+.intro h1 em { margin-top: 8px !important; font-size: .62em; padding: 1px 10px 3px; }
+.intro .intro-row { gap: 14px; margin-top: 14px; }
+@media (min-width: 1000px) {
+  .intro .intro-row { flex-direction: row; align-items: center !important; justify-content: space-between; gap: 28px; }
+  .intro-lead { font-size: 17px !important; max-width: 34em !important; }
+  .intro-sub, .intro-mem { min-height: 42px; font-size: 14.5px !important; }
+  .market-read { margin-top: 0 !important; margin-bottom: 32px !important; padding: 14px 22px 4px !important; }
+  .market-read .mr-head { padding-bottom: 8px !important; }
+  .market-read .mr-row { padding: 9px 0 !important; }
+  .market-read dd { font-size: 14.5px !important; line-height: 1.5 !important; }
+  .market-read .mr-row:first-child dd strong { font-size: 20px !important; }
+}
+@media (max-width: 720px) {
+  .intro { padding: 26px 0 18px !important; }
+  .intro h1 { font-size: clamp(34px, 11vw, 44px) !important; }
+}
+.intro h1 { max-width: none !important; }
+@media (min-width: 1000px) {
+  .intro .intro-row { flex-wrap: nowrap !important; }
+  .intro .intro-row .intro-lead { flex: 1 1 auto !important; max-width: 31em !important; }
+  .intro .intro-row .intro-cta { flex: none !important; flex-wrap: nowrap; }
+}
