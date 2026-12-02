@@ -106,8 +106,8 @@ body > header .header-top { max-width: none; height: 58px; padding: 0 16px; gap:
 .logo, a.logo { font-family: var(--sans); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); }
 .logo span { color: var(--ink) !important; font-weight: 900; }
 .logo::before {
-  width: 26px; height: 26px; border-radius: 5px; margin-right: 10px; box-shadow: none;
-  background: conic-gradient(from 0deg, var(--yellow) 0 25%, var(--mint) 0 50%, var(--sky) 0 75%, var(--coral) 0) !important;
+  width: 26px; height: 26px; border-radius: 6px; margin-right: 10px; box-shadow: none;
+  background: var(--ink) !important;
   border: 2px solid var(--ink);
 }
 body > header nav {
