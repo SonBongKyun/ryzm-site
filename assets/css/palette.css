@@ -704,3 +704,145 @@ html::before {
   .market-read dd { font-size: 14px !important; line-height: 1.45 !important; }
   .market-read .mr-row:first-child dd strong { font-size: 18px !important; }
 }
+
+/* ==========================================================================
+   v9: the homepage dial area breathes. One primary reading (the regime and its
+   two numbers), everything else quieter: lighter lines, fewer borders, smaller
+   legend and axis text, even spacing. CSS only, scoped to the home page card;
+   no markup, generator or JS changes.
+   ========================================================================== */
+body:has(> section.market-read) > .ryzm-dash {
+  --rd-hair: color-mix(in srgb, var(--ink) 14%, var(--surface));
+  padding: 24px 28px 16px !important;
+}
+/* header: title first, scenario pills and mode chip quieter */
+body:has(> section.market-read) > .ryzm-dash .ck-head { padding-bottom: 16px; border-bottom: 1px solid var(--rd-hair); row-gap: 10px; }
+body:has(> section.market-read) > .ryzm-dash .ck-kicker { font-size: 10.5px; font-weight: 600 !important; color: var(--text-muted) !important; letter-spacing: .1em; }
+body:has(> section.market-read) > .ryzm-dash .ck-sub-row { margin-top: 6px; gap: 10px; }
+body:has(> section.market-read) > .ryzm-dash .ck-subtitle { font-size: 12.5px; }
+body:has(> section.market-read) > .ryzm-dash .ck-mode, body:has(> section.market-read) > .ryzm-dash .ck-tag, body:has(> section.market-read) > .ryzm-dash .ap-chip, body:has(> section.market-read) > .ryzm-dash .ck-reset { border-color: var(--rd-hair) !important; font-weight: 600; }
+body:has(> section.market-read) > .ryzm-dash .ck-mode.live { background: transparent !important; border-color: var(--rd-hair) !important; }
+body:has(> section.market-read) > .ryzm-dash .sc-pill {
+  min-height: 28px; padding: 0 11px; font-size: 11.5px; font-weight: 600; box-shadow: none !important;
+  border: 1px solid var(--rd-hair) !important; background: transparent !important; color: var(--text-2, var(--ink)) !important;
+}
+@media (min-width: 1220px) {
+  body:has(> section.market-read) > .ryzm-dash .ck-head .sc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; flex: 0 0 auto; width: min(430px, 48%); }
+  body:has(> section.market-read) > .ryzm-dash .sc-pill { justify-content: center; white-space: nowrap; }
+}
+/* narrower desktops: the map gets its own full-width row instead of a 150px sliver */
+@media (min-width: 981px) and (max-width: 1219px) {
+  body:has(> section.market-read) > .ryzm-dash .ck-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "compass side" "map map"; row-gap: 22px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-map { padding: 20px 0 0; border-top: 1px solid var(--rd-hair); --bm-h: 300; }
+  body:has(> section.market-read) > .ryzm-dash .ck-compass { padding-right: 24px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-head { flex-wrap: wrap !important; }
+  body:has(> section.market-read) > .ryzm-dash .ck-head .sc-row { flex: 1 1 100% !important; width: 100%; max-width: none; justify-content: flex-start; flex-wrap: wrap !important; }
+  body:has(> section.market-read) > .ryzm-dash .ck-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body:has(> section.market-read) > .ryzm-dash .ck-controls .sc-note { grid-column: 1 / -1; }
+  body:has(> section.market-read) > .ryzm-dash .ck-slider { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab out" "range range" "scale scale"; row-gap: 2px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-slider .sl-lab { max-width: none; }
+}
+body:has(> section.market-read) > .ryzm-dash .sc-pill[aria-pressed="true"] { background: var(--yellow) !important; border-color: var(--ink) !important; color: var(--ink) !important; }
+/* sliders are a secondary, illustrative control: small, muted, no heavy track */
+body:has(> section.market-read) > .ryzm-dash .ck-controls { padding: 12px 0 14px; gap: 8px 28px; border-bottom: 0; }
+body:has(> section.market-read) > .ryzm-dash .ck-slider .sl-lab { font-size: 11px; font-weight: 500; color: var(--text-muted); max-width: 11em; }
+body:has(> section.market-read) > .ryzm-dash .ck-slider .sl-out { font-size: 12px; font-weight: 600; color: var(--ink); }
+body:has(> section.market-read) > .ryzm-dash .ck-slider input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--rd-hair); }
+body:has(> section.market-read) > .ryzm-dash .ck-slider input[type=range]::-moz-range-track { height: 2px; background: var(--rd-hair); }
+body:has(> section.market-read) > .ryzm-dash .ck-slider input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -6px; border-width: 1.5px; }
+body:has(> section.market-read) > .ryzm-dash .sl-scale { font-size: 9px !important; letter-spacing: .04em !important; color: color-mix(in srgb, var(--text-muted) 80%, var(--surface)); }
+body:has(> section.market-read) > .ryzm-dash .ck-controls .sc-note { font-size: 11px; color: var(--text-muted); }
+
+/* grid: three even columns separated by space, not by rules */
+body:has(> section.market-read) > .ryzm-dash .ck-grid { border-top: 1px solid var(--rd-hair); padding-top: 18px; }
+body:has(> section.market-read) > .ryzm-dash .ck-compass, body:has(> section.market-read) > .ryzm-dash .ck-map { border-right: 0 !important; }
+body:has(> section.market-read) > .ryzm-dash .ck-compass { padding-right: 24px; }
+body:has(> section.market-read) > .ryzm-dash .ck-map { padding: 0 24px; }
+body:has(> section.market-read) > .ryzm-dash .ck-side { padding-left: 24px; gap: 16px; border-left: 1px solid var(--rd-hair); }
+body:has(> section.market-read) > .ryzm-dash .ck-panel-h { margin-bottom: 10px; }
+body:has(> section.market-read) > .ryzm-dash .ck-panel-h h3 { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; color: var(--text-muted) !important; }
+body:has(> section.market-read) > .ryzm-dash .ck-panel-h h3 a { color: var(--text-muted) !important; text-decoration: none; }
+body:has(> section.market-read) > .ryzm-dash .ck-panel-h .cap, body:has(> section.market-read) > .ryzm-dash .ck-panel-h .cap a, body:has(> section.market-read) > .ryzm-dash .ck-tag a { font-size: 10.5px; font-weight: 500; color: var(--text-muted) !important; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body:has(> section.market-read) > .ryzm-dash .ck-tag { border-color: transparent !important; background: transparent !important; padding-left: 0; padding-right: 0; }
+
+/* compass: thinner ring and lines, lighter fills, quiet axis words */
+body:has(> section.market-read) > .ryzm-dash .cmp-bezel { stroke-width: 1.2; stroke-opacity: .55; }
+body:has(> section.market-read) > .ryzm-dash .cmp-face { stroke-width: 1.2; }
+body:has(> section.market-read) > .ryzm-dash .cmp-q { fill: color-mix(in srgb, var(--qc) 11%, var(--surface)); }
+body:has(> section.market-read) > .ryzm-dash .cmp-q.on { fill: color-mix(in srgb, var(--qc) 34%, var(--surface)); }
+body:has(> section.market-read) > .ryzm-dash .cmp-ring { stroke-opacity: .18; }
+body:has(> section.market-read) > .ryzm-dash .cmp-axis { stroke-width: 1; stroke-opacity: .4; }
+body:has(> section.market-read) > .ryzm-dash .cmp-tick { stroke-opacity: .3; }
+body:has(> section.market-read) > .ryzm-dash .cmp-ax { fill: var(--text-muted) !important; font-weight: 600; letter-spacing: .1em; }
+body:has(> section.market-read) > .ryzm-dash .cmp-ql { font-size: 10px; font-weight: 600; fill: color-mix(in srgb, var(--ink) 62%, var(--surface)) !important; }
+body:has(> section.market-read) > .ryzm-dash .cmp-needle { stroke-width: 2.4; }
+body:has(> section.market-read) > .ryzm-dash .cmp-tip { stroke-width: 1.6; }
+body:has(> section.market-read) > .ryzm-dash .cmp-halo { fill-opacity: .22; stroke-opacity: .25; }
+body:has(> section.market-read) > .ryzm-dash .cmp-hub { stroke-width: 1.5; }
+/* overlap fix: the marker sits on the active zone, and that zone's name is the
+   large primary reading in the side panel, so the in-dial copy steps aside. */
+body:has(> section.market-read) > .ryzm-dash .cmp-ql.on { opacity: 0; transition: opacity .2s; }
+body:has(> section.market-read) > .ryzm-dash .cmp-legend { margin-top: 10px; font-size: 10.5px; gap: 6px 14px; color: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .cmp-legend .lg-now, body:has(> section.market-read) > .ryzm-dash .cmp-legend .lg-ghost, body:has(> section.market-read) > .ryzm-dash .cmp-legend .lg-vals { font-size: 10.5px; color: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .cmp-cap { font-size: 10.5px; color: var(--text-muted); margin-top: 4px; }
+
+/* bubble map: lighter grid and outlines, quieter axes and legend */
+body:has(> section.market-read) > .ryzm-dash .bm-grid line { stroke-opacity: .07; }
+body:has(> section.market-read) > .ryzm-dash .bm-grid line.bm-zero { stroke-opacity: .3; }
+body:has(> section.market-read) > .ryzm-dash .bm-crowd rect { stroke-opacity: .35; fill: color-mix(in srgb, var(--coral) 9%, transparent); }
+body:has(> section.market-read) > .ryzm-dash .bm-crowd text { font-weight: 600; fill: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .bm-b .bm-c { stroke-width: 1.2; }
+body:has(> section.market-read) > .ryzm-dash .bm-b:not(.is-sel):not(.is-hover) .bm-label { font-weight: 500; fill: color-mix(in srgb, var(--ink) 78%, var(--surface)); }
+body:has(> section.market-read) > .ryzm-dash .bm-tick { font-size: 9.5px; fill: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .bm-axl { font-size: 9px; letter-spacing: .06em; fill: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .bm-legend {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; font-size: 10px; color: var(--text-muted);
+}
+body:has(> section.market-read) > .ryzm-dash .bm-nodes { font-size: 10.5px; color: var(--text-muted); gap: 4px 12px; margin-top: 12px; }
+body:has(> section.market-read) > .ryzm-dash .bm-nodes i { border-width: 1px; }
+body:has(> section.market-read) > .ryzm-dash .bm-legend i { width: 8px; height: 8px; border-width: 1px; }
+body:has(> section.market-read) > .ryzm-dash .bm-legend span { gap: 4px; }
+
+/* side: the one primary reading, then quiet supporting lines */
+body:has(> section.market-read) > .ryzm-dash .rg-static { padding-bottom: 16px; border-bottom: 1px solid var(--rd-hair); }
+body:has(> section.market-read) > .ryzm-dash .rg-mode { font-size: 10px; color: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .rg-name { font-size: 30px !important; font-weight: 900 !important; letter-spacing: -.03em; line-height: 1.05 !important; margin: 8px 0 14px !important; color: var(--ink); }
+body:has(> section.market-read) > .ryzm-dash .rg-nums { gap: 4px 20px; margin-top: 0; }
+body:has(> section.market-read) > .ryzm-dash .rg-nums div { flex-direction: column; border-top: 0; padding-top: 0; gap: 2px; }
+body:has(> section.market-read) > .ryzm-dash .rg-nums dt { font-size: 10.5px; color: var(--text-muted); order: 2; }
+body:has(> section.market-read) > .ryzm-dash .rg-nums dd { font-size: 22px; font-weight: 700; line-height: 1.1; color: var(--ink); order: 1; }
+body:has(> section.market-read) > .ryzm-dash .rg-drivers { margin-top: 14px; }
+body:has(> section.market-read) > .ryzm-dash .rg-drivers li { font-size: 12px; line-height: 1.5; color: var(--text-muted); margin-top: 6px; }
+body:has(> section.market-read) > .ryzm-dash .rg-read { font-size: 12.5px; margin-top: 12px; color: var(--ink); }
+body:has(> section.market-read) > .ryzm-dash .rg-note { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); border: 0 !important; margin-top: 10px; padding: 0; }
+body:has(> section.market-read) > .ryzm-dash .asset-panel { border: 0 !important; border-radius: 6px; background: color-mix(in srgb, var(--surface-2) 70%, var(--surface)); box-shadow: inset 3px 0 0 var(--nc, var(--rd-hair)); padding: 14px 16px; }
+body:has(> section.market-read) > .ryzm-dash .ap-kicker, body:has(> section.market-read) > .ryzm-dash .ap-status, body:has(> section.market-read) > .ryzm-dash .tt-head { font-size: 10px; color: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .ap-name { font-size: 15px; font-weight: 700; }
+body:has(> section.market-read) > .ryzm-dash .ap-src { font-size: 11px; color: var(--text-muted); }
+body:has(> section.market-read) > .ryzm-dash .ap-read { font-size: 12px; color: var(--text-2, var(--ink)); }
+body:has(> section.market-read) > .ryzm-dash .ap-metrics { gap: 14px; }
+body:has(> section.market-read) > .ryzm-dash .ap-m .k { font-size: 9.5px; color: var(--text-muted) !important; font-weight: 600; letter-spacing: .08em; }
+body:has(> section.market-read) > .ryzm-dash .ap-m .v { font-size: 15px; font-weight: 700; }
+body:has(> section.market-read) > .ryzm-dash .ap-track { border: 0 !important; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 10%, var(--surface)) !important; }
+body:has(> section.market-read) > .ryzm-dash .ap-fill { border-radius: 3px; }
+body:has(> section.market-read) > .ryzm-dash .tt-list li .tt-bar { border: 0 !important; background: color-mix(in srgb, var(--ink) 10%, var(--surface)) !important; }
+body:has(> section.market-read) > .ryzm-dash .ck-fine { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rd-hair); font-size: 10.5px; line-height: 1.6; color: var(--text-muted) !important; }
+body:has(> section.market-read) > .ryzm-dash .ck-fine, body:has(> section.market-read) > .ryzm-dash .ck-fine-txt { font-size: 10.5px; color: var(--text-muted) !important; }
+
+@media (max-width: 980px) {
+  body:has(> section.market-read) > .ryzm-dash .ck-side { border-left: 0; padding-left: 0; }
+  body:has(> section.market-read) > .ryzm-dash .ck-map { border-top: 1px solid var(--rd-hair) !important; padding: 18px 0 0; }
+  body:has(> section.market-read) > .ryzm-dash .ck-compass { padding-right: 0; }
+}
+@media (max-width: 720px) {
+  body:has(> section.market-read) > .ryzm-dash { padding: 20px 22px 14px !important; }
+  body:has(> section.market-read) > .ryzm-dash .ck-head { padding-bottom: 14px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-grid { padding-top: 16px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-side { border-top: 1px solid var(--rd-hair); padding-top: 18px; margin-top: 12px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-title { font-size: 24px !important; line-height: 1.12 !important; }
+  body:has(> section.market-read) > .ryzm-dash .rg-name { font-size: 28px !important; margin: 6px 0 12px !important; }
+  body:has(> section.market-read) > .ryzm-dash .rg-nums dd { font-size: 24px; }
+  body:has(> section.market-read) > .ryzm-dash .rg-note { margin-top: 12px; }
+  body:has(> section.market-read) > .ryzm-dash .cmp-legend { margin-top: 12px; }
+  body:has(> section.market-read) > .ryzm-dash .ck-fine { margin-top: 16px; }
+}
