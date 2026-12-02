@@ -655,3 +655,52 @@ html::before {
     padding: 10px 2px 0; text-wrap: pretty;
   }
 }
+
+/* ==========================================================================
+   v8: mobile first screen. Compress the hero so Today's Market Read
+   (regime + first key numbers) is visible, and show several ticker items
+   in a scrollable strip with a fade hint. Desktop is unchanged.
+   ========================================================================== */
+@media (max-width: 720px) {
+  /* ticker: drop the wide label (the bar already has an aria-label), tighten chips,
+     keep a right-edge fade and a thin scrollbar as the scroll hint */
+  .ticker-bar {
+    scrollbar-width: thin;
+    box-shadow: inset -28px 0 18px -10px var(--bg);
+  }
+  .ticker-bar::-webkit-scrollbar { display: block !important; height: 3px; }
+  .ticker-bar::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 2px; }
+  .ticker-bar::-webkit-scrollbar-track { background: transparent; }
+  .ticker-inner { min-height: 40px !important; }
+  .ticker-label { display: none !important; }
+  .ticker-item { padding: 0 8px !important; font-size: 11px !important; }
+  .ticker-label + .ticker-item { padding-left: 12px !important; }
+  .ticker-item strong {
+    font-size: 10px !important; padding: 0 4px !important; margin-right: 4px !important;
+    box-shadow: none !important; border-width: 1px;
+  }
+  .ticker-item em { font-size: 10px !important; }
+  .ticker-item .tk-basis { font-size: 8.5px; margin-left: 3px; }
+  .ticker-stamp { padding-right: 36px !important; }
+
+  /* hero: smaller type and spacing; hide the secondary line on small screens only */
+  .intro { padding: 10px 0 8px !important; }
+  .intro::after { margin: 0 0 8px !important; padding: 2px 8px !important; font-size: 10px !important; box-shadow: none; }
+  .intro h1 { font-size: clamp(26px, 8vw, 32px) !important; line-height: .94 !important; }
+  .intro h1 em { margin-top: 2px !important; font-size: .62em; }
+  .intro .intro-row { gap: 10px !important; margin-top: 8px !important; }
+  .intro-lead { display: none !important; }
+  .intro-cta { flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; }
+  .intro-sub, .intro-mem {
+    min-height: 36px !important; padding: 0 10px !important; font-size: 13px !important;
+    flex: 0 1 auto; justify-content: center; white-space: nowrap;
+  }
+
+  /* tighten the Market Read card so the first numbers clear the fold */
+  .market-read { margin-top: 4px !important; margin-bottom: 24px !important; padding: 12px 14px 2px !important; }
+  .market-read .mr-head { padding-bottom: 6px !important; }
+  .market-read .mr-stamp { font-size: 10.5px !important; }
+  .market-read .mr-row { padding: 8px 0 !important; }
+  .market-read dd { font-size: 14px !important; line-height: 1.45 !important; }
+  .market-read .mr-row:first-child dd strong { font-size: 18px !important; }
+}
