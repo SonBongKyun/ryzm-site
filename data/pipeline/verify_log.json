@@ -1,16 +1,65 @@
-{"run_id": "20261201T1534",
+{
+ "run_id": "20261202T1535",
  "verdicts": [
-  {"claim_id": "67b538ec2f86", "verdict": "keep", "reason": "Re-fetched Yonhap (Dec 1, 11:37 KST): November chip exports 62.98 bn dollars, +264.9% y/y, record; share of total about 51.8%."},
-  {"claim_id": "bfbd8863f489", "verdict": "keep", "reason": "Re-fetched MOTIR release (Dec 1): exports 1,216.4 (100M USD) +100.2%, imports 730.3 +42.4%, surplus 486.1."},
-  {"claim_id": "482870b93aa5", "verdict": "keep", "reason": "Re-fetched Kyodo (Nov 30): Ueda said BOJ would consider hikes at every meeting incl. Dec 17-18; policy rate 1.25%."},
-  {"claim_id": "3a5d86eb8337", "verdict": "keep", "reason": "Re-fetched Binance fundingRate API: BTCUSDT 0.00009087 at 2026-12-01 00:00 UTC vs 0.00003966 at 2026-11-30 16:00 UTC."},
-  {"claim_id": "5cd1a0995b37", "verdict": "keep", "reason": "Re-fetched Binance fundingRate API: ETHUSDT 0.00008330 at 2026-12-01 00:00 UTC vs 0.00004294 at 2026-11-30 16:00 UTC."},
-  {"claim_id": "4630bcad021c", "verdict": "keep", "reason": "Re-fetched Binance openInterestHist 1d: 105,980.044 BTC (6.315bn USD) at 2026-12-01 00:00 UTC vs 99,558.486 BTC a day earlier."},
-  {"claim_id": "24dc2c298284", "verdict": "keep", "reason": "Re-fetched FRED BAMLH0A0HYM2: 3.68 on 2026-11-27, 3.77 on 2026-11-25, 3.34 on 2026-11-16."},
-  {"claim_id": "c93dc24193dc", "verdict": "keep", "reason": "Re-fetched FRED BAMLC0A0CM: 0.97 on 2026-11-27, 0.99 on 2026-11-25 and 2026-11-26."},
-  {"claim_id": "91d23dd97a4d", "verdict": "keep", "reason": "Re-fetched BEA release: October PCE +3.8% y/y, core +3.3% y/y (released Nov 25, within 7 days)."},
-  {"claim_id": "cd7986f20490", "verdict": "keep", "reason": "Re-fetched NY Fed repo results API: Nov 30 two operations 24.75bn + 16.918bn = 41.668bn (MBS 33.45bn); Nov 27 23.15bn."},
-  {"claim_id": "b078ca0883ce", "verdict": "keep", "reason": "Re-fetched Treasury daily par yield curve: 2Y 4.74 on 11/30 vs 4.69 on 11/27; 10Y 4.93 vs 4.94."},
-  {"claim_id": "3959ae1d1de5", "verdict": "keep", "reason": "Re-fetched NY Fed SOFR API: 3.98% on 2026-11-27 (volume 3,110bn) vs 3.95% on 2026-11-25."}
+  {
+   "claim_id": "67b538ec2f86",
+   "verdict": "keep",
+   "reason": "Re-fetched Yonhap (Dec 1): November chip exports 62.98bn dollars, +264.9% y/y, record; share 51.8%."
+  },
+  {
+   "claim_id": "9cbe34448f6b",
+   "verdict": "keep",
+   "reason": "Re-fetched MOFE release (Dec 2): November CPI +2.7% y/y; core ex food and energy 2.9% (2.8% in Oct); headline 2.8% in Oct per table."
+  },
+  {
+   "claim_id": "482870b93aa5",
+   "verdict": "keep",
+   "reason": "Re-fetched Kyodo (Nov 30): Ueda said BOJ would consider hikes at every meeting incl. Dec 17-18; policy rate 1.25%."
+  },
+  {
+   "claim_id": "1a96f4773a03",
+   "verdict": "keep",
+   "reason": "Re-fetched Binance fundingRate API: BTCUSDT 0.00002097 at 2026-12-02 00:00 UTC vs 0.00008935 at 2026-12-01 16:00 UTC."
+  },
+  {
+   "claim_id": "01e5d000d415",
+   "verdict": "keep",
+   "reason": "Re-fetched Binance fundingRate API: ETHUSDT 0.00005981 at 2026-12-02 00:00 UTC vs 0.00010000 at 2026-12-01 16:00 UTC."
+  },
+  {
+   "claim_id": "6f0e57f6c6f6",
+   "verdict": "keep",
+   "reason": "Re-fetched Binance openInterestHist 1d: 102,130.405 BTC (6.094bn USD) at 2026-12-02 00:00 UTC vs 105,980.044 BTC a day earlier."
+  },
+  {
+   "claim_id": "131028a0a1ec",
+   "verdict": "keep",
+   "reason": "Re-fetched FRED BAMLH0A0HYM2: 3.60 on 2026-11-30, 3.68 on 11-27, 3.77 on 11-25 and 11-26."
+  },
+  {
+   "claim_id": "9a4597239c2e",
+   "verdict": "keep",
+   "reason": "Re-fetched FRED BAMLC0A0CM: 0.96 on 2026-11-30, 0.97 on 11-27, 0.99 on 11-26."
+  },
+  {
+   "claim_id": "e81dda63b54a",
+   "verdict": "keep",
+   "reason": "Re-fetched ISM PDF (Dec 1): PMI 55.4, October 55.5; Prices 70.2 vs 75.2."
+  },
+  {
+   "claim_id": "da71c939bf5a",
+   "verdict": "keep",
+   "reason": "Re-fetched NY Fed SOFR API: 4.03% on 2026-11-30 (volume 3,445bn) vs 3.98% on 2026-11-27."
+  },
+  {
+   "claim_id": "bbecf29a6484",
+   "verdict": "keep",
+   "reason": "Re-fetched NY Fed repo results API: Dec 1 34.009bn + 0.001bn = 34.01bn (Treasury 22.35bn); Nov 30 24.75bn + 16.918bn = 41.668bn."
+  },
+  {
+   "claim_id": "9df429f71702",
+   "verdict": "keep",
+   "reason": "Re-fetched FRED DGS2: 4.74 on 2026-11-30, 4.69 on 11-27, 4.61 on 11-25."
+  }
  ]
 }
