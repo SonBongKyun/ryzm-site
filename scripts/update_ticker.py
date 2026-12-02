@@ -18,7 +18,12 @@ Sources (no API keys):
   ON RRP        Federal Reserve Bank of New York repo operations API
   USD/KRW, KOSPI, DXY   Yahoo Finance chart API (delayed market data)
 
-Each item carries its own as-of date. An item whose source fails is dropped;
+Each item carries its own as-of date. Market-data items (USD/KRW, KOSPI, DXY) also carry a
+tiny basis label, from the quote time Yahoo returns: "Seoul close" (USD/KRW only when the quote
+is the 15:30 KST mark), "close" (KOSPI once the quote is at or after the 15:30 KST close),
+otherwise "delayed". Treasury, SOFR and ON RRP keep just their as-of date. The stamp reads
+"Prices updated <time> KST"; the Market read block states when the dial was computed.
+An item whose source fails is dropped;
 if fewer than four items remain, nothing is written. Only the block between
 <!-- ticker --> and <!-- /ticker --> in index.html changes, and the file's
 existing line endings are kept. Python 3 standard library only.
@@ -80,6 +85,21 @@ def rrp():
     return [("ON RRP", val, md(d))]
 
 
+def yahoo_basis(label, quote_ts, gmtoffset):
+    """Basis label for a Yahoo quote, from the quote's own timestamp (pure, testable).
+
+    KOSPI: "close" when the quote is at or after the 15:30 close on the exchange clock, else
+    "delayed". USD/KRW: "Seoul close" only when the quote is the 15:30 KST mark (15:30-15:34),
+    else "delayed". Everything else (DXY) is "delayed"."""
+    local = datetime.fromtimestamp(int(quote_ts), timezone(timedelta(seconds=int(gmtoffset or 0))))
+    if label == "KOSPI":
+        return "close" if (local.hour, local.minute) >= (15, 30) else "delayed"
+    if label == "USD/KRW":
+        kst = local.astimezone(KST)
+        return "Seoul close" if kst.hour == 15 and 30 <= kst.minute < 35 else "delayed"
+    return "delayed"
+
+
 def yahoo(symbol, label, fmt, show_change=False):
     data = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1d" % symbol))
     m = data["chart"]["result"][0]["meta"]
@@ -90,7 +110,7 @@ def yahoo(symbol, label, fmt, show_change=False):
     val = fmt.format(price)
     if show_change and m.get("regularMarketChangePercent") is not None:
         val += " %+.1f%%" % float(m["regularMarketChangePercent"])
-    return [(label, val, md(d))]
+    return [(label, val, md(d), yahoo_basis(label, m["regularMarketTime"], m.get("gmtoffset")))]
 
 
 SOURCES = [
@@ -113,16 +133,19 @@ def collect():
     return items, errors
 
 
-def render(items, nl):
-    def one(label, val, d):
-        return ('      <span class="ticker-item"><strong>%s</strong> %s <em>%s</em></span>'
-                % (label, val, d))
-    now = datetime.now(KST)
+def render(items, nl, now=None):
+    def one(label, val, d, basis=""):
+        # the basis label goes after </em> so the date stays the first <em> (dashboard.js and
+        # pipeline/common.read_ticker both read value text, then <em> date)
+        tag = ' <small class="tk-basis">%s</small>' % basis if basis else ""
+        return ('      <span class="ticker-item"><strong>%s</strong> %s <em>%s</em>%s</span>'
+                % (label, val, d, tag))
+    now = now or datetime.now(KST)
     when = "%s %s KST" % (md(now), now.strftime("%H:%M"))
     # A static snapshot, not a scrolling marquee: one set of items plus an update stamp.
     lines = (['      <span class="ticker-label">Market snapshot</span>']
              + [one(*i) for i in items]
-             + ['      <span class="ticker-item ticker-stamp">Updated %s</span>' % when])
+             + ['      <span class="ticker-item ticker-stamp">Prices updated %s</span>' % when])
     return nl + nl.join(lines)
 
 
