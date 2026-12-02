@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "how-us-treasury-yields-affect-korean-equities",
   "korea-close-november-30-2026",
   "understanding-koreas-foreign-investor-flows",
   "why-does-usd-krw-matter-for-global-investors",
@@ -50,6 +51,23 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "how-us-treasury-yields-affect-korean-equities",
+   "path": "/articles/how-us-treasury-yields-affect-korean-equities/",
+   "title": "How US Treasury Yields Affect Korean Equities",
+   "date": "2026-12-02T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Rates",
+    "Korea"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-november-30-2026",
    "path": "/articles/korea-close-november-30-2026/",
