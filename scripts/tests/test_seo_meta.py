@@ -77,6 +77,41 @@ class SeoMetaChecks(unittest.TestCase):
         self.assertIn("RYZM Priced-In Bubble Map", apps)
         self.assertIn('action="https://ryzm6121.substack.com/subscribe"', home)
 
+    def test_every_html_page_has_favicon_and_apple_touch_icon(self):
+        mark_icon = 'href="/assets/img/ryzm-mark-32.png"'
+        mark_apple = 'rel="apple-touch-icon" href="/assets/img/ryzm-mark.png"'
+        legacy_icon = 'href="/favicon-32.png"'
+        legacy_apple = 'rel="apple-touch-icon" href="/apple-touch-icon.png"'
+        for p in iter_html_pages():
+            html = p.read_text(encoding="utf-8")
+            has_icon = mark_icon in html or legacy_icon in html
+            has_apple = mark_apple in html or legacy_apple in html
+            self.assertTrue(has_icon, f"{p.relative_to(ROOT)} missing favicon link")
+            self.assertTrue(has_apple, f"{p.relative_to(ROOT)} missing apple-touch-icon")
+
+    def test_vercel_build_copies_r_mark_over_legacy_favicon_paths(self):
+        import json
+        cmd = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["buildCommand"]
+        self.assertEqual(cmd, "sh scripts/decode_assets.sh")
+        script = (ROOT / "scripts/decode_assets.sh").read_text(encoding="utf-8")
+        self.assertIn("find assets -name '*.b64'", script)
+        self.assertIn("cp assets/img/ryzm-mark-32.png favicon-32.png", script)
+        self.assertIn("cp assets/img/ryzm-mark.png apple-touch-icon.png", script)
+
+    def test_generator_favicon_links_use_the_mark(self):
+        from build_articles import FAVICON_LINKS, ensure_favicon_links
+        self.assertIn('href="/assets/img/ryzm-mark-32.png"', FAVICON_LINKS)
+        self.assertIn('rel="apple-touch-icon" href="/assets/img/ryzm-mark.png"', FAVICON_LINKS)
+        old = (
+            '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
+            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+            '<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">'
+        )
+        out = ensure_favicon_links(old)
+        self.assertIn('href="/assets/img/ryzm-mark-32.png"', out)
+        self.assertNotIn('href="/favicon.svg"', out)
+
     def test_every_html_page_canonical_og_and_no_em_dash(self):
         pages = list(iter_html_pages())
         self.assertGreater(len(pages), 50)

@@ -78,9 +78,9 @@ EXCLUDE_CATS = {"Daily Brief", "Market Wire", "Young Trends Daily", "Science & T
                 "Short Reflections", "Tech Idea", "Everyday Explainers"}
 MIN_TEXT_CHARS = 900
 
-FAVICON_LINKS = """<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+FAVICON_LINKS = """<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/ryzm-mark-32.png">
+<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
+<link rel="apple-touch-icon" href="/assets/img/ryzm-mark.png">
 <link rel="alternate" type="application/rss+xml" title="RYZM RSS" href="/rss.xml">"""
 OG_TAGS = """<meta property="og:image" content="%s/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -973,6 +973,39 @@ def rewrite_cat_query_hrefs(text):
     return re.sub(r'href="/articles/\?cat=([^"&#]+)"', repl, text or "")
 
 
+
+def ensure_favicon_links(html):
+    """Point rel=icon and apple-touch-icon at the R mark on every page."""
+    if not html:
+        return html
+    new = (
+        '<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/ryzm-mark-32.png">\n'
+        '<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">\n'
+        '<link rel="apple-touch-icon" href="/assets/img/ryzm-mark.png">'
+    )
+    updated, n = re.subn(
+        r'<link rel="icon" type="image/svg\+xml" href="/favicon\.svg">\s*'
+        r'<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32\.png">\s*'
+        r'<link rel="apple-touch-icon" href="/apple-touch-icon\.png">',
+        new,
+        html,
+        count=1,
+    )
+    if n:
+        return updated
+    if 'href="/assets/img/ryzm-mark-32.png"' in html:
+        return html
+    if 'href="/favicon.svg"' in html:
+        return html.replace(
+            '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+            new,
+            1)
+    return html.replace(
+        '<link rel="alternate" type="text/markdown"',
+        new + '\n<link rel="alternate" type="text/markdown"',
+        1)
+
+
 def update_home_chrome(path=None):
     """Keep the hand-written home page in sync: PNG share card, icons, and category URLs."""
     path = path or os.path.join(ROOT, "index.html")
@@ -985,16 +1018,7 @@ def update_home_chrome(path=None):
     s2 = re.sub(
         r'(name="twitter:image" content="https://ryzm\.app)/og-image\.svg"',
         r'\1/og-image.png"', s2)
-    if 'href="/favicon-32.png"' not in s2 and 'href="/favicon.svg"' in s2:
-        s2 = s2.replace(
-            '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
-            '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
-            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
-            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-            1)
-    elif 'href="/favicon.svg"' not in s2:
-        s2 = s2.replace('<link rel="alternate" type="text/markdown"',
-                        FAVICON_LINKS + '\n<link rel="alternate" type="text/markdown"', 1)
+    s2 = ensure_favicon_links(s2)
     s2 = rewrite_cat_query_hrefs(s2)
     s2 = s2.replace("/articles/?cat=frameworks", "/articles/frameworks/")
     s2 = s2.replace("RYZM · Frameworks for Markets", "RYZM · Frameworks for markets")
