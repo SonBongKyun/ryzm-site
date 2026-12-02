@@ -92,9 +92,11 @@ class SeoMetaChecks(unittest.TestCase):
     def test_vercel_build_copies_r_mark_over_legacy_favicon_paths(self):
         import json
         cmd = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["buildCommand"]
-        self.assertIn("find assets -name '*.b64'", cmd)
-        self.assertIn("cp assets/img/ryzm-mark-32.png favicon-32.png", cmd)
-        self.assertIn("cp assets/img/ryzm-mark.png apple-touch-icon.png", cmd)
+        self.assertEqual(cmd, "sh scripts/decode_assets.sh")
+        script = (ROOT / "scripts/decode_assets.sh").read_text(encoding="utf-8")
+        self.assertIn("find assets -name '*.b64'", script)
+        self.assertIn("cp assets/img/ryzm-mark-32.png favicon-32.png", script)
+        self.assertIn("cp assets/img/ryzm-mark.png apple-touch-icon.png", script)
 
     def test_generator_favicon_links_use_the_mark(self):
         from build_articles import FAVICON_LINKS, ensure_favicon_links
