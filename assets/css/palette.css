@@ -57,3 +57,169 @@
   --rd-text: #1c1f1d; --rd-text-2: #3c423e; --rd-text-muted: #686d67; --rd-ink: #1c1f1d; --rd-ink-line: #c9c2b2; --rd-hair: #dfdace;
   --rd-accent: #2f6f62; --rd-accent-ink: #245a4f; --rd-terra: #2f6f62; --rd-terra-ink: #245a4f;
 }
+
+/* ==========================================================================
+   Masthead layer (2026-12-02): news-site clarity plus data-desk density.
+   Presentation only. It changes no markup and no data. Publishing contracts
+   (ul.breaking-list, div.feed, the ticker block, #cockpit) are untouched.
+   ========================================================================== */
+:root {
+  --radius: 3px;
+  --shadow: none;
+  --rule: var(--text);
+  --rule-thin: var(--border-strong);
+  --ink-band: var(--surface);
+  --ink-band-text: var(--text-2);
+}
+body { font-feature-settings: "kern"; letter-spacing: 0; }
+
+/* ---------- masthead: thick top rule, serif wordmark, flat section nav ---------- */
+header:not(.brief-head) {
+  background: var(--bg);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-top: 4px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+header:not(.brief-head) .header-top { height: 56px; }
+.logo, a.logo {
+  font-family: var(--serif); font-weight: 600; font-size: 27px; letter-spacing: 0.01em; line-height: 1;
+}
+.logo span { color: var(--text) !important; font-weight: 600; }
+.logo::before { width: 24px; height: 24px; border-radius: 3px; margin-right: 10px; box-shadow: none; }
+header nav {
+  border: 0; border-radius: 0; background: none; padding: 0; gap: 0; align-self: stretch;
+  font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--text-2);
+}
+header nav a {
+  display: inline-flex; align-items: center; padding: 0 14px; border-radius: 0;
+  border-bottom: 3px solid transparent; border-top: 3px solid transparent;
+}
+header nav a:hover { background: none; color: var(--text); border-bottom-color: var(--rule-thin); }
+header nav a.active { background: none; color: var(--text); font-weight: 600; border-bottom-color: var(--seal); }
+.header-cta { border-radius: 2px !important; padding: 8px 15px; font-size: 13px; letter-spacing: 0.01em; }
+@media (max-width: 900px) {
+  header:not(.brief-head) .header-top { height: auto; padding-top: 8px; }
+  .logo, a.logo { font-size: 24px; }
+  header nav {
+    border-top: 1px solid var(--border); padding: 0 8px; align-self: auto;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  header nav a { min-height: 42px; padding: 0 11px; font-size: 14px; }
+  .header-cta { min-height: 36px; padding: 6px 12px; }
+}
+
+/* ---------- market snapshot: a light data strip with tabular numbers ---------- */
+.ticker-bar {
+  background: var(--surface) !important; color: var(--text-2) !important;
+  border-bottom: 1px solid var(--rule-thin); font-family: var(--mono); font-size: 12px;
+}
+.ticker-inner { padding: 7px 0; font-variant-numeric: tabular-nums lining-nums; }
+.ticker-label {
+  color: var(--text) !important; background: none; opacity: 1 !important;
+  font-family: var(--sans) !important; font-size: 10.5px !important; font-weight: 700 !important;
+  letter-spacing: 0.12em !important; padding: 0 16px 0 14px !important; border-right: 2px solid var(--seal);
+}
+.ticker-item { border-right: 1px solid var(--border) !important; color: var(--text); padding: 0 18px; }
+.ticker-item strong { color: var(--text-muted) !important; font-family: var(--sans); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; }
+.ticker-item em { color: var(--text-muted); opacity: 1 !important; }
+.ticker-stamp { color: var(--text-muted); opacity: 1 !important; }
+
+/* ---------- section heads: Reuters-style kicker over a heavy rule ---------- */
+.section-title {
+  font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text) !important; border-top: 3px solid var(--rule); padding-top: 10px; gap: 10px;
+}
+.section-title::before, .section-title::after { display: none !important; }
+.home-panel .section-title { border-top-width: 2px; }
+
+/* ---------- headlines: serif, tight, clear hierarchy ---------- */
+h1.title, h1.page-title, .brief-title, .intro h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+h1.title { font-size: clamp(34px, 4.4vw, 50px); line-height: 1.08; }
+h1.page-title { font-size: clamp(36px, 5vw, 56px); line-height: 1.04; }
+.intro h1 em { color: var(--accent-ink); }
+.prose h2 { font-family: var(--serif); letter-spacing: -0.01em; }
+.article-head { border-bottom: 1px solid var(--rule) !important; }
+
+/* ---------- labels: text kickers instead of pills ---------- */
+.tag { background: none !important; padding: 0 !important; border-radius: 0 !important; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+.cat-label { letter-spacing: 0.08em; }
+
+/* ---------- data: tabular figures everywhere numbers line up ---------- */
+table, .ticker-bar, .b-time, .mr-stamp, .lg-num, .lg-when, .page-count, .pill .n,
+.ryzm-dash, .cal-time, time { font-variant-numeric: tabular-nums lining-nums; }
+.prose table, .ledger table { border-collapse: collapse; }
+.prose table th, .ledger th {
+  font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); border-bottom: 1px solid var(--rule) !important; text-align: left;
+}
+.prose table td, .ledger td { border-bottom: 1px solid var(--border); }
+.prose table td { font-family: var(--sans); font-size: 15px; }
+
+/* ---------- today's market read: a data desk block ---------- */
+.market-read .mr-head { border-top: 3px solid var(--rule) !important; padding-top: 10px; }
+.market-read h2 { font-family: var(--sans) !important; font-weight: 700 !important; font-size: 13px !important; letter-spacing: 0.08em !important; }
+.market-read dt { font-family: var(--sans); font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted) !important; }
+.market-read dd strong { font-weight: 600 !important; }
+
+/* ---------- cards and boxes: flat, square, ruled ---------- */
+.ryzm-dash { border-radius: 2px !important; border-color: var(--rule-thin) !important; box-shadow: none !important; }
+.fw-card, .calendar-card, .subscribe-inner, .home-panel, .card, .brief-card {
+  box-shadow: none !important; border-radius: 2px !important;
+}
+.fw-card { border: 0 !important; border-top: 2px solid var(--rule) !important; padding-left: 0 !important; padding-right: 0 !important; }
+.subscribe-inner { border: 1px solid var(--rule-thin) !important; border-top: 3px solid var(--rule) !important; }
+.btn-subscribe, .intro-sub { border-radius: 2px !important; box-shadow: none !important; }
+.btn-subscribe:hover { transform: none !important; }
+.pill { border-radius: 2px !important; }
+input[type="email"], input[type="search"], input[type="text"] { border-radius: 2px !important; }
+
+/* ---------- footer: light, ruled, no dark band ---------- */
+footer {
+  background: var(--bg) !important; color: var(--text-2) !important;
+  border-top: 4px solid var(--rule); margin-top: 72px;
+}
+.footer-inner > div:first-child, .footer-brand .footer-logo { color: var(--text) !important; }
+.footer-brand .footer-logo { font-weight: 600; font-size: 26px; }
+.footer-brand p, .footer-links a, .footer-col a, .footer-fine { color: var(--text-2) !important; }
+.footer-col a:hover, .footer-links a:hover { color: var(--accent-ink) !important; }
+.footer-h { color: var(--text) !important; opacity: 1 !important; font-family: var(--sans) !important; font-weight: 700; letter-spacing: 0.08em !important; }
+.footer-fine { border-top: 1px solid var(--rule-thin) !important; color: var(--text-muted) !important; }
+
+/* refinements */
+.home-panels { border-top: 0 !important; }
+.fw-card { border-top: 1px solid var(--rule-thin) !important; }
+.feed-more, .subscribe .sub-form button, .subscribe .sub-form input { border-radius: 2px !important; box-shadow: none !important; }
+.subscribe .sub-form input:focus { box-shadow: none !important; border-color: var(--text) !important; }
+.footer-v2, .footer-fine { padding-left: 28px; padding-right: 28px; }
+@media (max-width: 900px) { .footer-v2, .footer-fine { padding-left: 0; padding-right: 0; } }
+
+/* borrowed from a tool-site reference, kept flat: mono status kicker, ink-outlined
+   chips and buttons, mono counts and index numbers, tighter display headline */
+.intro::after {
+  display: inline-flex !important; align-items: center; gap: 8px; order: -1;
+  content: "RYZM \00B7  Rates, dollar funding, FX"; margin: 0 0 14px; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2) !important;
+}
+.intro::before { display: none !important; }
+.intro { padding-top: 26px !important; }
+.intro h1 { font-weight: 600; letter-spacing: -0.035em; }
+.intro-mem {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: 4px;
+  border: 1.5px solid var(--text); border-radius: 2px; background: var(--surface);
+  color: var(--text) !important; text-decoration: none !important; font-weight: 600;
+}
+.intro-mem:hover { background: var(--surface-2); }
+.ticker-label { border: 1.5px solid var(--text) !important; border-radius: 2px; padding: 1px 8px !important; margin: 0 12px; font-family: var(--mono) !important; font-weight: 500 !important; }
+.pill { border: 1.5px solid var(--border-strong) !important; }
+.pill[aria-pressed="true"], .pill[aria-current="page"] { border-color: var(--text) !important; }
+.pill .n, .fw-num, .fw-card .num { font-family: var(--mono); }
+.ryzm-dash .ck-tag, .ryzm-dash .ck-mode { border-radius: 2px !important; }
+@media (max-width: 720px) { .intro-mem { margin-left: 0; } }
+.fw-card::before { font-family: var(--mono) !important; font-style: normal !important; font-size: 12px !important; letter-spacing: 0.08em; color: var(--text-muted) !important; }
+/* keep the first screen no taller than before */
+.intro { padding-top: 22px !important; padding-bottom: 14px !important; }
+.intro::after { margin-bottom: 8px; }
+.intro-lead { margin-top: 10px !important; }
+.market-read .mr-grid { margin-top: 2px !important; }
+.market-read .mr-row { padding-top: 7px !important; padding-bottom: 7px !important; }
