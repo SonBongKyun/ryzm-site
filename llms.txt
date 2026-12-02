@@ -25,6 +25,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [How US Treasury Yields Affect Korean Equities](https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/) (Dec 2, 2026, Framework): Why US 2-year and 10-year Treasury yields move the KOSPI through real rates, term premium, dollar liquidity, and Korea's export cycle, with 2026 data.
 - [Korea Close | November 30, 2026](https://ryzm.app/articles/korea-close-november-30-2026/) (Nov 30, 2026, Market Close): The KOSPI jumped 6.21 percent to 5,221.17 as banks began paying into the 10.76 trillion won stabilization fund and foreigners bought chips, while the won firmed to 1,324.8 per dollar.
 - [Understanding Korea's Foreign Investor Flows](https://ryzm.app/articles/understanding-koreas-foreign-investor-flows/) (Nov 30, 2026, Framework): How foreign investors shape KOSPI leadership, semiconductor flows, program sidecars, and USD/KRW, backed by FSS, KRX, and BOK 2026 data.
 - [Why Does USD/KRW Matter for Global Investors?](https://ryzm.app/articles/why-does-usd-krw-matter-for-global-investors/) (Nov 30, 2026, Framework): How USD/KRW acts as a global barometer of dollar funding, NDF hedging, semiconductor trade cycles, and cross-border flows, with primary 2026 data.

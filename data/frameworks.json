@@ -3,8 +3,28 @@
  "site": "https://ryzm.app",
  "name": "RYZM framework notes",
  "description": "Framework notes on how US rates, dollar funding and FX reach Korean markets. Not forecasts.",
- "count": 8,
+ "count": 9,
  "items": [
+  {
+   "slug": "how-us-treasury-yields-affect-korean-equities",
+   "title": "How US Treasury Yields Affect Korean Equities",
+   "summary": "Why US 2-year and 10-year Treasury yields move the KOSPI through real rates, term premium, dollar liquidity, and Korea's export cycle, with 2026 data.",
+   "url": "https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/",
+   "path": "/articles/how-us-treasury-yields-affect-korean-equities/",
+   "date": "2026-12-02T09:00:00+09:00",
+   "modified": "2026-12-02T09:00:00+09:00",
+   "tags": [
+    "Rates",
+    "Korea",
+    "FX",
+    "Funding"
+   ],
+   "topics": [
+    "Rates",
+    "Korea"
+   ],
+   "type": "Framework"
+  },
   {
    "slug": "understanding-koreas-foreign-investor-flows",
    "title": "Understanding Korea's Foreign Investor Flows",

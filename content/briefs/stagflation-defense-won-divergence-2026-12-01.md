@@ -1,6 +1,7 @@
 ---
 title: The Regime Dial entered Stagflation Defense, yet USD/KRW sits near its one-year low
 date: 2026-12-01
+updated: 2026-12-02
 description: DXY hit 100% of its 1-year range and US 2Y reached 4.74%, putting RYZM in Stagflation Defense, yet USD/KRW sits at 1,325.30 near its 1-year low.
 category: Korea Bridge
 tags: Korea Bridge, USD/KRW, Dollar Liquidity, KOSPI, Semiconductors
@@ -38,7 +39,7 @@ Interpretation: Over 20 sessions, tighter dollar conditions weighed on US chips 
 
 Three verified releases between Nov 30 and Dec 1 explain that domestic offset and where it remains narrow.
 
-First, semiconductor export inflows reached record scale. Ministry of Trade, Industry and Resources data reported by Yonhap on Dec 1 showed November 2026 exports nearly doubled year-on-year to $121.6 billion from $61.04 billion, taking January-November cumulative exports past $1 trillion for the first time. Imports rose 42 percent to $73.03 billion, leaving a monthly trade surplus of $48.61 billion. Semiconductor shipments jumped 259 percent year-on-year to $62.98 billion, more than half of monthly exports, with total exports to China up 154.3 percent to $30.62 billion and to the United States up 153.3 percent to $26.22 billion.
+First, semiconductor export inflows reached record scale. Ministry of Trade, Industry and Resources data reported by Yonhap on Dec 1 showed November 2026 exports nearly doubled year-on-year to $121.6 billion from $61.04 billion, taking January-November cumulative exports past $1 trillion for the first time. Imports rose 42 percent to $73.03 billion, leaving a monthly trade surplus of $48.61 billion. Semiconductor shipments jumped 264.9 percent year-on-year to $62.98 billion (the ministry's release; early wire reports said 259 percent), more than half of monthly exports, with total exports to China up 154.3 percent to $30.62 billion and to the United States up 153.3 percent to $26.22 billion.
 
 Second, foreign equity demand returned at month-end. On Nov 30, the KOSPI gained 6.21 percent (+305.49 points) to 5,221.17, triggering a five-minute KOSPI 200 buy-side sidecar after noon. Foreign investors bought a net 2.87 trillion won, while individuals sold 2.7 trillion won and domestic institutions sold 1.02 trillion won, per Yonhap. Samsung Electronics rose 7.04 percent to 191,700 won and SK hynix jumped 11.44 percent to 1.24 million won. Sovereign yields stayed steady, with the 3-year KTB down 1.1 basis points to 3.674 percent and the 5-year down 0.7 basis point to 3.726 percent. As outlined in [Understanding Korea's Foreign Investor Flows](/articles/understanding-koreas-foreign-investor-flows/) and [Why Does USD/KRW Matter for Global Investors?](/articles/why-does-usd-krw-matter-for-global-investors/), large foreign equity purchases translate directly into onshore dollar selling.
 

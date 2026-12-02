@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How US Treasury Yields Affect Korean Equities · RYZM</title>
+<meta name="description" content="Why US 2-year and 10-year Treasury yields move the KOSPI through real rates, term premium, dollar liquidity, and Korea&#x27;s export cycle, with 2026 data.">
+<link rel="canonical" href="https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RYZM">
+<meta property="og:title" content="How US Treasury Yields Affect Korean Equities · RYZM">
+<meta property="og:description" content="Why US 2-year and 10-year Treasury yields move the KOSPI through real rates, term premium, dollar liquidity, and Korea&#x27;s export cycle, with 2026 data.">
+<meta property="og:url" content="https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/">
+<meta property="og:image" content="https://ryzm.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://ryzm.app/og-image.png">
+<meta property="article:published_time" content="2026-12-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-02T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How US Treasury Yields Affect Korean Equities · RYZM">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="RYZM RSS" href="/rss.xml">
+<meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/#article",
+ "headline": "How US Treasury Yields Affect Korean Equities",
+ "description": "Why US 2-year and 10-year Treasury yields move the KOSPI through real rates, term premium, dollar liquidity, and Korea's export cycle, with 2026 data.",
+ "url": "https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/",
+ "mainEntityOfPage": "https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/",
+ "datePublished": "2026-12-02T09:00:00+09:00",
+ "dateModified": "2026-12-02T09:00:00+09:00",
+ "inLanguage": "en-US",
+ "articleSection": "Framework",
+ "keywords": [
+  "Rates",
+  "Korea",
+  "FX",
+  "Funding"
+ ],
+ "author": {
+  "@type": "Organization",
+  "@id": "https://ryzm.app/#org",
+  "name": "RYZM",
+  "url": "https://ryzm.app/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ryzm.app/apple-touch-icon.png"
+  },
+  "sameAs": [
+   "https://bsky.app/profile/ryzm.app",
+   "https://ryzm6121.substack.com/",
+   "https://www.instagram.com/ryzm_6121/"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://ryzm.app/#org",
+  "name": "RYZM",
+  "url": "https://ryzm.app/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ryzm.app/apple-touch-icon.png"
+  },
+  "sameAs": [
+   "https://bsky.app/profile/ryzm.app",
+   "https://ryzm6121.substack.com/",
+   "https://www.instagram.com/ryzm_6121/"
+  ]
+ },
+ "genre": "Framework Note",
+ "about": [
+  {
+   "@type": "Thing",
+   "name": "Rates"
+  },
+  {
+   "@type": "Thing",
+   "name": "Korea"
+  }
+ ],
+ "isAccessibleForFree": true
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f2ec;
+    --surface: #fffdfa;
+    --surface-2: #f2ece4;
+    --border: #e6ddd2;
+    --border-strong: #d4c7b8;
+    --text: #1a1512;
+    --text-2: #463c35;
+    --text-muted: #7b6f65;
+    --accent: #c47b4a;
+    --accent-ink: #9c5729;
+    --accent-soft: rgba(196, 123, 74, 0.12);
+    --ink-band: #1a1512;
+    --ink-band-text: #d9cfc4;
+    --green: #2f7a5c;
+    --red: #b5402f;
+    --amber: #a87708;
+    --blue: #3c6c8c;
+    --purple: #6f5283;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --shadow: 0 1px 2px rgba(26, 21, 18, 0.04), 0 8px 24px -12px rgba(26, 21, 18, 0.10);
+    --radius: 12px;
+    --wrap: 1240px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12100e;
+      --surface: #1a1714;
+      --surface-2: #221e1a;
+      --border: #2f2924;
+      --border-strong: #433a33;
+      --text: #f3ede6;
+      --text-2: #d3c9bf;
+      --text-muted: #9a8e84;
+      --accent: #d38d5c;
+      --accent-ink: #e5a677;
+      --accent-soft: rgba(211, 141, 92, 0.14);
+      --ink-band: #0b0a09;
+      --green: #5fb08e;
+      --red: #e0705e;
+      --amber: #d9a93a;
+      --blue: #7aa8c7;
+      --purple: #a98bbd;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.006em;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent-soft); }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 28px;
+  }
+  .logo, a.logo {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .logo::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #1a1512 url("/favicon.svg") center / cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    flex: none;
+    margin-right: 10px;
+  }
+  .logo span { color: var(--accent); font-weight: 700; }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  nav a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: color 0.15s, background-color 0.15s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a.active { color: var(--surface); background: var(--text); font-weight: 600; }
+  .header-cta {
+    background: var(--text);
+    color: var(--surface);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s, transform 0.15s;
+  }
+  .header-cta::before {
+    content: "";
+    display: inline-block;
+    vertical-align: 1px;
+    margin-right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .header-cta:hover { background: var(--accent-ink); }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: var(--ink-band);
+    color: var(--ink-band-text);
+    padding: 40px 28px;
+    margin-top: 72px;
+  }
+  .footer-inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .footer-inner > div:first-child { font-family: var(--serif); font-size: 18px; color: #fffdf9; letter-spacing: -0.01em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--ink-band-text); border-bottom: 1px solid transparent; transition: color 0.15s, border-color 0.15s; }
+  .footer-links a:hover { color: #fffdf9; border-color: var(--accent); }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex: none;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    padding: 3px 9px 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .tag.high { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+  .tag.mid { background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--amber); }
+  .tag.green { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
+  .tag.blue { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
+
+  @media (max-width: 900px) {
+    .header-top { flex-wrap: wrap; height: auto; padding: 10px 16px 0; gap: 10px 16px; }
+    nav {
+      order: 3;
+      width: calc(100% + 32px);
+      margin: 0 -16px;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { padding: 6px 12px; }
+    .header-cta { padding: 7px 13px; font-size: 12.5px; }
+    footer { padding: 32px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  main { max-width: var(--wrap); margin: 0 auto; padding: 48px 28px 32px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    transition: color 0.15s;
+  }
+  .back:hover { color: var(--accent-ink); }
+
+  /* ---------- article page ---------- */
+  .article-wrap { max-width: 720px; margin: 0 auto; }
+  .article-head { padding: 28px 0 32px; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+  .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
+  .article-head .meta { margin-bottom: 18px; }
+  h1.title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--text);
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  .prose {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--text-2);
+    max-width: 68ch;
+    font-optical-sizing: auto;
+    hanging-punctuation: first;
+  }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose strong, .prose b { font-weight: 600; color: var(--text); }
+  .prose h2 {
+    font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -0.02em;
+    font-weight: 500; color: var(--text); margin-top: 2.1em; scroll-margin-top: 96px;
+  }
+  .prose h3 {
+    font-family: var(--sans); font-size: 18px; line-height: 1.4; font-weight: 600;
+    letter-spacing: -0.01em; color: var(--text); margin-top: 1.9em;
+  }
+  .prose h4, .prose h5, .prose h6 {
+    font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted); margin-top: 1.8em;
+  }
+  .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.6em; }
+  .prose a {
+    color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    overflow-wrap: anywhere; transition: text-decoration-color 0.15s;
+  }
+  .prose a:hover { text-decoration-color: var(--accent); }
+  .prose ul, .prose ol { padding-left: 1.3em; }
+  .prose li { padding-left: 0.2em; }
+  .prose li + li { margin-top: 0.45em; }
+  .prose li::marker { color: var(--accent); }
+  .prose blockquote {
+    position: relative; margin-left: 0; padding: 4px 0 4px 26px;
+    border-left: 2px solid var(--accent); font-style: italic; color: var(--text);
+    font-size: 1.08em; line-height: 1.55;
+  }
+  .prose hr { border: none; height: 1px; background: var(--border); margin: 2.4em 0; }
+  .prose table {
+    width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14.5px; line-height: 1.5;
+    display: block; overflow-x: auto; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  }
+  .prose th, .prose td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .prose tr:last-child td { border-bottom: none; }
+  .prose th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; }
+  .prose td { color: var(--text-2); }
+  .prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+  .prose img { max-width: 100%; height: auto; border-radius: 10px; }
+  .prose figure { margin: 1.6em 0; }
+  .prose figcaption, .prose caption { font-family: var(--sans); font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+  .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 0.82em; }
+  .prose pre { background: var(--surface-2); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  .prose sup { font-size: 0.7em; }
+
+  .origin {
+    margin: 64px auto 0; max-width: 720px; padding: 20px 0 0; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .origin a { color: var(--text-2); }
+  .origin span a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+  .origin a:hover { color: var(--accent-ink); }
+
+  /* ---------- articles index ---------- */
+  .page-head { max-width: 920px; margin: 0 auto 40px; padding: 24px 0 32px; border-bottom: 1px solid var(--border); }
+  .page-head .section-title { margin-bottom: 18px; }
+  .page-head .section-title::before { background: var(--blue); }
+  .page-head .section-title::after { display: none; }
+  h1.page-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 64px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+  .page-lead { color: var(--text-2); font-size: 17px; margin-top: 16px; max-width: 40em; }
+  .page-count { margin-top: 12px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .list { max-width: 920px; margin: 0 auto; }
+  .month {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    padding: 36px 0 12px; display: flex; align-items: center; gap: 12px;
+  }
+  .month:first-child { padding-top: 0; }
+  .month::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .item {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "meta title" "meta desc";
+    column-gap: 32px; row-gap: 6px; padding: 22px 4px; border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s;
+  }
+  .item:hover h2 { color: var(--accent-ink); }
+  .item .meta { grid-area: meta; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px; font-size: 12.5px; }
+  .item h2 { grid-area: title; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.28; letter-spacing: -0.012em; transition: color 0.15s; color: var(--text); }
+  .item p { grid-area: desc; font-size: 14.5px; color: var(--text-muted); line-height: 1.6; max-width: 68ch; }
+
+  @media (max-width: 700px) {
+    main { padding: 28px 18px 24px; }
+    .article-head { padding: 20px 0 24px; margin-bottom: 28px; }
+    .prose { font-size: 18.5px; line-height: 1.68; }
+    .prose h2 { font-size: 25px; }
+    .prose table { font-size: 13.5px; }
+    .item { grid-template-columns: 1fr; grid-template-areas: "meta" "title" "desc"; padding: 18px 2px; }
+    .item .meta { flex-direction: row; align-items: center; padding-top: 0; }
+    .item h2 { font-size: 20px; }
+  }
+
+  /* ---------- library search + filter ---------- */
+  .lib-tools { max-width: 920px; margin: -12px auto 28px; display: flex; flex-direction: column; gap: 14px; }
+  .lib-tools[hidden] { display: none; }
+  .lib-search { position: relative; }
+  .lib-search input {
+    width: 100%; min-height: 46px; padding: 11px 16px 11px 42px; font: inherit; font-size: 16px;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 999px; outline: none; -webkit-appearance: none; appearance: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .lib-search input::placeholder { color: var(--text-muted); }
+  .lib-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .lib-search svg { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--text-muted); pointer-events: none; }
+  .lib-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    font-size: 13px; font-weight: 600; color: var(--text-2); transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill[aria-pressed="true"],
+  .pill[aria-current="page"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+  a.pill { text-decoration: none; color: inherit; }
+  a.pill:hover { color: var(--text); }
+  .pill .n { font-weight: 500; font-size: 11.5px; opacity: 0.65; font-variant-numeric: tabular-nums; }
+  .lib-empty { max-width: 920px; margin: 8px auto 0; padding: 28px 4px; color: var(--text-muted); font-size: 15px; border-bottom: 1px solid var(--border); }
+  .item[hidden], .month[hidden], .lib-empty[hidden] { display: none !important; }
+  .cat-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .meta a.cat-label:hover { color: var(--accent-ink); }
+
+  /* ---------- related articles ---------- */
+  .related { max-width: 720px; margin: 64px auto 0; }
+  .related .section-title { margin-bottom: 8px; }
+  .rel-item { display: block; padding: 18px 2px; border-bottom: 1px solid var(--border); }
+  .rel-item .meta { font-size: 12px; margin-bottom: 6px; }
+  .rel-item h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--text); transition: color 0.15s; }
+  .rel-item:hover h3 { color: var(--accent-ink); }
+  .related + .origin { margin-top: 40px; }
+
+  /* ---------- subscribe ---------- */
+  .subscribe { max-width: 720px; margin: 56px auto 0; }
+  .subscribe-inner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px 32px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 18px 28px;
+  }
+  .subscribe h2 {
+    font-family: var(--serif); font-size: 26px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; color: var(--text);
+  }
+  .subscribe p { color: var(--text-2); font-size: 15.5px; max-width: 36em; line-height: 1.5; }
+  .btn-subscribe {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fffdf9;
+    font-weight: 600; font-size: 15px; white-space: nowrap;
+    box-shadow: 0 6px 20px -8px rgba(156, 87, 41, 0.6);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .btn-subscribe:hover { background: var(--accent-ink); transform: translateY(-1px); }
+  .subscribe-page .btn-subscribe { margin-top: 28px; }
+
+  /* ---------- touch targets (phones/tablets) ---------- */
+  @media (max-width: 900px) {
+    nav a { display: inline-flex; align-items: center; min-height: 40px; }
+    nav {
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+      mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+    .header-cta { display: inline-flex; align-items: center; min-height: 40px; }
+    .logo, a.logo { min-height: 40px; }
+    .footer-links a, .back, .origin a, .btn-subscribe { display: inline-flex; align-items: center; min-height: 40px; }
+    .subscribe-inner { padding: 24px 20px; }
+    .subscribe h2 { font-size: 23px; }
+    .btn-subscribe { min-height: 44px; }
+    .origin { align-items: center; }
+    .meta a.cat-label { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  }
+
+  /* ---------- v2 shared (2026-11-27) ---------- */
+  .prose p, .prose li, .prose a, .prose td { overflow-wrap: anywhere; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  nav a.active { color: var(--surface); background: var(--text); font-weight: 600; }
+  .footer-v2 { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; align-items: start; }
+  .footer-brand .footer-logo { font-family: var(--serif); font-size: 22px; color: #fffdf9; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .footer-brand p { font-size: 13.5px; line-height: 1.6; max-width: 32em; color: var(--ink-band-text); }
+  .footer-v2 > div:first-child { font-family: var(--sans); font-size: 13px; color: inherit; }
+  .footer-col { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+  .footer-col a { color: var(--ink-band-text); padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+  .footer-col a:hover { color: #fffdf9; }
+  .footer-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffdf9; opacity: 0.7; margin-bottom: 6px; }
+  .footer-fine { max-width: var(--wrap); margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--ink-band-text); opacity: 0.75; }
+  .sub-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+  .sub-box, .sub-page-box { flex: 1 1 340px; max-width: 460px; }
+  .sub-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sub-form input { flex: 1 1 200px; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
+  .sub-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .sub-form button { min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fffdf9; font-weight: 600; font-size: 14.5px; }
+  .sub-form button:hover { background: var(--accent-ink); }
+  .sub-form [disabled] { opacity: 0.55; cursor: not-allowed; }
+  .sub-status { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; }
+  .sub-page-box { margin: 28px 0 8px; max-width: 560px; }
+  .sub-points { list-style: none; margin: 28px 0; display: grid; gap: 12px; max-width: 640px; }
+  .sub-points li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 15px; color: var(--text-2); }
+  .sub-points strong { color: var(--text); }
+  .page-lead.small { font-size: 14.5px; }
+  .page-lead a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .arch-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .arch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px 18px; display: flex; flex-direction: column; min-width: 0; }
+  .arch-card h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+  .arch-card h2 a:hover { color: var(--accent-ink); }
+  .arch-card .arch-count { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin: 4px 0 10px; }
+  .arch-card > p { font-size: 14.5px; color: var(--text-2); margin-bottom: 12px; }
+  .arch-card ul { list-style: none; border-top: 1px solid var(--border); margin-bottom: 8px; }
+  .arch-card li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 16.5px; line-height: 1.3; }
+  .arch-card li a:hover { color: var(--accent-ink); }
+  .arch-card li time { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+  .arch-card .panel-more { margin-top: auto; }
+  .arch-search { max-width: 1040px; margin: -12px auto 24px; }
+  .arch-search form { display: flex; gap: 8px; }
+  .arch-search input, .search-box input { flex: 1; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .arch-search button { min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--text); color: var(--surface); font-weight: 600; }
+  .search-box { max-width: 920px; margin: -12px auto 14px; display: flex; flex-direction: column; gap: 12px; }
+  .search-count { font-family: var(--mono); font-size: 12px; color: var(--text-muted); max-width: 920px; margin: 0 auto 8px; }
+  .item mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+  /* discussion placeholder, guidelines, membership */
+  .discussion { max-width: 720px; margin: 40px auto 0; padding: 20px 22px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); }
+  .disc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .disc-title { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0; }
+  .disc-badge { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); border: 1px dashed var(--accent); border-radius: 999px; padding: 3px 9px; }
+  .disc-lead, .disc-rule { font-size: 14.5px; line-height: 1.55; color: var(--text-2); margin: 10px 0 0; }
+  .disc-cats { margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+  .disc-cats li { margin: 4px 0; }
+  .disc-list:empty { display: none; }
+  .disc-rule a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .tiers { max-width: 880px; margin: 8px auto 0; padding: 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tier { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .tier-pro { border-color: var(--accent); }
+  .tier-name { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .tier-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); border: 1px dashed var(--accent); border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  .tier-price { font-family: var(--mono); font-size: 18px; color: var(--text); }
+  .tier-price.soon { font-size: 14px; color: var(--accent-ink); }
+  .tier ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--text-2); flex: 1; }
+  .tier-cta { align-self: flex-start; min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--text); color: var(--surface); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .tier-cta.disabled { background: transparent; color: var(--text-muted); border: 1px dashed var(--border-strong); }
+  .tiers-note { max-width: 880px; margin: 14px auto 0; padding: 0 28px; }
+  .guide-prose { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+  @media (max-width: 900px) {
+    .tiers { grid-template-columns: 1fr; }
+    .footer-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-brand { grid-column: 1 / -1; }
+    .arch-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- design pass 2 (2026-11-24) ---------- */
+  .b-time, .cal-time, .card-meta .time, .ticker-inner { font-family: var(--mono); letter-spacing: 0; }
+  .prose { letter-spacing: 0; }
+  @media (max-width: 900px) {
+    nav {
+      -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+      mask-image: linear-gradient(90deg, #000 80%, transparent);
+    }
+  }
+</style>
+<link rel="stylesheet" href="/assets/css/palette.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <a class="logo" href="/">RY<span>ZM</span></a>
+    <nav>
+      <a href="/#feed">Feed</a>
+      <a href="/#breaking">Breaking</a>
+      <a href="/articles/" class="active">Articles</a>
+      <a href="/articles/frameworks/">Frameworks</a>
+      <a href="/briefs/">Briefs</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#calendar">Calendar</a>
+    </nav>
+    <a class="header-cta" href="/subscribe/">Subscribe</a>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+  <a class="back" href="/articles/">&larr; All articles</a>
+  <article>
+    <div class="article-head">
+      <div class="meta"><span class="tag">Framework</span><a class="cat-label" href="/articles/frameworks/">Frameworks</a><time datetime="2026-12-02T09:00:00+09:00">Dec 2, 2026</time><span class="dot"></span><span>7 min read</span></div>
+      <h1 class="title">How US Treasury Yields Affect Korean Equities</h1>
+    </div>
+    <div class="prose">
+<p>As of December 2, 2026, US Treasury yields affect Korean equities through real discount rates, US-Korea rate differentials, global dollar liquidity, and credit spreads, rather than through a fixed inverse formula. On November 30, 2026, the US 2-year Treasury yield stood at 4.74% and the 10-year yield at 4.93%, split between a 2.78% 10-year TIPS real yield and 2.15% breakeven inflation (FRED, Federal Reserve Board H.15 data). Across November 2026, the KOSPI fell during a real-yield spike, fell again during a safe-haven drop in Treasury yields, and then rebounded as yields rose alongside tighter credit spreads and record chip exports, which is why a yield move has to be decomposed before it says anything about Seoul.</p>
+
+<p>This framework separates verified data from structural interpretation, with no price forecasts or trade calls.</p>
+
+<h2>Why headline yield direction is not enough</h2>
+
+<p>A nominal Treasury yield blends policy expectations, real financing costs, and inflation expectations. Two decompositions come first:</p>
+
+<ol>
+  <li>Front-end versus long-end tenors: The US 2-year yield tracks expected Federal Reserve policy and short-term dollar funding, while the 10-year anchors long-duration equity discount rates. On November 30, 2026, US 2-year yields stood at 4.74% (+13 bp over 20 sessions from 4.61% on October 29) and 10-year yields at 4.93% (-5 bp from 4.98% on October 29), leaving the 10-year minus 2-year spread (T10Y2Y) at +0.19 percentage points (FRED).</li>
+  <li>Real yields and term premium versus breakeven inflation: Nominal 10-year yields equal the 10-year TIPS real yield (DFII10) plus 10-year breakeven inflation (T10YIE), alongside the NY Fed's ACM 10-year term premium (THREEFYTP10). On November 30, 2026, DFII10 was 2.78% and T10YIE was 2.15% (FRED); on November 27, THREEFYTP10 stood at 0.87% (FRED). See <a href="/articles/treasury-term-premium-explained/">What Is the Treasury Term Premium?</a>.</li>
+</ol>
+
+<p>Interpretation: Korean equities face the steepest valuation compression when US real yields and term premiums climb together, raising global hurdle rates without improving demand. Conversely, falling yields during a safety rush rarely lift the KOSPI when credit spreads widen simultaneously.</p>
+
+<h2>Four transmission channels from US Treasuries to Seoul</h2>
+
+<h3>1. Discount rates and global semiconductor duration</h3>
+
+<p>The KOSPI is concentrated in memory chip leaders Samsung Electronics and SK hynix, which global portfolios price alongside the PHLX Semiconductor Index (SOX). When US 10-year real yields surge, equity desks reprice long-duration AI and technology cash flows simultaneously across New York and Seoul.</p>
+
+<h3>2. US-Korea rate differentials, FX hedging costs, and domestic bonds</h3>
+
+<p>Higher US front-end yields widen the policy-rate gap with Korea. On November 26, 2026, the Bank of Korea raised its Base Rate 25 bp from 3.00% to 3.25% (Bank of Korea Monetary Policy Decision). Even after that hike, US 2-year yields at 4.74% on November 30 sat 149 bp above Korea's policy rate, while SOFR printed at 3.98% on November 27 and 4.03% on November 30 on $3.445 trillion of volume (NY Fed).</p>
+
+<p>Korean long-term yields co-move with US Treasuries: OECD monthly Korean 10-year bond yields averaged 4.45% in September 2026 and 4.21% in October 2026 (FRED, IRLTLT01KRM156N). Wider front-end gaps lift dollar hedging costs and narrow domestic policy room. See <a href="/articles/fx-hedging-costs-korea/">FX Hedging Costs in Korea</a> and <a href="/articles/how-to-read-a-bank-of-korea-decision-rates-financial-stability-won/">How to Read a Bank of Korea Decision</a>.</p>
+
+<h3>3. Dollar liquidity and foreign investor flows</h3>
+
+<p>When higher US yields lift DXY (104.40 on December 1, 2026, +2.6% over 20 sessions) while overnight liquidity buffers stay thin (the Fed's ON RRP stood at $0.242 billion on November 30 and $0.570 billion on December 1, NY Fed), foreign funds face tighter funding and currency risk on won equities. De-risking then shows up quickly in KRX cash shares, KOSPI 200 futures, and spot USD/KRW. See <a href="/articles/why-does-usd-krw-matter-for-global-investors/">Why Does USD/KRW Matter for Global Investors?</a>, <a href="/articles/understanding-koreas-foreign-investor-flows/">Understanding Korea's Foreign Investor Flows</a>, and <a href="/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/">How US Dollar Liquidity Moves USD/KRW</a>.</p>
+
+<h3>4. Credit spreads and safe-haven bond crowding</h3>
+
+<p>When growth or AI capex doubts spark equity selling, investors crowd into Treasuries and push yields down. If the ICE BofA US High Yield OAS (BAMLH0A0HYM2) widens at the same time, lower yields confirm risk aversion, and Korean equities typically fall alongside them.</p>
+
+<p>Interpretation: Tracking all four channels explains why identical 10-year yield moves produce opposite KOSPI outcomes across different macro regimes.</p>
+
+<h2>Case study: Three yield regimes inside November 2026</h2>
+
+<p>Four weeks in November 2026 displayed all three regimes in sequence (FRED series; Yahoo Finance closes for KOSPI, SOX, and DXY; Bank of Korea and MOTIR releases):</p>
+
+<ul>
+  <li>Phase 1, November 5 to November 17 (real-yield tightening): From November 5 to November 13, US 2-year yields jumped 42 bp from 4.46% to 4.88% and 10-year yields climbed 31 bp from 4.84% to 5.15% (FRED). Real rates drove the entire 10-year move: DFII10 rose 31 bp from 2.60% to 2.91% (2.92% on November 16) and THREEFYTP10 rose 12 bp from 0.87% to 0.99%, while T10YIE held at 2.24% before dipping to 2.20% on November 16. DXY rose from 101.65 on November 9 to 103.49 on November 17, and the KOSPI fell 7.6% from 5,375.36 on November 11 to 4,968.48 on November 17.</li>
+  <li>Phase 2, November 13 to November 25 (safe-haven yield drop with equity selloff): From November 13 to November 25, US 10-year yields dropped 30 bp from 5.15% to 4.85% and 2-year yields fell 27 bp from 4.88% to 4.61% (FRED). Yet the KOSPI slid 11.2% from 5,290.53 on November 13 to 4,697.51 on November 25, tracking a 13.5% drop in SOX from 10,146.32 to 8,774.86 as US high-yield OAS widened 54 bp from 3.23% to 3.77% (FRED) and DXY held at 103.67. The Bank of Korea's November 26 Monetary Policy Decision described the same mix: a sizable global equity correction on concerns over the profitability of AI investment, lower long-term government bond yields, and a stronger US dollar.</li>
+  <li>Phase 3, November 25 to December 1 (rising yields with an earnings rebound): From November 25 to November 30, US 2-year yields rose 13 bp from 4.61% to 4.74% and 10-year yields rose 8 bp from 4.85% to 4.93% (FRED). Even so, the KOSPI rebounded 11.1% from 4,697.51 on November 25 to 5,221.17 on November 30, standing at 5,285.96 in the December 1 RYZM snapshot (15:33 KST). High-yield OAS narrowed 17 bp from 3.77% to 3.60%, SOX recovered to 9,438.71 on November 30 and 9,883.19 on December 1, and Korea posted record November exports of $121.64 billion (+100.2% year on year), led by $62.98 billion in semiconductors (+264.9%, about 51.8% of total exports; MOTIR, December 1, 2026).</li>
+</ul>
+
+<p>Interpretation: Phase 1 reflected real-rate valuation pressure, Phase 2 showed safe-haven bond crowding overriding lower yields, and Phase 3 showed tighter credit spreads and chip cash flows overriding firmer US yields.</p>
+
+<h2>How to monitor US yields and Korean equities in RYZM tools</h2>
+
+<p>In the December 1, 2026 snapshot (Dec 1, 15:33 KST), the <a href="/regime-dial/">RYZM Regime Dial</a> placed markets in Stagflation Defense (liquidity flow -32.6, rate pressure +9.5 on its -50 to +50 scale), up on the rate axis from Safe-Haven Bond Crowding (-30.1, -2.7) five sessions earlier on November 23.</p>
+
+<p>On the <a href="/priced-in-map/">RYZM Priced-In Bubble Map</a> in the same snapshot, cross-asset ranges highlighted the split between US funding and Korean equities:</p>
+
+<ul>
+  <li>US 2Y Treasury (priced-in score 11.7, inverted): At 4.74% on November 30, US 2Y sat at 88% of its one-year range (near yield highs, since lower yields map to higher inverted scores).</li>
+  <li>US dollar DXY (priced-in score 100.0): At 104.40 on December 1, DXY stood at 100% of its one-year range.</li>
+  <li>Korean won USD/KRW (priced-in score 98.5, inverted): At 1,325.30 on December 1, USD/KRW sat at 2% of its one-year range, placing the won near one-year highs despite firm US yields and DXY.</li>
+  <li>KOSPI (priced-in score 26.3), Korean memory chips (priced-in score 32.3), and SOX (priced-in score 34.6): All three sat in the lower third of their one-year ranges (26%, 32%, and 35%) with negative 20-session momentum.</li>
+</ul>
+
+<p>Three checks turn those coordinates into a repeatable workflow:</p>
+
+<ol>
+  <li>Check the quadrant first: Use the <a href="/regime-dial/">RYZM Regime Dial</a> and <a href="/regime/">Regime Ledger</a> to pair US 2-year, 10-year, and SOFR changes with dollar liquidity (DXY and ON RRP).</li>
+  <li>Decompose the 10-year move: Compare DFII10, T10YIE, THREEFYTP10, and BAMLH0A0HYM2; rising real yields with wider credit spreads tighten conditions most severely for Seoul.</li>
+  <li>Cross-check KOSPI against SOX and USD/KRW on the <a href="/priced-in-map/">Priced-In Bubble Map</a>: Alignment with SOX points to global semiconductor repricing, whereas KOSPI lagging SOX alongside won weakness signals funding or local FX stress. For weekly reads, follow <a href="/briefs/">RYZM Korea Bridge Briefs</a>.</li>
+</ol>
+
+<h2>Limitations and counter-scenarios</h2>
+
+<p>Four conditions limit US-yield transmission into Korea:</p>
+
+<ul>
+  <li>Export and earnings shocks: Record trade expansions such as November 2026's $62.98 billion semiconductor print (MOTIR) can drive earnings upgrades that temporarily outweigh elevated US real yields.</li>
+  <li>Bank of Korea policy divergence: When the BOK tightens for domestic growth or financial stability (its November 26, 2026 hike to 3.25% alongside a 3.9% 2026 GDP forecast), KTB yields can decouple from US Treasuries.</li>
+  <li>Sector dispersion inside the KOSPI: Higher yields affect long-duration software and biotech shares differently from Korean banks, insurers, and cash-rich hardware exporters.</li>
+  <li>Local policy buffers and calendar flows: Domestic stabilization measures, FX swap facilities, passive rebalancings, and retail counter-buying can decouple Korean stocks from US rates for days or weeks.</li>
+</ul>
+
+<p>US Treasury yields work best as a structural filter alongside credit spreads, dollar liquidity, and Korea's export cycle, never as a standalone timing rule.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li>FRED, <em>US 2Y (DGS2), 10Y (DGS10), 10Y-2Y (T10Y2Y), 10Y TIPS Real Yield (DFII10), 10Y Breakeven (T10YIE), and ICE BofA US High Yield OAS (BAMLH0A0HYM2)</em> (through Nov 30, 2026): <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">fred.stlouisfed.org</a>.</li>
+  <li>FRED, <em>ACM 10Y Term Premium (THREEFYTP10, Nov 27, 2026)</em> and <em>OECD Korea 10Y Yield (IRLTLT01KRM156N, Oct 2026)</em>: <a href="https://fred.stlouisfed.org/series/THREEFYTP10" target="_blank" rel="noopener">THREEFYTP10</a> and <a href="https://fred.stlouisfed.org/series/IRLTLT01KRM156N" target="_blank" rel="noopener">IRLTLT01KRM156N</a>.</li>
+  <li>Federal Reserve Bank of New York, <em>SOFR</em> (Nov 27 and Nov 30, 2026) and <em>ON RRP</em> (Nov 30 and Dec 1, 2026): <a href="https://www.newyorkfed.org/markets/reference-rates/sofr" target="_blank" rel="noopener">sofr</a> and <a href="https://www.newyorkfed.org/markets/desk-operations/reverse-repo" target="_blank" rel="noopener">reverse-repo</a>.</li>
+  <li>Bank of Korea, <em>Monetary Policy Decision</em> (Nov 26, 2026): <a href="https://www.bok.or.kr/eng/bbs/E0000634/view.do?menuNo=400069&amp;nttId=11067086" target="_blank" rel="noopener">bok.or.kr</a>.</li>
+  <li>Ministry of Trade, Industry and Resources (MOTIR), <em>November 2026 Export and Import Trends</em> (Dec 1, 2026): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view" target="_blank" rel="noopener">motir.go.kr</a>.</li>
+  <li>Yahoo Finance daily closes for KOSPI (^KS11), SOX (^SOX), and DXY (DX-Y.NYB) (Nov 2 to Dec 1, 2026): <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">finance.yahoo.com</a>.</li>
+  <li>RYZM dashboard data, Dec 1, 2026, 15:33 KST snapshot: <a href="https://ryzm.app/data/dashboard_state.json" target="_blank" rel="noopener">ryzm.app/data/dashboard_state.json</a>.</li>
+</ul>
+    </div>
+  </article>
+  <section class="discussion" id="discussion" aria-labelledby="discussion-title" data-thread="how-us-treasury-yields-affect-korean-equities" data-status="closed">
+    <div class="disc-head">
+      <h2 class="disc-title" id="discussion-title">Discussion</h2>
+      <span class="disc-badge">Discussion opens soon</span>
+    </div>
+    <p class="disc-lead">Comments will open under each brief and note. Nothing is collected yet. Three kinds of comment will be welcome:</p>
+    <ul class="disc-cats">
+          <li data-category="path-check"><strong>Transmission-path check.</strong> Does the chain from US rates or dollar funding to Korean markets hold? Show where it breaks.</li>
+          <li data-category="data"><strong>Additional data.</strong> A dataset, release or chart that tests the note, with its source and date.</li>
+          <li data-category="korea-context"><strong>Korea local context.</strong> Local rules, flows, tax, household or corporate detail the note misses.</li>
+    </ul>
+    <p class="disc-rule">Forecasts, price targets and stock picks are off topic and may be removed. Read the <a href="/community-guidelines/">community guidelines</a>.</p>
+    <div class="disc-list" data-role="comments" aria-live="polite"></div>
+    <template id="comment-template">
+      <article class="comment" data-comment-id="" data-category="" data-status="visible">
+        <header class="comment-meta"><span class="comment-author"></span><span class="comment-cat"></span><time class="comment-time"></time></header>
+        <div class="comment-body"></div>
+        <button type="button" class="comment-report" data-action="report" disabled>Report</button>
+      </article>
+    </template>
+  </section>
+  </div>
+  <aside class="related" aria-label="Related articles">
+    <div class="section-title">Related articles</div>
+    <a class="rel-item" href="/articles/understanding-koreas-foreign-investor-flows/">
+      <div class="meta"><span class="cat-label">Frameworks</span><span class="dot"></span><time datetime="2026-11-30T09:00:00+09:00">Nov 30, 2026</time></div>
+      <h3>Understanding Korea&#x27;s Foreign Investor Flows</h3>
+    </a>
+    <a class="rel-item" href="/articles/why-does-usd-krw-matter-for-global-investors/">
+      <div class="meta"><span class="cat-label">Frameworks</span><span class="dot"></span><time datetime="2026-11-30T09:00:00+09:00">Nov 30, 2026</time></div>
+      <h3>Why Does USD/KRW Matter for Global Investors?</h3>
+    </a>
+    <a class="rel-item" href="/articles/how-to-read-a-bank-of-korea-decision-rates-financial-stability-won/">
+      <div class="meta"><span class="cat-label">Frameworks</span><span class="dot"></span><time datetime="2026-11-25T09:00:00+09:00">Nov 25, 2026</time></div>
+      <h3>How to Read a Bank of Korea Decision: Policy Rates, Financial Stability, and the Won</h3>
+    </a>
+  </aside>
+  <aside class="subscribe" aria-label="Email subscription">
+  <div class="subscribe-inner">
+    <div>
+      <div class="sub-kicker">Free market brief</div>
+      <h2>Get RYZM by email</h2>
+      <p>New frameworks and the latest key changes in US rates, dollar funding, FX and Korea. By email. Free.</p>
+    </div>
+    <div class="sub-box">
+    <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
+      <label class="sr-only" for="sub-email">Email address</label>
+      <input type="email" id="sub-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit">Get the free market brief</button>
+    </form>
+    <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
+    </div>
+  </div>
+</aside>
+  <div class="origin">
+    <a href="/articles/">&larr; Back to Articles</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner footer-v2">
+    <div class="footer-brand">
+      <div class="footer-logo">RYZM</div>
+      <p>Frameworks, not forecasts. How rates, dollar funding and FX move through global markets, with Korea as the early signal.</p>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Read">
+      <div class="footer-h">Read</div>
+      <a href="/briefs/">Briefs</a>
+      <a href="/notes/">Daily Briefs</a>
+      <a href="/closes/">Market Closes</a>
+      <a href="/articles/frameworks/">Frameworks</a>
+      <a href="/articles/">All articles</a>
+      <a href="/regime-dial/">Regime Dial</a>
+      <a href="/priced-in-map/">Priced-In Map</a>
+      <a href="/regime/">Regime ledger</a>
+      <a href="/archive/">Archive</a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Site">
+      <div class="footer-h">Site</div>
+      <a href="/about/">About</a>
+      <a href="/subscribe/">Free market brief</a>
+      <a href="/membership/">Membership</a>
+      <a href="/community-guidelines/">Community guidelines</a>
+      <a href="/search/">Search</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/data/frameworks.json">Frameworks API</a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Follow">
+      <div class="footer-h">Follow</div>
+      <a href="https://bsky.app/profile/ryzm.app" rel="noopener" target="_blank">Bluesky</a>
+      <a href="https://ryzm6121.substack.com/" rel="noopener" target="_blank">Substack</a>
+      <a href="https://www.instagram.com/ryzm_6121/" rel="noopener" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-fine">Market data is delayed and may be revised. RYZM reads market structure; nothing here is a forecast or investment advice.</div>
+</footer>
+<script data-ryzm-nav>(function(){var a=document.querySelector("header nav a.active");if(!a)return;var n=a.parentNode;if(n.scrollWidth<=n.clientWidth)return;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
+</body>
+</html>
