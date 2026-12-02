@@ -1,18 +1,18 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-12-02T22:45+09:00",
+ "generated_at": "2026-12-03T08:40+09:00",
  "items": [
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US 2Y Treasury",
-   "metric_value": "4.84%",
-   "delta": "+10 bp vs Nov 30",
-   "priced_in_score": 65,
+   "metric_value": "4.86%",
+   "delta": "+2 bp vs Dec 1",
+   "priced_in_score": 66,
    "momentum_score": 25,
-   "tension_score": 55,
-   "claim": "The 2-year Treasury par yield was 4.84% on December 1, 2026, up from 4.74% on November 30, while the 10-year yield rose to 5.06% from 4.93%.",
+   "tension_score": 56,
+   "claim": "The 2-year Treasury par yield was 4.86% on December 2, 2026, up from 4.84% on December 1, while the 10-year yield rose to 5.07% from 5.06%.",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
-   "published_at": "2026-12-01"
+   "published_at": "2026-12-02"
   },
   {
    "node_id": "rates_funding",
@@ -34,7 +34,7 @@
    "priced_in_score": 50,
    "momentum_score": -15,
    "tension_score": 35,
-   "claim": "Banks took $2.6 billion at the New York Fed's morning standing repo operation on December 2, 2026, down from $34.01 billion at the December 1 morning operation.",
+   "claim": "Banks took $2.6 billion at the New York Fed's morning standing repo operation on December 2, 2026 and $4 million in the afternoon, down from $34.01 billion at the December 1 morning operation.",
    "source_url": "https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json",
    "published_at": "2026-12-02"
   }
