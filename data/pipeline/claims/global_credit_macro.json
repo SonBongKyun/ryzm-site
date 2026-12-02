@@ -1,42 +1,42 @@
 {
-  "node_id": "global_credit_macro",
-  "generated_at": "2026-12-01T15:45+09:00",
-  "items": [
-    {
-      "node_id": "global_credit_macro",
-      "asset_or_theme": "US high-yield credit",
-      "metric_value": "3.68%",
-      "delta": "-9 bp vs Nov 25, +34 bp vs Nov 16",
-      "priced_in_score": 55,
-      "momentum_score": 10,
-      "tension_score": 50,
-      "claim": "The ICE BofA US High Yield option-adjusted spread was 3.68% on November 27, 2026, down from 3.77% on November 25 but up from 3.34% on November 16.",
-      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "published_at": "2026-11-27"
-    },
-    {
-      "node_id": "global_credit_macro",
-      "asset_or_theme": "US investment-grade credit",
-      "metric_value": "0.97%",
-      "delta": "-2 bp vs Nov 25",
-      "priced_in_score": 75,
-      "momentum_score": -5,
-      "tension_score": 20,
-      "claim": "The ICE BofA US Corporate Index option-adjusted spread was 0.97% on November 27, 2026, down from 0.99% on November 25 and November 26.",
-      "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-      "published_at": "2026-11-27"
-    },
-    {
-      "node_id": "global_credit_macro",
-      "asset_or_theme": "US PCE inflation",
-      "metric_value": "3.8%",
-      "delta": "core 3.3% y/y",
-      "priced_in_score": 65,
-      "momentum_score": 15,
-      "tension_score": 60,
-      "claim": "The PCE price index rose 3.8% from a year earlier in October 2026, and 3.3% excluding food and energy, according to BEA.",
-      "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-      "published_at": "2026-11-25"
-    }
-  ]
+ "node_id": "global_credit_macro",
+ "generated_at": "2026-12-02T15:45+09:00",
+ "items": [
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US high-yield credit",
+   "metric_value": "3.60%",
+   "delta": "-8 bp vs Nov 27",
+   "priced_in_score": 55,
+   "momentum_score": 5,
+   "tension_score": 45,
+   "claim": "The ICE BofA US High Yield option-adjusted spread was 3.60% on November 30, 2026, down from 3.68% on November 27 and 3.77% on November 25-26.",
+   "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+   "published_at": "2026-11-30"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US investment-grade credit",
+   "metric_value": "0.96%",
+   "delta": "-1 bp vs Nov 27",
+   "priced_in_score": 75,
+   "momentum_score": -5,
+   "tension_score": 20,
+   "claim": "The ICE BofA US Corporate Index option-adjusted spread was 0.96% on November 30, 2026, down from 0.97% on November 27 and 0.99% on November 26.",
+   "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+   "published_at": "2026-11-30"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US manufacturing (ISM PMI)",
+   "metric_value": "55.4",
+   "delta": "-0.1 pt m/m; prices 70.2",
+   "priced_in_score": 60,
+   "momentum_score": 5,
+   "tension_score": 50,
+   "claim": "ISM's Manufacturing PMI registered 55.4% in November 2026, down from 55.5% in October, while its Prices Index eased to 70.2% from 75.2%.",
+   "source_url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf",
+   "published_at": "2026-12-01"
+  }
+ ]
 }
