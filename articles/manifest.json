@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "korea-close-december-2-2026",
   "how-us-treasury-yields-affect-korean-equities",
   "korea-close-november-30-2026",
   "understanding-koreas-foreign-investor-flows",
@@ -51,6 +52,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "korea-close-december-2-2026",
+   "path": "/articles/korea-close-december-2-2026/",
+   "title": "Korea Close | December 2, 2026",
+   "date": "2026-12-02T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "how-us-treasury-yields-affect-korean-equities",
    "path": "/articles/how-us-treasury-yields-affect-korean-equities/",
