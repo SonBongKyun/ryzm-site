@@ -1,44 +1,47 @@
 {
- "generated_at": "2026-12-01T15:36+09:00",
- "snapshot_stamp": "Dec 1 15:33 KST",
- "returned_nodes": 4,
+ "generated_at": "2026-12-02T15:36+09:00",
+ "snapshot_stamp": "Dec 2 15:32 KST",
+ "returned_nodes": 3,
  "nodes": {
   "rates_funding": {
-   "status": "ok",
-   "source": "current",
+   "status": "fallback",
+   "source": "lastgood",
    "generated_at": "2026-12-01T15:34+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-01T15:34+09:00",
+   "generated_at": "2026-12-02T15:35+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-01T15:34+09:00",
+   "generated_at": "2026-12-02T15:35+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-01T15:34+09:00",
+   "generated_at": "2026-12-02T15:35+09:00",
    "items": 2
   }
  },
- "warnings": [],
+ "warnings": [
+  "WARNING node rates_funding not returned (stale); using last valid cache",
+  "WARNING returned_nodes=3 (expected 4)"
+ ],
  "compass": {
-  "x": -32.6,
-  "y": 9.5,
-  "rate_pressure": 9.5,
-  "liquidity_flow": -32.6,
-  "angle": 163.7,
-  "magnitude": 34.0,
+  "x": -33.4,
+  "y": 11.1,
+  "rate_pressure": 11.1,
+  "liquidity_flow": -33.4,
+  "angle": 161.5,
+  "magnitude": 35.2,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
-  "as_of_data": "2026-12-01",
+  "as_of_data": "2026-12-02",
   "inputs": {
    "US2Y": {
     "change": 13.0,
@@ -59,57 +62,57 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 4.0,
+    "change": 9.0,
     "unit": "bp",
-    "end": 3.98,
-    "end_date": "2026-11-27",
-    "base": 3.94,
-    "base_date": "2026-10-28",
-    "end_from_snapshot": true
-   },
-   "ONRRP": {
-    "change": -0.113,
-    "unit": "usd_bn",
-    "end": 0.24,
+    "end": 4.03,
     "end_date": "2026-11-30",
-    "base": 0.353,
+    "base": 3.94,
     "base_date": "2026-10-29",
     "end_from_snapshot": true
    },
-   "DXY": {
-    "change": 2.604,
-    "unit": "pct",
-    "end": 104.4,
+   "ONRRP": {
+    "change": -3.805,
+    "unit": "usd_bn",
+    "end": 0.57,
     "end_date": "2026-12-01",
-    "base": 101.75,
-    "base_date": "2026-11-02",
+    "base": 4.375,
+    "base_date": "2026-10-30",
+    "end_from_snapshot": true
+   },
+   "DXY": {
+    "change": 2.788,
+    "unit": "pct",
+    "end": 104.71,
+    "end_date": "2026-12-02",
+    "base": 101.87,
+    "base_date": "2026-11-03",
     "end_from_snapshot": true
    }
   },
   "contributions": {
    "US2Y": 0.2167,
    "US10Y": -0.05,
-   "SOFR": 0.0267,
-   "DXY": -0.7812,
-   "ONRRP": 0.0009
+   "SOFR": 0.06,
+   "DXY": -0.8364,
+   "ONRRP": 0.0304
   }
  },
  "compass_stale": false,
  "prev_needle": {
-  "x": -30.1,
-  "y": -2.7,
-  "as_of": "2026-11-23",
+  "x": -20.6,
+  "y": -3.0,
+  "as_of": "2026-11-24",
   "source": "recomputed_5_sessions_back"
  },
  "drivers": [
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 2.604,
+   "change": 2.788,
    "unit": "pct",
-   "from_date": "2026-11-02",
-   "to_date": "2026-12-01",
-   "text": "DXY +2.6% in 20 sessions: tighter dollar liquidity."
+   "from_date": "2026-11-03",
+   "to_date": "2026-12-02",
+   "text": "DXY +2.8% in 20 sessions: tighter dollar liquidity."
   },
   {
    "key": "US2Y",
@@ -121,27 +124,27 @@
    "text": "US 2Y +13 bp in 20 sessions: more rate pressure."
   },
   {
-   "key": "US10Y",
+   "key": "SOFR",
    "axis": "rate pressure",
-   "change": -5.0,
+   "change": 9.0,
    "unit": "bp",
    "from_date": "2026-10-29",
    "to_date": "2026-11-30",
-   "text": "US 10Y −5 bp in 20 sessions: less rate pressure."
+   "text": "SOFR +9 bp in 20 sessions: more rate pressure."
   }
  ],
  "bubbles": [
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,325.30",
-   "delta": "-1.5% (20 sessions)",
-   "priced_in_score": 98.5,
-   "momentum_score": 12.8,
-   "tension_score": 25.7,
-   "claim": "USD/KRW at 1,325.30 on Dec 1; -1.5% over 20 sessions; 2% of its 1-year range.",
+   "metric_value": "1,325.70",
+   "delta": "-1.3% (20 sessions)",
+   "priced_in_score": 98.3,
+   "momentum_score": 11.4,
+   "tension_score": 27.1,
+   "claim": "USD/KRW at 1,325.70 on Dec 2; -1.3% over 20 sessions; 2% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-   "published_at": "2026-12-01",
+   "published_at": "2026-12-02",
    "id": "krw",
    "series_key": "USDKRW",
    "group": "Korea",
@@ -149,9 +152,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": -0.52,
-   "z5": -0.84,
-   "delta_value": -1.451,
+   "z20": -0.46,
+   "z5": -0.9,
+   "delta_value": -1.281,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -168,14 +171,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,285.96",
-   "delta": "-6.4% (20 sessions)",
-   "priced_in_score": 26.3,
-   "momentum_score": -10.0,
-   "tension_score": 24.2,
-   "claim": "KOSPI at 5,285.96 on Dec 1; -6.4% over 20 sessions; 26% of its 1-year range.",
+   "metric_value": "5,324.64",
+   "delta": "-6.3% (20 sessions)",
+   "priced_in_score": 26.0,
+   "momentum_score": -9.9,
+   "tension_score": 42.4,
+   "claim": "KOSPI at 5,324.64 on Dec 2; -6.3% over 20 sessions; 26% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
-   "published_at": "2026-12-01",
+   "published_at": "2026-12-02",
    "id": "kospi",
    "series_key": "KOSPI",
    "group": "Korea",
@@ -183,9 +186,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (^KS11)",
-   "z20": -0.41,
-   "z5": 0.77,
-   "delta_value": -6.423,
+   "z20": -0.4,
+   "z5": 1.84,
+   "delta_value": -6.319,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.35,
@@ -202,14 +205,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "212.8 (1y ago = 100)",
-   "delta": "-10.9% (20 sessions)",
-   "priced_in_score": 32.3,
-   "momentum_score": -10.7,
-   "tension_score": 17.3,
-   "claim": "Samsung + SK hynix at 212.8 (1y ago = 100) on Dec 1; -10.9% over 20 sessions; 32% of its 1-year range.",
+   "metric_value": "208.7 (1y ago = 100)",
+   "delta": "-9.5% (20 sessions)",
+   "priced_in_score": 33.0,
+   "momentum_score": -9.3,
+   "tension_score": 41.6,
+   "claim": "Samsung + SK hynix at 208.7 (1y ago = 100) on Dec 2; -9.5% over 20 sessions; 33% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
-   "published_at": "2026-12-01",
+   "published_at": "2026-12-02",
    "id": "memory",
    "series_key": "MEMORY",
    "group": "Korea",
@@ -217,9 +220,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (005930.KS, 000660.KS)",
-   "z20": -0.43,
-   "z5": 0.51,
-   "delta_value": -10.893,
+   "z20": -0.38,
+   "z5": 1.77,
+   "delta_value": -9.468,
    "delta_unit": "index100",
    "sens": {
     "priced_in_x": 0.3,
@@ -229,7 +232,7 @@
    },
    "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
    "short": "KR Memory",
-   "range_pct": 32,
+   "range_pct": 33,
    "range_label": "1-year",
    "notes": [
     {
@@ -238,40 +241,6 @@
      "published_at": "2026-12-01"
     }
    ]
-  },
-  {
-   "node_id": "asia_early_signal",
-   "asset_or_theme": "US semiconductors (SOX)",
-   "metric_value": "9,438.71",
-   "delta": "-11.7% (20 sessions)",
-   "priced_in_score": 34.6,
-   "momentum_score": -19.3,
-   "tension_score": 42.6,
-   "claim": "PHLX Semiconductor at 9,438.71 on Nov 30; -11.7% over 20 sessions; 35% of its 1-year range.",
-   "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
-   "published_at": "2026-11-30",
-   "id": "sox",
-   "series_key": "SOX",
-   "group": "Equities",
-   "orientation": 1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "Yahoo Finance (^SOX)",
-   "z20": -0.81,
-   "z5": 1.86,
-   "delta_value": -11.695,
-   "delta_unit": "pct",
-   "sens": {
-    "priced_in_x": 0.3,
-    "priced_in_y": -0.1,
-    "flow_x": 0.35,
-    "flow_y": -0.1
-   },
-   "read": "The funding-sensitive end of US tech. It leads Korean chip flows.",
-   "short": "US Semis",
-   "range_pct": 35,
-   "range_label": "1-year",
-   "notes": []
   },
   {
    "node_id": "rates_funding",
@@ -289,7 +258,7 @@
    "group": "FX",
    "orientation": 1,
    "score_method": "deterministic",
-   "stale": false,
+   "stale": true,
    "source": "Yahoo Finance (DX-Y.NYB)",
    "z20": 1.78,
    "z5": 0.1,
@@ -308,46 +277,6 @@
    "notes": []
   },
   {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "ETH leverage (perp funding)",
-   "metric_value": "0.83 bp/8h",
-   "delta": "+0.61 bp/8h (20 sessions)",
-   "priced_in_score": 91.3,
-   "momentum_score": 27.3,
-   "tension_score": 33.5,
-   "claim": "ETH perp funding at 0.83 bp/8h on Dec 1; +0.61 bp/8h over 20 sessions; 91% of its 167-day range.",
-   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-   "published_at": "2026-12-01",
-   "id": "eth_lev",
-   "series_key": "ETHFUND",
-   "group": "Crypto",
-   "orientation": 1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "Binance USD-M futures funding history",
-   "z20": 1.23,
-   "z5": 1.15,
-   "delta_value": 0.615,
-   "delta_unit": "level",
-   "sens": {
-    "priced_in_x": 0.35,
-    "priced_in_y": -0.1,
-    "flow_x": 0.4,
-    "flow_y": -0.1
-   },
-   "read": "The higher-beta read on crypto leverage.",
-   "short": "ETH Lev",
-   "range_pct": 91,
-   "range_label": "167-day",
-   "notes": [
-    {
-     "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0083% per eight hours at 00:00 UTC on Dec. 1, 2026, up from 0.0043% at the prior settlement.",
-     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=6",
-     "published_at": "2026-12-01"
-    }
-   ]
-  },
-  {
    "node_id": "rates_funding",
    "asset_or_theme": "US 2Y Treasury",
    "metric_value": "4.74%",
@@ -363,7 +292,7 @@
    "group": "Rates",
    "orientation": -1,
    "score_method": "deterministic",
-   "stale": false,
+   "stale": true,
    "source": "US Treasury daily par yield curve",
    "z20": 0.67,
    "z5": 1.08,
@@ -381,8 +310,88 @@
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "The 2-year Treasury par yield rose to 4.74% on November 30, 2026 from 4.69% on November 27, while the 10-year slipped to 4.93% from 4.94%.",
-     "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+     "claim": "The 2-year Treasury constant-maturity yield was 4.74% on November 30, 2026, up from 4.69% on November 27 and 4.61% on November 25.",
+     "source_url": "https://fred.stlouisfed.org/series/DGS2",
+     "published_at": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "node_id": "crypto_leverage",
+   "asset_or_theme": "BTC leverage (perp funding)",
+   "metric_value": "0.21 bp/8h",
+   "delta": "-0.41 bp/8h (20 sessions)",
+   "priced_in_score": 28.7,
+   "momentum_score": -22.9,
+   "tension_score": 29.0,
+   "claim": "BTC perp funding at 0.21 bp/8h on Dec 2; -0.41 bp/8h over 20 sessions; 29% of its 167-day range.",
+   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+   "published_at": "2026-12-02",
+   "id": "btc_lev",
+   "series_key": "BTCFUND",
+   "group": "Crypto",
+   "orientation": 1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "Binance USD-M futures funding history",
+   "z20": -0.99,
+   "z5": -0.97,
+   "delta_value": -0.41,
+   "delta_unit": "level",
+   "sens": {
+    "priced_in_x": 0.35,
+    "priced_in_y": -0.1,
+    "flow_x": 0.4,
+    "flow_y": -0.1
+   },
+   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+   "short": "BTC Lev",
+   "range_pct": 29,
+   "range_label": "167-day",
+   "notes": [
+    {
+     "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0021% per eight hours at 00:00 UTC on Dec. 2, 2026, down from 0.0089% at the prior settlement.",
+     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=6",
+     "published_at": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US high-yield credit",
+   "metric_value": "3.60%",
+   "delta": "+17 bp (20 sessions)",
+   "priced_in_score": 14.5,
+   "momentum_score": -17.2,
+   "tension_score": 22.8,
+   "claim": "US high-yield OAS at 3.60% on Nov 30; +17 bp over 20 sessions; 86% of its 1-year range.",
+   "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+   "published_at": "2026-11-30",
+   "id": "hy",
+   "series_key": "HYOAS",
+   "group": "Credit",
+   "orientation": -1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+   "z20": 0.72,
+   "z5": -0.24,
+   "delta_value": 17.0,
+   "delta_unit": "bp",
+   "sens": {
+    "priced_in_x": 0.25,
+    "priced_in_y": -0.1,
+    "flow_x": 0.3,
+    "flow_y": -0.15
+   },
+   "read": "Tight spreads price credit for calm. Widening is an early stress signal.",
+   "short": "HY Credit",
+   "range_pct": 86,
+   "range_label": "1-year",
+   "notes": [
+    {
+     "claim": "The ICE BofA US High Yield option-adjusted spread was 3.60% on November 30, 2026, down from 3.68% on November 27 and 3.77% on November 25-26.",
+     "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
      "published_at": "2026-11-30"
     }
    ]
@@ -390,44 +399,49 @@
  ],
  "editorial": [
   {
-   "asset_or_theme": "Fed standing repo facility",
-   "claim": "Banks took $41.67 billion from the New York Fed's standing repo operations on November 30, 2026, mostly against mortgage-backed collateral, after $23.15 billion on November 27.",
-   "source_url": "https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json",
+   "asset_or_theme": "SOFR repo funding",
+   "claim": "The Secured Overnight Financing Rate was 4.03% on November 30, 2026, up from 3.98% on November 27, on volume of $3.445 trillion.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
    "published_at": "2026-11-30",
    "score_method": "llm"
   },
   {
-   "asset_or_theme": "SOFR repo funding",
-   "claim": "The Secured Overnight Financing Rate was 3.98% on November 27, 2026, up from 3.95% on November 25, on volume of $3.110 trillion.",
-   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
-   "published_at": "2026-11-27",
-   "score_method": "llm"
-  },
-  {
-   "asset_or_theme": "US PCE inflation",
-   "claim": "The PCE price index rose 3.8% from a year earlier in October 2026, and 3.3% excluding food and energy, according to BEA.",
-   "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-   "published_at": "2026-11-25",
-   "score_method": "llm"
-  },
-  {
-   "asset_or_theme": "Korea exports",
-   "claim": "South Korea's November 2026 exports rose 100.2% on-year to a record $121.64 billion, with imports up 42.4% to $73.03 billion and a trade surplus of $48.61 billion.",
-   "source_url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+   "asset_or_theme": "Fed standing repo facility",
+   "claim": "Banks took $34.01 billion from the New York Fed's standing repo operations on December 1, 2026, mostly against Treasury collateral, after $41.67 billion on November 30.",
+   "source_url": "https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json",
    "published_at": "2026-12-01",
+   "score_method": "llm"
+  },
+  {
+   "asset_or_theme": "US manufacturing (ISM PMI)",
+   "claim": "ISM's Manufacturing PMI registered 55.4% in November 2026, down from 55.5% in October, while its Prices Index eased to 70.2% from 75.2%.",
+   "source_url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf",
+   "published_at": "2026-12-01",
+   "score_method": "llm"
+  },
+  {
+   "asset_or_theme": "Korea inflation (CPI)",
+   "claim": "South Korea's consumer prices rose 2.7% on-year in November 2026, down from 2.8% in October, while core inflation excluding food and energy rose to 2.9% from 2.8%.",
+   "source_url": "https://english.mofe.go.kr/pc/selectTbPressCenterDtl.do?boardCd=N0001&seq=6543",
+   "published_at": "2026-12-02",
    "score_method": "llm"
   },
   {
    "asset_or_theme": "BTC open interest (Binance)",
-   "claim": "Open interest in Binance's BTCUSDT perpetual rose to 105,980 BTC (about $6.32 billion) in the Dec. 1, 2026 00:00 UTC daily reading, from 99,558 BTC a day earlier.",
+   "claim": "Open interest in Binance's BTCUSDT perpetual fell to 102,130 BTC (about $6.09 billion) in the Dec. 2, 2026 00:00 UTC daily reading, from 105,980 BTC a day earlier.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=1d&limit=3",
-   "published_at": "2026-12-01",
+   "published_at": "2026-12-02",
    "score_method": "llm"
   }
  ],
  "claims_kept": 12,
  "claims_dropped": [],
  "claims_rejected": [],
- "stale_series": [],
- "source_errors": []
+ "stale_series": [
+  "US2Y",
+  "US10Y"
+ ],
+ "source_errors": [
+  "US2Y/US10Y: HTTP Error 404: Not Found"
+ ]
 }
