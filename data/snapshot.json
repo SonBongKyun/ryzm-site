@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-02T22:35+09:00",
- "snapshot_stamp": "Dec 2 22:35 KST",
+ "generated_at": "2026-12-03T08:32+09:00",
+ "snapshot_stamp": "Dec 3 08:00 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -36,18 +36,18 @@
   },
   "ONRRP": {
    "label": "ON RRP",
-   "display": "$0.57bn",
-   "value": 0.57,
+   "display": "$0.88bn",
+   "value": 0.88,
    "unit": "usd_bn",
-   "date_label": "Dec 1",
-   "date": "2026-12-01",
+   "date_label": "Dec 2",
+   "date": "2026-12-02",
    "source": "Federal Reserve Bank of New York",
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo"
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,328.3",
-   "value": 1328.3,
+   "display": "1,326.3",
+   "value": 1326.3,
    "unit": "index",
    "date_label": "Dec 2",
    "date": "2026-12-02",
@@ -66,8 +66,8 @@
   },
   "DXY": {
    "label": "DXY",
-   "display": "104.75",
-   "value": 104.75,
+   "display": "104.83",
+   "value": 104.83,
    "unit": "index",
    "date_label": "Dec 2",
    "date": "2026-12-02",
