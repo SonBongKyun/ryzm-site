@@ -13,7 +13,7 @@ The ticker HTML is written exactly as before; --json only adds the JSON files
 (scripts/pipeline/snapshot.py). If the JSON step fails, the ticker still updates.
 
 Sources (no API keys):
-  US 2Y / 10Y   US Treasury daily par yield curve (CSV)
+  US 2Y / 10Y   US Treasury daily par yield curve (CSV); FRED DGS2/DGS10 if Treasury fails
   SOFR          Federal Reserve Bank of New York reference rates API
   ON RRP        Federal Reserve Bank of New York repo operations API
   USD/KRW, KOSPI, DXY   Yahoo Finance chart API (delayed market data)
@@ -51,15 +51,14 @@ def md(d):
 
 
 def treasury():
-    year = datetime.now(KST).year
-    url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-           "daily-treasury-rates.csv/%d/all?type=daily_treasury_yield_curve"
-           "&field_tdr_date_value=%d&page&_format=csv" % (year, year))
-    rows = list(csv.DictReader(io.StringIO(get(url))))
-    row = rows[0]  # newest first
-    d = datetime.strptime(row["Date"], "%m/%d/%Y")
-    return [("US2Y", "%.2f%%" % float(row["2 Yr"]), md(d)),
-            ("US10Y", "%.2f%%" % float(row["10 Yr"]), md(d))]
+    # Same fetch as the pipeline (Treasury yearly CSV, then current-month CSV, then FRED);
+    # the date shown is the source's own date for that row.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pipeline import common
+    iso, two, ten = common.treasury_latest()
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return [("US2Y", "%.2f%%" % two, md(d)),
+            ("US10Y", "%.2f%%" % ten, md(d))]
 
 
 def sofr():

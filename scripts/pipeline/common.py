@@ -106,22 +106,82 @@ def label_to_iso(mon_day, ref_iso):
 
 
 # ---------------------------------------------------------------- sources
+TREASURY_BASE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"
+
+
+def treasury_urls(year):
+    """Official Treasury par yield curve CSVs for one calendar year, best first.
+
+    The old daily-treasury-rates.csv/<year>/all?... endpoint now returns 404 (the site
+    moved to static files). The per-year archive file is current through the latest
+    published day; current-month.csv is a second route to the same rows.
+    """
+    urls = ["%s/daily-treasury-rate-archives/par-yield-curve-rates-%d.csv" % (TREASURY_BASE, year)]
+    if year == now_kst().year:
+        urls.append("%s/current-month/par-yield-curve/csv/current-month.csv" % TREASURY_BASE)
+    return urls
+
+
+def parse_treasury_csv(text):
+    """Treasury par yield CSV text -> {ISO date: (2Y, 10Y)}. Rows without both values are skipped."""
+    out = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        try:
+            d = datetime.strptime((r.get("Date") or "").strip(), "%m/%d/%Y").strftime("%Y-%m-%d")
+            two, ten = float(r["2 Yr"]), float(r["10 Yr"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 0 < two < 25 and 0 < ten < 25:
+            out[d] = (two, ten)
+    return out
+
+
+def treasury_rows():
+    """{ISO date: (2Y, 10Y)} from Treasury for this year and last, or {} if both fail."""
+    rows = {}
+    for year in (now_kst().year, now_kst().year - 1):
+        for url in treasury_urls(year):
+            try:
+                got = parse_treasury_csv(get(url, timeout=30))
+            except Exception:
+                continue
+            if got:
+                rows.update(got)
+                break
+    return rows
+
+
+def fred_treasury_rows():
+    """Fallback: the same par yields via FRED (DGS2, DGS10), on dates both series have."""
+    two, ten = dict(fred("DGS2")), dict(fred("DGS10"))
+    return {d: (two[d], ten[d]) for d in sorted(set(two) & set(ten))}
+
+
+def treasury_yields():
+    """(rows, source): Treasury first, FRED only if Treasury returned nothing."""
+    rows = treasury_rows()
+    if rows:
+        return rows, "treasury"
+    try:
+        rows = fred_treasury_rows()
+    except Exception as e:
+        raise RuntimeError("no US Treasury yield data: Treasury empty, FRED failed (%s)" % str(e)[:80])
+    if not rows:
+        raise RuntimeError("no US Treasury yield data from Treasury or FRED")
+    return rows, "fred"
+
+
+def treasury_latest():
+    """(ISO date, 2Y, 10Y) for the newest day with both values, in the source's own date."""
+    rows, _ = treasury_yields()
+    d = max(rows)
+    return d, rows[d][0], rows[d][1]
+
+
 def treasury():
-    now = now_kst()
-    rows = []
-    for year in (now.year, now.year - 1):
-        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-               "daily-treasury-rates.csv/%d/all?type=daily_treasury_yield_curve"
-               "&field_tdr_date_value=%d&page&_format=csv" % (year, year))
-        rows += list(csv.DictReader(io.StringIO(get(url))))
-    two, ten = {}, {}
-    for r in rows:
-        d = datetime.strptime(r["Date"], "%m/%d/%Y").strftime("%Y-%m-%d")
-        if r.get("2 Yr"):
-            two[d] = float(r["2 Yr"])
-        if r.get("10 Yr"):
-            ten[d] = float(r["10 Yr"])
-    return sorted(two.items()), sorted(ten.items())
+    rows, _ = treasury_yields()
+    days = sorted(rows)
+    return [(d, rows[d][0]) for d in days], [(d, rows[d][1]) for d in days]
 
 
 def sofr():
