@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-01T15:34+09:00",
- "snapshot_stamp": "Dec 1 15:33 KST",
+ "generated_at": "2026-12-02T15:35+09:00",
+ "snapshot_stamp": "Dec 2 15:32 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -26,51 +26,51 @@
   },
   "SOFR": {
    "label": "SOFR",
-   "display": "3.98%",
-   "value": 3.98,
+   "display": "4.03%",
+   "value": 4.03,
    "unit": "percent",
-   "date_label": "Nov 27",
-   "date": "2026-11-27",
+   "date_label": "Nov 30",
+   "date": "2026-11-30",
    "source": "Federal Reserve Bank of New York",
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
   },
   "ONRRP": {
    "label": "ON RRP",
-   "display": "$0.24bn",
-   "value": 0.24,
+   "display": "$0.57bn",
+   "value": 0.57,
    "unit": "usd_bn",
-   "date_label": "Nov 30",
-   "date": "2026-11-30",
+   "date_label": "Dec 1",
+   "date": "2026-12-01",
    "source": "Federal Reserve Bank of New York",
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo"
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,325.3",
-   "value": 1325.3,
+   "display": "1,325.7",
+   "value": 1325.7,
    "unit": "index",
-   "date_label": "Dec 1",
-   "date": "2026-12-01",
+   "date_label": "Dec 2",
+   "date": "2026-12-02",
    "source": "Yahoo Finance (KRW=X)",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/"
   },
   "KOSPI": {
    "label": "KOSPI",
-   "display": "5,285.96 +1.2%",
-   "value": 5285.96,
+   "display": "5,324.64 +0.8%",
+   "value": 5324.64,
    "unit": "index",
-   "date_label": "Dec 1",
-   "date": "2026-12-01",
+   "date_label": "Dec 2",
+   "date": "2026-12-02",
    "source": "Yahoo Finance (^KS11)",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/"
   },
   "DXY": {
    "label": "DXY",
-   "display": "104.40",
-   "value": 104.4,
+   "display": "104.71",
+   "value": 104.71,
    "unit": "index",
-   "date_label": "Dec 1",
-   "date": "2026-12-01",
+   "date_label": "Dec 2",
+   "date": "2026-12-02",
    "source": "Yahoo Finance (DX-Y.NYB)",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
   }
