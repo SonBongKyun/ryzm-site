@@ -1,42 +1,42 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-12-02T15:45+09:00",
+ "generated_at": "2026-12-02T22:45+09:00",
  "items": [
   {
    "node_id": "rates_funding",
-   "asset_or_theme": "SOFR repo funding",
-   "metric_value": "4.03%",
-   "delta": "+5 bp vs Nov 27",
-   "priced_in_score": 60,
-   "momentum_score": 15,
-   "tension_score": 45,
-   "claim": "The Secured Overnight Financing Rate was 4.03% on November 30, 2026, up from 3.98% on November 27, on volume of $3.445 trillion.",
-   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
-   "published_at": "2026-11-30"
-  },
-  {
-   "node_id": "rates_funding",
-   "asset_or_theme": "Fed standing repo facility",
-   "metric_value": "$34.01bn",
-   "delta": "vs $41.67bn on Nov 30",
-   "priced_in_score": 45,
-   "momentum_score": 10,
+   "asset_or_theme": "US 2Y Treasury",
+   "metric_value": "4.84%",
+   "delta": "+10 bp vs Nov 30",
+   "priced_in_score": 65,
+   "momentum_score": 25,
    "tension_score": 55,
-   "claim": "Banks took $34.01 billion from the New York Fed's standing repo operations on December 1, 2026, mostly against Treasury collateral, after $41.67 billion on November 30.",
-   "source_url": "https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json",
+   "claim": "The 2-year Treasury par yield was 4.84% on December 1, 2026, up from 4.74% on November 30, while the 10-year yield rose to 5.06% from 4.93%.",
+   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
    "published_at": "2026-12-01"
   },
   {
    "node_id": "rates_funding",
-   "asset_or_theme": "US 2Y Treasury",
-   "metric_value": "4.74%",
-   "delta": "+13 bp vs Nov 25",
-   "priced_in_score": 70,
-   "momentum_score": 15,
-   "tension_score": 45,
-   "claim": "The 2-year Treasury constant-maturity yield was 4.74% on November 30, 2026, up from 4.69% on November 27 and 4.61% on November 25.",
-   "source_url": "https://fred.stlouisfed.org/series/DGS2",
-   "published_at": "2026-11-30"
+   "asset_or_theme": "SOFR repo funding",
+   "metric_value": "4.02%",
+   "delta": "-1 bp vs Nov 30",
+   "priced_in_score": 60,
+   "momentum_score": 5,
+   "tension_score": 40,
+   "claim": "The Secured Overnight Financing Rate was 4.02% on December 1, 2026, down from 4.03% on November 30, on volume of $3.332 trillion.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
+   "published_at": "2026-12-01"
+  },
+  {
+   "node_id": "rates_funding",
+   "asset_or_theme": "Fed standing repo facility",
+   "metric_value": "$2.6bn",
+   "delta": "vs $34.01bn on Dec 1 a.m.",
+   "priced_in_score": 50,
+   "momentum_score": -15,
+   "tension_score": 35,
+   "claim": "Banks took $2.6 billion at the New York Fed's morning standing repo operation on December 2, 2026, down from $34.01 billion at the December 1 morning operation.",
+   "source_url": "https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json",
+   "published_at": "2026-12-02"
   }
  ]
 }
