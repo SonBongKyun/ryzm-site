@@ -74,10 +74,12 @@ def block_html(state, index_text):
     stamp = cp.get("snapshot_stamp") or cp.get("as_of_data") or ""
     prev = cp.get("prev_needle") or {}
 
-    regime = "<strong>%s</strong>." % html.escape(rg["label"])
+    # plain sentence; only "Regime Ledger" is the link (no dangling period after the label)
+    regime = "<strong>%s</strong>" % html.escape(rg["label"])
     held = _held_since(rg["quadrant"])
     if held:
-        regime += ' <a href="/regime/">%s</a>' % html.escape(held)
+        regime += " %s" % html.escape(held)
+    regime += ' <a href="/regime/">Regime Ledger &rarr;</a>'
 
     changed = "Rate pressure %s, liquidity flow %s on a &minus;50 to +50 scale." % (_num(cp["y"]), _num(cp["x"]))
     if c.finite(prev.get("x"), prev.get("y")):
