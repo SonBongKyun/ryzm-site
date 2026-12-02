@@ -1,27 +1,15 @@
 {
  "node_id": "global_credit_macro",
- "generated_at": "2026-12-02T22:45+09:00",
+ "generated_at": "2026-12-03T08:40+09:00",
  "items": [
-  {
-   "node_id": "global_credit_macro",
-   "asset_or_theme": "US high-yield credit",
-   "metric_value": "3.60%",
-   "delta": "-8 bp vs Nov 27",
-   "priced_in_score": 70,
-   "momentum_score": -10,
-   "tension_score": 35,
-   "claim": "The ICE BofA US High Yield option-adjusted spread was 3.60% on November 30, 2026, down from 3.68% on November 27 and 3.77% on November 25-26.",
-   "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "published_at": "2026-11-30"
-  },
   {
    "node_id": "global_credit_macro",
    "asset_or_theme": "US private payrolls (ADP)",
    "metric_value": "76,000",
    "delta": "vs 67,000 in Oct (revised)",
-   "priced_in_score": 60,
+   "priced_in_score": 55,
    "momentum_score": 5,
-   "tension_score": 30,
+   "tension_score": 35,
    "claim": "ADP said US private employers added 76,000 jobs in November 2026, after a downwardly revised 67,000 in October, with base pay up 3.3% year over year.",
    "source_url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November",
    "published_at": "2026-12-02"
@@ -30,12 +18,24 @@
    "node_id": "global_credit_macro",
    "asset_or_theme": "US manufacturing (ISM PMI)",
    "metric_value": "55.4",
-   "delta": "-0.1 vs Oct",
+   "delta": "-0.1 pt vs Oct",
    "priced_in_score": 60,
    "momentum_score": -5,
-   "tension_score": 45,
+   "tension_score": 40,
    "claim": "ISM's Manufacturing PMI registered 55.4% in November 2026, down from 55.5% in October, while its Prices Index eased to 70.2% from 75.2%.",
    "source_url": "https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf",
+   "published_at": "2026-12-01"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US job openings (JOLTS)",
+   "metric_value": "7.7M",
+   "delta": "+569,000 y/y",
+   "priced_in_score": 55,
+   "momentum_score": 5,
+   "tension_score": 30,
+   "claim": "The BLS said US job openings were little changed at 7.7 million in October 2026, a 4.6% rate, while layoffs and discharges held at 1.6 million.",
+   "source_url": "https://www.bls.gov/news.release/jolts.nr0.htm",
    "published_at": "2026-12-01"
   }
  ]

@@ -1,10 +1,10 @@
 {
- "run_id": "20261202T2235",
+ "run_id": "20261203T0832",
  "verdicts": [
   {
-   "claim_id": "364c46516d9c",
+   "claim_id": "af76ec8c2fc3",
    "verdict": "keep",
-   "reason": "Re-fetched Treasury 2026 par yield CSV: 12/01 2Y 4.84, 10Y 5.06; 11/30 2Y 4.74, 10Y 4.93."
+   "reason": "Re-fetched Treasury 2026 par yield CSV: 12/02 2Y 4.86, 10Y 5.07; 12/01 2Y 4.84, 10Y 5.06."
   },
   {
    "claim_id": "2b6bf7d6f08b",
@@ -12,14 +12,9 @@
    "reason": "Re-fetched NY Fed SOFR API: 2026-12-01 4.02% vol 3332bn; 2026-11-30 4.03%."
   },
   {
-   "claim_id": "09dd02e5e42a",
+   "claim_id": "c9e5dc756c07",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed repo API: Dec 2 08:15 op accepted 2.6bn; Dec 1 08:15 op accepted 34.009bn."
-  },
-  {
-   "claim_id": "131028a0a1ec",
-   "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLH0A0HYM2 CSV: 11/30 3.60, 11/27 3.68, 11/25-26 3.77."
+   "reason": "Re-fetched NY Fed repo API: Dec 2 08:15 accepted 2.6bn, 13:30 accepted 4m; Dec 1 08:15 accepted 34.009bn."
   },
   {
    "claim_id": "450b30f25c31",
@@ -29,37 +24,42 @@
   {
    "claim_id": "e81dda63b54a",
    "verdict": "keep",
-   "reason": "Re-fetched ISM Nov 2026 ROB PDF (Dec 1): PMI 55.4 vs 55.5 Oct; Prices 70.2 vs 75.2."
+   "reason": "Re-fetched ISM Nov 2026 PMI PDF: PMI 55.4 vs 55.5; Prices 70.2 vs 75.2."
+  },
+  {
+   "claim_id": "c2196244ce15",
+   "verdict": "keep",
+   "reason": "BLS JOLTS release (Dec 1): openings little changed at 7.7M, rate 4.6%; layoffs and discharges 1.6M, little changed."
   },
   {
    "claim_id": "67b538ec2f86",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap (Dec 1): Nov chip exports 62.98bn dollars record, +264.9% y/y, 51.8% share."
+   "reason": "Re-fetched Yonhap (Dec 1): chip exports record $62.98bn, +264.9% y/y, share about 51.8%, per trade ministry."
   },
   {
    "claim_id": "9cbe34448f6b",
    "verdict": "keep",
-   "reason": "Re-fetched MOFE release (Dec 2): CPI +2.7% y/y (2.8% Oct); core ex food and energy 2.9% (2.8% Oct)."
+   "reason": "MOFE press release (Dec 2): CPI +2.7% y/y in Nov vs 2.8% Oct; core ex food & energy 2.9% vs 2.8%."
   },
   {
    "claim_id": "482870b93aa5",
    "verdict": "keep",
-   "reason": "Re-fetched Kyodo (Nov 30): Ueda said BOJ would consider hikes at every meeting incl. Dec 17-18; policy rate 1.25%."
+   "reason": "Re-fetched Kyodo (Nov 30): Ueda said BOJ would consider hikes at every meeting incl. Dec 17-18; rate 1.25%."
   },
   {
-   "claim_id": "0ae4d2a96a00",
+   "claim_id": "bd660c9d3d87",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate API: BTCUSDT 0.00002246 at 2026-12-02 08:00 UTC vs 0.00002097 at 00:00 UTC."
+   "reason": "Re-fetched Binance API: BTCUSDT funding 0.00007782 at 2026-12-02 16:00 UTC vs 0.00002246 at 08:00 UTC."
   },
   {
-   "claim_id": "98e93fe0ed7e",
+   "claim_id": "1ff797f23ef6",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate API: ETHUSDT 0.00005111 at 2026-12-02 08:00 UTC vs 0.00005981 at 00:00 UTC."
+   "reason": "Re-fetched Binance API: ETHUSDT funding 0.00006003 at 2026-12-02 16:00 UTC vs 0.00005111 at 08:00 UTC."
   },
   {
-   "claim_id": "6a007be1b49b",
+   "claim_id": "fd17e14f4bcb",
    "verdict": "keep",
-   "reason": "Re-fetched Binance openInterestHist: ETHUSDT 2,504,364 ETH (4.165bn USD) at 2026-12-02 00:00 UTC vs 2,446,007 a day earlier."
+   "reason": "Re-fetched Binance OI hist: BTCUSDT 102,130.4 BTC ($6.094bn) at 2026-12-02 00:00 UTC vs 105,980.0 BTC prior day."
   }
  ]
 }
