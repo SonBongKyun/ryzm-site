@@ -537,3 +537,56 @@ body:has(> section.market-read) #frameworks, body:has(> section.market-read) > .
 .ryzm-dash .tt-list li .tt-bar { background: var(--surface-2); border: 1.5px solid var(--ink); }
 .ryzm-dash .tt-list li .tt-bar i { background: var(--nc); }
 .ryzm-dash .rg-note, .ryzm-dash .ap-room { border-color: var(--ink) !important; }
+
+/* ==========================================================================
+   v6: calmer emphasis. Only the Today's Market Read card and the buttons keep the
+   offset shadow. Every other card is a 1px ink hairline with a smaller radius.
+   ========================================================================== */
+:root { --bd-hair: 1px solid var(--ink); --radius-card: 6px; }
+.card-box, #breaking, .home-panel, body > .ryzm-dash, .ryzm-dash, .calendar-card, .fw-card, .subscribe-inner,
+#close-list, .brief-card, .ledger table, .prose table {
+  border: var(--bd-hair) !important; border-radius: var(--radius-card) !important; box-shadow: none !important;
+}
+.home-panel { border-left: var(--bd-hair) !important; }
+.brief-card + .brief-card { border-top: var(--bd-hair) !important; }
+.prose img, .prose figure img { border: var(--bd-hair); border-radius: var(--radius-card); box-shadow: none; }
+.ryzm-dash .ck-grid { border-top: 1px solid var(--ink); }
+/* the one card that keeps the weight */
+.market-read { border: var(--bd) !important; border-radius: var(--radius) !important; box-shadow: var(--shadow) !important; }
+/* small chips and kickers: flat, no offset shadow */
+.intro::after, .ticker-item strong, .market-read .mr-row:first-child dd strong, .ryzm-dash .sc-pill { box-shadow: none !important; }
+.ticker-item strong { border-width: 1px; }
+.intro::after { border-width: 1.5px !important; }
+.market-read .mr-row:first-child dd strong { border-width: 1.5px; }
+.ryzm-dash .sc-pill { border-width: 1px !important; }
+.tag, .cat-label, .brief-card-cat { border-width: 1px !important; }
+.ryzm-dash .ck-mode, .ryzm-dash .ck-tag, .ryzm-dash .ap-chip, .ryzm-dash .ck-reset, .ryzm-dash .asset-panel #ap-group { border-width: 1px !important; }
+.ryzm-dash .ap-track { border-width: 1px; }
+
+/* NOT FORECASTS: a calm highlighter band instead of a tilted sticker */
+.intro h1 em {
+  background: none !important; border: 0 !important; transform: none !important;
+  box-shadow: inset 0 -.34em 0 var(--yellow) !important; padding: 0 .12em !important; margin: 10px 0 0 -2px !important;
+}
+
+/* basis labels in the ticker: tiny mono, quiet */
+.ticker-item .tk-basis {
+  font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-muted); margin-left: 4px; white-space: nowrap;
+}
+
+/* paper grain: one tiny self-made tile, very low opacity, never blocks clicks */
+html::before {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .028;
+  background: url("/assets/img/grain.svg") 0 0 / 160px 160px repeat;
+}
+
+/* gentle hover and press: color and a 1px lift only; none of it under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .card-box, .home-panel, .calendar-card, .fw-card, .brief-card, #close-list .item { transition: background-color .18s ease, transform .18s ease; }
+  .fw-card:hover, .brief-card:hover { transform: translateY(-1px); background-color: var(--surface-2) !important; }
+  a { transition: text-decoration-color .15s ease, color .15s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-sub, .btn-subscribe, .subscribe .sub-form button, .feed-more, .pill, .intro-mem, .header-cta, .ryzm-dash .ck-cta-btn { transition: none !important; }
+}
