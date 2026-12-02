@@ -590,3 +590,68 @@ html::before {
 @media (prefers-reduced-motion: reduce) {
   .intro-sub, .btn-subscribe, .subscribe .sub-form button, .feed-more, .pill, .intro-mem, .header-cta, .ryzm-dash .ck-cta-btn { transition: none !important; }
 }
+
+/* ==========================================================================
+   v7: a purposeful desktop sidebar. Subscribe sits in a compact footer
+   block; the nav is grouped. Mobile (below 1100px) is unchanged.
+   ========================================================================== */
+@media (min-width: 1100px) {
+  body > header {
+    border-right: 1px solid var(--ink) !important;
+  }
+  body > header .header-top {
+    padding: 18px 14px 16px;
+  }
+  body > header .logo {
+    padding: 0 6px 16px; margin-bottom: 4px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+  body > header nav {
+    display: flex; flex-direction: column; margin-top: 14px; gap: 1px;
+  }
+  /* Home sections first (Feed, Breaking, Calendar), then the library */
+  body > header nav a:nth-child(1),
+  body > header nav a:nth-child(2) { order: 1; }
+  body > header nav a:nth-child(7) { order: 2; }
+  body > header nav a:nth-child(3),
+  body > header nav a:nth-child(4),
+  body > header nav a:nth-child(5),
+  body > header nav a:nth-child(6) { order: 3; }
+  body > header nav::before {
+    content: "Home"; order: 1;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--text-muted); padding: 0 12px 8px;
+  }
+  body > header nav a {
+    padding: 7px 12px; min-height: 34px; font-size: 14.5px;
+  }
+  /* Library label sits above Articles, after the Home group */
+  body > header nav a:nth-child(3) {
+    margin-top: 28px; position: relative;
+  }
+  body > header nav a:nth-child(3)::before {
+    content: "Library" !important; display: block !important;
+    position: absolute; left: 12px; top: -18px;
+    width: auto !important; height: auto !important; background: none !important; border: 0 !important;
+    box-shadow: none !important; font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); line-height: 1;
+    padding: 0; margin: 0;
+  }
+  /* Subscribe docks at the bottom, with a quiet line and a one-line value prop */
+  body > header .header-cta {
+    margin-top: auto; width: 100%; box-sizing: border-box;
+    display: flex !important; align-items: center; justify-content: center;
+    min-height: 42px; position: relative;
+  }
+  body > header .header-cta::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -14px;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+    width: auto; height: 0; background: none; box-shadow: none;
+  }
+  body > header .header-top::after {
+    content: "Rates, funding, FX and Korea. Free.";
+    display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    line-height: 1.4; color: var(--text-muted); letter-spacing: 0.01em;
+    padding: 10px 2px 0; text-wrap: pretty;
+  }
+}
