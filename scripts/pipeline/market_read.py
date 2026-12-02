@@ -108,7 +108,7 @@ def block_html(state, index_text):
 <section class="market-read" aria-labelledby="mr-title">
   <div class="mr-head">
     <h2 id="mr-title">Today&rsquo;s market read</h2>
-    <p class="mr-stamp">Snapshot %s &middot; <a href="/regime-dial/">How the dial is computed</a> &middot; not a forecast</p>
+    <p class="mr-stamp">Dial computed %s &middot; <a href="/regime-dial/">How the dial is computed</a> &middot; not a forecast</p>
   </div>
   <dl class="mr-grid">
 %s

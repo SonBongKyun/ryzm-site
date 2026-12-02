@@ -622,7 +622,7 @@
     (reg.quadrants || []).forEach(function (q) { quadrants[q.id] = q; });
     var tk = readTicker(), ch = changes(tk, 0), now = score(ch);
     var stampEl = document.querySelector('.ticker-stamp');
-    data.snapshotStamp = stampEl ? stampEl.textContent.replace(/^Updated\s*/, '') : (reg.as_of || '');
+    data.snapshotStamp = stampEl ? stampEl.textContent.replace(/^(?:Prices\s+)?updated\s*/i, '') : (reg.as_of || '');
     var st = $('regime-static');
     if (!now && reg.compass) now = { x: reg.compass.x, y: reg.compass.y };
     if (!now && st && st.getAttribute('data-x') !== null) now = { x: +st.getAttribute('data-x'), y: +st.getAttribute('data-y') };

@@ -88,7 +88,7 @@ def read_ticker(text=None):
         if key and m:
             out[key] = {"label": label.strip(), "display": rest.strip(),
                         "value": float(m.group(0).replace(",", "")), "date_label": d.strip()}
-    stamp = re.search(r"Updated ([^<]+)</span>", block.group(1))
+    stamp = re.search(r"[Uu]pdated ([^<]+)</span>", block.group(1))
     return out, (stamp.group(1).strip() if stamp else None)
 
 
