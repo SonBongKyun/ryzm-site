@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 3 08:00 KST
+Snapshot: Dec 3 15:40 KST
 
-**Stagflation Defense.** Rate pressure +28.0, liquidity flow −34.2.
+**Stagflation Defense.** Rate pressure +28.8, liquidity flow −38.5.
 
-- DXY +2.9% in 20 sessions: tighter dollar liquidity.
-- US 2Y +28 bp in 20 sessions: more rate pressure.
-- US 10Y +12 bp in 20 sessions: more rate pressure.
+- DXY +3.5% in 20 sessions: tighter dollar liquidity.
+- US 2Y +27 bp in 20 sessions: more rate pressure.
+- US 10Y +16 bp in 20 sessions: more rate pressure.
 
-Note: South Korea's semiconductor exports rose 264.9% on-year to a record $62.98 billion in November 2026, about 51.8% of total exports, the trade ministry said.
+Note: Foreigners net bought 957 billion won of KOSPI shares on December 2, 2026, a fourth straight day, as the index closed up 1.22% at 5,348.86.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._
