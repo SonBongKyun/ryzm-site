@@ -43,7 +43,11 @@ INTRO_RE = re.compile(r'<section class="intro">')
 FOLDER_RE = re.compile(r"^(korea|us)-close-(\d{8})$")
 SLUG_RE = re.compile(r"^(korea|us)-close-([a-z]+)-(\d+)-(\d{4})$")
 KST = timezone(timedelta(hours=9))
-FORBIDDEN = re.compile(r"savepick|세이브픽|saveticker|x\.com|twitter\.com", re.I)
+FORBIDDEN = re.compile(
+    r"savepick|세이브픽|saveticker|"
+    r"(?<![A-Za-z0-9])x\.com|(?<![A-Za-z0-9])twitter\.com",
+    re.I,
+)
 MONTHS = {datetime(2000, m, 1).strftime("%B").lower(): m for m in range(1, 13)}
 
 # Official close lines in the "The close" section, e.g. "KOSPI 5,518.27, up ..."

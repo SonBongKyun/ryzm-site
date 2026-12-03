@@ -2,6 +2,7 @@
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
   "korea-close-december-3-2026",
+  "us-close-december-3-2026",
   "korea-close-december-2-2026",
   "how-us-treasury-yields-affect-korean-equities",
   "us-close-december-2-2026",
@@ -66,6 +67,21 @@
    ],
    "wp_categories": [
     "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "us-close-december-3-2026",
+   "path": "/articles/us-close-december-3-2026/",
+   "title": "US Close | December 3, 2026",
+   "date": "2026-12-03T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
    ],
    "source": "local"
   },

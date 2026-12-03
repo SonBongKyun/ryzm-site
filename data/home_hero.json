@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-3-2026/",
-  "us_close": "/articles/us-close-december-2-2026/",
-  "as_of": "Dec 3, 2026, 17:00 KST (Korea Close publication)"
+  "us_close": "/articles/us-close-december-3-2026/",
+  "as_of": "Dec 3, 2026, 06:45 KST (US Close publication)"
  },
  "pulse": {
   "date": "Dec 3, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 3 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 3 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -30,17 +30,26 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Seoul cheered a U.S. permitting bill and a defense budget, and bonds skipped the party: the KTB 10-year rose another 2.6 bp to 3.956% while the KOSPI jumped 3.17% to 5,518.27.",
+   "text": "Seoul bid chips first and New York followed: the KOSPI rose 3.17% to 5,518.27, then the PHLX Semiconductor Index jumped 3.90% to 10,002.29, while the S&P 500 only edged up 0.06% to 7,405.98.",
    "sources": [
+    "/articles/us-close-december-3-2026/",
     "/articles/korea-close-december-3-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Grid and builders ran on a U.S. permitting bill",
-    "text": "KOSPI +3.17% to 5,518.27, a sixth straight gain. HD Hyundai Electric +20.08%; machinery was the top sector at +7.02%.",
+    "head": "Chips and cybersecurity carried a narrow tape",
+    "text": "The SOX rose 3.90% to 10,002.29. Palo Alto Networks jumped 14.2%, CrowdStrike 13.5% and Zscaler more than 13%. Nvidia closed down 0.8% at $150.57 after Huang's Senate hearing. The S&P 500 only gained 0.06% to 7,405.98.",
     "sources": [
-     "/articles/korea-close-december-3-2026/"
+     "/articles/us-close-december-3-2026/"
+    ]
+   },
+   {
+    "head": "Seoul had already bid the same group",
+    "text": "The KOSPI rose 3.17% to 5,518.27. Samsung Electronics gained 2.81% to 201,000 won and SK hynix 3.56% to 1,337,000 won. Micron then rose 5.8% and Sandisk 12.3% in New York.",
+    "sources": [
+     "/articles/korea-close-december-3-2026/",
+     "/articles/us-close-december-3-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
@@ -92,39 +101,32 @@
      ],
      "source_note": "20 sessions to Dec 2 from data/pipeline/history_full.json; Dec 3 is the final close from the Korea Close."
     }
-   },
-   {
-    "head": "The won ran on exporter dollar selling, not a weaker dollar",
-    "text": "USD/KRW 1,321.3, down 4.9 won, the strongest close since Oct 2, 2024. The dollar index still rose to 105.02.",
-    "sources": [
-     "/articles/korea-close-december-3-2026/"
-    ]
    }
   ],
   "noise": [
    {
-    "tag": "Seoul did not follow",
-    "text": "Nvidia −3.0% and the SOX −2.6% in the Dec 2 U.S. session. Samsung still rose 2.81% and SK hynix 3.56%.",
+    "tag": "Narrow breadth",
+    "text": "S&P 500 advancers beat decliners by only 1.1 to 1. The Nasdaq logged 79 new highs and 148 new lows. Volume was 20.6 billion shares, against a 20.1 billion 20-session average.",
     "sources": [
-     "/articles/korea-close-december-3-2026/"
+     "/articles/us-close-december-3-2026/"
     ]
    },
    {
-    "tag": "Priced in",
-    "text": "A quarter-point Fed hike on Dec 9. CME FedWatch already showed 91.5% on Dec 2.",
+    "tag": "Rates did not ease",
+    "text": "The Treasury 10-year rose 1 basis point to 5.08%. CME FedWatch showed a 91.5% chance of a quarter-point hike on December 9 and 8.5% for a half point, with the target range at 3.75% to 4%.",
     "sources": [
-     "/articles/us-close-december-2-2026/"
+     "/articles/us-close-december-3-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 3",
-    "href": "/articles/korea-close-december-3-2026/"
+    "label": "US Close, Dec 3",
+    "href": "/articles/us-close-december-3-2026/"
    },
    {
-    "label": "US Close, Dec 2",
-    "href": "/articles/us-close-december-2-2026/"
+    "label": "Korea Close, Dec 3",
+    "href": "/articles/korea-close-december-3-2026/"
    }
   ]
  },
@@ -135,32 +137,33 @@
     "when": "Dec 4 · 22:30 KST",
     "kind": "Key indicator",
     "head": "U.S. November jobs report",
-    "if": "If payrolls break sharply from ADP’s 76,000 (80,000 expected) → the U.S. 2-year yield (4.86% on Dec 2) and USD/KRW are where the repricing shows first.",
+    "if": "If payrolls break sharply from the 86,000 expected (unemployment seen at 4.1%) → the U.S. 2-year yield (4.86%, unchanged on Dec 3) and USD/KRW (1,321.30 Seoul close) are where the repricing shows first.",
     "sources": [
-     "/articles/us-close-december-2-2026/",
-     "/data/dashboard_state.json"
+     "/articles/us-close-december-3-2026/"
     ]
    },
    {
-    "when": "Dec 4 · 00:00 KST",
+    "when": "Dec 4 · Seoul session",
     "kind": "Korea signal, global link",
-    "head": "Huang’s Senate hearing on export controls vs. Seoul chips",
-    "if": "If Samsung (201,000 won) and SK hynix (1,337,000 won) hold their Dec 3 closes after the testimony → Seoul is shrugging off Nvidia’s 3.0% drop; if they give it back → the U.S. chip selloff reached Seoul a day late.",
+    "head": "Seoul chips after Nvidia's Dec 3 close",
+    "if": "If Samsung (201,000 won) and SK hynix (1,337,000 won) give back their Dec 3 gains in the next Seoul session → Nvidia's 0.8% drop reached Seoul a day late; if they hold → Seoul is still following the broader chip bid (SOX +3.90%).",
     "sources": [
-     "/articles/korea-close-december-3-2026/"
+     "/articles/korea-close-december-3-2026/",
+     "/articles/us-close-december-3-2026/"
     ]
    },
    {
     "when": "Dec 10 · 04:00 KST",
     "kind": "Risk, priced-in check",
     "head": "FOMC decision (Dec 8 to 9 meeting)",
-    "if": "If the Fed delivers a quarter point (91.5% priced) → the news is in the projections; if it delivers a half point (8.5% priced) → that surprise lands on a 10-year yield already above 5%.",
+    "if": "If the Fed delivers a quarter point (91.5% priced) → the news is already in a 10-year yield at 5.08%; if it delivers a half point (8.5% priced) → that surprise lands on a 10-year already at 5.08%.",
     "sources": [
-     "/articles/us-close-december-2-2026/"
+     "/articles/us-close-december-3-2026/",
+     "/articles/korea-close-december-3-2026/"
     ]
    }
   ],
-  "note": "Times: Korea Close “Next” list and the macro calendar. Odds: US Close, CME FedWatch as of Dec 2. Scenarios, not forecasts."
+  "note": "Times: US Close “After the Bell” and the Korea Close “Next” list. Odds: US Close, CME FedWatch as of Dec 3. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
