@@ -25,6 +25,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [Korea Close | December 3, 2026](https://ryzm.app/articles/korea-close-december-3-2026/) (Dec 3, 2026, Market Close): The KOSPI jumped 3.17 percent to 5,518.27 for a sixth straight gain as power equipment and builders rallied on a U.S. permitting bill, while the won closed at 1,321.3 per dollar and KTB yields rose.
 - [Korea Close | December 2, 2026](https://ryzm.app/articles/korea-close-december-2-2026/) (Dec 2, 2026, Market Close): The KOSPI rose 1.22 percent to 5,348.86 for a fifth straight gain on foreign chip buying, while KTB yields climbed on firmer core inflation and the won closed at 1,326.2 per dollar.
 - [How US Treasury Yields Affect Korean Equities](https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/) (Dec 2, 2026, Framework): Why US 2-year and 10-year Treasury yields move the KOSPI through real rates, term premium, dollar liquidity, and Korea's export cycle, with 2026 data.
 - [US Close | December 2, 2026](https://ryzm.app/articles/us-close-december-2-2026/) (Dec 2, 2026, Market Close): Nvidia fell 3 percent and dragged chip stocks lower while healthcare and financials lifted the Dow to a seventh straight gain as the S&P 500 ended flat on December 2, 2026.
