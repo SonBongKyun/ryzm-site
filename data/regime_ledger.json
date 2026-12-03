@@ -496,6 +496,51 @@
     "text": "Foreigners net bought 957 billion won of KOSPI shares on December 2, 2026, a fourth straight day, as the index closed up 1.22% at 5,348.86.",
     "source_url": "https://www.fnnews.com/news/202612030804106921"
    }
+  },
+  {
+   "date": "2026-12-03",
+   "snapshot_stamp": "Dec 4 08:40 KST",
+   "recorded_at": "2026-12-04T08:41+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -39.1,
+   "y": 25.9,
+   "stale": false,
+   "drivers": [
+    "DXY +3.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +25 bp in 20 sessions: more rate pressure.",
+    "US 10Y +13 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 64,
+     "priced_in": 30,
+     "flow": 4,
+     "delta": "+2.5% (20 sessions)"
+    },
+    {
+     "label": "Memory chips (Samsung, SK hynix)",
+     "short": "KR Memory",
+     "tension": 56,
+     "priced_in": 36,
+     "flow": 3,
+     "delta": "+3.0% (20 sessions)"
+    },
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 48,
+     "priced_in": 4,
+     "flow": -28,
+     "delta": "+25 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI rose 3.17% on December 3, 2026 for a sixth straight gain, as foreigners bought a net 739.5 billion won of shares, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261203007652320"
+   }
   }
  ]
 }
