@@ -1,65 +1,65 @@
 {
- "run_id": "20261203T0832",
+ "run_id": "20261203T1541",
  "verdicts": [
   {
-   "claim_id": "af76ec8c2fc3",
+   "claim_id": "08a431970ca9",
    "verdict": "keep",
-   "reason": "Re-fetched Treasury 2026 par yield CSV: 12/02 2Y 4.86, 10Y 5.07; 12/01 2Y 4.84, 10Y 5.06."
+   "reason": "Re-fetched Treasury 2026 par yield CSV: 12/02 10Y 5.07, 2Y 4.86; 11/30 10Y 4.93, 2Y 4.74."
   },
   {
-   "claim_id": "2b6bf7d6f08b",
+   "claim_id": "f45d11ae7040",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed SOFR API: 2026-12-01 4.02% vol 3332bn; 2026-11-30 4.03%."
+   "reason": "Re-fetched TreasuryDirect R_20261202_1.pdf: 17-week bill, $75bn offering, high 4.315, investment 4.438, bid-to-cover 2.90."
   },
   {
-   "claim_id": "c9e5dc756c07",
+   "claim_id": "80b11c427760",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed repo API: Dec 2 08:15 accepted 2.6bn, 13:30 accepted 4m; Dec 1 08:15 accepted 34.009bn."
+   "reason": "Re-fetched NY Fed reverse repo API: Dec 2 $876m accepted, 17 counterparties, 3.75% award; Dec 1 $570m."
   },
   {
-   "claim_id": "450b30f25c31",
+   "claim_id": "05129d6b483f",
    "verdict": "keep",
-   "reason": "Re-fetched ADP release (Dec 2): +76,000 in Nov, Oct revised 86,000 to 67,000, base pay +3.3% y/y."
+   "reason": "Re-fetched FRED BAMLH0A0HYM2/BAMLC0A0CM: HY 3.77 (Nov 26) to 3.51 (Dec 1); IG 0.99 to 0.95."
   },
   {
-   "claim_id": "e81dda63b54a",
+   "claim_id": "9118a2969627",
    "verdict": "keep",
-   "reason": "Re-fetched ISM Nov 2026 PMI PDF: PMI 55.4 vs 55.5; Prices 70.2 vs 75.2."
+   "reason": "Re-fetched SIFMA page (published Dec 1, 2026): issuance through November $2,575.5bn, +19.9% Y/Y."
   },
   {
-   "claim_id": "c2196244ce15",
+   "claim_id": "055bdcf9ec39",
    "verdict": "keep",
-   "reason": "BLS JOLTS release (Dec 1): openings little changed at 7.7M, rate 4.6%; layoffs and discharges 1.6M, little changed."
+   "reason": "Re-fetched ADP release (Dec 2, 2026): +76,000 in November; October revised from 86,000 to 67,000."
   },
   {
-   "claim_id": "67b538ec2f86",
+   "claim_id": "efd3c813b0b6",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap (Dec 1): chip exports record $62.98bn, +264.9% y/y, share about 51.8%, per trade ministry."
+   "reason": "Re-fetched Yonhap article on fnnews (Dec 3): KOSPI +1.22% to 5,348.86 on Dec 2; foreigners net bought 957.0bn won, 4th straight day."
   },
   {
-   "claim_id": "9cbe34448f6b",
+   "claim_id": "61050dc824b6",
    "verdict": "keep",
-   "reason": "MOFE press release (Dec 2): CPI +2.7% y/y in Nov vs 2.8% Oct; core ex food & energy 2.9% vs 2.8%."
+   "reason": "Re-fetched Yonhap English (Dec 3): reserves $449.26bn at end-November, +$6.1bn, second monthly rise, per BOK."
   },
   {
-   "claim_id": "482870b93aa5",
+   "claim_id": "71b4b47e4174",
    "verdict": "keep",
-   "reason": "Re-fetched Kyodo (Nov 30): Ueda said BOJ would consider hikes at every meeting incl. Dec 17-18; rate 1.25%."
+   "reason": "Re-fetched CNBC (Dec 2): dollar hit four-month high of 161.47 yen; Katayama said ready to take decisive action if needed."
   },
   {
-   "claim_id": "bd660c9d3d87",
+   "claim_id": "f1347e596fbd",
    "verdict": "keep",
-   "reason": "Re-fetched Binance API: BTCUSDT funding 0.00007782 at 2026-12-02 16:00 UTC vs 0.00002246 at 08:00 UTC."
+   "reason": "Re-fetched Binance API: BTCUSDT funding 0.006831% at Dec 3 00:00 UTC, 0.007782% at Dec 2 16:00 UTC."
   },
   {
-   "claim_id": "1ff797f23ef6",
+   "claim_id": "bcfba4dce054",
    "verdict": "keep",
-   "reason": "Re-fetched Binance API: ETHUSDT funding 0.00006003 at 2026-12-02 16:00 UTC vs 0.00005111 at 08:00 UTC."
+   "reason": "Re-fetched Binance API: ETHUSDT funding 0.007773% at Dec 3 00:00 UTC, 0.006003% at Dec 2 16:00 UTC."
   },
   {
-   "claim_id": "fd17e14f4bcb",
+   "claim_id": "6af4b7b15f37",
    "verdict": "keep",
-   "reason": "Re-fetched Binance OI hist: BTCUSDT 102,130.4 BTC ($6.094bn) at 2026-12-02 00:00 UTC vs 105,980.0 BTC prior day."
+   "reason": "Re-fetched Binance OI history: Dec 3 00:00 UTC 105,635.6 BTC ($6.222bn); Dec 2 102,130.4 BTC."
   }
  ]
 }
