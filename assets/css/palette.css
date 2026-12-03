@@ -851,16 +851,16 @@ body:has(> section.market-read) > .ryzm-dash .ck-fine, body:has(> section.market
    v10 (2026-12-03): home hero. Today's recap + What to watch, under the ticker.
    Content: data/home_hero.json, rendered by scripts/pipeline/home_hero.py.
    ========================================================================== */
-body:has(> section.market-read) > .home-hero { order: 0; margin: 22px auto 36px !important; }
+body:has(> section.market-read) > .home-hero { order: 0; margin: 10px auto 36px !important; }
 .home-hero {
-  box-sizing: border-box; width: calc(100% - 72px); max-width: 1100px; margin: 22px auto 36px;
+  box-sizing: border-box; width: calc(100% - 72px); max-width: 1100px; margin: 10px auto 36px;
   color: var(--text); font-family: var(--sans);
 }
 .home-hero a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .home-hero h2, .home-hero h3, .home-hero p, .home-hero ul, .home-hero ol { margin: 0; padding: 0; }
 .home-hero ul, .home-hero ol { list-style: none; }
 
-.hh-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 2px 12px; flex-wrap: wrap; }
+.hh-nav { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 0 2px 8px; flex-wrap: wrap; }
 .hh-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 20px; letter-spacing: -0.03em; text-decoration: none !important; }
 .hh-mark {
   display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--ink); color: var(--surface);
@@ -945,8 +945,8 @@ body:has(> section.market-read) > .home-hero { order: 0; margin: 22px auto 36px 
   .hh-cards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
-  body:has(> section.market-read) > .home-hero, .home-hero { width: calc(100% - 32px) !important; margin-top: 16px !important; }
-  .hh-nav { padding-bottom: 10px; }
+  body:has(> section.market-read) > .home-hero, .home-hero { width: calc(100% - 32px) !important; margin-top: 8px !important; }
+  .hh-nav { padding-bottom: 8px; justify-content: flex-start; }
   .hh-links { gap: 2px 16px; font-size: 13.5px; }
   .hh-pulse { padding: 9px 12px; gap: 4px 12px; font-size: 11px; }
   .hh-date::before, .hh-handoff::before { content: none; }
