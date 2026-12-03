@@ -1,42 +1,30 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-03T15:40+09:00",
+ "generated_at": "2026-12-04T08:45+09:00",
  "items": [
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": 5348.86,
-   "delta": "+1.22% d/d (Dec 2)",
+   "metric_value": "+3.17% d/d",
+   "delta": "6th straight gain (Dec 3)",
    "priced_in_score": 65,
-   "momentum_score": 20,
+   "momentum_score": 30,
    "tension_score": 50,
-   "claim": "Foreigners net bought 957 billion won of KOSPI shares on December 2, 2026, a fourth straight day, as the index closed up 1.22% at 5,348.86.",
-   "source_url": "https://www.fnnews.com/news/202612030804106921",
-   "published_at": "2026-12-03"
-  },
-  {
-   "node_id": "asia_early_signal",
-   "asset_or_theme": "Korea FX reserves",
-   "metric_value": "$449.26bn",
-   "delta": "+$6.1bn m/m",
-   "priced_in_score": 50,
-   "momentum_score": 10,
-   "tension_score": 25,
-   "claim": "South Korea's foreign reserves rose $6.1 billion in November 2026 to $449.26 billion, a second monthly gain, the Bank of Korea said.",
-   "source_url": "https://en.yna.co.kr/view/AEN20261202008900320",
+   "claim": "The KOSPI rose 3.17% on December 3, 2026 for a sixth straight gain, as foreigners bought a net 739.5 billion won of shares, Yonhap reported.",
+   "source_url": "https://en.yna.co.kr/view/AEN20261203007652320",
    "published_at": "2026-12-03"
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Yen carry (USD/JPY)",
-   "metric_value": 161.47,
-   "delta": "4-month high (Dec 2)",
+   "metric_value": "160.90",
+   "delta": "Japan-US FX talks (Dec 3)",
    "priced_in_score": 70,
-   "momentum_score": 20,
+   "momentum_score": 15,
    "tension_score": 70,
-   "claim": "The dollar rose to a four-month high of 161.47 yen on December 2, 2026, and Japan's finance minister said Tokyo was ready to take decisive action if needed.",
-   "source_url": "https://www.cnbc.com/2026/12/02/dollar-yen-intervention-federal-reserve-forex.html",
-   "published_at": "2026-12-02"
+   "claim": "Japan's finance minister and the US Treasury secretary agreed on December 3, 2026 to remain highly vigilant on currency markets and keep close coordination, Japan's Ministry of Finance said.",
+   "source_url": "https://www.mof.go.jp/english/policy/international_policy/convention/bilateral_meetings_between_finance_ministers/20261203171450.html",
+   "published_at": "2026-12-03"
   }
  ]
 }
