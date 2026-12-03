@@ -11,6 +11,8 @@ Usage (from the repo root):
       Ingest one Close folder (repeat --local-close as needed), persist it under
       sources/closes/, and rebuild. Prefer --retemplate so a Close publish does
       not depend on a live WordPress fetch.
+      After ingest, refresh the home hero (scripts/CLOSE_PUBLISH.md):
+        python3 scripts/pipeline/home_hero.py --from-close <the same folder>
   python3 scripts/build_articles.py --local-closes-dir /path/to/closes --retemplate
       Ingest every korea-close-YYYYMMDD and us-close-YYYYMMDD folder in a directory.
 
