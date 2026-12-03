@@ -4,6 +4,14 @@ and an unpublished briefing draft (data/pipeline/drafts/briefing-latest.md).
 
 Only the block between <!-- regime-summary --> and <!-- /regime-summary --> in
 index.html changes. Ticker, Breaking and Feed bytes are never touched.
+
+Scope: render writes only its dashboard outputs (data/dashboard_state.json,
+data/compass_history.json, data/regime_ledger.json, /regime/, /regime-dial/,
+/priced-in-map/, the embeds in /briefs/<slug>/, the index.html regime and market
+read blocks, the draft). It never writes articles/, /briefs/index.html, feed.xml,
+rss.xml, sitemap.xml, search-index.json, llms.txt or llms-full.txt; those belong to
+build_articles.py and build_briefs.py (full build). scripts/tests/test_render_scope.py
+enforces this.
 """
 import html
 import json
@@ -194,8 +202,8 @@ def main():
     ledger.build_page()
     from pipeline import tools_pages  # standalone SSG tool pages (/regime-dial/, /priced-in-map/)
     tools_pages.build_all(state)
-    import build_briefs  # refresh /briefs embeds from the same snapshot
-    build_briefs.build_all(state)
+    import build_briefs  # refresh /briefs/<slug>/ embeds from the same snapshot
+    build_briefs.build_all(state, embeds_only=True)  # never feeds, sitemap, search, llms or /briefs/index.html
     if "--no-html" not in sys.argv:
         write_summary(state)
         from pipeline import market_read  # home "Today's market read" block, same snapshot

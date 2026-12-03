@@ -130,6 +130,10 @@ PYTHONPATH=scripts python3 -m unittest discover -s scripts/tests
   market read"), refreshes `/regime-dial/`, `/priced-in-map/`,
   and any `/briefs/` page whose embed uses that snapshot, and writes the unpublished draft
   `data/pipeline/drafts/briefing-latest.md`.
+* Render never writes `feed.xml`, `rss.xml`, `sitemap.xml`, `search-index.json`,
+  `llms.txt`, `llms-full.txt`, `/briefs/index.html` or any page under `/articles/`.
+  Those come from `build_articles.py` and the full `build_briefs.py` run, which are
+  separate, manual steps when an article or brief changes (`scripts/tests/test_render_scope.py`).
 
 ## 6. Commit and deploy
 
@@ -139,7 +143,7 @@ Commit only these paths (one commit, message `Dashboard refresh (<date> <HH:MM> 
 index.html  data/snapshot.json  data/snapshot_history.json  data/dashboard_state.json
 data/compass_history.json  data/nodes/  data/pipeline/
 data/regime_ledger.json  regime/index.html  regime-dial/index.html  priced-in-map/index.html
-briefs/  llms.txt  llms-full.txt  rss.xml  feed.xml  sitemap.xml  search-index.json
+briefs/<slug>/  (the /briefs/index.html page is not part of a render commit)
 ```
 
 When writing through the GitHub API, send file content by file path, never inline, so

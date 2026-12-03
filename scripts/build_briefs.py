@@ -519,29 +519,36 @@ def _rfc822(iso):
     return email.utils.format_datetime(d)
 
 
+def _read_text(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
 def _url_block(loc, lastmod, freq):
     freq_xml = ("\n    <changefreq>%s</changefreq>" % freq) if freq else ""
     return "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>\n" % (loc, lastmod, freq_xml)
 
 
+_BRIEF_URL_RE = re.compile(r"  <url>\n    <loc>https://ryzm\.app/briefs/[^<]*</loc>\n.*?</url>\n", re.S)
+
+
 def sync_sitemap(briefs):
+    """Idempotent: if the /briefs/ blocks are already current, sitemap.xml is left byte-identical."""
     path = os.path.join(ROOT, "sitemap.xml")
-    text = open(path, encoding="utf-8").read()
-    text = re.sub(
-        r"  <url>\n    <loc>https://ryzm\.app/briefs/[^<]*</loc>\n.*?</url>\n",
-        "",
-        text,
-        flags=re.S,
-    )
+    text = _read_text(path)
     blocks = []
     if briefs:
         last = max(b["modified"][:10] for b in briefs)
         blocks.append(_url_block(SITE + "/briefs/", last, "daily"))
         for b in briefs:
             blocks.append(_url_block(SITE + b["path"], b["modified"][:10], None))
+    if sorted(_BRIEF_URL_RE.findall(text)) == sorted(blocks):
+        return False
+    text = _BRIEF_URL_RE.sub("", text)
     text = text.replace("</urlset>", "".join(blocks) + "</urlset>", 1)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
+    return True
 
 
 def _strip_brief_rss_items(text):
@@ -556,7 +563,17 @@ def _strip_brief_rss_items(text):
     return "".join(out)
 
 
+def _pub_ts(block):
+    m = re.search(r"<pubDate>(.*?)</pubDate>", block)
+    try:
+        return email.utils.parsedate_to_datetime(m.group(1)).timestamp() if m else 0.0
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def sync_rss(briefs):
+    """Idempotent: brief items are merged into the existing newest-first item list (stable
+    order), and lastBuildDate is the later of the current value and the newest brief."""
     chunks = []
     for b in briefs:
         link = SITE + b["path"]
@@ -567,18 +584,21 @@ def sync_rss(briefs):
             "<description><![CDATA[%s]]></description>\n</item>\n"
             % (html.escape(b["title"]), link, link, _rfc822(_iso_dt(b["date"])), desc)
         )
-    blob = "".join(chunks)
     stamp = _rfc822(_iso_dt(max(b["date"] for b in briefs))) if briefs else None
     for name in ("rss.xml", "feed.xml"):
         path = os.path.join(ROOT, name)
-        text = _strip_brief_rss_items(open(path, encoding="utf-8").read())
-        if stamp:
-            text = re.sub(
-                r"<lastBuildDate>.*?</lastBuildDate>",
-                "<lastBuildDate>%s</lastBuildDate>" % stamp,
-                text,
-                count=1,
-            )
+        orig = _read_text(path)
+        text = _strip_brief_rss_items(orig)
+        others = [m.group(0) for m in re.finditer(r"<item>.*?</item>\n?", text, re.S)]
+        others = [o if o.endswith("\n") else o + "\n" for o in others]
+        merged = sorted(others + chunks, key=_pub_ts, reverse=True)  # sorted() is stable
+        text = re.sub(r"<item>.*?</item>\n?", "", text, flags=re.S)
+        cur = re.search(r"<lastBuildDate>(.*?)</lastBuildDate>", text)
+        if stamp and (not cur or _pub_ts("<pubDate>%s</pubDate>" % cur.group(1)) < _pub_ts("<pubDate>%s</pubDate>" % stamp)):
+            if cur:
+                text = text.replace(cur.group(0), "<lastBuildDate>%s</lastBuildDate>" % stamp, 1)
+            # no lastBuildDate yet: the anchor branch below adds the items; header stays as is
+        blob = "".join(merged)
         marker = re.search(r"<lastBuildDate>.*?</lastBuildDate>\n", text)
         if marker:
             text = text[:marker.end()] + blob + text[marker.end():]
@@ -587,8 +607,9 @@ def sync_rss(briefs):
             if anchor not in text:
                 raise SystemExit("%s is missing the channel header" % name)
             text = text.replace(anchor, anchor + blob, 1)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
+        if text != orig:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
 
 
 def sync_llms(briefs):
@@ -634,11 +655,12 @@ def sync_search(briefs):
         "tags": b["tags"],
         "categories": [b["category"]],
     } for b in briefs]
-    data["items"] = fresh + items
+    data["items"] = sorted(fresh + items, key=lambda it: str(it.get("date") or ""), reverse=True)  # stable
     data["count"] = len(data["items"])
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-        f.write("\n")
+    out = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if out != _read_text(path):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(out)
 
 
 HOME_LATEST_RE = re.compile(r"    <!-- home-latest-brief -->.*?    <!-- /home-latest-brief -->", re.S)
@@ -682,23 +704,33 @@ def update_home_latest(briefs, path=None):
     return True
 
 
-def build_all(state=None):
+def build_all(state=None, embeds_only=False):
+    """Build the Korea Bridge briefs.
+
+    embeds_only=True is what the dashboard render (scripts/pipeline/render.py) uses:
+    it rewrites only /briefs/<slug>/index.html so the live-tool embeds follow the
+    new snapshot. It never touches /briefs/index.html, the manifest, sitemap.xml,
+    rss.xml, feed.xml, llms.txt, llms-full.txt, search-index.json, the home page
+    Latest Brief panel, or any page outside /briefs/<slug>/. Run build_briefs.py
+    without the flag (full build) only when a brief itself changes.
+    """
     state = state or c.read_json(os.path.join(c.DATA, "dashboard_state.json")) or {}
     briefs = load_briefs()
     for b in briefs:
         _require_og_asset(b["og"])
-    patch_chrome()
-    update_home_latest(briefs)
     os.makedirs(OUT_DIR, exist_ok=True)
+    if not embeds_only:
+        patch_chrome()
+        update_home_latest(briefs)
 
-    # Prune deleted slugs cleanly while keeping index.html and manifest.json
-    keep = {b["slug"] for b in briefs}
-    if os.path.exists(MANIFEST):
-        old = json.load(open(MANIFEST, encoding="utf-8")).get("slugs", [])
-        for slug in set(old) - keep:
-            d = os.path.join(OUT_DIR, slug)
-            if os.path.isdir(d):
-                shutil.rmtree(d)
+        # Prune deleted slugs cleanly while keeping index.html and manifest.json
+        keep = {b["slug"] for b in briefs}
+        if os.path.exists(MANIFEST):
+            old = json.load(open(MANIFEST, encoding="utf-8")).get("slugs", [])
+            for slug in set(old) - keep:
+                d = os.path.join(OUT_DIR, slug)
+                if os.path.isdir(d):
+                    shutil.rmtree(d)
 
     for b in briefs:
         url = SITE + b["path"]
@@ -783,6 +815,9 @@ def build_all(state=None):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(_activate_briefs_nav(head + main + tail))
+
+    if embeds_only:
+        return len(briefs)
 
     # Index page /briefs/index.html
     idx_url = SITE + "/briefs/"

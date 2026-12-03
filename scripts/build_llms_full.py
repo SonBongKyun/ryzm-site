@@ -8,7 +8,7 @@ Frameworks article. Market closes and Breaking rows are left out on purpose: the
 are dated news, not reference material.
 
 Run from the repo root:  python3 scripts/build_llms_full.py
-build_briefs.build_all() also calls build() on every dashboard render.
+The full build_briefs.py run (not the dashboard render) also calls build().
 """
 import html
 import json
