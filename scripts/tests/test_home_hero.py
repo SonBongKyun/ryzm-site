@@ -194,11 +194,32 @@ class HomeHeroFromClose(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_sparkline_uses_official_close_not_delayed_history(self):
-        # generalized form of the live spark test: last point is the Close, not history
+        """Last point is always the official Close. Delayed same-day history is
+        ignored; a history row that already matches the official close is fine."""
         close = home_hero.load_close("korea-close-december-3-2026")
-        spark = home_hero.build_spark(close)
-        hist = {p["date"]: round(p["value"], 2)
-                for p in home_hero.history_series("KOSPI")}
-        self.assertNotEqual(spark["values"][-1], hist.get("2026-12-03"))
-        for d, v in list(zip(spark["dates"], spark["values"]))[:-1]:
-            self.assertEqual(hist.get(d), v, d)
+        official = home_hero.official_close_level(close["markdown"], "KOSPI")
+        self.assertEqual(official, 5518.27)
+        live = home_hero.history_series("KOSPI")
+        session = "2026-12-03"
+        delayed = 5493.76  # 15:41 KST ticker value before the official close landed
+
+        def with_session(points, value):
+            out = [dict(p) for p in points if p.get("date") != session]
+            out.append({"date": session, "value": value})
+            return out
+
+        cases = {
+            "live": live,
+            "delayed": with_session(live, delayed),
+            "settled": with_session(live, official),
+        }
+        for label, hist in cases.items():
+            spark = home_hero.build_spark(close, history=hist)
+            self.assertEqual(spark["values"][-1], official, label)
+            self.assertEqual(spark["dates"][-1], session, label)
+            hist_map = {p["date"]: round(p["value"], 2) for p in hist}
+            if hist_map.get(session) != official:
+                self.assertNotEqual(spark["values"][-1], hist_map.get(session), label)
+            for d, v in list(zip(spark["dates"], spark["values"]))[:-1]:
+                self.assertEqual(hist_map.get(d), v, "%s %s" % (label, d))
+                self.assertLess(d, session)
