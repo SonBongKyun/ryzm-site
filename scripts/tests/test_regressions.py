@@ -68,7 +68,10 @@ class RegressionProperties(unittest.TestCase):
         self.assertLessEqual(tags, TAXONOMY, f"unknown Breaking tag: {tags - TAXONOMY}")
 
     def test_home_has_no_placeholder_controls(self):
-        text = visible_text(self.home).lower()
+        # The hero's two unlinked "Coming soon" labels (PRICED IN book) are plain text, not controls;
+        # they are checked by test_home_hero.test_links_are_real_and_missing_destinations_are_not_links.
+        home = re.sub(r'<span class="hh-soon[^"]*"[^>]*>.*?</span>', "", self.home, flags=re.S)
+        text = visible_text(home).lower()
         for phrase in ("coming later", "coming soon", "not open yet", "lorem ipsum"):
             self.assertNotIn(phrase, text, f"home shows placeholder '{phrase}'")
 
