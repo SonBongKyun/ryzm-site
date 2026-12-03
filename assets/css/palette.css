@@ -846,3 +846,113 @@ body:has(> section.market-read) > .ryzm-dash .ck-fine, body:has(> section.market
   body:has(> section.market-read) > .ryzm-dash .cmp-legend { margin-top: 12px; }
   body:has(> section.market-read) > .ryzm-dash .ck-fine { margin-top: 16px; }
 }
+
+/* ==========================================================================
+   v10 (2026-12-03): home hero. Today's recap + What to watch, under the ticker.
+   Content: data/home_hero.json, rendered by scripts/pipeline/home_hero.py.
+   ========================================================================== */
+body:has(> section.market-read) > .home-hero { order: 0; margin: 22px auto 36px !important; }
+.home-hero {
+  box-sizing: border-box; width: calc(100% - 72px); max-width: 1100px; margin: 22px auto 36px;
+  color: var(--text); font-family: var(--sans);
+}
+.home-hero a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.home-hero h2, .home-hero h3, .home-hero p, .home-hero ul, .home-hero ol { margin: 0; padding: 0; }
+.home-hero ul, .home-hero ol { list-style: none; }
+
+.hh-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 2px 12px; flex-wrap: wrap; }
+.hh-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 20px; letter-spacing: -0.03em; text-decoration: none !important; }
+.hh-mark {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--ink); color: var(--surface);
+  border-radius: 6px; font-size: 17px; font-weight: 900; letter-spacing: 0;
+}
+.hh-links { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; font-size: 14.5px; font-weight: 700; }
+.hh-links a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.hh-links a:hover { border-bottom-color: var(--ink); }
+.hh-soon { color: var(--text-muted); font-weight: 700; cursor: default; }
+.hh-soon em {
+  font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700;
+  border: 1.5px dashed var(--text-muted); border-radius: 4px; padding: 1px 6px; margin-left: 6px; color: var(--text-muted);
+}
+
+.hh-pulse {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px;
+  background: var(--ink); color: var(--surface); border: var(--bd); border-radius: var(--radius) var(--radius) 0 0;
+  font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .04em;
+}
+.hh-live { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--surface); }
+.hh-live i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); display: inline-block; }
+.hh-date, .hh-handoff { color: var(--surface); font-weight: 700; }
+.hh-date::before, .hh-handoff::before, .hh-asof::before { content: "|"; margin-right: 18px; color: #8a857a; font-weight: 400; }
+.hh-asof { color: #c9c3b6; margin-left: auto; }
+.hh-asof::before { content: none; }
+
+.hh-cards { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; align-items: stretch; }
+.hh-card {
+  background: var(--surface); border: var(--bd); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 20px 22px 16px; display: flex; flex-direction: column; min-width: 0;
+}
+.hh-card .hh-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.hh-card h2 {
+  align-self: flex-start; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 3px 10px; border: var(--bd); border-radius: 999px; background: var(--yellow); color: var(--ink);
+}
+.hh-watch h2 { background: var(--mint); }
+.hh-q { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin-top: 8px !important; }
+.hh-take {
+  font-size: 17.5px; font-weight: 800; line-height: 1.38; letter-spacing: -0.015em;
+  border-left: 4px solid var(--yellow); padding: 2px 0 2px 14px; margin-bottom: 18px !important;
+}
+.hh-sec { padding-top: 12px; border-top: 1px dashed var(--border); margin-top: 6px; }
+.hh-sec h3 { font-size: 12.5px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hh-k { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 7px; }
+.hh-signal .hh-k { background: var(--mint); }
+.hh-noise .hh-k { background: var(--coral); }
+.hh-signal li { display: flex; flex-direction: column; gap: 3px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+.hh-signal li:last-child { border-bottom: 0; }
+.hh-signal li strong { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.hh-signal li span { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.hh-chart { display: flex; align-items: center; gap: 10px; margin-top: 4px; color: var(--ink); }
+.hh-spark { width: 132px; height: 36px; flex: none; }
+.hh-chart .hh-chart-cap { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); letter-spacing: .04em; }
+.hh-noise li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.hh-x { flex: none; width: 20px; height: 20px; display: inline-grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 4px; font-size: 11px; font-weight: 900; color: var(--ink); background: var(--surface); margin-top: 1px; }
+.hh-tag { font-style: normal; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--surface-2); border-radius: 3px; padding: 1px 5px; margin-right: 4px; }
+.hh-src { margin-top: auto !important; padding-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+.hh-src a { color: var(--text-muted); }
+
+.hh-watch ol { display: flex; flex-direction: column; }
+.hh-watch li { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+.hh-watch li:first-child { padding-top: 2px; }
+.hh-watch li:last-child { border-bottom: 0; }
+.hh-when { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: var(--ink); }
+.hh-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--surface); font-size: 11px; }
+.hh-when em { font-style: normal; font-weight: 500; color: var(--text-muted); letter-spacing: .04em; text-transform: uppercase; font-size: 10.5px; }
+.hh-watch h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; margin: 6px 0 6px !important; }
+.hh-if { font-size: 14px; line-height: 1.55; color: var(--text-2); background: var(--surface-2); border-radius: 6px; padding: 8px 10px; }
+.hh-if span { font-weight: 800; color: var(--ink); }
+
+.hh-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 20px; padding: 9px 16px;
+  background: var(--yellow); border: var(--bd); border-radius: var(--radius); font-size: 14px; font-weight: 700;
+}
+.hh-cta { font-weight: 800; }
+.hh-bar-note { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink); opacity: .8; }
+.hh-book { margin-left: auto; color: var(--ink); }
+.hh-book em { border-color: var(--ink); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hh-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  body:has(> section.market-read) > .home-hero, .home-hero { width: calc(100% - 32px) !important; margin-top: 16px !important; }
+  .hh-nav { padding-bottom: 10px; }
+  .hh-links { gap: 2px 16px; font-size: 13.5px; }
+  .hh-pulse { padding: 9px 12px; gap: 4px 12px; font-size: 11px; }
+  .hh-date::before, .hh-handoff::before { content: none; }
+  .hh-asof { margin-left: 0; flex-basis: 100%; }
+  .hh-card { padding: 16px 16px 14px; }
+  .hh-q { font-size: 19px; }
+  .hh-take { font-size: 16px; }
+  .hh-book { margin-left: 0; }
+}
