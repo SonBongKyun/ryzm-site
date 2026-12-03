@@ -451,6 +451,51 @@
     "text": "South Korea's semiconductor exports rose 264.9% on-year to a record $62.98 billion in November 2026, about 51.8% of total exports, the trade ministry said.",
     "source_url": "https://www.yna.co.kr/view/AKR20261201034353003"
    }
+  },
+  {
+   "date": "2026-12-03",
+   "snapshot_stamp": "Dec 3 15:40 KST",
+   "recorded_at": "2026-12-03T15:42+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -38.5,
+   "y": 28.8,
+   "stale": false,
+   "drivers": [
+    "DXY +3.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +27 bp in 20 sessions: more rate pressure.",
+    "US 10Y +16 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 63,
+     "priced_in": 29,
+     "flow": 3,
+     "delta": "+2.0% (20 sessions)"
+    },
+    {
+     "label": "Memory chips (Samsung, SK hynix)",
+     "short": "KR Memory",
+     "tension": 56,
+     "priced_in": 35,
+     "flow": 2,
+     "delta": "+2.4% (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 48,
+     "priced_in": 100,
+     "flow": 41,
+     "delta": "+3.5% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "Foreigners net bought 957 billion won of KOSPI shares on December 2, 2026, a fourth straight day, as the index closed up 1.22% at 5,348.86.",
+    "source_url": "https://www.fnnews.com/news/202612030804106921"
+   }
   }
  ]
 }
