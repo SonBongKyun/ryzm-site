@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
+ "close": {
+  "kind": "korea-close",
+  "slug": "korea-close-december-3-2026",
+  "href": "/articles/korea-close-december-3-2026/",
+  "title": "Korea Close | December 3, 2026",
+  "session": "2026-12-03",
+  "published": "2026-12-03T17:00:00+09:00",
+  "label": "Korea Close, Dec 3"
+ },
+ "pulse": {
+  "date": "Dec 3, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 3 15:30 KST · data delayed"
+ },
+ "spark": {
+  "label": "KOSPI, last 21 sessions",
+  "values": [
+   5383.8,
+   5059.69,
+   5018.85,
+   5239.13,
+   5375.36,
+   5342.73,
+   5290.53,
+   5100.5,
+   4968.48,
+   5067.44,
+   5137.89,
+   4869.96,
+   4708.54,
+   5006.03,
+   4697.51,
+   4711.21,
+   4915.68,
+   5221.17,
+   5284.58,
+   5348.86,
+   5518.27
+  ],
+  "dates": [
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "official_close": 5518.27,
+  "source_note": "20 sessions to Dec 2 from data/pipeline/history_full.json; Dec 3 is the final close from the Korea Close."
+ },
+ "numbers": [
+  {
+   "label": "KTB 3-year",
+   "value": "3.766",
+   "context": "KTB 3-year 3.766 percent, up 2.7 basis points. KTB 10-year 3.956 percent, up 2.6 basis points. Both are Yonhap closing table values, with the 3-year matched by Bank of Korea ECOS data.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "label": "KTB 10-year",
+   "value": "3.956",
+   "context": "KTB 10-year 3.956 percent, up 2.6 basis points. Both are Yonhap closing table values, with the 3-year matched by Bank of Korea ECOS data.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "label": "USD/KRW",
+   "value": "1,321.3",
+   "context": "USD/KRW 1,321.3 at the 15:30 Seoul close, down 4.9 won from 1,326.2, per Yonhap and Newsis. It was the won's strongest close since October 2, 2024.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "label": "KOSPI",
+   "value": "5,518.27",
+   "context": "KOSPI 5,518.27, up 169.41 points, or 3.17 percent. The intraday high was 5,548.02.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "label": "KOSDAQ",
+   "value": "756.13",
+   "context": "KOSDAQ 756.13, up 23.93 points, or 3.27 percent, its first close above 750 since October 29.",
+   "source": "/articles/korea-close-december-3-2026/"
+  }
+ ],
+ "next": [
+  {
+   "text": "December 3, 10 a.m. ET (midnight December 4 KST): Jensen Huang testifies at a Senate Banking Committee hearing on U.S. export controls.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "December 4, 8:30 a.m. ET (10:30 p.m. KST): U.S. November employment report.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "December 8, 8 a.m. KST: Bank of Korea October balance of payments.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "December 8 to 9, U.S. time: Federal Open Market Committee meeting.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "December 9, 8 a.m. KST: Bank of Korea preliminary third-quarter national income.",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "Senate Banking Committee hearing \"Protecting America's AI Advantage: Oversight of U.S. Export Controls\", Thursday Dec 3, 2026, 10:00 AM (ET), witness Jensen Huang (committee site) = 00:00 KST Dec 4",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "BLS Employment Situation, November 2026: Dec 4, 2026, 8:30 AM ET = 22:30 KST",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "BOK Oct balance of payments: 2026-12-08 08:00 KST; BOK Q3 national income (preliminary): 2026-12-09 08:00 KST (BOK release calendar)",
+   "source": "/articles/korea-close-december-3-2026/"
+  },
+  {
+   "text": "FOMC Dec 8 to 9, 2026 (Federal Reserve calendar)",
+   "source": "/articles/korea-close-december-3-2026/"
+  }
+ ]
+}

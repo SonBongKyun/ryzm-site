@@ -132,3 +132,73 @@ class HomeHero(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HomeHeroFromClose(unittest.TestCase):
+    """--from-close prefills mechanical fields; --check catches a stale hero."""
+
+    def test_hero_is_not_stale_vs_published_closes(self):
+        data = json.loads((ROOT / "data" / "home_hero.json").read_text(encoding="utf-8"))
+        errors = home_hero.freshness_errors(data)
+        self.assertEqual(errors, [], errors)
+
+    def test_check_fails_when_hero_older_than_newest_close(self):
+        data = json.loads((ROOT / "data" / "home_hero.json").read_text(encoding="utf-8"))
+        latest = home_hero.latest_of("korea-close")
+        self.assertIsNotNone(latest)
+        older = next(c for c in home_hero.listed_closes()
+                     if c["kind"] == "korea-close" and c["href"] != latest["href"])
+        data["basis"]["korea_close"] = older["href"]
+        data["recap"]["take"]["sources"] = [older["href"]]
+        errors = home_hero.freshness_errors(data)
+        self.assertTrue(any("korea_close" in e for e in errors), errors)
+        self.assertTrue(any("take does not cite" in e for e in errors), errors)
+
+    def test_from_close_dry_run_matches_current_korea_hero(self):
+        import shutil
+        import tempfile
+        latest = home_hero.latest_of("korea-close")
+        self.assertEqual(latest["slug"], "korea-close-december-3-2026")
+        orig_json = (ROOT / "data" / "home_hero.json").read_bytes()
+        orig_home = (ROOT / "index.html").read_bytes()
+        tmp = Path(tempfile.mkdtemp(prefix="hero-from-close-"))
+        try:
+            data_path = tmp / "home_hero.json"
+            cand_path = tmp / "home_hero_candidates.json"
+            index_path = tmp / "index.html"
+            shutil.copy(ROOT / "data" / "home_hero.json", data_path)
+            shutil.copy(ROOT / "index.html", index_path)
+            result = home_hero.from_close(latest["slug"], data_path=str(data_path),
+                                          candidates_path=str(cand_path))
+            self.assertFalse(result["json_changed"])
+            self.assertEqual(data_path.read_bytes(), orig_json)
+            self.assertFalse(home_hero.build(path=str(index_path), data=result["data"]))
+            self.assertEqual(index_path.read_bytes(), orig_home)
+            spark = result["spark"]
+            self.assertEqual(spark["official_close"], 5518.27)
+            self.assertEqual(spark["values"][-1], 5518.27)
+            self.assertEqual(spark["dates"][-1], "2026-12-03")
+            live = json.loads(orig_json)
+            live_spark = next(s["spark"] for s in live["recap"]["signal"] if s.get("spark"))
+            self.assertEqual(spark["values"], live_spark["values"])
+            self.assertEqual(spark["dates"], live_spark["dates"])
+            self.assertEqual(spark["source_note"], live_spark["source_note"])
+            self.assertEqual(result["data"]["pulse"], live["pulse"])
+            self.assertEqual(result["data"]["basis"], live["basis"])
+            self.assertGreaterEqual(len(result["candidates"]["numbers"]), 4)
+            self.assertTrue(any(n["label"] == "KOSPI" and n["value"] == "5,518.27"
+                                for n in result["candidates"]["numbers"]))
+            self.assertTrue(result["candidates"]["next"])
+            self.assertIsNone(home_hero.FORBIDDEN.search(json.dumps(result["candidates"])))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_sparkline_uses_official_close_not_delayed_history(self):
+        # generalized form of the live spark test: last point is the Close, not history
+        close = home_hero.load_close("korea-close-december-3-2026")
+        spark = home_hero.build_spark(close)
+        hist = {p["date"]: round(p["value"], 2)
+                for p in home_hero.history_series("KOSPI")}
+        self.assertNotEqual(spark["values"][-1], hist.get("2026-12-03"))
+        for d, v in list(zip(spark["dates"], spark["values"]))[:-1]:
+            self.assertEqual(hist.get(d), v, d)
