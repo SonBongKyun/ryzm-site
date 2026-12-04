@@ -1546,6 +1546,7 @@ def update_llms(arts, url_map):
     s = re.sub(r"^- .*ryzm9\.wordpress\.com.*\n?", "", s, flags=re.M)
     for line, after in (("- Regime Dial (live macro regime tool): %s/regime-dial/" % SITE, "- Home: "),
                         ("- Priced-In Bubble Map (cross-market tension tool): %s/priced-in-map/" % SITE, "- Regime Dial (live macro regime tool): "),
+                        ("- PRICED IN (ebook): %s/book/priced-in/" % SITE, "- Priced-In Bubble Map (cross-market tension tool): "),
                         ("- About: %s/about/" % SITE, "- Articles (full text on this site): "),
                         ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: "),
                         ("- Korea Bridge briefs (full text on this site): %s/briefs/" % SITE, "- Daily briefs (full text on this site): "),
@@ -1627,6 +1628,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
              (SITE + "/search/", today, None), (SITE + "/membership/", today, None),
              (SITE + "/community-guidelines/", today, None),
              (SITE + "/regime-dial/", today, "daily"), (SITE + "/priced-in-map/", today, "daily"),
+             (SITE + "/book/priced-in/", today, None),
              (SITE + "/regime/", today, "daily")]
     urls += [(SITE + "/llms.txt", today, None), (SITE + "/subscribe/", today, None)]
     if about_lastmod:
