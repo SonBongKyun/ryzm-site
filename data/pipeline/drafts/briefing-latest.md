@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 4 22:36 KST
+Snapshot: Dec 5 08:40 KST
 
-**Stagflation Defense.** Rate pressure +23.9, liquidity flow −39.5.
+**Stagflation Defense.** Rate pressure +20.4, liquidity flow −38.2.
 
-- DXY +3.6% in 20 sessions: tighter dollar liquidity.
-- US 2Y +25 bp in 20 sessions: more rate pressure.
-- US 10Y +13 bp in 20 sessions: more rate pressure.
+- DXY +3.3% in 20 sessions: tighter dollar liquidity.
+- US 2Y +21 bp in 20 sessions: more rate pressure.
+- US 10Y +11 bp in 20 sessions: more rate pressure.
 
-Note: The KOSPI fell 5.01% to close at 5,241.55 on December 4, 2026, ending a six-session winning streak, as foreigners sold a net 957.9 billion won of stocks, Yonhap reported.
+Note: The won touched 1,314.6 per dollar in morning trading on December 4, 2026, its strongest level since Sept. 30, 2024, before ending the session at 1,322.7, Yonhap reported.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._
