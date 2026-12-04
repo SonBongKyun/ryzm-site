@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-04T08:41+09:00",
- "snapshot_stamp": "Dec 4 08:40 KST",
+ "generated_at": "2026-12-04T15:38+09:00",
+ "snapshot_stamp": "Dec 4 15:37 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T08:41+09:00",
+   "generated_at": "2026-12-04T15:37+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T08:41+09:00",
+   "generated_at": "2026-12-04T15:37+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T08:41+09:00",
+   "generated_at": "2026-12-04T15:37+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T08:41+09:00",
+   "generated_at": "2026-12-04T15:37+09:00",
    "items": 2
   }
  },
@@ -38,7 +38,7 @@
   "magnitude": 46.9,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
-  "as_of_data": "2026-12-03",
+  "as_of_data": "2026-12-04",
   "inputs": {
    "US2Y": {
     "change": 25.0,
@@ -77,12 +77,12 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 3.487,
+    "change": 3.496,
     "unit": "pct",
-    "end": 105.05,
-    "end_date": "2026-12-03",
-    "base": 101.51,
-    "base_date": "2026-11-04",
+    "end": 105.1,
+    "end_date": "2026-12-04",
+    "base": 101.55,
+    "base_date": "2026-11-05",
     "end_from_snapshot": true
    }
   },
@@ -90,7 +90,7 @@
    "US2Y": 0.4167,
    "US10Y": 0.13,
    "SOFR": 0.0267,
-   "DXY": -1.0461,
+   "DXY": -1.0488,
    "ONRRP": -0.0041
   }
  },
@@ -98,17 +98,17 @@
  "prev_needle": {
   "x": -26.2,
   "y": -3.8,
-  "as_of": "2026-11-27",
+  "as_of": "2026-11-28",
   "source": "compass_history"
  },
  "drivers": [
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 3.487,
+   "change": 3.496,
    "unit": "pct",
-   "from_date": "2026-11-04",
-   "to_date": "2026-12-03",
+   "from_date": "2026-11-05",
+   "to_date": "2026-12-04",
    "text": "DXY +3.5% in 20 sessions: tighter dollar liquidity."
   },
   {
@@ -134,14 +134,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,319.20",
-   "delta": "-1.6% (20 sessions)",
-   "priced_in_score": 100.0,
-   "momentum_score": 13.7,
-   "tension_score": 34.1,
-   "claim": "USD/KRW at 1,319.20 on Dec 3; -1.6% over 20 sessions; 0% of its 1-year range.",
+   "metric_value": "1,322.60",
+   "delta": "-2.5% (20 sessions)",
+   "priced_in_score": 99.6,
+   "momentum_score": 21.1,
+   "tension_score": 31.4,
+   "claim": "USD/KRW at 1,322.60 on Dec 4; -2.5% over 20 sessions; 0% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-   "published_at": "2026-12-03",
+   "published_at": "2026-12-04",
    "id": "krw",
    "series_key": "USDKRW",
    "group": "Korea",
@@ -149,9 +149,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": -0.56,
-   "z5": -1.26,
-   "delta_value": -1.557,
+   "z20": -0.9,
+   "z5": -1.11,
+   "delta_value": -2.488,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -168,14 +168,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,518.27",
-   "delta": "+2.5% (20 sessions)",
-   "priced_in_score": 29.8,
-   "momentum_score": 3.9,
-   "tension_score": 63.5,
-   "claim": "KOSPI at 5,518.27 on Dec 3; +2.5% over 20 sessions; 30% of its 1-year range.",
+   "metric_value": "5,268.44",
+   "delta": "+4.1% (20 sessions)",
+   "priced_in_score": 24.9,
+   "momentum_score": 6.5,
+   "tension_score": 48.8,
+   "claim": "KOSPI at 5,268.44 on Dec 4; +4.1% over 20 sessions; 25% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
-   "published_at": "2026-12-03",
+   "published_at": "2026-12-04",
    "id": "kospi",
    "series_key": "KOSPI",
    "group": "Korea",
@@ -183,9 +183,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (^KS11)",
-   "z20": 0.16,
-   "z5": 2.34,
-   "delta_value": 2.498,
+   "z20": 0.26,
+   "z5": 0.98,
+   "delta_value": 4.126,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.35,
@@ -195,27 +195,27 @@
    },
    "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
    "short": "KOSPI",
-   "range_pct": 30,
+   "range_pct": 25,
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "The KOSPI rose 3.17% on December 3, 2026 for a sixth straight gain, as foreigners bought a net 739.5 billion won of shares, Yonhap reported.",
-     "source_url": "https://en.yna.co.kr/view/AEN20261203007652320",
-     "published_at": "2026-12-03"
+     "claim": "The Korea Exchange activated a sell-side sidecar for the KOSPI at 2:43 p.m. on December 4, 2026, as the index fell 4.53% to 5,271.45, Yonhap reported.",
+     "source_url": "https://en.yna.co.kr/view/AEN20261204004600320",
+     "published_at": "2026-12-04"
     }
    ]
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "217.3 (1y ago = 100)",
-   "delta": "+3.0% (20 sessions)",
-   "priced_in_score": 35.5,
-   "momentum_score": 3.0,
-   "tension_score": 56.2,
-   "claim": "Samsung + SK hynix at 217.3 (1y ago = 100) on Dec 3; +3.0% over 20 sessions; 36% of its 1-year range.",
+   "metric_value": "207.0 (1y ago = 100)",
+   "delta": "+6.6% (20 sessions)",
+   "priced_in_score": 31.9,
+   "momentum_score": 6.5,
+   "tension_score": 42.3,
+   "claim": "Samsung + SK hynix at 207.0 (1y ago = 100) on Dec 4; +6.6% over 20 sessions; 32% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
-   "published_at": "2026-12-03",
+   "published_at": "2026-12-04",
    "id": "memory",
    "series_key": "MEMORY",
    "group": "Korea",
@@ -223,9 +223,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (005930.KS, 000660.KS)",
-   "z20": 0.12,
-   "z5": 2.04,
-   "delta_value": 3.022,
+   "z20": 0.26,
+   "z5": 0.93,
+   "delta_value": 6.589,
    "delta_unit": "index100",
    "sens": {
     "priced_in_x": 0.3,
@@ -235,7 +235,7 @@
    },
    "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
    "short": "KR Memory",
-   "range_pct": 36,
+   "range_pct": 32,
    "range_label": "1-year",
    "notes": []
   },
@@ -276,14 +276,14 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "105.05",
+   "metric_value": "105.10",
    "delta": "+3.5% (20 sessions)",
    "priced_in_score": 100.0,
-   "momentum_score": 41.3,
-   "tension_score": 47.5,
-   "claim": "DXY at 105.05 on Dec 3; +3.5% over 20 sessions; 100% of its 1-year range.",
+   "momentum_score": 41.2,
+   "tension_score": 47.4,
+   "claim": "DXY at 105.10 on Dec 4; +3.5% over 20 sessions; 100% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
-   "published_at": "2026-12-03",
+   "published_at": "2026-12-04",
    "id": "usd",
    "series_key": "DXY",
    "group": "FX",
@@ -291,9 +291,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (DX-Y.NYB)",
-   "z20": 2.35,
-   "z5": 1.69,
-   "delta_value": 3.487,
+   "z20": 2.34,
+   "z5": 1.33,
+   "delta_value": 3.496,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": -0.25,
@@ -406,9 +406,9 @@
   },
   {
    "asset_or_theme": "BTC open interest (Binance)",
-   "claim": "Open interest in Binance's BTCUSDT perpetual rose to about 121,071 BTC in the 20:00 UTC Dec. 3, 2026 reading, from about 105,636 BTC at 00:00 UTC.",
+   "claim": "Open interest in Binance's BTCUSDT perpetual was about 119,899 BTC in the 04:00 UTC Dec. 4, 2026 reading, down from about 121,071 BTC at 20:00 UTC on Dec. 3.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=7",
-   "published_at": "2026-12-03",
+   "published_at": "2026-12-04",
    "score_method": "llm"
   }
  ],
