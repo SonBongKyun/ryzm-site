@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 4 15:37 KST
+Snapshot: Dec 4 22:36 KST
 
-**Stagflation Defense.** Rate pressure +25.9, liquidity flow −39.1.
+**Stagflation Defense.** Rate pressure +23.9, liquidity flow −39.5.
 
-- DXY +3.5% in 20 sessions: tighter dollar liquidity.
+- DXY +3.6% in 20 sessions: tighter dollar liquidity.
 - US 2Y +25 bp in 20 sessions: more rate pressure.
 - US 10Y +13 bp in 20 sessions: more rate pressure.
 
-Note: The Korea Exchange activated a sell-side sidecar for the KOSPI at 2:43 p.m. on December 4, 2026, as the index fell 4.53% to 5,271.45, Yonhap reported.
+Note: The KOSPI fell 5.01% to close at 5,241.55 on December 4, 2026, ending a six-session winning streak, as foreigners sold a net 957.9 billion won of stocks, Yonhap reported.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._

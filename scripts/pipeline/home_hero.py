@@ -39,6 +39,9 @@ INDEX = os.path.join(ROOT, "index.html")
 CLOSES = os.path.join(ROOT, "sources", "closes")
 HISTORY = os.path.join(ROOT, "data", "pipeline", "history_full.json")
 MARK_RE = re.compile(r"<!-- home-hero -->.*?<!-- /home-hero -->", re.S)
+# Home hero stays compact: the detail blocks are native <details> (closed by default, no JS).
+# Items listed here as open are the first N watch events.
+OPEN_EVENTS = 0
 INTRO_RE = re.compile(r'<section class="intro">')
 FOLDER_RE = re.compile(r"^(korea|us)-close-(\d{8})$")
 SLUG_RE = re.compile(r"^(korea|us)-close-([a-z]+)-(\d+)-(\d{4})$")
@@ -135,10 +138,12 @@ def block_html(d):
     for i, it in enumerate(wt["items"], 1):
         items.append(
             '        <li>\n'
-            '          <div class="hh-when"><span class="hh-n">%d</span><span>%s</span><em>%s</em></div>\n'
-            '          <h3>%s</h3>\n'
-            '          <p class="hh-if"><span aria-hidden="true">&#8627;</span> %s</p>\n'
-            '        </li>' % (i, e(it["when"]), e(it["kind"]), e(it["head"]), e(it["if"])))
+            '          <details class="hh-ev"%s>\n'
+            '            <summary><span class="hh-when"><span class="hh-n">%d</span><span>%s</span><em>%s</em></span>'
+            '<h3>%s</h3></summary>\n'
+            '            <p class="hh-if"><span aria-hidden="true">&#8627;</span> %s</p>\n'
+            '          </details>\n'
+            '        </li>' % (" open" if i <= OPEN_EVENTS else "", i, e(it["when"]), e(it["kind"]), e(it["head"]), e(it["if"])))
 
     cta, book = bar["cta"], bar["book"]
     return """<!-- home-hero -->
@@ -156,18 +161,21 @@ def block_html(d):
     <article class="hh-card hh-recap">
       <div class="hh-head"><h2 id="hh-recap-title">%s</h2><p class="hh-q">%s</p></div>
       <p class="hh-take">%s</p>
-      <section class="hh-sec hh-signal" aria-label="Signal">
-        <h3><span class="hh-k">Signal</span> What actually moved</h3>
-        <ul>
+      <details class="hh-more">
+        <summary><span class="hh-k">Signal</span><span class="hh-k">Noise</span> What moved, and what you can ignore</summary>
+        <section class="hh-sec hh-signal" aria-label="Signal">
+          <h3><span class="hh-k">Signal</span> What actually moved</h3>
+          <ul>
 %s
-        </ul>
-      </section>
-      <section class="hh-sec hh-noise" aria-label="Noise">
-        <h3><span class="hh-k">Noise</span> What you can ignore</h3>
-        <ul>
+          </ul>
+        </section>
+        <section class="hh-sec hh-noise" aria-label="Noise">
+          <h3><span class="hh-k">Noise</span> What you can ignore</h3>
+          <ul>
 %s
-        </ul>
-      </section>
+          </ul>
+        </section>
+      </details>
       <p class="hh-src">Sources: %s</p>
     </article>
     <article class="hh-card hh-watch">

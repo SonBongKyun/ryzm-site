@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-04T15:38+09:00",
- "snapshot_stamp": "Dec 4 15:37 KST",
+ "generated_at": "2026-12-04T22:38+09:00",
+ "snapshot_stamp": "Dec 4 22:36 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T15:37+09:00",
+   "generated_at": "2026-12-04T22:37+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T15:37+09:00",
+   "generated_at": "2026-12-04T22:37+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T15:37+09:00",
+   "generated_at": "2026-12-04T22:37+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-04T15:37+09:00",
+   "generated_at": "2026-12-04T22:37+09:00",
    "items": 2
   }
  },
  "warnings": [],
  "compass": {
-  "x": -39.1,
-  "y": 25.9,
-  "rate_pressure": 25.9,
-  "liquidity_flow": -39.1,
-  "angle": 146.5,
-  "magnitude": 46.9,
+  "x": -39.5,
+  "y": 23.9,
+  "rate_pressure": 23.9,
+  "liquidity_flow": -39.5,
+  "angle": 148.9,
+  "magnitude": 46.2,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-04",
@@ -59,12 +59,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 4.0,
+    "change": -4.0,
     "unit": "bp",
-    "end": 3.99,
-    "end_date": "2026-12-02",
-    "base": 3.95,
-    "base_date": "2026-11-02",
+    "end": 3.93,
+    "end_date": "2026-12-03",
+    "base": 3.97,
+    "base_date": "2026-11-03",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -77,9 +77,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 3.496,
+    "change": 3.565,
     "unit": "pct",
-    "end": 105.1,
+    "end": 105.17,
     "end_date": "2026-12-04",
     "base": 101.55,
     "base_date": "2026-11-05",
@@ -89,8 +89,8 @@
   "contributions": {
    "US2Y": 0.4167,
    "US10Y": 0.13,
-   "SOFR": 0.0267,
-   "DXY": -1.0488,
+   "SOFR": -0.0267,
+   "DXY": -1.0695,
    "ONRRP": -0.0041
   }
  },
@@ -105,11 +105,11 @@
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 3.496,
+   "change": 3.565,
    "unit": "pct",
    "from_date": "2026-11-05",
    "to_date": "2026-12-04",
-   "text": "DXY +3.5% in 20 sessions: tighter dollar liquidity."
+   "text": "DXY +3.6% in 20 sessions: tighter dollar liquidity."
   },
   {
    "key": "US2Y",
@@ -134,12 +134,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,322.60",
-   "delta": "-2.5% (20 sessions)",
-   "priced_in_score": 99.6,
-   "momentum_score": 21.1,
-   "tension_score": 31.4,
-   "claim": "USD/KRW at 1,322.60 on Dec 4; -2.5% over 20 sessions; 0% of its 1-year range.",
+   "metric_value": "1,316.10",
+   "delta": "-3.0% (20 sessions)",
+   "priced_in_score": 100.0,
+   "momentum_score": 24.5,
+   "tension_score": 37.2,
+   "claim": "USD/KRW at 1,316.10 on Dec 4; -3.0% over 20 sessions; 0% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "published_at": "2026-12-04",
    "id": "krw",
@@ -149,9 +149,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": -0.9,
-   "z5": -1.11,
-   "delta_value": -2.488,
+   "z20": -1.07,
+   "z5": -1.45,
+   "delta_value": -2.967,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -168,12 +168,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,268.44",
-   "delta": "+4.1% (20 sessions)",
-   "priced_in_score": 24.9,
-   "momentum_score": 6.5,
-   "tension_score": 48.8,
-   "claim": "KOSPI at 5,268.44 on Dec 4; +4.1% over 20 sessions; 25% of its 1-year range.",
+   "metric_value": "5,241.55",
+   "delta": "+3.6% (20 sessions)",
+   "priced_in_score": 24.4,
+   "momentum_score": 5.7,
+   "tension_score": 47.6,
+   "claim": "KOSPI at 5,241.55 on Dec 4; +3.6% over 20 sessions; 24% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "published_at": "2026-12-04",
    "id": "kospi",
@@ -183,9 +183,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (^KS11)",
-   "z20": 0.26,
-   "z5": 0.98,
-   "delta_value": 4.126,
+   "z20": 0.23,
+   "z5": 0.9,
+   "delta_value": 3.594,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.35,
@@ -195,12 +195,12 @@
    },
    "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
    "short": "KOSPI",
-   "range_pct": 25,
+   "range_pct": 24,
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "The Korea Exchange activated a sell-side sidecar for the KOSPI at 2:43 p.m. on December 4, 2026, as the index fell 4.53% to 5,271.45, Yonhap reported.",
-     "source_url": "https://en.yna.co.kr/view/AEN20261204004600320",
+     "claim": "The KOSPI fell 5.01% to close at 5,241.55 on December 4, 2026, ending a six-session winning streak, as foreigners sold a net 957.9 billion won of stocks, Yonhap reported.",
+     "source_url": "https://en.yna.co.kr/view/AEN20261204005352320",
      "published_at": "2026-12-04"
     }
    ]
@@ -208,12 +208,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "207.0 (1y ago = 100)",
-   "delta": "+6.6% (20 sessions)",
-   "priced_in_score": 31.9,
-   "momentum_score": 6.5,
-   "tension_score": 42.3,
-   "claim": "Samsung + SK hynix at 207.0 (1y ago = 100) on Dec 4; +6.6% over 20 sessions; 32% of its 1-year range.",
+   "metric_value": "205.4 (1y ago = 100)",
+   "delta": "+5.8% (20 sessions)",
+   "priced_in_score": 31.5,
+   "momentum_score": 5.7,
+   "tension_score": 41.0,
+   "claim": "Samsung + SK hynix at 205.4 (1y ago = 100) on Dec 4; +5.8% over 20 sessions; 32% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
    "published_at": "2026-12-04",
    "id": "memory",
@@ -223,9 +223,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (005930.KS, 000660.KS)",
-   "z20": 0.26,
-   "z5": 0.93,
-   "delta_value": 6.589,
+   "z20": 0.23,
+   "z5": 0.86,
+   "delta_value": 5.772,
    "delta_unit": "index100",
    "sens": {
     "priced_in_x": 0.3,
@@ -276,12 +276,12 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "105.10",
-   "delta": "+3.5% (20 sessions)",
+   "metric_value": "105.17",
+   "delta": "+3.6% (20 sessions)",
    "priced_in_score": 100.0,
-   "momentum_score": 41.2,
-   "tension_score": 47.4,
-   "claim": "DXY at 105.10 on Dec 4; +3.5% over 20 sessions; 100% of its 1-year range.",
+   "momentum_score": 41.6,
+   "tension_score": 47.8,
+   "claim": "DXY at 105.17 on Dec 4; +3.6% over 20 sessions; 100% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "published_at": "2026-12-04",
    "id": "usd",
@@ -291,9 +291,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (DX-Y.NYB)",
-   "z20": 2.34,
-   "z5": 1.33,
-   "delta_value": 3.496,
+   "z20": 2.39,
+   "z5": 1.41,
+   "delta_value": 3.565,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": -0.25,
@@ -385,9 +385,9 @@
  "editorial": [
   {
    "asset_or_theme": "SOFR (repo funding)",
-   "claim": "The Secured Overnight Financing Rate was 3.99% on December 2, 2026, down from 4.02% on December 1, on $3,310 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate was 3.93% on December 3, 2026, down from 3.99% on December 2, on $3,298 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-03",
+   "published_at": "2026-12-04",
    "score_method": "llm"
   },
   {
@@ -406,7 +406,7 @@
   },
   {
    "asset_or_theme": "BTC open interest (Binance)",
-   "claim": "Open interest in Binance's BTCUSDT perpetual was about 119,899 BTC in the 04:00 UTC Dec. 4, 2026 reading, down from about 121,071 BTC at 20:00 UTC on Dec. 3.",
+   "claim": "Open interest in Binance's BTCUSDT perpetual was about 123,238 BTC in the 12:00 UTC Dec. 4, 2026 reading, up from about 119,899 BTC at 04:00 UTC.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=7",
    "published_at": "2026-12-04",
    "score_method": "llm"

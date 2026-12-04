@@ -1,19 +1,19 @@
 {
  "node_id": "crypto_leverage",
- "run_id": "20261204T1537",
- "generated_at": "2026-12-04T15:37+09:00",
+ "run_id": "20261204T2237",
+ "generated_at": "2026-12-04T22:37+09:00",
  "producer": "code",
  "status": "ok",
  "items": [
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.78 bp/8h",
-   "delta": "+0.31 bp/8h (20 sessions)",
-   "priced_in_score": 80.6,
-   "momentum_score": 17.8,
-   "tension_score": 23.5,
-   "claim": "BTC perp funding at 0.78 bp/8h on Dec 4; +0.31 bp/8h over 20 sessions; 81% of its 167-day range.",
+   "metric_value": "0.45 bp/8h",
+   "delta": "-0.03 bp/8h (20 sessions)",
+   "priced_in_score": 50.5,
+   "momentum_score": -1.6,
+   "tension_score": 13.0,
+   "claim": "BTC perp funding at 0.45 bp/8h on Dec 4; -0.03 bp/8h over 20 sessions; 50% of its 166-day range.",
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "published_at": "2026-12-04",
    "id": "btc_lev",
@@ -23,9 +23,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Binance USD-M futures funding history",
-   "z20": 0.75,
-   "z5": 0.64,
-   "delta_value": 0.308,
+   "z20": -0.06,
+   "z5": -0.36,
+   "delta_value": -0.026,
    "delta_unit": "level",
    "sens": {
     "priced_in_x": 0.35,
@@ -35,18 +35,18 @@
    },
    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
    "short": "BTC Lev",
-   "range_pct": 81,
-   "range_label": "167-day"
+   "range_pct": 50,
+   "range_label": "166-day"
   },
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "ETH leverage (perp funding)",
-   "metric_value": "1.00 bp/8h",
-   "delta": "+0.87 bp/8h (20 sessions)",
-   "priced_in_score": 100.0,
-   "momentum_score": 34.9,
-   "tension_score": 41.1,
-   "claim": "ETH perp funding at 1.00 bp/8h on Dec 4; +0.87 bp/8h over 20 sessions; 100% of its 167-day range.",
+   "metric_value": "0.66 bp/8h",
+   "delta": "+0.53 bp/8h (20 sessions)",
+   "priced_in_score": 82.3,
+   "momentum_score": 24.2,
+   "tension_score": 30.3,
+   "claim": "ETH perp funding at 0.66 bp/8h on Dec 4; +0.53 bp/8h over 20 sessions; 82% of its 166-day range.",
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "published_at": "2026-12-04",
    "id": "eth_lev",
@@ -56,9 +56,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Binance USD-M futures funding history",
-   "z20": 1.73,
-   "z5": 0.93,
-   "delta_value": 0.872,
+   "z20": 1.05,
+   "z5": 0.18,
+   "delta_value": 0.53,
    "delta_unit": "level",
    "sens": {
     "priced_in_x": 0.35,
@@ -68,8 +68,8 @@
    },
    "read": "The higher-beta read on crypto leverage.",
    "short": "ETH Lev",
-   "range_pct": 100,
-   "range_label": "167-day"
+   "range_pct": 82,
+   "range_label": "166-day"
   }
  ]
 }
