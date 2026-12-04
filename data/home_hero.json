@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-4-2026/",
-  "us_close": "/articles/us-close-december-3-2026/",
-  "as_of": "Dec 4, 2026, 17:00 KST (Korea Close publication)"
+  "us_close": "/articles/us-close-december-4-2026/",
+  "as_of": "Dec 4, 2026, 06:45 KST (US Close publication)"
  },
  "pulse": {
   "date": "Dec 4, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 4 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 4 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,22 +29,23 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI fell 5.01% to 5,241.55, ending a six-session rally after a morning peak at 5,682.55, once a report spread that OpenAI's revenue growth had stalled. The KOSDAQ dropped 5.92% to 711.39, and the won closed at 1,322.7 per dollar.",
+   "text": "Nvidia dropped 7.81% on a likely filing delay, and a report that OpenAI's revenue was running about 20% below its internal target pulled the S&P 500 down 1.47% to 7,297.07 and the Nasdaq Composite down 2.37%. Payrolls fell 6,000 in November, and the 10-year Treasury yield eased to about 5.02%. Seoul had already reacted: the KOSPI fell 5.01% on December 4.",
    "sources": [
+    "/articles/us-close-december-4-2026/",
     "/articles/korea-close-december-4-2026/"
    ]
   },
   "signal": [
    {
-    "head": "An OpenAI revenue report ended the chip rally",
-    "text": "The KOSPI had been up 2.98% and peaked at 5,682.55 before closing down 5.01% at 5,241.55. Citing people familiar with the matter, the Journal said OpenAI's annualized revenue stood at about $50 billion at the end of November, about 20% below an internal fourth-quarter projection. Nasdaq 100 futures were down more than 2% at about 3:42 p.m. KST.",
+    "head": "AI names carried the whole drop",
+    "text": "The PHLX Semiconductor Index fell 6.40% to 9,362.48. Oracle lost 9.4%, CoreWeave 12.2% and Arm 10.2%, and information technology was the worst S&P 500 sector, down 3.8%.",
     "sources": [
-     "/articles/korea-close-december-4-2026/"
+     "/articles/us-close-december-4-2026/"
     ]
    },
    {
-    "head": "Samsung and SK hynix gave back the morning gain",
-    "text": "Samsung Electronics touched 210,500 won and SK hynix 1,431,000 won early, then closed at 188,800 won and 1,253,000 won, both down more than 6%. Foreigners sold 777.0 billion won of SK hynix and 224.7 billion won of Samsung.",
+    "head": "Seoul took the OpenAI report first",
+    "text": "The KOSPI fell 5.01% to 5,241.55 on December 4, ending a six-session rally. Samsung Electronics closed at 188,800 won and SK hynix at 1,253,000 won, both down more than 6%.",
     "sources": [
      "/articles/korea-close-december-4-2026/"
     ],
@@ -102,28 +103,28 @@
   ],
   "noise": [
    {
-    "tag": "Broad selling",
-    "text": "KOSPI decliners numbered 759 against 126 gainers, with one limit-up stock and 24 unchanged. Foreigners net sold 926.5 billion won of KOSPI shares, the first time in six sessions.",
+    "tag": "The average stock held up",
+    "text": "S&P 500 advancers outnumbered decliners by 1.3 to 1, with 30 new highs and 2 new lows. Small caps slipped only 0.21%, and volume was light at 17.8 billion shares.",
     "sources": [
-     "/articles/korea-close-december-4-2026/"
+     "/articles/us-close-december-4-2026/"
     ]
    },
    {
-    "tag": "Bonds and the won moved less",
-    "text": "The KTB 3-year yield fell 2.5 basis points to 3.741% and the 10-year 2.7 basis points to 3.929%. The won closed only 1.4 won weaker at 1,322.7, after trading as strong as 1,314.6 in the morning.",
+    "tag": "The payroll miss didn't move December odds",
+    "text": "CME FedWatch still showed more than a 94% chance of a quarter-point hike on December 9 after payrolls fell 6,000 against an 86,000 consensus, CNBC said.",
     "sources": [
-     "/articles/korea-close-december-4-2026/"
+     "/articles/us-close-december-4-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 4",
-    "href": "/articles/korea-close-december-4-2026/"
+    "label": "US Close, Dec 4",
+    "href": "/articles/us-close-december-4-2026/"
    },
    {
-    "label": "US Close, Dec 3",
-    "href": "/articles/us-close-december-3-2026/"
+    "label": "Korea Close, Dec 4",
+    "href": "/articles/korea-close-december-4-2026/"
    }
   ]
  },
@@ -131,36 +132,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 4 · 22:30 KST",
-    "kind": "Key indicator",
-    "head": "U.S. November employment report",
-    "if": "If payrolls break sharply from the 86,000 expected (unemployment seen at 4.1%) → USD/KRW at the 1,322.7 Seoul close and the KTB 3-year at 3.741% are where a Seoul reaction would show first.",
+    "when": "Dec 8",
+    "kind": "Rates supply",
+    "head": "U.S. 10-year Treasury auction",
+    "if": "If the auction meets weak demand → it would land on a 10-year yield already near 5.02% after the payroll miss pulled it down about 6 basis points.",
     "sources": [
-     "/articles/korea-close-december-4-2026/",
-     "/articles/us-close-december-3-2026/"
-    ]
-   },
-   {
-    "when": "Dec 8 · 08:00 KST",
-    "kind": "Korea signal",
-    "head": "Bank of Korea October balance of payments",
-    "if": "If the October current account is far from what a 1.4 won move in USD/KRW to 1,322.7 would suggest after a 5.01% KOSPI drop → the won and the equity tape were not telling the same story on December 4.",
-    "sources": [
-     "/articles/korea-close-december-4-2026/"
+     "/articles/us-close-december-4-2026/"
     ]
    },
    {
     "when": "Dec 10 · 04:00 KST",
     "kind": "Risk, priced-in check",
     "head": "FOMC decision (Dec 8 to 9 meeting)",
-    "if": "If the Fed delivers a quarter point (91.5% priced as of December 3) → that outcome is already in a U.S. 10-year yield at 5.08%; if it delivers a half point (8.5% priced) → the surprise lands on a 10-year already at 5.08%, after KTB 10-year yields closed at 3.929% on December 4.",
+    "if": "If the Fed hikes a quarter point (more than 94% priced) → that outcome is already in the market; if it hikes a half point (nearly 6% priced) → the surprise hits a 2-year yield near 4.81%.",
     "sources": [
-     "/articles/us-close-december-3-2026/",
-     "/articles/korea-close-december-4-2026/"
+     "/articles/us-close-december-4-2026/"
+    ]
+   },
+   {
+    "when": "After Dec 4",
+    "kind": "Company signal",
+    "head": "Nvidia's delayed 10-Q",
+    "if": "If Nvidia files its 10-Q within the five extra days an SEC notice allows → the filing question behind its 7.81% drop to $138.81 is answered; if not → it stays open for chip stocks.",
+    "sources": [
+     "/articles/us-close-december-4-2026/"
     ]
    }
   ],
-  "note": "Times: Korea Close “Next” list. Odds: US Close, CME FedWatch as of Dec 3. Scenarios, not forecasts."
+  "note": "Dates and odds: US Close, CNBC and CME FedWatch as of Dec 4. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {

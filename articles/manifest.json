@@ -5,6 +5,7 @@
   "openai-revenue-gap-wsj-ramp-data",
   "korea-close-december-4-2026",
   "pozsar-money-view-of-ai",
+  "us-close-december-4-2026",
   "korea-close-december-3-2026",
   "us-close-december-3-2026",
   "korea-close-december-2-2026",
@@ -116,6 +117,21 @@
    ],
    "wp_categories": [
     "Key Issues"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "us-close-december-4-2026",
+   "path": "/articles/us-close-december-4-2026/",
+   "title": "US Close | December 4, 2026",
+   "date": "2026-12-04T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
    ],
    "source": "local"
   },
