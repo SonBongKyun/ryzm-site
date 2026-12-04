@@ -1,9 +1,27 @@
 {
  "slugs": [
+  "us-five-percent-yields-ktb-won-split-2026-12-04",
   "stagflation-defense-won-divergence-2026-12-01",
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "us-five-percent-yields-ktb-won-split-2026-12-04",
+   "path": "/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/",
+   "title": "Five percent US yields hit Korea Treasury bonds while the won hit a 26-month high",
+   "date": "2026-12-04T09:00:00+09:00",
+   "modified": "2026-12-04T09:00:00+09:00",
+   "desc": "US 10Y hit 5.08% and DXY reached 105.05, pushing 30Y KTBs past 4% on sticky 2.9% core CPI while USD/KRW fell to 0% of its 1-year range.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "KTB",
+    "USD/KRW",
+    "US Treasuries",
+    "Bank of Korea"
+   ],
+   "og": "/assets/og/briefs/us-five-percent-yields-ktb-won-split-2026-12-04.png"
+  },
   {
    "slug": "stagflation-defense-won-divergence-2026-12-01",
    "path": "/briefs/stagflation-defense-won-divergence-2026-12-01/",

@@ -82,6 +82,7 @@ Full text on ryzm.app. Index: https://ryzm.app/articles/
 
 Korea Bridge briefs on ryzm.app. Index: https://ryzm.app/briefs/
 
+- [Five percent US yields hit Korea Treasury bonds while the won hit a 26-month high](https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/) (Dec 4, 2026): US 10Y hit 5.08% and DXY reached 105.05, pushing 30Y KTBs past 4% on sticky 2.9% core CPI while USD/KRW fell to 0% of its 1-year range.
 - [The Regime Dial entered Stagflation Defense, yet USD/KRW sits near its one-year low](https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/) (Dec 1, 2026): DXY hit 100% of its 1-year range and US 2Y reached 4.74%, putting RYZM in Stagflation Defense, yet USD/KRW sits at 1,325.30 near its 1-year low.
 - [Dollar liquidity tightened while the US 10-year eased](https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/) (Nov 28, 2026): Over 20 sessions DXY rose 1.9 percent and the US 10-year fell 11 bp. The Regime Dial reads Safe-Haven Bond Crowding. The won, the KOSPI, and Korean memory chips sit on that same map.
 

@@ -95,11 +95,6 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
-    <loc>https://ryzm.app/briefs/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>daily</changefreq>
-  </url>
-  <url>
     <loc>https://ryzm.app/articles/korea-close-december-3-2026/</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
@@ -410,6 +405,15 @@
   <url>
     <loc>https://ryzm.app/notes/ryzm-weekend-brief-2026-11-01/</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/</loc>
