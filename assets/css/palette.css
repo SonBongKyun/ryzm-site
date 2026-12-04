@@ -1123,3 +1123,85 @@ footer {
 .brief-card { padding: 22px 24px !important; }
 
 .prose { line-height: 1.75 !important; max-width: 70ch !important; }
+
+/* ==========================================================================
+   v12 (2026-12-04): market rail. A quote table (indices, large-cap benchmarks,
+   FX and rates, commodities and crypto) in the empty margin to the right of
+   the home column, like the quote rail on investing.com. Markup is the
+   <!-- market-rail --> block in index.html, written by
+   scripts/update_market_rail.py. It is hidden below 1780px, so 1440px and
+   narrower layouts (and every phone) are unchanged. At 1780px and up the
+   home column keeps its 1100px width and 48px minimum gutters; the column
+   and the rail are centered together instead of the column alone.
+   1780 = 248 sidebar + 1100 column + 2 x 48 gutters + 328 rail zone, rounded up.
+   ========================================================================== */
+.mq-rail { display: none; }
+@supports selector(:has(*)) {
+  @media (min-width: 1780px) {
+    body:has(> .mq-rail) { padding-right: 328px; }
+    body:has(> .mq-rail) > .ticker-bar { margin-right: -328px; }
+    body:has(> .mq-rail) > footer { margin-right: -328px; position: relative; z-index: 3; }
+    .mq-rail {
+      display: block; position: fixed; z-index: 2; top: 56px; right: 16px; width: 296px;
+      max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: var(--ink) transparent;
+    }
+  }
+}
+.mq-card {
+  --mq-up: #167a4d; --mq-dn: #c2301f;
+  background: var(--surface); border: var(--bd); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 12px 12px 10px; color: var(--ink);
+}
+.mq-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mq-head h2 {
+  font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: 3px 10px; border: var(--bd); border-radius: 999px; background: var(--yellow); color: var(--ink);
+}
+.mq-stamp { font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: .02em; white-space: nowrap; }
+.mq-sec + .mq-sec { margin-top: 10px; padding-top: 8px; border-top: 2px solid var(--ink); }
+.mq-chart { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; color: var(--ink); }
+.mq-spark { width: 132px; height: 36px; flex: none; }
+.mq-cap { font-family: var(--mono); font-size: 9.5px; color: var(--text-muted); letter-spacing: .02em; line-height: 1.35; }
+.mq-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.mq-t caption { caption-side: top; text-align: left; padding: 0 0 6px; }
+.mq-c2 { width: 64px; }
+.mq-c3 { width: 62px; }
+.mq-c4 { width: 56px; }
+/* Column labels show once, on the first table; the others keep them for screen readers. */
+.mq-sec:not(.mq-mint) .mq-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mq-t thead th {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-muted); text-align: right; padding: 0 0 3px;
+}
+.mq-t thead th:first-child { text-align: left; }
+.mq-k {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 6px; white-space: nowrap;
+}
+.mq-mint .mq-k { background: var(--mint); }
+.mq-yellow .mq-k { background: var(--yellow); }
+.mq-sky .mq-k { background: var(--sky); }
+.mq-lilac .mq-k { background: var(--lilac); }
+.mq-t tbody th, .mq-t tbody td {
+  padding: 4px 0; border-top: 1px dashed var(--border); line-height: 1.25; white-space: nowrap;
+}
+.mq-t tbody tr:first-child th, .mq-t tbody tr:first-child td { border-top: 0; }
+.mq-t tbody th {
+  text-align: left; font-family: var(--sans); font-weight: 700; font-size: 11.5px; letter-spacing: -0.005em;
+  overflow: hidden; text-overflow: ellipsis; color: var(--ink);
+}
+.mq-t tbody td { font-family: var(--mono); font-weight: 500; font-size: 10.5px; text-align: right; }
+.mq-t tbody td:nth-child(2) { color: var(--ink); font-weight: 700; }
+.mq-d { font-family: var(--mono); font-size: 9.5px; font-weight: 500; color: var(--text-muted); letter-spacing: 0; text-transform: none; }
+.mq-t tbody th .mq-d { margin-left: 2px; }
+.mq-t tr.up td:nth-child(n+3) { color: var(--mq-up); }
+.mq-t tr.dn td:nth-child(n+3) { color: var(--mq-dn); }
+.mq-t tr.flat td:nth-child(n+3) { color: var(--text-muted); }
+.mq-g { font-size: 7.5px; margin-right: 2px; vertical-align: 1px; }
+.mq-t tr.mq-sub th {
+  padding: 7px 0 2px; border-top: 0; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-2); overflow: visible;
+}
+.mq-t tr.mq-sub .mq-d { text-transform: none; letter-spacing: 0; }
+.mq-note { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-family: var(--mono); font-size: 9.5px; line-height: 1.45; color: var(--text-muted); }
