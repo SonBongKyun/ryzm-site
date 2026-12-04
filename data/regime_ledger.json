@@ -631,6 +631,51 @@
     "text": "The KOSPI fell 5.01% to close at 5,241.55 on December 4, 2026, ending a six-session winning streak, as foreigners sold a net 957.9 billion won of stocks, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261204005352320"
    }
+  },
+  {
+   "date": "2026-12-04",
+   "snapshot_stamp": "Dec 5 08:40 KST",
+   "recorded_at": "2026-12-05T08:42+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -38.2,
+   "y": 20.4,
+   "stale": false,
+   "drivers": [
+    "DXY +3.3% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +21 bp in 20 sessions: more rate pressure.",
+    "US 10Y +11 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 48,
+     "priced_in": 24,
+     "flow": 6,
+     "delta": "+3.6% (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 47,
+     "priced_in": 25,
+     "flow": 0,
+     "delta": "0 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 46,
+     "priced_in": 99,
+     "flow": 40,
+     "delta": "+3.3% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won touched 1,314.6 per dollar in morning trading on December 4, 2026, its strongest level since Sept. 30, 2024, before ending the session at 1,322.7, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261204007000320"
+   }
   }
  ]
 }
