@@ -127,6 +127,13 @@ class HomeHero(unittest.TestCase):
             self.assertNotIn(bad, low)
         self.assertIsNone(re.search(r"[\uac00-\ud7af]", self.block), "site copy is American English")
 
+    def test_forbidden_does_not_match_host_substring(self):
+        # official Nasdaq source URLs contain the letters "x.com" inside nasdaqomx.com
+        self.assertIsNone(home_hero.FORBIDDEN.search(
+            "https://indexes.nasdaqomx.com/Index/Overview/SOX"))
+        self.assertIsNotNone(home_hero.FORBIDDEN.search("https://x.com/foo"))
+        self.assertIsNotNone(home_hero.FORBIDDEN.search("https://twitter.com/foo"))
+
     def test_regime_is_not_duplicated_into_the_hero(self):
         # the regime label and numbers stay as plain HTML in market-read / regime-summary only
         self.assertNotIn("Stagflation", self.block)
@@ -165,10 +172,15 @@ class HomeHeroFromClose(unittest.TestCase):
     def test_from_close_dry_run_matches_current_korea_hero(self):
         import shutil
         import tempfile
-        latest = home_hero.latest_of("korea-close")
-        self.assertEqual(latest["slug"], "korea-close-december-3-2026")
+        # After a US Close refresh, re-running Korea from-close may change pulse
+        # and as_of; the KOSPI spark and candidates must still match. Re-running
+        # the Close that last wrote the mechanical fields must be a no-op.
+        korea = home_hero.latest_of("korea-close")
+        self.assertEqual(korea["slug"], "korea-close-december-3-2026")
+        us = home_hero.latest_of("us-close")
         orig_json = (ROOT / "data" / "home_hero.json").read_bytes()
         orig_home = (ROOT / "index.html").read_bytes()
+        live = json.loads(orig_json)
         tmp = Path(tempfile.mkdtemp(prefix="hero-from-close-"))
         try:
             data_path = tmp / "home_hero.json"
@@ -176,37 +188,67 @@ class HomeHeroFromClose(unittest.TestCase):
             index_path = tmp / "index.html"
             shutil.copy(ROOT / "data" / "home_hero.json", data_path)
             shutil.copy(ROOT / "index.html", index_path)
-            result = home_hero.from_close(latest["slug"], data_path=str(data_path),
-                                          candidates_path=str(cand_path))
-            self.assertFalse(result["json_changed"])
-            self.assertEqual(data_path.read_bytes(), orig_json)
-            self.assertFalse(home_hero.build(path=str(index_path), data=result["data"]))
-            self.assertEqual(index_path.read_bytes(), orig_home)
-            spark = result["spark"]
+            k = home_hero.from_close(korea["slug"], data_path=str(data_path),
+                                     candidates_path=str(cand_path))
+            # Korea from-close may rewrite pulse/as_of; it must not touch the live tree
+            # or the editorial lines already in the temp copy's take/watch.
+            self.assertEqual(k["data"]["recap"]["take"], live["recap"]["take"])
+            self.assertEqual(k["data"]["watch"], live["watch"])
+            self.assertEqual((ROOT / "data" / "home_hero.json").read_bytes(), orig_json)
+            self.assertEqual((ROOT / "index.html").read_bytes(), orig_home)
+            spark = k["spark"]
             self.assertEqual(spark["official_close"], 5518.27)
             self.assertEqual(spark["values"][-1], 5518.27)
             self.assertEqual(spark["dates"][-1], "2026-12-03")
-            live = json.loads(orig_json)
             live_spark = next(s["spark"] for s in live["recap"]["signal"] if s.get("spark"))
             self.assertEqual(spark["values"], live_spark["values"])
             self.assertEqual(spark["dates"], live_spark["dates"])
             self.assertEqual(spark["source_note"], live_spark["source_note"])
-            self.assertEqual(result["data"]["pulse"], live["pulse"])
-            self.assertEqual(result["data"]["basis"], live["basis"])
-            self.assertGreaterEqual(len(result["candidates"]["numbers"]), 4)
+            self.assertGreaterEqual(len(k["candidates"]["numbers"]), 4)
             self.assertTrue(any(n["label"] == "KOSPI" and n["value"] == "5,518.27"
-                                for n in result["candidates"]["numbers"]))
-            self.assertTrue(result["candidates"]["next"])
-            self.assertIsNone(home_hero.FORBIDDEN.search(json.dumps(result["candidates"])))
+                                for n in k["candidates"]["numbers"]))
+            self.assertTrue(k["candidates"]["next"])
+            self.assertIsNone(home_hero.FORBIDDEN.search(json.dumps(k["candidates"])))
+            # The Close currently driving pulse/basis is a no-op on mechanical fields
+            applied = us if live["basis"].get("us_close") == us["href"] else korea
+            data_path.write_bytes(orig_json)
+            r = home_hero.from_close(applied["slug"], data_path=str(data_path),
+                                     candidates_path=str(cand_path))
+            self.assertFalse(r["json_changed"])
+            self.assertEqual(r["data"]["pulse"], live["pulse"])
+            self.assertEqual(r["data"]["basis"], live["basis"])
+            self.assertEqual(data_path.read_bytes(), orig_json)
+            self.assertEqual((ROOT / "index.html").read_bytes(), orig_home)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_sparkline_uses_official_close_not_delayed_history(self):
-        # generalized form of the live spark test: last point is the Close, not history
+        """Last point is always the official Close. Delayed same-day history is
+        ignored; a history row that already matches the official close is fine."""
         close = home_hero.load_close("korea-close-december-3-2026")
-        spark = home_hero.build_spark(close)
-        hist = {p["date"]: round(p["value"], 2)
-                for p in home_hero.history_series("KOSPI")}
-        self.assertNotEqual(spark["values"][-1], hist.get("2026-12-03"))
-        for d, v in list(zip(spark["dates"], spark["values"]))[:-1]:
-            self.assertEqual(hist.get(d), v, d)
+        official = home_hero.official_close_level(close["markdown"], "KOSPI")
+        self.assertEqual(official, 5518.27)
+        live = home_hero.history_series("KOSPI")
+        session = "2026-12-03"
+        delayed = 5493.76  # 15:41 KST ticker value before the official close landed
+
+        def with_session(points, value):
+            out = [dict(p) for p in points if p.get("date") != session]
+            out.append({"date": session, "value": value})
+            return out
+
+        cases = {
+            "live": live,
+            "delayed": with_session(live, delayed),
+            "settled": with_session(live, official),
+        }
+        for label, hist in cases.items():
+            spark = home_hero.build_spark(close, history=hist)
+            self.assertEqual(spark["values"][-1], official, label)
+            self.assertEqual(spark["dates"][-1], session, label)
+            hist_map = {p["date"]: round(p["value"], 2) for p in hist}
+            if hist_map.get(session) != official:
+                self.assertNotEqual(spark["values"][-1], hist_map.get(session), label)
+            for d, v in list(zip(spark["dates"], spark["values"]))[:-1]:
+                self.assertEqual(hist_map.get(d), v, "%s %s" % (label, d))
+                self.assertLess(d, session)
