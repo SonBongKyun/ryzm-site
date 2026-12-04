@@ -43,7 +43,11 @@ INTRO_RE = re.compile(r'<section class="intro">')
 FOLDER_RE = re.compile(r"^(korea|us)-close-(\d{8})$")
 SLUG_RE = re.compile(r"^(korea|us)-close-([a-z]+)-(\d+)-(\d{4})$")
 KST = timezone(timedelta(hours=9))
-FORBIDDEN = re.compile(r"savepick|세이브픽|saveticker|x\.com|twitter\.com", re.I)
+FORBIDDEN = re.compile(
+    r"savepick|세이브픽|saveticker|"
+    r"(?<![A-Za-z0-9])x\.com|(?<![A-Za-z0-9])twitter\.com",
+    re.I,
+)
 MONTHS = {datetime(2000, m, 1).strftime("%B").lower(): m for m in range(1, 13)}
 
 # Official close lines in the "The close" section, e.g. "KOSPI 5,518.27, up ..."
@@ -353,12 +357,15 @@ def history_series(key):
     return []
 
 
-def build_spark(close):
+def build_spark(close, history=None):
     """21-session spark: 20 history points before the session, last point = official close.
 
-    KOSPI history lives in data/pipeline/history_full.json. There is no sourced
-    S&P 500 history on the site, so a US Close records the official last point
-    only and leaves the full spark for the agent if a series is added later.
+    KOSPI history lives in data/pipeline/history_full.json. Same-day history is
+    ignored whether it is still delayed or already matches the official close;
+    the last point always comes from the Close. Pass history= in tests to inject
+    a series. There is no sourced S&P 500 history on the site, so a US Close
+    records the official last point only and leaves the full spark for the agent
+    if a series is added later.
     """
     if close["kind"] == "korea-close":
         key, series, name = "KOSPI", "KOSPI", "KOSPI"
@@ -377,7 +384,8 @@ def build_spark(close):
             "official_close": round(official, 2),
             "source_note": "%s is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only." % _short_date(session),
         }
-    hist = [(p["date"], round(p["value"], 2)) for p in history_series(key) if p.get("date") < session_s]
+    series_hist = history if history is not None else history_series(key)
+    hist = [(p["date"], round(p["value"], 2)) for p in series_hist if p.get("date") < session_s]
     prev = hist[-20:]
     if not prev:
         return None
