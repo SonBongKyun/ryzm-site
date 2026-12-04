@@ -5,7 +5,14 @@
 <link>https://ryzm.app/</link>
 <description>RYZM maps how US rates, dollar funding and FX move into Korean markets. Frameworks, not forecasts.</description>
 <language>en-us</language>
-<lastBuildDate>Fri, 04 Dec 2026 17:00:00 +0900</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 18:45:00 +0900</lastBuildDate>
+<item>
+<title>OpenAI&#x27;s Revenue Gap: What the WSJ Report and Ramp Data Show</title>
+<link>https://ryzm.app/articles/openai-revenue-gap-wsj-ramp-data/</link>
+<guid isPermaLink="true">https://ryzm.app/articles/openai-revenue-gap-wsj-ramp-data/</guid>
+<pubDate>Fri, 04 Dec 2026 18:45:00 +0900</pubDate>
+<description><![CDATA[WSJ says OpenAI ended November near $50 billion in annualized revenue, flat for two months. We line up the numbers and check them against Ramp's token price and spend data.]]></description>
+</item>
 <item>
 <title>Korea Close | December 4, 2026</title>
 <link>https://ryzm.app/articles/korea-close-december-4-2026/</link>
@@ -208,13 +215,6 @@
 <guid isPermaLink="true">https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/</guid>
 <pubDate>Sat, 21 Nov 2026 23:26:09 +0900</pubDate>
 <description><![CDATA[US dollar liquidity reaches the Korean won through the price of borrowing dollars. With the Fed’s overnight reverse repo facility nearly empty, shifts in Treasury cash and bill supply now hit bank…]]></description>
-</item>
-<item>
-<title>Goldman’s Korea Weekly: KOSPI Drops 7.9% as AI Doubts Outweigh the China Deal Rally | November 21, 2026</title>
-<link>https://ryzm.app/articles/goldmans-korea-weekly-kospi-drops-7-9-as-ai-doubts-outweigh-the-china-deal-rally-november-21-2026/</link>
-<guid isPermaLink="true">https://ryzm.app/articles/goldmans-korea-weekly-kospi-drops-7-9-as-ai-doubts-outweigh-the-china-deal-rally-november-21-2026/</guid>
-<pubDate>Sat, 21 Nov 2026 21:22:56 +0900</pubDate>
-<description><![CDATA[The KOSPI fell 7.9% this week to close at 4,869.96. The KOSDAQ lost 7.7% and MSCI Korea dropped 8.8%. Goldman Sachs cut its 12-month KOSPI target to 7,500 from 9,000, citing high volatility and…]]></description>
 </item>
 </channel>
 </rss>
