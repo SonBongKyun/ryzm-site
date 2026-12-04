@@ -1,30 +1,30 @@
 {
- "run_id": "20261204T1537",
+ "run_id": "20261204T2237",
  "verdicts": [
   {
-   "claim_id": "a8916dca61a9",
+   "claim_id": "dcdfd9dff04c",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap English (Dec 4, 14:46 KST): sell-side sidecar from 2:43 p.m.; KOSPI -4.53% to 5,271.45."
+   "reason": "Re-fetched Yonhap LEAD (Dec 4, 16:32 KST): KOSPI -5.01% to 5,241.55, six-session streak ended, foreigners net sold 957.9bn won."
   },
   {
    "claim_id": "568b1b60fe80",
    "verdict": "keep",
-   "reason": "Re-fetched Japan MOF page (Dec 3, 2026): agreed to remain highly vigilant and keep close coordination."
+   "reason": "Re-fetched Japan MOF page (Dec 3, 2026): Katayama and Bessent agreed to remain highly vigilant incl. currency markets and continue close coordination."
   },
   {
-   "claim_id": "c6f45493d016",
+   "claim_id": "efd762eb8148",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate BTCUSDT: Dec 4 00:00 UTC 0.007848%; Dec 3 16:00 UTC 0.000525%."
+   "reason": "Re-fetched Binance fundingRate BTCUSDT: Dec 4 08:00 UTC 0.001172%; 00:00 UTC 0.007848%."
   },
   {
-   "claim_id": "183dd931f224",
+   "claim_id": "f735640eeb45",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate ETHUSDT: Dec 4 00:00 UTC 0.010000%; Dec 3 16:00 UTC 0.004724%."
+   "reason": "Re-fetched Binance fundingRate ETHUSDT: Dec 4 08:00 UTC 0.003168%; 00:00 UTC 0.010000%."
   },
   {
-   "claim_id": "075495dea05a",
+   "claim_id": "19033bc0ae66",
    "verdict": "keep",
-   "reason": "Re-fetched Binance openInterestHist BTCUSDT 4h: 04:00 UTC Dec 4 119,899.288; 20:00 UTC Dec 3 121,071.022."
+   "reason": "Re-fetched Binance openInterestHist BTCUSDT 4h: 12:00 UTC Dec 4 123,238.166; 04:00 UTC 119,899.288."
   },
   {
    "claim_id": "be51047acedf",
@@ -42,9 +42,9 @@
    "reason": "Re-fetched Treasury 2026 par yield CSV: 12/03 10Y 5.08, 2Y 4.86; 12/01 10Y 5.06, 2Y 4.84."
   },
   {
-   "claim_id": "70cc3416118c",
+   "claim_id": "5da7cfdf3507",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed SOFR API: Dec 2 3.99% on $3,310bn; Dec 1 4.02%."
+   "reason": "Re-fetched NY Fed SOFR API: Dec 3 3.93% on $3,298bn; Dec 2 3.99%."
   },
   {
    "claim_id": "052f88f24bde",
