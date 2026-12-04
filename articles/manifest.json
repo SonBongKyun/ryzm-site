@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "openai-revenue-gap-wsj-ramp-data",
   "korea-close-december-4-2026",
   "pozsar-money-view-of-ai",
   "korea-close-december-3-2026",
@@ -57,6 +58,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "openai-revenue-gap-wsj-ramp-data",
+   "path": "/articles/openai-revenue-gap-wsj-ramp-data/",
+   "title": "OpenAI's Revenue Gap: What the WSJ Report and Ramp Data Show",
+   "date": "2026-12-04T18:45:00+09:00",
+   "type": "Research Summary",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "Key Issues"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-december-4-2026",
    "path": "/articles/korea-close-december-4-2026/",
