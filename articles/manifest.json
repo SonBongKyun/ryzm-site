@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "november-2026-jobs-report-recap",
   "openai-revenue-gap-wsj-ramp-data",
   "korea-close-december-4-2026",
   "pozsar-money-view-of-ai",
@@ -58,6 +59,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "november-2026-jobs-report-recap",
+   "path": "/articles/november-2026-jobs-report-recap/",
+   "title": "November Jobs Report Recap: Payrolls Fall 6,000 as Unemployment Rate Drops to 4.0%",
+   "date": "2026-12-05T07:30:00+09:00",
+   "type": "Research Summary",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "Key Issues"
+   ],
+   "source": "local"
+  },
   {
    "slug": "openai-revenue-gap-wsj-ramp-data",
    "path": "/articles/openai-revenue-gap-wsj-ramp-data/",

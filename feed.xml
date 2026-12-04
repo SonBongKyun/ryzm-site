@@ -5,7 +5,14 @@
 <link>https://ryzm.app/</link>
 <description>RYZM maps how US rates, dollar funding and FX move into Korean markets. Frameworks, not forecasts.</description>
 <language>en-us</language>
-<lastBuildDate>Fri, 04 Dec 2026 18:45:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 07:30:00 +0900</lastBuildDate>
+<item>
+<title>November Jobs Report Recap: Payrolls Fall 6,000 as Unemployment Rate Drops to 4.0%</title>
+<link>https://ryzm.app/articles/november-2026-jobs-report-recap/</link>
+<guid isPermaLink="true">https://ryzm.app/articles/november-2026-jobs-report-recap/</guid>
+<pubDate>Sat, 05 Dec 2026 07:30:00 +0900</pubDate>
+<description><![CDATA[Payrolls fell 6,000 in November, below every forecast in Bloomberg's survey, and September and October were revised down 78,000. The unemployment rate fell to 4.0%. We check each number against BLS.]]></description>
+</item>
 <item>
 <title>OpenAI&#x27;s Revenue Gap: What the WSJ Report and Ramp Data Show</title>
 <link>https://ryzm.app/articles/openai-revenue-gap-wsj-ramp-data/</link>
@@ -208,13 +215,6 @@
 <guid isPermaLink="true">https://ryzm.app/articles/goldmans-global-reflections-q4-2018-playbook-goes-mainstream-november-20-2026/</guid>
 <pubDate>Sun, 22 Nov 2026 09:34:56 +0900</pubDate>
 <description><![CDATA[Goldman Sachs’ Louis Miller, who covers FICC and equities, says the “Q4 2018 déjà vu” argument that first came up about six weeks ago is now the market’s mainstream view. This post summarizes his…]]></description>
-</item>
-<item>
-<title>How Does US Dollar Liquidity (SOFR and the Fed’s Reverse Repo) Move USD/KRW?</title>
-<link>https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/</link>
-<guid isPermaLink="true">https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/</guid>
-<pubDate>Sat, 21 Nov 2026 23:26:09 +0900</pubDate>
-<description><![CDATA[US dollar liquidity reaches the Korean won through the price of borrowing dollars. With the Fed’s overnight reverse repo facility nearly empty, shifts in Treasury cash and bill supply now hit bank…]]></description>
 </item>
 </channel>
 </rss>
