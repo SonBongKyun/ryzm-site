@@ -956,3 +956,120 @@ body:has(> section.market-read) > .home-hero { order: 0; margin: 10px auto 36px 
   .hh-take { font-size: 16px; }
   .hh-book { margin-left: 0; }
 }
+
+/* ==========================================================================
+   v11 (2026-12-04): breathing room. Text was sitting too close to the
+   viewport and to card edges: article/list pages used 18px side padding
+   below 700px, the home column used 16px below 720px and 36px on desktop,
+   and hero cards used 16px inner padding on small screens. CSS only;
+   markup in protected regions is unchanged.
+   ========================================================================== */
+:root, :root[data-x] {
+  --page-gutter: 32px;
+  --page-gutter-sm: 24px;
+}
+
+/* Article, Close, /articles/, /closes/ and other inner pages. Home's
+   <main> is display:contents, so this does not squeeze the home column. */
+main {
+  padding-left: var(--page-gutter) !important;
+  padding-right: var(--page-gutter) !important;
+}
+@media (max-width: 700px) {
+  main {
+    padding-left: var(--page-gutter-sm) !important;
+    padding-right: var(--page-gutter-sm) !important;
+  }
+}
+
+/* Home sections are full-width boxes sized with a side gutter, not main padding. */
+body:has(> section.market-read) > .intro,
+body:has(> section.market-read) > .market-read,
+body:has(> section.market-read) #breaking,
+body:has(> section.market-read) .home-panels-wrap,
+body:has(> section.market-read) > .ryzm-dash,
+body:has(> section.market-read) .layout,
+body:has(> section.market-read) #frameworks,
+body:has(> section.market-read) > .subscribe,
+body:has(> section.market-read) > .home-hero,
+.home-hero {
+  width: calc(100% - 96px) !important; /* 48px each side, was 36px */
+}
+@media (max-width: 1099px) {
+  body:has(> section.market-read) > .intro,
+  body:has(> section.market-read) > .market-read,
+  body:has(> section.market-read) #breaking,
+  body:has(> section.market-read) .home-panels-wrap,
+  body:has(> section.market-read) > .ryzm-dash,
+  body:has(> section.market-read) .layout,
+  body:has(> section.market-read) #frameworks,
+  body:has(> section.market-read) > .subscribe,
+  body:has(> section.market-read) > .home-hero,
+  .home-hero {
+    width: calc(100% - 80px) !important; /* 40px each side */
+  }
+}
+@media (max-width: 720px) {
+  body:has(> section.market-read) > .intro,
+  body:has(> section.market-read) > .market-read,
+  body:has(> section.market-read) #breaking,
+  body:has(> section.market-read) .home-panels-wrap,
+  body:has(> section.market-read) > .ryzm-dash,
+  body:has(> section.market-read) .layout,
+  body:has(> section.market-read) #frameworks,
+  body:has(> section.market-read) > .subscribe,
+  body:has(> section.market-read) > .home-hero,
+  .home-hero {
+    width: calc(100% - 48px) !important; /* 24px each side, was 16px */
+  }
+}
+
+/* Top bar: a little more room for the wordmark; keep the scrollable nav aligned. */
+@media (max-width: 1099px) {
+  body > header .header-top { padding-left: 20px !important; padding-right: 20px !important; }
+  body > header nav {
+    width: calc(100% + 40px) !important;
+    margin-left: -20px !important;
+    margin-right: -20px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+footer {
+  padding-left: var(--page-gutter) !important;
+  padding-right: var(--page-gutter) !important;
+}
+@media (max-width: 900px) {
+  footer {
+    padding-left: var(--page-gutter-sm) !important;
+    padding-right: var(--page-gutter-sm) !important;
+  }
+}
+
+/* Hero and other cards: more inner padding, slightly easier line-height. */
+.hh-card { padding: 24px 28px 20px !important; }
+@media (max-width: 720px) {
+  .hh-card { padding: 20px 22px 18px !important; }
+}
+.hh-take { padding: 2px 0 2px 16px !important; line-height: 1.45 !important; }
+.hh-if { padding: 10px 14px !important; line-height: 1.6 !important; }
+.hh-pulse { padding-left: 20px !important; padding-right: 20px !important; }
+.hh-bar { padding-left: 20px !important; padding-right: 20px !important; }
+@media (max-width: 720px) {
+  .hh-pulse { padding-left: 16px !important; padding-right: 16px !important; }
+  .hh-bar { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+.market-read { padding-left: 28px !important; padding-right: 28px !important; }
+@media (max-width: 720px) {
+  .market-read { padding: 20px 20px 10px !important; }
+}
+@media (max-width: 720px) {
+  #breaking { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+#close-list { padding: 12px 24px 16px !important; }
+.brief-card { padding: 22px 24px !important; }
+
+.prose { line-height: 1.75 !important; max-width: 70ch !important; }
