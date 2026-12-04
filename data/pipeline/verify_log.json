@@ -1,6 +1,41 @@
 {
- "run_id": "20261204T0841",
+ "run_id": "20261204T1537",
  "verdicts": [
+  {
+   "claim_id": "a8916dca61a9",
+   "verdict": "keep",
+   "reason": "Re-fetched Yonhap English (Dec 4, 14:46 KST): sell-side sidecar from 2:43 p.m.; KOSPI -4.53% to 5,271.45."
+  },
+  {
+   "claim_id": "568b1b60fe80",
+   "verdict": "keep",
+   "reason": "Re-fetched Japan MOF page (Dec 3, 2026): agreed to remain highly vigilant and keep close coordination."
+  },
+  {
+   "claim_id": "c6f45493d016",
+   "verdict": "keep",
+   "reason": "Re-fetched Binance fundingRate BTCUSDT: Dec 4 00:00 UTC 0.007848%; Dec 3 16:00 UTC 0.000525%."
+  },
+  {
+   "claim_id": "183dd931f224",
+   "verdict": "keep",
+   "reason": "Re-fetched Binance fundingRate ETHUSDT: Dec 4 00:00 UTC 0.010000%; Dec 3 16:00 UTC 0.004724%."
+  },
+  {
+   "claim_id": "075495dea05a",
+   "verdict": "keep",
+   "reason": "Re-fetched Binance openInterestHist BTCUSDT 4h: 04:00 UTC Dec 4 119,899.288; 20:00 UTC Dec 3 121,071.022."
+  },
+  {
+   "claim_id": "be51047acedf",
+   "verdict": "keep",
+   "reason": "Re-fetched FRED BAMLH0A0HYM2/BAMLC0A0CM: HY 3.77 (Nov 26) to 3.48 (Dec 2); IG 0.99 to 0.94."
+  },
+  {
+   "claim_id": "f554be9cdc10",
+   "verdict": "keep",
+   "reason": "Re-fetched ISM release on PR Newswire (Dec 3, 2026): 55.8 vs 54.5, new orders 61.9, employment 48.9."
+  },
   {
    "claim_id": "0fb3e24b2402",
    "verdict": "keep",
@@ -14,42 +49,7 @@
   {
    "claim_id": "052f88f24bde",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed reverse repo API: Dec 3 $940m accepted, 12 counterparties, 3.75% award; Dec 2 $876m."
-  },
-  {
-   "claim_id": "be51047acedf",
-   "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLH0A0HYM2/BAMLC0A0CM: HY 3.77 (Nov 26) to 3.48 (Dec 2); IG 0.99 to 0.94."
-  },
-  {
-   "claim_id": "f554be9cdc10",
-   "verdict": "keep",
-   "reason": "Re-fetched ISM release on PR Newswire (Dec 3, 2026): Services PMI 55.8 vs 54.5, new orders 61.9, employment 48.9."
-  },
-  {
-   "claim_id": "e803cdfb254d",
-   "verdict": "keep",
-   "reason": "Re-fetched Yonhap English (Dec 3): KOSPI +3.17%, sixth straight gain; foreigners net bought 739.5bn won."
-  },
-  {
-   "claim_id": "568b1b60fe80",
-   "verdict": "keep",
-   "reason": "Re-fetched Japan MOF page (Dec 3, 2026): Katayama-Bessent virtual meeting agreed to remain highly vigilant and continue close coordination."
-  },
-  {
-   "claim_id": "6afa2b820d28",
-   "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate BTCUSDT: Dec 3 16:00 UTC 0.000525%, 00:00 UTC 0.006831%."
-  },
-  {
-   "claim_id": "f2cb2715c331",
-   "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate ETHUSDT: Dec 3 16:00 UTC 0.004724%, 00:00 UTC 0.007773%."
-  },
-  {
-   "claim_id": "1999064d1dce",
-   "verdict": "keep",
-   "reason": "Re-fetched Binance openInterestHist 4h: Dec 3 20:00 UTC 121,071 BTC vs 00:00 UTC 105,636 BTC."
+   "reason": "Re-fetched NY Fed reverse repo API: Dec 3 $940m, 12 counterparties, 3.75% award; Dec 2 $876m."
   }
  ]
 }

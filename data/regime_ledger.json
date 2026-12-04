@@ -541,6 +541,51 @@
     "text": "The KOSPI rose 3.17% on December 3, 2026 for a sixth straight gain, as foreigners bought a net 739.5 billion won of shares, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261203007652320"
    }
+  },
+  {
+   "date": "2026-12-04",
+   "snapshot_stamp": "Dec 4 15:37 KST",
+   "recorded_at": "2026-12-04T15:38+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -39.1,
+   "y": 25.9,
+   "stale": false,
+   "drivers": [
+    "DXY +3.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +25 bp in 20 sessions: more rate pressure.",
+    "US 10Y +13 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 49,
+     "priced_in": 25,
+     "flow": 6,
+     "delta": "+4.1% (20 sessions)"
+    },
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 48,
+     "priced_in": 4,
+     "flow": -28,
+     "delta": "+25 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 47,
+     "priced_in": 100,
+     "flow": 41,
+     "delta": "+3.5% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The Korea Exchange activated a sell-side sidecar for the KOSPI at 2:43 p.m. on December 4, 2026, as the index fell 4.53% to 5,271.45, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261204004600320"
+   }
   }
  ]
 }
