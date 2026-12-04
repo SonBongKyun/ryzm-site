@@ -73,7 +73,14 @@ def e(s):
 
 
 def _link(href, label, cls=""):
-    return '<a%s href="%s">%s</a>' % (' class="%s"' % cls if cls else "", e(href), e(label))
+    attrs = []
+    if cls:
+        attrs.append('class="%s"' % cls)
+    if href.startswith("http://") or href.startswith("https://"):
+        attrs.append('target="_blank"')
+        attrs.append('rel="noopener"')
+    attr = (" " + " ".join(attrs)) if attrs else ""
+    return '<a%s href="%s">%s</a>' % (attr, e(href), e(label))
 
 
 def _soon(label, note, cls="hh-soon"):
@@ -137,7 +144,6 @@ def block_html(d):
     return """<!-- home-hero -->
 <section class="home-hero" aria-labelledby="hh-recap-title">
   <div class="hh-nav">
-    <a class="hh-brand" href="/"><span class="hh-mark" aria-hidden="true">R</span>RYZM</a>
     <div class="hh-links">%s</div>
   </div>
   <div class="hh-pulse">
@@ -184,7 +190,7 @@ def block_html(d):
         "\n".join(signal), "\n".join(noise), srcs,
         e(wt["title"]), "\n".join(items), e(wt["note"]),
         _link(cta["href"], cta["label"], "hh-cta"), e(cta["note"]),
-        _soon(book["label"], book["note"], "hh-soon hh-book"))
+        _link(book["href"], book["label"], "hh-book") if book.get("href") else _soon(book["label"], book.get("note") or "Coming soon", "hh-soon hh-book"))
 
 
 def build(path=None, data=None):

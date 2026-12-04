@@ -101,17 +101,25 @@ class HomeHero(unittest.TestCase):
         self.assertNotIn("\u2014", self.block)
 
     def test_links_are_real_and_missing_destinations_are_not_links(self):
+        book = "https://play.google.com/store/books/details?id=WT0XEgAAQBAJ"
         hrefs = re.findall(r'href="([^"]*)"', self.block)
         self.assertTrue(hrefs)
+        self.assertGreaterEqual(hrefs.count(book), 2)  # nav strip and bottom bar
         for h in hrefs:
             self.assertNotIn(h, ("#", ""), "dead href")
-            self.assertTrue(h.startswith("/"), "only on-site links in the hero: %s" % h)
+            if h == book:
+                continue
+            self.assertTrue(h.startswith("/"), "unexpected off-site link in the hero: %s" % h)
             target = ROOT / h.strip("/") / "index.html" if h != "/" else ROOT / "index.html"
             self.assertTrue(target.exists(), h)
-        soon = re.findall(r'<span class="hh-soon[^"]*"[^>]*>(.*?)</span>', self.block, re.S)
-        self.assertEqual(len(soon), 2)
-        for s in soon:
-            self.assertIn("Coming soon", s)
+        for m in re.finditer(r'<a\s[^>]*href="%s"[^>]*>' % re.escape(book), self.block):
+            tag = m.group(0)
+            self.assertIn('target="_blank"', tag)
+            self.assertIn('rel="noopener"', tag)
+        self.assertEqual(re.findall(r'<span class="hh-soon', self.block), [])
+        self.assertNotIn("Coming soon", self.block)
+        self.assertNotIn("hh-brand", self.block)
+        self.assertNotIn("hh-mark", self.block)
 
     def test_forbidden_labels_and_links(self):
         low = self.block.lower()
