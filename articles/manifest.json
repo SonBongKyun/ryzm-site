@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "pozsar-money-view-of-ai",
   "korea-close-december-3-2026",
   "us-close-december-3-2026",
   "korea-close-december-2-2026",
@@ -55,6 +56,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "pozsar-money-view-of-ai",
+   "path": "/articles/pozsar-money-view-of-ai/",
+   "title": "A Money View of AI: Pozsar on the Promises Behind the Boom",
+   "date": "2026-12-04T14:30:00+09:00",
+   "type": "Research Summary",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "Key Issues"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-december-3-2026",
    "path": "/articles/korea-close-december-3-2026/",
