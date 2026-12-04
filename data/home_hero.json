@@ -22,7 +22,7 @@
   },
   {
    "label": "PRICED IN (Book)",
-   "href": "https://play.google.com/store/books/details?id=WT0XEgAAQBAJ"
+   "href": "/book/priced-in/"
   }
  ],
  "recap": {
@@ -170,7 +170,7 @@
   },
   "book": {
    "label": "PRICED IN (Book)",
-   "href": "https://play.google.com/store/books/details?id=WT0XEgAAQBAJ"
+   "href": "/book/priced-in/"
   }
  }
 }
