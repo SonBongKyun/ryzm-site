@@ -101,21 +101,19 @@ class HomeHero(unittest.TestCase):
         self.assertNotIn("\u2014", self.block)
 
     def test_links_are_real_and_missing_destinations_are_not_links(self):
-        book = "https://play.google.com/store/books/details?id=WT0XEgAAQBAJ"
+        book = "/book/priced-in/"
         hrefs = re.findall(r'href="([^"]*)"', self.block)
         self.assertTrue(hrefs)
         self.assertGreaterEqual(hrefs.count(book), 2)  # nav strip and bottom bar
         for h in hrefs:
             self.assertNotIn(h, ("#", ""), "dead href")
-            if h == book:
-                continue
             self.assertTrue(h.startswith("/"), "unexpected off-site link in the hero: %s" % h)
             target = ROOT / h.strip("/") / "index.html" if h != "/" else ROOT / "index.html"
             self.assertTrue(target.exists(), h)
         for m in re.finditer(r'<a\s[^>]*href="%s"[^>]*>' % re.escape(book), self.block):
             tag = m.group(0)
-            self.assertIn('target="_blank"', tag)
-            self.assertIn('rel="noopener"', tag)
+            self.assertNotIn('target="_blank"', tag)
+            self.assertNotIn('rel="noopener"', tag)
         self.assertEqual(re.findall(r'<span class="hh-soon', self.block), [])
         self.assertNotIn("Coming soon", self.block)
         self.assertNotIn("hh-brand", self.block)
