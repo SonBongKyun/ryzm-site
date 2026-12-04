@@ -5,6 +5,7 @@
 - Home: https://ryzm.app/
 - Regime Dial (live macro regime tool): https://ryzm.app/regime-dial/
 - Priced-In Bubble Map (cross-market tension tool): https://ryzm.app/priced-in-map/
+- PRICED IN (ebook): https://ryzm.app/book/priced-in/
 - Articles (full text on this site): https://ryzm.app/articles/
 - About: https://ryzm.app/about/
 - Daily briefs (full text on this site): https://ryzm.app/notes/
