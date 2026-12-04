@@ -25,6 +25,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [Korea Close | December 4, 2026](https://ryzm.app/articles/korea-close-december-4-2026/) (Dec 4, 2026, Market Close): The KOSPI fell 5.01 percent to 5,241.55 and the KOSDAQ 5.92 percent after a report that OpenAI's revenue growth stalled, while KTB yields fell and the won closed at 1,322.7 per dollar.
 - [A Money View of AI: Pozsar on the Promises Behind the Boom](https://ryzm.app/articles/pozsar-money-view-of-ai/) (Dec 4, 2026, Research Summary): A Bloomberg Odd Lots newsletter summarizes Zoltan Pozsar's note applying Perry Mehrling's money view to AI: Nvidia cash flow as base money, hyperscaler funding and GPU depreciation.
 - [Korea Close | December 3, 2026](https://ryzm.app/articles/korea-close-december-3-2026/) (Dec 3, 2026, Market Close): The KOSPI jumped 3.17 percent to 5,518.27 for a sixth straight gain as power equipment and builders rallied on a U.S. permitting bill, while the won closed at 1,321.3 per dollar and KTB yields rose.
 - [US Close | December 3, 2026](https://ryzm.app/articles/us-close-december-3-2026/) (Dec 3, 2026, Market Close): Chip stocks rallied and cybersecurity shares surged on encryption worries while Nvidia slipped during Jensen Huang's Senate hearing as the S&P 500 edged up on December 3, 2026.
