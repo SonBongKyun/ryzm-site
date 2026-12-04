@@ -2,85 +2,130 @@
  "version": 1,
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
-  "kind": "us-close",
-  "slug": "us-close-december-3-2026",
-  "href": "/articles/us-close-december-3-2026/",
-  "title": "US Close | December 3, 2026",
-  "session": "2026-12-03",
-  "published": "2026-12-03T06:45:00+09:00",
-  "label": "US Close, Dec 3"
+  "kind": "korea-close",
+  "slug": "korea-close-december-4-2026",
+  "href": "/articles/korea-close-december-4-2026/",
+  "title": "Korea Close | December 4, 2026",
+  "session": "2026-12-04",
+  "published": "2026-12-04T17:00:00+09:00",
+  "label": "Korea Close, Dec 4"
  },
  "pulse": {
-  "date": "Dec 3, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 3 16:00 ET · data delayed"
+  "date": "Dec 4, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 4 15:30 KST · data delayed"
  },
  "spark": {
-  "label": "S&P 500 close",
+  "label": "KOSPI, last 21 sessions",
   "values": [
-   7405.98
+   5059.69,
+   5018.85,
+   5239.13,
+   5375.36,
+   5342.73,
+   5290.53,
+   5100.5,
+   4968.48,
+   5067.44,
+   5137.89,
+   4869.96,
+   4708.54,
+   5006.03,
+   4697.51,
+   4711.21,
+   4915.68,
+   5221.17,
+   5284.58,
+   5348.86,
+   5518.27,
+   5241.55
   ],
   "dates": [
-   "2026-12-03"
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04"
   ],
-  "official_close": 7405.98,
-  "source_note": "Dec 3 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
+  "official_close": 5241.55,
+  "source_note": "20 sessions to Dec 3 from data/pipeline/history_full.json; Dec 4 is the final close from the Korea Close."
  },
  "numbers": [
   {
-   "label": "Treasury 10-year",
-   "value": "5.08",
-   "context": "Treasury 10-year 5.08 percent, up 1 basis point from 5.07 percent. Treasury 2-year 4.86 percent, unchanged. Both are Treasury par yield curve closes for December 3.",
-   "source": "/articles/us-close-december-3-2026/"
+   "label": "KTB 3-year",
+   "value": "3.741",
+   "context": "KTB 3-year 3.741 percent, down 2.5 basis points. KTB 10-year 3.929 percent, down 2.7 basis points. Both are Yonhap closing table values, with the 3-year matched by Bank of Korea ECOS data.",
+   "source": "/articles/korea-close-december-4-2026/"
   },
   {
-   "label": "Treasury 2-year",
-   "value": "4.86",
-   "context": "Treasury 2-year 4.86 percent, unchanged. Both are Treasury par yield curve closes for December 3.",
-   "source": "/articles/us-close-december-3-2026/"
+   "label": "KTB 10-year",
+   "value": "3.929",
+   "context": "KTB 10-year 3.929 percent, down 2.7 basis points. Both are Yonhap closing table values, with the 3-year matched by Bank of Korea ECOS data.",
+   "source": "/articles/korea-close-december-4-2026/"
   },
   {
-   "label": "Dollar index",
-   "value": "105.03",
-   "context": "Dollar index 105.03, up 0.26 percent in afternoon trading after touching 105.10, its highest since March 5, 2025, Reuters said. Not a settlement value.",
-   "source": "/articles/us-close-december-3-2026/"
+   "label": "USD/KRW",
+   "value": "1,322.7",
+   "context": "USD/KRW 1,322.7 at the 15:30 Seoul close, up 1.4 won from 1,321.3, per Yonhap and Etoday. In the morning the dollar dropped to 1,314.6 won, the won's strongest intraday level since September 30, 2024.",
+   "source": "/articles/korea-close-december-4-2026/"
   },
   {
-   "label": "S&P 500",
-   "value": "7,405.98",
-   "context": "S&P 500 7,405.98, up 4.72 points, or 0.06 percent.",
-   "source": "/articles/us-close-december-3-2026/"
+   "label": "KOSPI",
+   "value": "5,241.55",
+   "context": "KOSPI 5,241.55, down 276.72 points, or 5.01 percent. It opened at 5,619.51 and hit a low of 5,226.87.",
+   "source": "/articles/korea-close-december-4-2026/"
   },
   {
-   "label": "Nasdaq Composite",
-   "value": "24,773.02",
-   "context": "Nasdaq Composite 24,773.02, up 84.01 points, or 0.34 percent.",
-   "source": "/articles/us-close-december-3-2026/"
-  },
-  {
-   "label": "Dow Jones Industrial Average",
-   "value": "51,156.87",
-   "context": "Dow Jones Industrial Average 51,156.87, down 100.45 points, or 0.20 percent.",
-   "source": "/articles/us-close-december-3-2026/"
-  },
-  {
-   "label": "PHLX Semiconductor Index",
-   "value": "10,002.29",
-   "context": "PHLX Semiconductor Index 10,002.29, up 375.85 points, or 3.90 percent.",
-   "source": "/articles/us-close-december-3-2026/"
-  },
-  {
-   "label": "Russell 2000",
-   "value": "2,778.70",
-   "context": "Russell 2000 2,778.70, down 2.54 points, or 0.09 percent.",
-   "source": "/articles/us-close-december-3-2026/"
-  },
-  {
-   "label": "VIX",
-   "value": "18.43",
-   "context": "VIX 18.43 per Yahoo Finance and Tallac Options, against Cboe's December 2 close of 18.38. Cboe had not posted its December 3 row, so the level is not independently verified.",
-   "source": "/articles/us-close-december-3-2026/"
+   "label": "KOSDAQ",
+   "value": "711.39",
+   "context": "KOSDAQ 711.39, down 44.74 points, or 5.92 percent.",
+   "source": "/articles/korea-close-december-4-2026/"
   }
  ],
- "next": []
+ "next": [
+  {
+   "text": "December 4, 8:30 a.m. ET (10:30 p.m. KST): U.S. November employment report.",
+   "source": "/articles/korea-close-december-4-2026/"
+  },
+  {
+   "text": "December 8, 8 a.m. KST: Bank of Korea October balance of payments.",
+   "source": "/articles/korea-close-december-4-2026/"
+  },
+  {
+   "text": "December 8 to 9, U.S. time: Federal Open Market Committee meeting.",
+   "source": "/articles/korea-close-december-4-2026/"
+  },
+  {
+   "text": "December 9, 8 a.m. KST: Bank of Korea preliminary third-quarter national income.",
+   "source": "/articles/korea-close-december-4-2026/"
+  },
+  {
+   "text": "BLS Employment Situation, November 2026: Dec 4, 8:30 a.m. ET = 10:30 p.m. KST (BLS schedule; einfomax notes release that night)",
+   "source": "/articles/korea-close-december-4-2026/"
+  },
+  {
+   "text": "BOK Oct balance of payments 2026-12-08 08:00 KST; BOK Q3 national income (preliminary) 2026-12-09 08:00 KST (BOK release calendar, re-fetched 2026-12-04)",
+   "source": "/articles/korea-close-december-4-2026/"
+  },
+  {
+   "text": "FOMC Dec 8 to 9 (Federal Reserve calendar; Yuanta quote in Yonhap also cites 8 to 9)",
+   "source": "/articles/korea-close-december-4-2026/"
+  }
+ ]
 }

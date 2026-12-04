@@ -85,9 +85,9 @@ class HomeHero(unittest.TestCase):
         self.assertEqual(len(sp["values"]), len(sp["dates"]))
         for d, v in list(zip(sp["dates"], sp["values"]))[:-1]:
             self.assertEqual(kospi.get(d), v, d)
-        # last point is the published final close
-        self.assertIn("5,518.27", _source_text(self.data["basis"]["korea_close"]))
-        self.assertEqual(sp["values"][-1], 5518.27)
+        # last point is the official close printed on the cited Korea Close
+        last = sp["values"][-1]
+        self.assertIn("{:,.2f}".format(last), _source_text(self.data["basis"]["korea_close"]))
 
     def test_watch_lines_are_conditional_scenarios(self):
         items = self.data["watch"]["items"]
@@ -176,7 +176,10 @@ class HomeHeroFromClose(unittest.TestCase):
         # and as_of; the KOSPI spark and candidates must still match. Re-running
         # the Close that last wrote the mechanical fields must be a no-op.
         korea = home_hero.latest_of("korea-close")
-        self.assertEqual(korea["slug"], "korea-close-december-3-2026")
+        self.assertIsNotNone(korea)
+        official = home_hero.official_close_level(
+            home_hero.load_close(korea["slug"])["markdown"], "KOSPI")
+        official_fmt = "{:,.2f}".format(official)
         us = home_hero.latest_of("us-close")
         orig_json = (ROOT / "data" / "home_hero.json").read_bytes()
         orig_home = (ROOT / "index.html").read_bytes()
@@ -197,20 +200,28 @@ class HomeHeroFromClose(unittest.TestCase):
             self.assertEqual((ROOT / "data" / "home_hero.json").read_bytes(), orig_json)
             self.assertEqual((ROOT / "index.html").read_bytes(), orig_home)
             spark = k["spark"]
-            self.assertEqual(spark["official_close"], 5518.27)
-            self.assertEqual(spark["values"][-1], 5518.27)
-            self.assertEqual(spark["dates"][-1], "2026-12-03")
+            self.assertEqual(spark["official_close"], official)
+            self.assertEqual(spark["values"][-1], official)
+            self.assertEqual(spark["dates"][-1], korea["session"].isoformat())
             live_spark = next(s["spark"] for s in live["recap"]["signal"] if s.get("spark"))
             self.assertEqual(spark["values"], live_spark["values"])
             self.assertEqual(spark["dates"], live_spark["dates"])
             self.assertEqual(spark["source_note"], live_spark["source_note"])
             self.assertGreaterEqual(len(k["candidates"]["numbers"]), 4)
-            self.assertTrue(any(n["label"] == "KOSPI" and n["value"] == "5,518.27"
+            self.assertTrue(any(n["label"] == "KOSPI" and n["value"] == official_fmt
                                 for n in k["candidates"]["numbers"]))
             self.assertTrue(k["candidates"]["next"])
             self.assertIsNone(home_hero.FORBIDDEN.search(json.dumps(k["candidates"])))
-            # The Close currently driving pulse/basis is a no-op on mechanical fields
-            applied = us if live["basis"].get("us_close") == us["href"] else korea
+            # The Close that last wrote pulse/as_of is a no-op on mechanical fields.
+            # basis.korea_close and basis.us_close can both be current at once, so
+            # do not key off href presence alone.
+            as_of = live["basis"].get("as_of") or ""
+            if "Korea Close publication" in as_of:
+                applied = korea
+            elif "US Close publication" in as_of:
+                applied = us
+            else:
+                applied = korea
             data_path.write_bytes(orig_json)
             r = home_hero.from_close(applied["slug"], data_path=str(data_path),
                                      candidates_path=str(cand_path))

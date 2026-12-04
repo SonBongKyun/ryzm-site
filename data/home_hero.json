@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-3-2026/",
+  "korea_close": "/articles/korea-close-december-4-2026/",
   "us_close": "/articles/us-close-december-3-2026/",
-  "as_of": "Dec 3, 2026, 06:45 KST (US Close publication)"
+  "as_of": "Dec 4, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 3, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 3 16:00 ET · data delayed"
+  "date": "Dec 4, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 4 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,31 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Seoul bid chips first and New York followed: the KOSPI rose 3.17% to 5,518.27, then the PHLX Semiconductor Index jumped 3.90% to 10,002.29, while the S&P 500 only edged up 0.06% to 7,405.98.",
+   "text": "The KOSPI fell 5.01% to 5,241.55, ending a six-session rally after a morning peak at 5,682.55, once a report spread that OpenAI's revenue growth had stalled. The KOSDAQ dropped 5.92% to 711.39, and the won closed at 1,322.7 per dollar.",
    "sources": [
-    "/articles/us-close-december-3-2026/",
-    "/articles/korea-close-december-3-2026/"
+    "/articles/korea-close-december-4-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Chips and cybersecurity carried a narrow tape",
-    "text": "The SOX rose 3.90% to 10,002.29. Palo Alto Networks jumped 14.2%, CrowdStrike 13.5% and Zscaler more than 13%. Nvidia closed down 0.8% at $150.57 after Huang's Senate hearing. The S&P 500 only gained 0.06% to 7,405.98.",
+    "head": "An OpenAI revenue report ended the chip rally",
+    "text": "The KOSPI had been up 2.98% and peaked at 5,682.55 before closing down 5.01% at 5,241.55. Citing people familiar with the matter, the Journal said OpenAI's annualized revenue stood at about $50 billion at the end of November, about 20% below an internal fourth-quarter projection. Nasdaq 100 futures were down more than 2% at about 3:42 p.m. KST.",
     "sources": [
-     "/articles/us-close-december-3-2026/"
+     "/articles/korea-close-december-4-2026/"
     ]
    },
    {
-    "head": "Seoul had already bid the same group",
-    "text": "The KOSPI rose 3.17% to 5,518.27. Samsung Electronics gained 2.81% to 201,000 won and SK hynix 3.56% to 1,337,000 won. Micron then rose 5.8% and Sandisk 12.3% in New York.",
+    "head": "Samsung and SK hynix gave back the morning gain",
+    "text": "Samsung Electronics touched 210,500 won and SK hynix 1,431,000 won early, then closed at 188,800 won and 1,253,000 won, both down more than 6%. Foreigners sold 777.0 billion won of SK hynix and 224.7 billion won of Samsung.",
     "sources": [
-     "/articles/korea-close-december-3-2026/",
-     "/articles/us-close-december-3-2026/"
+     "/articles/korea-close-december-4-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5383.8,
       5059.69,
       5018.85,
       5239.13,
@@ -73,10 +70,10 @@
       5221.17,
       5284.58,
       5348.86,
-      5518.27
+      5518.27,
+      5241.55
      ],
      "dates": [
-      "2026-11-05",
       "2026-11-06",
       "2026-11-09",
       "2026-11-10",
@@ -96,36 +93,37 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-04"
      ],
-     "source_note": "20 sessions to Dec 2 from data/pipeline/history_full.json; Dec 3 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 3 from data/pipeline/history_full.json; Dec 4 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Narrow breadth",
-    "text": "S&P 500 advancers beat decliners by only 1.1 to 1. The Nasdaq logged 79 new highs and 148 new lows. Volume was 20.6 billion shares, against a 20.1 billion 20-session average.",
+    "tag": "Broad selling",
+    "text": "KOSPI decliners numbered 759 against 126 gainers, with one limit-up stock and 24 unchanged. Foreigners net sold 926.5 billion won of KOSPI shares, the first time in six sessions.",
     "sources": [
-     "/articles/us-close-december-3-2026/"
+     "/articles/korea-close-december-4-2026/"
     ]
    },
    {
-    "tag": "Rates did not ease",
-    "text": "The Treasury 10-year rose 1 basis point to 5.08%. CME FedWatch showed a 91.5% chance of a quarter-point hike on December 9 and 8.5% for a half point, with the target range at 3.75% to 4%.",
+    "tag": "Bonds and the won moved less",
+    "text": "The KTB 3-year yield fell 2.5 basis points to 3.741% and the 10-year 2.7 basis points to 3.929%. The won closed only 1.4 won weaker at 1,322.7, after trading as strong as 1,314.6 in the morning.",
     "sources": [
-     "/articles/us-close-december-3-2026/"
+     "/articles/korea-close-december-4-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 3",
-    "href": "/articles/us-close-december-3-2026/"
+    "label": "Korea Close, Dec 4",
+    "href": "/articles/korea-close-december-4-2026/"
    },
    {
-    "label": "Korea Close, Dec 3",
-    "href": "/articles/korea-close-december-3-2026/"
+    "label": "US Close, Dec 3",
+    "href": "/articles/us-close-december-3-2026/"
    }
   ]
  },
@@ -135,34 +133,34 @@
    {
     "when": "Dec 4 · 22:30 KST",
     "kind": "Key indicator",
-    "head": "U.S. November jobs report",
-    "if": "If payrolls break sharply from the 86,000 expected (unemployment seen at 4.1%) → the U.S. 2-year yield (4.86%, unchanged on Dec 3) and USD/KRW (1,321.30 Seoul close) are where the repricing shows first.",
+    "head": "U.S. November employment report",
+    "if": "If payrolls break sharply from the 86,000 expected (unemployment seen at 4.1%) → USD/KRW at the 1,322.7 Seoul close and the KTB 3-year at 3.741% are where a Seoul reaction would show first.",
     "sources": [
+     "/articles/korea-close-december-4-2026/",
      "/articles/us-close-december-3-2026/"
     ]
    },
    {
-    "when": "Dec 4 · Seoul session",
-    "kind": "Korea signal, global link",
-    "head": "Seoul chips after Nvidia's Dec 3 close",
-    "if": "If Samsung (201,000 won) and SK hynix (1,337,000 won) give back their Dec 3 gains in the next Seoul session → Nvidia's 0.8% drop reached Seoul a day late; if they hold → Seoul is still following the broader chip bid (SOX +3.90%).",
+    "when": "Dec 8 · 08:00 KST",
+    "kind": "Korea signal",
+    "head": "Bank of Korea October balance of payments",
+    "if": "If the October current account is far from what a 1.4 won move in USD/KRW to 1,322.7 would suggest after a 5.01% KOSPI drop → the won and the equity tape were not telling the same story on December 4.",
     "sources": [
-     "/articles/korea-close-december-3-2026/",
-     "/articles/us-close-december-3-2026/"
+     "/articles/korea-close-december-4-2026/"
     ]
    },
    {
     "when": "Dec 10 · 04:00 KST",
     "kind": "Risk, priced-in check",
     "head": "FOMC decision (Dec 8 to 9 meeting)",
-    "if": "If the Fed delivers a quarter point (91.5% priced) → the news is already in a 10-year yield at 5.08%; if it delivers a half point (8.5% priced) → that surprise lands on a 10-year already at 5.08%.",
+    "if": "If the Fed delivers a quarter point (91.5% priced as of December 3) → that outcome is already in a U.S. 10-year yield at 5.08%; if it delivers a half point (8.5% priced) → the surprise lands on a 10-year already at 5.08%, after KTB 10-year yields closed at 3.929% on December 4.",
     "sources": [
      "/articles/us-close-december-3-2026/",
-     "/articles/korea-close-december-3-2026/"
+     "/articles/korea-close-december-4-2026/"
     ]
    }
   ],
-  "note": "Times: US Close “After the Bell” and the Korea Close “Next” list. Odds: US Close, CME FedWatch as of Dec 3. Scenarios, not forecasts."
+  "note": "Times: Korea Close “Next” list. Odds: US Close, CME FedWatch as of Dec 3. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
