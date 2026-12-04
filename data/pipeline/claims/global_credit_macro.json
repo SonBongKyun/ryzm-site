@@ -1,6 +1,6 @@
 {
  "node_id": "global_credit_macro",
- "generated_at": "2026-12-04T22:45+09:00",
+ "generated_at": "2026-12-05T08:50+09:00",
  "items": [
   {
    "node_id": "global_credit_macro",
@@ -8,11 +8,23 @@
    "metric_value": "3.48%",
    "delta": "-29 bp vs Nov 26",
    "priced_in_score": 72,
-   "momentum_score": 15,
+   "momentum_score": 5,
    "tension_score": 40,
-   "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.48% on December 2, 2026 from 3.77% on November 26, while the investment-grade spread eased to 0.94% from 0.99%.",
+   "claim": "The ICE BofA US High Yield option-adjusted spread held at 3.48% on December 3, 2026, down from 3.77% on November 26, while the investment-grade spread eased to 0.93% from 0.99%.",
    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "published_at": "2026-12-02"
+   "published_at": "2026-12-03"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US payrolls (BLS)",
+   "metric_value": "-6,000",
+   "delta": "vs +144,000 in Oct (revised)",
+   "priced_in_score": 40,
+   "momentum_score": -25,
+   "tension_score": 60,
+   "claim": "US nonfarm payrolls were essentially unchanged in November 2026 at -6,000, and the unemployment rate changed little at 4.0%, the Bureau of Labor Statistics reported on December 4.",
+   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "published_at": "2026-12-04"
   },
   {
    "node_id": "global_credit_macro",

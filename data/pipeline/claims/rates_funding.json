@@ -1,18 +1,18 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-12-04T22:45+09:00",
+ "generated_at": "2026-12-05T08:50+09:00",
  "items": [
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US 10Y Treasury",
-   "metric_value": 5.08,
-   "delta": "+2 bp vs Dec 1",
-   "priced_in_score": 68,
-   "momentum_score": 20,
-   "tension_score": 58,
-   "claim": "The 10-year Treasury par yield was 5.08% on December 3, 2026, up from 5.06% on December 1, while the 2-year yield rose to 4.86% from 4.84%.",
+   "metric_value": 5.01,
+   "delta": "-7 bp vs Dec 3",
+   "priced_in_score": 65,
+   "momentum_score": -15,
+   "tension_score": 55,
+   "claim": "The 10-year Treasury par yield fell to 5.01% on December 4, 2026 from 5.08% on December 3, while the 2-year yield fell to 4.79% from 4.86%.",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
-   "published_at": "2026-12-03"
+   "published_at": "2026-12-04"
   },
   {
    "node_id": "rates_funding",
@@ -29,14 +29,14 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "Fed reverse repo (ON RRP)",
-   "metric_value": "$0.94bn",
-   "delta": "vs $0.876bn on Dec 2",
+   "metric_value": "$0.504bn",
+   "delta": "vs $0.94bn on Dec 3",
    "priced_in_score": 50,
-   "momentum_score": 0,
+   "momentum_score": -5,
    "tension_score": 30,
-   "claim": "The New York Fed's overnight reverse repo facility took in $940 million from 12 counterparties on December 3, 2026 at a 3.75% award rate, up from $876 million on December 2.",
+   "claim": "The New York Fed's overnight reverse repo facility took in $504 million from 6 counterparties on December 4, 2026 at a 3.75% award rate, down from $940 million on December 3.",
    "source_url": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/3.json",
-   "published_at": "2026-12-03"
+   "published_at": "2026-12-04"
   }
  ]
 }

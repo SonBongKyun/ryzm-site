@@ -1,6 +1,6 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-04T22:45+09:00",
+ "generated_at": "2026-12-05T08:50+09:00",
  "items": [
   {
    "node_id": "asia_early_signal",
@@ -16,15 +16,27 @@
   },
   {
    "node_id": "asia_early_signal",
-   "asset_or_theme": "Yen carry (USD/JPY)",
-   "metric_value": "160.90",
-   "delta": "Japan-US FX talks (Dec 3)",
-   "priced_in_score": 70,
+   "asset_or_theme": "Korean won (USD/KRW)",
+   "metric_value": "1,322.7",
+   "delta": "intraday 1,314.6 (Dec 4)",
+   "priced_in_score": 60,
    "momentum_score": 15,
-   "tension_score": 70,
-   "claim": "Japan's finance minister and the US Treasury secretary agreed on December 3, 2026 to remain highly vigilant on currency markets and keep close coordination, Japan's Ministry of Finance said.",
-   "source_url": "https://www.mof.go.jp/english/policy/international_policy/convention/bilateral_meetings_between_finance_ministers/20261203171450.html",
-   "published_at": "2026-12-03"
+   "tension_score": 45,
+   "claim": "The won touched 1,314.6 per dollar in morning trading on December 4, 2026, its strongest level since Sept. 30, 2024, before ending the session at 1,322.7, Yonhap reported.",
+   "source_url": "https://en.yna.co.kr/view/AEN20261204007000320",
+   "published_at": "2026-12-04"
+  },
+  {
+   "node_id": "asia_early_signal",
+   "asset_or_theme": "Yen carry (USD/JPY)",
+   "metric_value": "1.25% BOJ rate",
+   "delta": "Ueda speech (Nov 30)",
+   "priced_in_score": 70,
+   "momentum_score": 10,
+   "tension_score": 65,
+   "claim": "Bank of Japan Governor Kazuo Ueda said on November 30, 2026 that the Bank will continue to raise its policy rate, currently around 1.25%, and decide as appropriate at each meeting, including the next one.",
+   "source_url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261130a.htm",
+   "published_at": "2026-11-30"
   }
  ]
 }
