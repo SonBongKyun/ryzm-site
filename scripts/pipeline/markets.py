@@ -4,7 +4,8 @@
     python3 scripts/pipeline/markets.py           # fetch and write data/markets.json
     python3 scripts/pipeline/markets.py --print   # fetch and print, write nothing
 
-Source: Yahoo Finance chart API (delayed quotes, no key). Rates (US 2Y, 10Y, SOFR, ON RRP)
+Source: Yahoo Finance chart API (delayed quotes, no key). api/markets.js serves the same
+shape live (5-minute CDN cache); this file is the fallback when that fails. Rates (US 2Y, 10Y, SOFR, ON RRP)
 are not fetched here: the rail reads them from data/snapshot.json, which the dashboard
 refresh already writes from the US Treasury and the New York Fed.
 
@@ -49,7 +50,7 @@ def md(d):
 
 
 def fetch(symbol):
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=10d&interval=1d" % urllib.parse.quote(symbol)
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1mo&interval=1d" % urllib.parse.quote(symbol)
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
         res = json.load(r)["chart"]["result"][0]
     meta = res["meta"]
@@ -57,14 +58,16 @@ def fetch(symbol):
     price = float(meta["regularMarketPrice"])
     when = datetime.fromtimestamp(int(meta["regularMarketTime"]), tz)
     closes = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
-    prev = None
+    prev, spark = None, []
     for ts, c in zip(res.get("timestamp") or [], closes):
         if c is None:
             continue
         if datetime.fromtimestamp(int(ts), tz).date() < when.date():
             prev = float(c)  # last close before the quote's session date
+            spark.append(float(c))
+    spark.append(price)
     change = None if not prev else (price / prev - 1) * 100
-    return price, change, when
+    return price, change, when, [round(v, 4) for v in spark[-23:]]
 
 
 def fmt(value, decimals, prefix, suffix):
@@ -76,13 +79,14 @@ def build(old):
     groups, got = {}, 0
     for group, label, sym, dec, pre, suf in SYMBOLS:
         try:
-            price, change, when = fetch(sym)
+            price, change, when, spark = fetch(sym)
             item = {
                 "label": label, "symbol": sym, "value": round(price, 4),
                 "display": fmt(price, dec, pre, suf),
                 "change_pct": None if change is None else round(change, 2),
                 "date": when.date().isoformat(), "date_label": md(when),
                 "source": "Yahoo Finance (%s), delayed" % sym,
+                "spark": spark,
             }
             got += 1
         except Exception as e:  # keep the last good value with its own date

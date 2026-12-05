@@ -39,7 +39,7 @@ class RailTest(unittest.TestCase):
             def only_kospi_fails(sym):
                 if sym == "^KS11":
                     raise OSError("down")
-                return 100.0, 1.0, datetime(2026, 12, 4, tzinfo=timezone.utc)
+                return 100.0, 1.0, datetime(2026, 12, 4, tzinfo=timezone.utc), [99.0, 100.0]
             markets.fetch = only_kospi_fails
             data, got = markets.build(old)
             kospi = [i for g in data["groups"] for i in g["items"] if i["symbol"] == "^KS11"][0]
