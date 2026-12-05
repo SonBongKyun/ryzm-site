@@ -1621,3 +1621,51 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
   .hh-recap::before { margin: -18px -18px 14px; height: 130px; }
   .article-head::before, .brief-head::before { aspect-ratio: 16 / 9; margin-bottom: 18px; }
 }
+
+/* =====================================================================
+   v13 (2026-12-05): Markets rail. On wide screens the empty space right of
+   the content holds a fixed column of rates, indices, FX and commodities,
+   mirroring the left navigation. assets/js/rail.js builds it from
+   /data/snapshot.json and /data/markets.json and adds html.has-rail only
+   when the data loaded, so the layout never reserves an empty column.
+   ===================================================================== */
+:root { --rail: 288px; }
+.mkt-rail { display: none; }
+@media (min-width: 1400px) {
+  html.has-rail body { padding-right: var(--rail) !important; }
+  html.has-rail .mkt-rail {
+    display: flex; flex-direction: column; gap: 16px;
+    position: fixed; right: 0; top: 0; bottom: 0; width: var(--rail); z-index: 40;
+    padding: 22px 20px 20px; overflow-y: auto; scrollbar-width: thin;
+    background: var(--surface-2); border-left: var(--bd);
+    font-family: var(--sans); color: var(--text);
+  }
+}
+.mkr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.mkr-title { font-family: var(--display); font-size: 26px; line-height: 1; color: var(--ink); }
+.mkr-stamp { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); text-align: right; }
+.mkr-regime {
+  display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; text-decoration: none;
+  background: linear-gradient(135deg, rgba(214,179,106,.14), rgba(214,179,106,.04)); border: 1px solid rgba(214,179,106,.35);
+}
+.mkr-regime .mkr-rk { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.mkr-regime b { font-size: 15px; font-weight: 700; color: var(--gold-2, var(--ink)); }
+.mkr-regime:hover { border-color: var(--gold, var(--ink)); }
+.mkr-group { display: flex; flex-direction: column; }
+.mkr-gh { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0 6px; }
+.mkr-gname { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold, var(--text-muted)); }
+.mkr-gdate { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); }
+.mkr-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 62px; align-items: baseline; column-gap: 10px;
+  padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.mkr-l { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mkr-d { margin-left: 6px; font-family: var(--mono); font-size: 10px; color: var(--text-muted); }
+.mkr-v { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.mkr-c { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.mkr-c.up { color: var(--green); }
+.mkr-c.dn { color: var(--red); }
+.mkr-c.flat { color: var(--text-muted); }
+.mkr-foot { margin: 2px 0 0; font-size: 11px; line-height: 1.5; color: var(--text-muted); }
+.mkr-more { font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold, currentColor); }
+@media print { .mkt-rail { display: none !important; } html.has-rail body { padding-right: 0 !important; } }

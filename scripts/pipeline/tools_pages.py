@@ -439,6 +439,7 @@ def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
 TOOL_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
 <link rel="stylesheet" href="/assets/css/palette.css">
 <link rel="stylesheet" href="/assets/css/thumbs.css">
+<script defer src="/assets/js/rail.js"></script>
 <style>
   .tool-wrap { max-width: 1040px; margin: 0 auto; padding: 12px 28px 64px; }
   .tool-head { margin-bottom: 18px; }

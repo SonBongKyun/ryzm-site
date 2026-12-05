@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-05T21:14+09:00",
+ "stamp": "Dec 5 21:14 KST",
+ "note": "Delayed quotes. Change is against the previous session close. Not investment advice.",
+ "groups": [
+  {
+   "name": "Korea",
+   "items": [
+    {
+     "label": "KOSPI",
+     "symbol": "^KS11",
+     "value": 5241.55,
+     "display": "5,241.55",
+     "change_pct": -5.01,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^KS11), delayed"
+    },
+    {
+     "label": "KOSDAQ",
+     "symbol": "^KQ11",
+     "value": 711.39,
+     "display": "711.39",
+     "change_pct": -5.92,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^KQ11), delayed"
+    },
+    {
+     "label": "USD/KRW",
+     "symbol": "KRW=X",
+     "value": 1322.7,
+     "display": "1,322.7",
+     "change_pct": 0.48,
+     "date": "2026-12-05",
+     "date_label": "Dec 5",
+     "source": "Yahoo Finance (KRW=X), delayed"
+    }
+   ]
+  },
+  {
+   "name": "US",
+   "items": [
+    {
+     "label": "S&P 500",
+     "symbol": "^GSPC",
+     "value": 7297.07,
+     "display": "7,297.07",
+     "change_pct": -1.47,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^GSPC), delayed"
+    },
+    {
+     "label": "Nasdaq",
+     "symbol": "^IXIC",
+     "value": 24186.78,
+     "display": "24,186.78",
+     "change_pct": -2.37,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^IXIC), delayed"
+    },
+    {
+     "label": "Dow",
+     "symbol": "^DJI",
+     "value": 50760.79,
+     "display": "50,760.79",
+     "change_pct": -0.77,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^DJI), delayed"
+    },
+    {
+     "label": "VIX",
+     "symbol": "^VIX",
+     "value": 21.67,
+     "display": "21.67",
+     "change_pct": 17.39,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^VIX), delayed"
+    }
+   ]
+  },
+  {
+   "name": "Asia",
+   "items": [
+    {
+     "label": "Nikkei 225",
+     "symbol": "^N225",
+     "value": 59944.73,
+     "display": "59,944.73",
+     "change_pct": -2.7,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^N225), delayed"
+    },
+    {
+     "label": "Hang Seng",
+     "symbol": "^HSI",
+     "value": 22272.52,
+     "display": "22,272.52",
+     "change_pct": -1.17,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (^HSI), delayed"
+    }
+   ]
+  },
+  {
+   "name": "FX and commodities",
+   "items": [
+    {
+     "label": "DXY",
+     "symbol": "DX-Y.NYB",
+     "value": 104.945,
+     "display": "104.94",
+     "change_pct": -0.09,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (DX-Y.NYB), delayed"
+    },
+    {
+     "label": "USD/JPY",
+     "symbol": "JPY=X",
+     "value": 160.706,
+     "display": "160.71",
+     "change_pct": 0.08,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (JPY=X), delayed"
+    },
+    {
+     "label": "Gold",
+     "symbol": "GC=F",
+     "value": 3783.3,
+     "display": "$3,783.3",
+     "change_pct": 0.33,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (GC=F), delayed"
+    },
+    {
+     "label": "WTI crude",
+     "symbol": "CL=F",
+     "value": 83.15,
+     "display": "$83.15",
+     "change_pct": -1.43,
+     "date": "2026-12-04",
+     "date_label": "Dec 4",
+     "source": "Yahoo Finance (CL=F), delayed"
+    },
+    {
+     "label": "Bitcoin",
+     "symbol": "BTC-USD",
+     "value": 42708.86,
+     "display": "$42,709",
+     "change_pct": -5.84,
+     "date": "2026-12-05",
+     "date_label": "Dec 5",
+     "source": "Yahoo Finance (BTC-USD), delayed"
+    }
+   ]
+  }
+ ]
+}

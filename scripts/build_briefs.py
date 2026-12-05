@@ -62,6 +62,7 @@ SUBSTACK_ACTION = "https://ryzm6121.substack.com/subscribe"
 BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
 <link rel="stylesheet" href="/assets/css/palette.css">
 <link rel="stylesheet" href="/assets/css/thumbs.css">
+<script defer src="/assets/js/rail.js"></script>
 <style>
   .briefs-wrap { max-width: 960px; margin: 0 auto; padding: 12px 28px 64px; }
   .brief-head { max-width: 70ch; margin-bottom: 24px; }
