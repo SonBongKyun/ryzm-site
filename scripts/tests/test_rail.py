@@ -62,9 +62,27 @@ class RailTest(unittest.TestCase):
 
     def test_rail_reads_only_existing_public_data(self):
         js = (ROOT / "assets" / "js" / "rail.js").read_text(encoding="utf-8")
-        for url in re.findall(r'getJSON\("(/[^"]+)"\)', js):
-            self.assertTrue((ROOT / url.lstrip("/")).exists(), url)
+        urls = re.findall(r'getJSON\("(/[^"]+)"', js)
+        self.assertIn("/api/markets", urls)
+        for url in urls:
+            path = ROOT / (url.lstrip("/") + ".js" if url.startswith("/api/") else url.lstrip("/"))
+            self.assertTrue(path.exists(), url)
         self.assertNotIn("—", js)
+
+
+    def test_live_function_and_fallback_share_symbols(self):
+        js = (ROOT / "api" / "markets.js").read_text(encoding="utf-8")
+        live = re.findall(r'\["[^"]+", "([^"]+)", "([^"]+)", \d, "\$?"\]', js)
+        self.assertEqual(live, [(label, sym) for _, label, sym, *_ in markets.SYMBOLS])
+        self.assertIn("s-maxage=300", js)
+        self.assertNotIn("\u2014", js)
+
+    def test_markets_json_has_sparklines(self):
+        d = json.loads((ROOT / "data" / "markets.json").read_text(encoding="utf-8"))
+        for g in d["groups"]:
+            for it in g["items"]:
+                self.assertGreaterEqual(len(it.get("spark") or []), 2, it["label"])
+                self.assertAlmostEqual(it["spark"][-1], it["value"], places=2)
 
 
 if __name__ == "__main__":
