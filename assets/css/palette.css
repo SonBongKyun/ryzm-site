@@ -70,7 +70,7 @@
   --border: #ddd5c6; --border-strong: #111111;
   --text: #111111; --text-2: #34312c; --text-muted: #6d675d;
   --accent: #111111; --accent-ink: #111111; --accent-soft: rgba(17,17,17,0.06);
-  --seal: #ff5a4e; --green: #1a7a50; --red: #c23a29; --amber: #8a6a1f; --blue: #3c64e0; --purple: #6f55c9;
+  --seal: #ff5a4e; --green: #1a7a50; --red: #c23a29; --amber: #7d5f19; --blue: #3c64e0; --purple: #6f55c9;
   --ink-band: #f4f0e8; --ink-band-text: #34312c;
   --yellow: #ffd84a; --mint: #5ee2a0; --sky: #6f9bff; --coral: #ff8a6b; --lilac: #b9a6ff; --pink: #ff9ccf; --sand: #e8c48a;
   --ink: #15171a;
@@ -91,7 +91,7 @@
   :root {
     --bg: #f4f0e8; --surface: #fffdf8; --surface-2: #ece6da; --border: #ddd5c6; --border-strong: #111111;
     --text: #111111; --text-2: #34312c; --text-muted: #6d675d; --accent: #111111; --accent-ink: #111111;
-    --seal: #ff5a4e; --green: #1a7a50; --red: #c23a29; --amber: #8a6a1f; --blue: #3c64e0; --purple: #6f55c9;
+    --seal: #ff5a4e; --green: #1a7a50; --red: #c23a29; --amber: #7d5f19; --blue: #3c64e0; --purple: #6f55c9;
     --ink-band: #f4f0e8; --ink-band-text: #34312c;
   }
 }
@@ -1135,7 +1135,7 @@ footer {
    layered soft shadows. Here: Newsreader serif for editorial headlines, ink
    primary buttons with paper text, tinted label chips without outlines, and
    status colors that pass WCAG AA on paper (checked in jellykit Contrast
-   Checker: green 5.24, red 5.25, amber 4.96 on #fffdf8). CSS only.
+   Checker: green 5.24, red 5.25, amber #7d5f19 5.01 on page paper #f4f0e8). CSS only.
    ========================================================================== */
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 .footer-brand-line .footer-tag { font-family: var(--sans) !important; }
@@ -1230,3 +1230,26 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 }
 /* long article and brief titles: serif at a calmer size so a 12-word headline stays within three lines */
 h1.title, h1.page-title, .brief-title { font-size: clamp(32px, 3.6vw, 50px) !important; line-height: 1.07 !important; letter-spacing: -0.02em !important; text-wrap: balance; }
+
+/* ---------- v10 review fixes (research bot, 12/5) ---------- */
+/* 1) dial sliders: two columns at every desktop width, the note on its own row, so +20 / -38 never sit on the axis words */
+body:has(> section.market-read) > .ryzm-dash .ck-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+body:has(> section.market-read) > .ryzm-dash .ck-controls .sc-note { grid-column: 1 / -1 !important; }
+@media (max-width: 720px) {
+  body:has(> section.market-read) > .ryzm-dash .ck-controls { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* 2) tool page titles join the serif headlines */
+.tool-title { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -0.018em !important; text-transform: none !important; }
+/* 3) active scenario: ink with paper text and a yellow dot, like every other primary control */
+.ryzm-dash .sc-pill[aria-pressed="true"],
+body:has(> section.market-read) > .ryzm-dash .sc-pill[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--surface) !important; }
+.ryzm-dash .sc-pill[aria-pressed="true"]::before { background: var(--yellow) !important; box-shadow: none !important; }
+/* 4) /subscribe/ form button matches the 6px input and the ink buttons */
+.sub-page-box .sub-form button, .sub-form button { border-radius: 6px !important; background: var(--ink) !important; color: var(--surface) !important; border: 1px solid var(--ink) !important; }
+.sub-page-box .sub-form button:hover, .sub-form button:hover { background: #000 !important; color: #fff !important; }
+.subscribe .sub-form button { background: var(--yellow) !important; color: var(--ink) !important; border-color: var(--yellow) !important; }
+.subscribe .sub-form button:hover { background: #ffe27a !important; color: var(--ink) !important; }
+/* 5) home subscribe strip: a soft yellow wash and an ink arrow so the call to action reads first */
+.hh-bar { background: color-mix(in srgb, var(--yellow) 22%, var(--surface)) !important; border-color: color-mix(in srgb, var(--yellow) 60%, var(--ink) 12%) !important; }
+.hh-cta { text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 4px; }
+.hh-cta::after { content: "\2192"; margin-left: 2px; text-decoration: none; }
