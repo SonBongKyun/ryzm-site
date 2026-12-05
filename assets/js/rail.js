@@ -68,40 +68,79 @@
     }
   }
 
-  function showQuotes(target, status) {
+  const chart = {
+    name: "symbol-overview",
+    title: "TradingView candlestick chart",
+    options: {
+      symbols: [
+        ["KOSPI", "INDEX:KSIC|1M"],
+        ["S&P CFD", "FOREXCOM:SPXUSD|1M"],
+        ["USD/KRW", "FX_IDC:USDKRW|1M"],
+        ["Gold", "TVC:GOLD|1M"],
+      ],
+      dateRanges: ["1d|5", "1m|1D", "3m|1D", "12m|1D", "60m|1W", "all|1M"],
+      chartType: "candlesticks",
+      chartOnly: false,
+      showVolume: false,
+      hideSymbolLogo: true,
+      scalePosition: "right",
+      scaleMode: "Normal",
+      valuesTracking: "3",
+      changeMode: "price-and-percent",
+      backgroundColor: "#121416",
+      gridLineColor: "#282b2e",
+      fontColor: "#bcb5a7",
+      widgetFontColor: "#ece5d6",
+      upColor: "#75cba4",
+      downColor: "#f08d7f",
+      borderUpColor: "#75cba4",
+      borderDownColor: "#f08d7f",
+      wickUpColor: "#75cba4",
+      wickDownColor: "#f08d7f",
+      fontSize: "11",
+      headerFontSize: "small",
+      autosize: true,
+      height: "100%",
+    },
+  };
+  const quotesList = {
+    name: "market-overview",
+    title: "TradingView market quotes",
+    options: {
+      height: 426,
+      showChart: false,
+      showSymbolLogo: false,
+      symbolActiveColor: "rgba(214,179,106,.13)",
+      tabs,
+    },
+  };
+
+  function mountWidget(section, widget) {
+    const status = section.querySelector(".mkr-status");
     const container = el("div", "tradingview-widget-container mkr-widget");
-    const widget = el("div", "tradingview-widget-container__widget");
+    const host = el("div", "tradingview-widget-container__widget");
     const embed = el("script");
-    embed.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
+    embed.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + widget.name + ".js";
     embed.async = true;
     embed.textContent = JSON.stringify({
       colorTheme: "dark",
-      dateRange: "1M",
       locale: "en",
       width: "100%",
-      height: 550,
-      showChart: true,
-      showSymbolLogo: false,
-      showFloatingTooltip: true,
       isTransparent: false,
-      plotLineColorGrowing: "#70cc9d",
-      plotLineColorFalling: "#ef907f",
-      belowLineFillColorGrowing: "rgba(112,204,157,.12)",
-      belowLineFillColorFalling: "rgba(239,144,127,.12)",
-      symbolActiveColor: "rgba(214,179,106,.13)",
-      tabs,
+      ...widget.options,
     });
 
     const failed = () => {
       observer.disconnect();
       clearTimeout(timeout);
       container.remove();
-      status.textContent = "Quotes are temporarily unavailable here.";
+      section.classList.add("mkr-unavailable");
+      status.textContent = "TradingView is temporarily unavailable here.";
     };
     const observer = new MutationObserver(() => {
       const frame = container.querySelector("iframe");
       if (!frame) return;
-      frame.title = "TradingView quotes and charts for global markets";
+      frame.title = widget.title;
       observer.disconnect();
       clearTimeout(timeout);
       status.hidden = true;
@@ -109,8 +148,16 @@
     observer.observe(container, { childList: true, subtree: true });
     const timeout = setTimeout(failed, 10000);
     embed.addEventListener("error", failed, { once: true });
-    container.append(widget, embed);
-    target.prepend(container);
+    container.append(host, embed);
+    section.append(container);
+  }
+
+  function widgetSection(className, heading, loading) {
+    const section = el("section", className);
+    const status = el("p", "mkr-status", loading);
+    status.setAttribute("role", "status");
+    section.append(el("h3", "mkr-subtitle", heading), status);
+    return section;
   }
 
   const homeHero = document.querySelector("body > .home-hero");
@@ -131,17 +178,16 @@
   funding.hidden = true;
   const quotes = el("details", "mkr-quotes");
   quotes.open = wide.matches || !!homeHero;
-  const status = el("p", "mkr-status", "Loading quotes…");
-  const pane = el("div", "mkr-pane");
+  const chartSection = widgetSection("mkr-chart", "Price chart", "Loading chart…");
+  const listSection = widgetSection("mkr-list", "Market quotes", "Loading quotes…");
   const credit = el("p", "tradingview-widget-copyright mkr-credit");
   const link = el("a", "", "Market data by TradingView");
   link.href = "https://www.tradingview.com/markets/";
   link.target = "_blank";
   link.rel = "noopener nofollow";
   credit.append(link, document.createTextNode(" · quotes may be delayed"));
-  pane.append(status, credit);
-  quotes.append(el("summary", "mkr-summary", "Indices, currencies & charts"), pane);
-  rail.append(head, quotes, funding);
+  quotes.append(el("summary", "mkr-summary", "Market charts & quotes"), chartSection, credit, funding, listSection);
+  rail.append(head, quotes);
   anchor.after(rail);
 
   function setLayout() {
@@ -161,9 +207,17 @@
   function loadQuotes() {
     if (loaded || !nearViewport || !quotes.open) return;
     loaded = true;
-    showQuotes(pane, status);
+    mountWidget(chartSection, chart);
+    mountWidget(listSection, quotesList);
   }
-  quotes.addEventListener("toggle", loadQuotes);
+  function placeFunding() {
+    (quotes.open ? credit : quotes).after(funding);
+  }
+  placeFunding();
+  quotes.addEventListener("toggle", () => {
+    placeFunding();
+    loadQuotes();
+  });
   if ("IntersectionObserver" in window) {
     const viewport = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
