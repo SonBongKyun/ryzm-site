@@ -1091,6 +1091,7 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
   }}
 </style>
 <link rel="stylesheet" href="/assets/css/palette.css">
+<link rel="stylesheet" href="/assets/css/thumbs.css">
 <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -2967,6 +2968,9 @@ def strip_dashes_everywhere(root=None):
 
 if __name__ == "__main__":
     rc = main()
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline"))
+    import thumbs  # noqa: E402  (photo thumbnails follow the article list)
+    thumbs.write()
     n = strip_dashes_everywhere()
     if n:
         print("house style: removed dashes in %d file(s)" % n)

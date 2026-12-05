@@ -1541,3 +1541,83 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
 }
 .subscribe h2 { font-size: clamp(36px, 4vw, 52px) !important; line-height: 1.02 !important; }
 .subscribe h2 em, .subscribe h2 i { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ==========================================================================
+   v12 magazine (2026-12-05): photos next to the news. Every Breaking item,
+   Feed card, article and brief link gets a CC0 / public-domain photo picked by
+   scripts/pipeline/thumbs.py (assets/css/thumbs.css sets --thumb and --photo).
+   Markup is unchanged; the images are decorative backgrounds.
+   ========================================================================== */
+:root { --thumb-fallback: url("/assets/img/photos/s/news-1.webp"); --photo-fallback: url("/assets/img/photos/news-1.webp"); }
+.rz-ph, .breaking-list li[data-src]::after, .feed .card::before, .panel-feature::before, .feat-item::before,
+.item::before, .brief-card::before, .rel-item::before, .fw-card::after, .hh-recap::before {
+  content: ""; display: block; background-color: #1a1d21; background-size: cover; background-position: center;
+  border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(236,229,214,.08);
+  filter: saturate(.92) contrast(1.04);
+}
+
+/* Breaking: photo left, then time and tag, headline, source */
+.breaking-list li[data-src] { grid-template-columns: 112px minmax(0, 1fr) !important; column-gap: 16px !important; row-gap: 5px !important; }
+.breaking-list li[data-src]::after {
+  grid-column: 1; grid-row: 1 / span 3; width: 112px; aspect-ratio: 4 / 3; align-self: start;
+  background-image: var(--thumb, var(--thumb-fallback));
+}
+.breaking-list li[data-src] > .b-time { grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; }
+.breaking-list li[data-src] > .tag { grid-column: 2 !important; grid-row: 1 !important; justify-self: end; align-self: start; width: auto !important; }
+.breaking-list li[data-src] > .b-more { grid-column: 2 !important; grid-row: 2 !important; }
+.breaking-list li[data-src] > .b-src { grid-column: 2 !important; grid-row: 3 !important; }
+
+/* Feed: magazine rows with a 16:10 photo */
+.feed .card { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+.feed .card > * { grid-column: 2; }
+.feed .card::before { grid-column: 1; grid-row: 1 / span 4; width: 220px; aspect-ratio: 16 / 10; background-image: var(--thumb, var(--thumb-fallback)); }
+
+/* Home panels: a big photo for the latest brief, small ones for research */
+.panel-feature { display: block; }
+.panel-feature::before { width: 100%; aspect-ratio: 16 / 9; margin-bottom: 14px; background-image: var(--photo, var(--photo-fallback)); }
+.feat-item { display: grid !important; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.feat-item > * { grid-column: 2; }
+.feat-item::before { grid-column: 1; grid-row: 1 / span 3; width: 92px; aspect-ratio: 1 / 1; background-image: var(--thumb, var(--thumb-fallback)); }
+
+/* Article list, brief list and related links */
+.item { display: grid !important; grid-template-columns: 200px minmax(0, 1fr); column-gap: 22px; align-items: start; }
+.item > * { grid-column: 2; }
+.item::before { grid-column: 1; grid-row: 1 / span 3; width: 200px; aspect-ratio: 16 / 10; background-image: var(--thumb, var(--thumb-fallback)); }
+.brief-card { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); column-gap: 22px; align-items: start; }
+.brief-card > * { grid-column: 2; }
+.brief-card::before { grid-column: 1; grid-row: 1 / span 3; width: 220px; aspect-ratio: 16 / 10; background-image: var(--thumb, var(--thumb-fallback)); }
+.rel-item { display: grid !important; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.rel-item > * { grid-column: 2; }
+.rel-item::before { grid-column: 1; grid-row: 1 / span 3; width: 96px; aspect-ratio: 4 / 3; background-image: var(--thumb, var(--thumb-fallback)); }
+
+/* Framework cards: photo on top, the number stays */
+.fw-card { display: flex !important; flex-direction: column; }
+.fw-card::after { order: -1; width: calc(100% + 40px); margin: -20px -20px 16px; aspect-ratio: 16 / 9; border-radius: 12px 12px 0 0; background-image: var(--photo, var(--photo-fallback)); }
+
+/* Home recap card: a photo band across the top, fading into the card */
+.hh-recap::before {
+  margin: -24px -26px 18px; height: 168px; border-radius: 14px 14px 0 0;
+  background-image: linear-gradient(180deg, rgba(19,21,24,0) 35%, rgba(19,21,24,.92)), var(--photo, var(--photo-fallback));
+}
+
+/* Article and brief pages: a wide hero photo above the title */
+.article-head::before, .brief-head::before {
+  content: ""; display: none; width: 100%; aspect-ratio: 21 / 9; max-height: 380px; margin: 0 0 26px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(11,12,14,0) 55%, rgba(11,12,14,.55)), var(--hero, none) center / cover no-repeat, #1a1d21;
+  box-shadow: inset 0 0 0 1px rgba(236,229,214,.08), var(--shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .feed .card::before, .item::before, .brief-card::before, .panel-feature::before, .fw-card::after { transition: transform .5s ease, filter .3s ease; }
+  .feed .card:hover::before, .item:hover::before, .brief-card:hover::before, .panel-feature:hover::before { filter: saturate(1.05) contrast(1.06) brightness(1.06); }
+}
+
+@media (max-width: 720px) {
+  .breaking-list li[data-src] { grid-template-columns: 88px minmax(0, 1fr) !important; }
+  .breaking-list li[data-src]::after { width: 88px; }
+  .feed .card, .item, .brief-card { grid-template-columns: minmax(0, 1fr); }
+  .feed .card > *, .item > *, .brief-card > * { grid-column: 1; }
+  .feed .card::before, .item::before, .brief-card::before { grid-column: 1; grid-row: 1; order: -1; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 12px; }
+  .hh-recap::before { margin: -18px -18px 14px; height: 130px; }
+  .article-head::before, .brief-head::before { aspect-ratio: 16 / 9; margin-bottom: 18px; }
+}

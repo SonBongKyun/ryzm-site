@@ -9,3 +9,7 @@ __pycache__/
 *.pyc
 assets/og/*.png
 assets/og/briefs/*.png
+
+# Photos are decoded from .b64 at build time
+/assets/img/photos/*.webp
+/assets/img/photos/s/*.webp
