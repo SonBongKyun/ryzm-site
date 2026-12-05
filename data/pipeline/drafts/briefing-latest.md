@@ -1,6 +1,6 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 5 08:40 KST
+Snapshot: Dec 5 15:39 KST
 
 **Stagflation Defense.** Rate pressure +20.4, liquidity flow −38.2.
 
