@@ -74,7 +74,7 @@
     options: {
       symbols: [
         ["KOSPI", "INDEX:KSIC|1M"],
-        ["S&P 500 CFD", "FOREXCOM:SPXUSD|1M"],
+        ["S&P CFD", "FOREXCOM:SPXUSD|1M"],
         ["USD/KRW", "FX_IDC:USDKRW|1M"],
         ["Gold", "TVC:GOLD|1M"],
       ],
