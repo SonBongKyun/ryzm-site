@@ -1702,3 +1702,31 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
   .mkt-rail { display: none !important; }
   html.has-market-rail body { padding-right: 0 !important; }
 }
+
+/* ---------- RD-44: BREAKING back on the first screen ----------
+   Order on the home page: header, compact title, BREAKING, then the market snapshot,
+   today's cards (hero), the Markets panel, market read, and the rest. Nothing is removed;
+   only the visual order and the title size change. */
+body:has(> section.market-read) > .intro { order: -1; }
+body:has(> section.market-read) #breaking { order: 0; }
+body:has(> section.market-read) > .ticker-bar,
+body:has(> section.market-read) > .home-hero,
+body:has(> section.market-read) > .mkt-rail { order: 1; }
+
+body:has(> section.market-read) > .intro { padding: 30px 0 14px !important; }
+body:has(> section.market-read) > .intro::before { top: -20px; height: 240px; }
+body:has(> section.market-read) > .intro::after { margin-bottom: 8px !important; }
+body:has(> section.market-read) > .intro h1 {
+  font-size: clamp(34px, 3.9vw, 52px) !important; line-height: .98 !important; max-width: none !important;
+}
+body:has(> section.market-read) > .intro h1 em { margin-top: 2px !important; }
+body:has(> section.market-read) > .intro .intro-row { gap: 12px !important; margin-top: 12px !important; }
+body:has(> section.market-read) > .intro .intro-lead { font-size: 16px !important; max-width: 38em !important; }
+body:has(> section.market-read) > .intro .intro-sub,
+body:has(> section.market-read) > .intro .intro-mem { min-height: 42px; font-size: 14.5px !important; }
+@media (max-width: 720px) {
+  body:has(> section.market-read) > .intro { padding: 16px 0 10px !important; }
+  body:has(> section.market-read) > .intro h1 { font-size: clamp(30px, 9vw, 36px) !important; }
+  body:has(> section.market-read) > .intro .intro-lead { display: none !important; }
+  body:has(> section.market-read) > .intro .intro-row { margin-top: 8px !important; }
+}
