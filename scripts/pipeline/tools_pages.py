@@ -516,7 +516,7 @@ def _prepare_shell(url, title, desc, og_image):
         head,
     )
     head = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>', "", head, flags=re.S)
-    head = head.replace("</head>", TOOL_CSS + "\n</head>", 1)
+    head = c.inject_head(head, TOOL_CSS)
     return head, tail
 
 

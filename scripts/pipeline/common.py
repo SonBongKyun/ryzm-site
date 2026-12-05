@@ -27,6 +27,47 @@ WEEK = 5      # observations for the "1W" change and the ghost needle
 KEEP = 260    # history points kept per series (about one year of sessions)
 
 
+_HEAD_TAG = re.compile(
+    r"""<(link)\b[^>]*>|<(script)\b[^>]*>.*?</script>""",
+    re.I | re.S,
+)
+_HEAD_ASSET = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
+
+
+def inject_head(head, snippet):
+    """Insert ``snippet`` before ``</head>``, skipping any <link> or <script>
+    whose href or src is already in ``head``. Page-specific <style> blocks and
+    tags without href/src are always kept. The same snippet can be applied
+    twice without duplicating assets."""
+    have = {m.group(1) for m in _HEAD_ASSET.finditer(head)}
+    kept = []
+    pos = 0
+    text = snippet
+    for m in _HEAD_TAG.finditer(text):
+        # Only consume leading tags (and the whitespace between them).
+        gap = text[pos:m.start()]
+        if gap.strip():
+            break
+        tag = m.group(0)
+        asset = _HEAD_ASSET.search(tag)
+        if asset and asset.group(1) in have:
+            pos = m.end()
+            continue
+        kept.append(tag)
+        if asset:
+            have.add(asset.group(1))
+        pos = m.end()
+    rest = text[pos:].lstrip("\n")
+    parts = kept + ([rest] if rest.strip() else [])
+    out = "\n".join(parts)
+    if out and not out.endswith("\n"):
+        out += "\n"
+    if "</head>" not in head:
+        raise ValueError("head is missing </head>")
+    return head.replace("</head>", out + "</head>", 1)
+
+
+
 def now_kst():
     return datetime.now(KST)
 

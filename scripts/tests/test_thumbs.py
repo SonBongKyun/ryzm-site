@@ -42,7 +42,7 @@ class ThumbsTest(unittest.TestCase):
                 continue
             s = p.read_text(encoding="utf-8")
             if "/assets/css/palette.css" in s:
-                self.assertIn('<link rel="stylesheet" href="/assets/css/thumbs.css">', s, str(p.relative_to(ROOT)))
+                self.assertEqual(s.count('<link rel="stylesheet" href="/assets/css/thumbs.css">'), 1, str(p.relative_to(ROOT)))
 
     def test_topic_rules(self):
         self.assertEqual(thumbs.topic_for("Nvidia delays filing its quarterly report"), "chip")
