@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-05T08:42+09:00",
- "run_id": "20261205T0842",
- "as_of": "Dec 5 08:40 KST",
+ "generated_at": "2026-12-05T15:40+09:00",
+ "run_id": "20261205T1539",
+ "as_of": "Dec 5 15:39 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -128,7 +128,7 @@
    "DXY": -1.0014,
    "ONRRP": -0.0022
   },
-  "snapshot_stamp": "Dec 5 08:40 KST",
+  "snapshot_stamp": "Dec 5 15:39 KST",
   "prev_needle": {
    "x": -26.2,
    "y": -3.8,
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,318.10",
-    "delta": "-2.8% (20 sessions)",
+    "metric_value": "1,322.70",
+    "delta": "-2.9% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 100.0,
-    "flow": 23.5,
-    "tension": 35.5,
-    "priced_in_score": 100.0,
-    "momentum_score": 23.5,
-    "tension_score": 35.5,
-    "concentration": 35.5,
-    "disagreement": 35.5,
-    "claim": "USD/KRW at 1,318.10 on Dec 4; -2.8% over 20 sessions; 0% of its 1-year range.",
+    "priced_in": 97.3,
+    "flow": 24.2,
+    "tension": 30.4,
+    "priced_in_score": 97.3,
+    "momentum_score": 24.2,
+    "tension_score": 30.4,
+    "concentration": 30.4,
+    "disagreement": 30.4,
+    "claim": "USD/KRW at 1,322.70 on Dec 5; -2.9% over 20 sessions; 3% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [
      {
@@ -229,7 +229,7 @@
     ],
     "source": "Yahoo Finance (KRW=X)",
     "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-    "published_at": "2026-12-04",
+    "published_at": "2026-12-05",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -400,29 +400,29 @@
     "short": "ETH Lev",
     "group": "Crypto",
     "node_id": "crypto_leverage",
-    "metric_value": "0.69 bp/8h",
-    "delta": "+0.56 bp/8h (20 sessions)",
-    "range_label": "166-day",
-    "priced_in": 84.0,
-    "flow": 25.4,
-    "tension": 31.5,
-    "priced_in_score": 84.0,
-    "momentum_score": 25.4,
-    "tension_score": 31.5,
-    "concentration": 31.5,
-    "disagreement": 31.5,
-    "claim": "ETH perp funding at 0.69 bp/8h on Dec 4; +0.56 bp/8h over 20 sessions; 84% of its 166-day range.",
+    "metric_value": "0.77 bp/8h",
+    "delta": "+1.00 bp/8h (20 sessions)",
+    "range_label": "167-day",
+    "priced_in": 88.1,
+    "flow": 37.8,
+    "tension": 43.9,
+    "priced_in_score": 88.1,
+    "momentum_score": 37.8,
+    "tension_score": 43.9,
+    "concentration": 43.9,
+    "disagreement": 43.9,
+    "claim": "ETH perp funding at 0.77 bp/8h on Dec 5; +1.00 bp/8h over 20 sessions; 88% of its 167-day range.",
     "read": "The higher-beta read on crypto leverage.",
     "notes": [
      {
-      "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0076% per eight hours at 16:00 UTC on Dec. 4, 2026, up from 0.0032% at 08:00 UTC.",
+      "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0077% per eight hours at 00:00 UTC on Dec. 5, 2026, little changed from 0.0076% at 16:00 UTC on Dec. 4, while the mark price fell to about 1,414 from about 1,557.",
       "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=4",
-      "published_at": "2026-12-04"
+      "published_at": "2026-12-05"
      }
     ],
     "source": "Binance USD-M futures funding history",
     "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-04",
+    "published_at": "2026-12-05",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -476,10 +476,10 @@
   "kospi",
   "hy",
   "usd",
-  "memory",
-  "krw",
   "eth_lev",
-  "us2y"
+  "memory",
+  "us2y",
+  "krw"
  ],
  "editorial_items": [
   {
@@ -512,9 +512,9 @@
   },
   {
    "asset_or_theme": "ETH open interest (Binance)",
-   "claim": "Open interest in Binance's ETHUSDT perpetual was about 2,772,188 ETH in the 20:00 UTC Dec. 4, 2026 reading, up from about 2,725,302 ETH at 12:00 UTC.",
+   "claim": "Open interest in Binance's ETHUSDT perpetual was about 2,738,205 ETH (about $3.80 billion) in the 04:00 UTC Dec. 5, 2026 reading, down from about 2,772,188 ETH (about $4.29 billion) at 20:00 UTC on Dec. 4.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ETHUSDT&period=4h&limit=7",
-   "published_at": "2026-12-04",
+   "published_at": "2026-12-05",
    "score_method": "llm"
   }
  ],
@@ -558,25 +558,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T08:42+09:00",
+    "generated_at": "2026-12-05T15:39+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T08:42+09:00",
+    "generated_at": "2026-12-05T15:39+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T08:42+09:00",
+    "generated_at": "2026-12-05T15:39+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T08:42+09:00",
+    "generated_at": "2026-12-05T15:39+09:00",
     "items": 2
    }
   },
