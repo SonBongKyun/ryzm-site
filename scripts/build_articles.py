@@ -478,7 +478,7 @@ CSS = """
   ::selection { background: var(--accent-soft); }
 
   /* ---------- header ---------- */
-  header {
+  body > header {
     position: sticky;
     top: 0;
     z-index: 100;

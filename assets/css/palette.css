@@ -107,6 +107,14 @@ body > header {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   border: 0 !important; border-bottom: var(--bd) !important;
 }
+/* Published pages with the older inline header rule also style nested headers. */
+main header {
+  position: static;
+  top: auto;
+  z-index: auto;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 body > header .header-top { max-width: none; height: 58px; padding: 0 16px; gap: 12px; }
 .logo, a.logo { font-family: var(--sans); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); }
 .logo span { color: var(--ink) !important; font-weight: 900; }
