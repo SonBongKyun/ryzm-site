@@ -1,65 +1,65 @@
 {
- "run_id": "20261205T1539",
+ "run_id": "20261206T0807",
  "verdicts": [
   {
    "claim_id": "dcdfd9dff04c",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap (Dec 4): KOSPI -5.01% to 5,241.55, six-session streak ended, foreigners net sold 957.9bn won; latest session (Saturday)."
+   "reason": "Fresh Yonhap fetch (Dec 4): KOSPI -5.01% to 5,241.55, six-session streak ended, foreigners net sold 957.9bn won; latest session, within 7 days."
   },
   {
    "claim_id": "bcb262f2fa1e",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap (Dec 4): intraday 1,314.6, strongest since Sept. 30, 2024; closed 1,322.7."
+   "reason": "Fresh Yonhap fetch (Dec 4): high 1,314.6 in morning trade, strongest since Sept. 30, 2024; 1,322.7 at 3:30 p.m.; within 7 days."
   },
   {
    "claim_id": "ea8615fd3dcb",
    "verdict": "keep",
-   "reason": "Re-fetched BOJ speech ko261130a (Nov 30, 2026): rate around 1.25%, will continue to raise; within 7 days."
+   "reason": "Fresh BOJ speech fetch (UEDA, Nagoya, Nov 30, 2026): policy rate around 1.25%, will continue to raise it, decide as appropriate at each MPM including the next; within 7 days."
   },
   {
-   "claim_id": "a43561adef71",
+   "claim_id": "adaa97b66370",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate BTCUSDT: Dec 5 00:00 UTC 0.001304% (mark 45,466.8); Dec 4 16:00 UTC 0.006964% (mark 51,127.6)."
+   "reason": "Fresh Binance fundingRate BTCUSDT: Dec 5 16:00 UTC 0.00006574 (mark 42,254.1); 08:00 UTC -0.00002168 (mark 44,842.27)."
   },
   {
-   "claim_id": "56bc17976172",
+   "claim_id": "8b5b080f4768",
    "verdict": "keep",
-   "reason": "Re-fetched Binance fundingRate ETHUSDT: Dec 5 00:00 UTC 0.007714% (mark 1,413.71); Dec 4 16:00 UTC 0.007571% (mark 1,556.75)."
+   "reason": "Fresh Binance fundingRate ETHUSDT: Dec 5 16:00 UTC -0.00000371 (mark 1,287.35); 08:00 UTC -0.00001277 (mark 1,409.10)."
   },
   {
-   "claim_id": "db3427b69826",
+   "claim_id": "d5e718cc7036",
    "verdict": "keep",
-   "reason": "Re-fetched Binance openInterestHist ETHUSDT 4h: 04:00 UTC Dec 5 2,738,204.9 ($3.805bn); 20:00 UTC Dec 4 2,772,188.3 ($4.292bn)."
+   "reason": "Fresh Binance openInterestHist ETHUSDT 4h: 20:00 UTC Dec 5 2,611,500.1 ETH ($3.427bn) vs 20:00 UTC Dec 4 2,772,188.3 ETH ($4.292bn)."
   },
   {
    "claim_id": "95c5d62d97db",
    "verdict": "keep",
-   "reason": "Re-fetched FRED CSVs: HY 3.48 Dec 3 vs 3.77 Nov 26; IG 0.93 vs 0.99; latest observation."
+   "reason": "Fresh FRED CSVs: HY 3.48 on Dec 3 vs 3.77 Nov 26; IG 0.93 vs 0.99; latest observation."
   },
   {
    "claim_id": "8fccc4c5c05a",
    "verdict": "keep",
-   "reason": "Re-fetched BLS Employment Situation (Dec 4, 2026): payrolls -6,000, unemployment 4.0%."
+   "reason": "Fresh BLS Employment Situation fetch (Dec 4, 2026): payrolls -6,000, unemployment 4.0%."
   },
   {
    "claim_id": "f554be9cdc10",
    "verdict": "keep",
-   "reason": "Re-fetched ISM release on PR Newswire: 55.8 (+1.3 from 54.5), new orders 61.9, employment 48.9."
+   "reason": "Fresh ISM release (PR Newswire, Dec 3, 2026): Services PMI 55.8 vs 54.5 in October; new orders 61.9; employment 48.9."
   },
   {
    "claim_id": "36d8656abd83",
    "verdict": "keep",
-   "reason": "Re-fetched Treasury par yield CSV: 10Y 5.01 Dec 4 vs 5.08 Dec 3; 2Y 4.79 vs 4.86."
+   "reason": "Fresh Treasury par-yield CSV: Dec 4 10Y 5.01, 2Y 4.79; Dec 3 10Y 5.08, 2Y 4.86."
   },
   {
    "claim_id": "5da7cfdf3507",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed SOFR API: 3.93% Dec 3 ($3,298bn) vs 3.99% Dec 2; latest published."
+   "reason": "Fresh NY Fed SOFR API: Dec 3 3.93% (volume $3,298bn) vs Dec 2 3.99%."
   },
   {
    "claim_id": "af330552a7cd",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed RRP API: Dec 4 $504M, 6 counterparties, 3.75%; Dec 3 $940M."
+   "reason": "Fresh NY Fed RRP API: Dec 4 $504M, 6 counterparties, 3.75% award rate; Dec 3 $940M."
   }
  ]
 }
