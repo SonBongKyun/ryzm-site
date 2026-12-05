@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-05T15:40+09:00",
- "run_id": "20261205T1539",
- "as_of": "Dec 5 15:39 KST",
+ "generated_at": "2026-12-06T08:09+09:00",
+ "run_id": "20261206T0807",
+ "as_of": "Dec 6 08:07 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -128,7 +128,7 @@
    "DXY": -1.0014,
    "ONRRP": -0.0022
   },
-  "snapshot_stamp": "Dec 5 15:39 KST",
+  "snapshot_stamp": "Dec 6 08:07 KST",
   "prev_needle": {
    "x": -26.2,
    "y": -3.8,
@@ -395,47 +395,6 @@
     "detail_url": null
    },
    {
-    "id": "eth_lev",
-    "label": "ETH leverage (perp funding)",
-    "short": "ETH Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "0.77 bp/8h",
-    "delta": "+1.00 bp/8h (20 sessions)",
-    "range_label": "167-day",
-    "priced_in": 88.1,
-    "flow": 37.8,
-    "tension": 43.9,
-    "priced_in_score": 88.1,
-    "momentum_score": 37.8,
-    "tension_score": 43.9,
-    "concentration": 43.9,
-    "disagreement": 43.9,
-    "claim": "ETH perp funding at 0.77 bp/8h on Dec 5; +1.00 bp/8h over 20 sessions; 88% of its 167-day range.",
-    "read": "The higher-beta read on crypto leverage.",
-    "notes": [
-     {
-      "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0077% per eight hours at 00:00 UTC on Dec. 5, 2026, little changed from 0.0076% at 16:00 UTC on Dec. 4, while the mark price fell to about 1,414 from about 1,557.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=4",
-      "published_at": "2026-12-05"
-     }
-    ],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-05",
-    "score_method": "deterministic",
-    "stale": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:eth_lev",
-    "detail_url": null
-   },
-   {
     "id": "us2y",
     "label": "US 2Y Treasury",
     "short": "US 2Y",
@@ -469,6 +428,47 @@
     },
     "slot": "analysis:us2y",
     "detail_url": null
+   },
+   {
+    "id": "btc_lev",
+    "label": "BTC leverage (perp funding)",
+    "short": "BTC Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "0.19 bp/8h",
+    "delta": "-0.03 bp/8h (20 sessions)",
+    "range_label": "166-day",
+    "priced_in": 26.9,
+    "flow": -2.1,
+    "tension": 28.5,
+    "priced_in_score": 26.9,
+    "momentum_score": -2.1,
+    "tension_score": 28.5,
+    "concentration": 28.5,
+    "disagreement": 28.5,
+    "claim": "BTC perp funding at 0.19 bp/8h on Dec 5; -0.03 bp/8h over 20 sessions; 27% of its 166-day range.",
+    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "notes": [
+     {
+      "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0066% per eight hours at 16:00 UTC on Dec. 5, 2026, up from -0.0022% at 08:00 UTC, while the mark price fell to about 42,254 from about 44,842.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=5",
+      "published_at": "2026-12-05"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2026-12-05",
+    "score_method": "deterministic",
+    "stale": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": 0.35,
+     "priced_in_y": -0.1,
+     "flow_x": 0.4,
+     "flow_y": -0.1
+    },
+    "slot": "analysis:btc_lev",
+    "detail_url": null
    }
   ]
  },
@@ -476,10 +476,10 @@
   "kospi",
   "hy",
   "usd",
-  "eth_lev",
   "memory",
   "us2y",
-  "krw"
+  "krw",
+  "btc_lev"
  ],
  "editorial_items": [
   {
@@ -512,7 +512,7 @@
   },
   {
    "asset_or_theme": "ETH open interest (Binance)",
-   "claim": "Open interest in Binance's ETHUSDT perpetual was about 2,738,205 ETH (about $3.80 billion) in the 04:00 UTC Dec. 5, 2026 reading, down from about 2,772,188 ETH (about $4.29 billion) at 20:00 UTC on Dec. 4.",
+   "claim": "Open interest in Binance's ETHUSDT perpetual was about 2,611,500 ETH (about $3.43 billion) in the 20:00 UTC Dec. 5, 2026 reading, down from about 2,772,188 ETH (about $4.29 billion) at 20:00 UTC on Dec. 4.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ETHUSDT&period=4h&limit=7",
    "published_at": "2026-12-05",
    "score_method": "llm"
@@ -558,25 +558,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T15:39+09:00",
+    "generated_at": "2026-12-06T08:07+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T15:39+09:00",
+    "generated_at": "2026-12-06T08:07+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T15:39+09:00",
+    "generated_at": "2026-12-06T08:07+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-05T15:39+09:00",
+    "generated_at": "2026-12-06T08:07+09:00",
     "items": 2
    }
   },
