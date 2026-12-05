@@ -1253,3 +1253,128 @@ body:has(> section.market-read) > .ryzm-dash .sc-pill[aria-pressed="true"] { bac
 .hh-bar { background: color-mix(in srgb, var(--yellow) 22%, var(--surface)) !important; border-color: color-mix(in srgb, var(--yellow) 60%, var(--ink) 12%) !important; }
 .hh-cta { text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 4px; }
 .hh-cta::after { content: "\2192"; margin-left: 2px; text-decoration: none; }
+
+/* ==========================================================================
+   v11 dark premium (2026-12-05): night-desk theme. Near-black paper, warm
+   ivory text, one champagne-gold accent, soft depth instead of borders.
+   Same layout and markup; tokens first, then the few hard-coded spots.
+   ========================================================================== */
+:root, :root[data-x] {
+  color-scheme: dark;
+  --bg: #0b0c0e; --surface: #131518; --surface-2: #181b1f; --surface-3: #1f2328;
+  --border: rgba(236,229,214,.10); --border-strong: rgba(236,229,214,.22);
+  --text: #ece5d6; --text-2: #c9c2b3; --text-muted: #9a9385;
+  --ink: #ece5d6; --accent: #d6b36a; --accent-ink: #e6c987; --accent-soft: rgba(214,179,106,.12);
+  --gold: #d6b36a; --gold-2: #e8cf95; --gold-deep: #a8853f;
+  --yellow: #d6b36a; --mint: #5fbf8f; --coral: #e88a6e; --lilac: #9d8ee0; --sky: #7fa2ff; --pink: #e58fb8; --sand: #c9a774;
+  --seal: #e0705c; --green: #6fcf9e; --red: #f08470; --amber: #e3bd66; --blue: #94b0ff; --purple: #b6a6ee;
+  --ink-band: #08090a; --ink-band-text: #c9c2b3;
+  --line: rgba(236,229,214,.08); --line-2: rgba(236,229,214,.14);
+  --shadow-1: 0 0 0 1px rgba(236,229,214,.02), 0 1px 2px rgba(0,0,0,.5);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 1px 2px rgba(0,0,0,.45), 0 24px 48px -28px rgba(0,0,0,.9);
+  --shadow-lift: inset 0 1px 0 rgba(255,255,255,.05), 0 2px 6px rgba(0,0,0,.5), 0 30px 60px -28px rgba(0,0,0,.95);
+  --rd-bg: #131518; --rd-surface: #131518; --rd-surface-2: #1a1d21;
+  --rd-border: rgba(236,229,214,.10); --rd-border-strong: rgba(236,229,214,.22);
+  --rd-text: #ece5d6; --rd-text-2: #c9c2b3; --rd-text-muted: #9a9385;
+  --rd-ink: #ece5d6; --rd-ink-line: rgba(236,229,214,.30); --rd-hair: rgba(236,229,214,.10); --rd-rule: rgba(236,229,214,.10); --rd-rule-strong: rgba(236,229,214,.30);
+  --rd-accent: #d6b36a; --rd-accent-ink: #e6c987; --rd-terra: #d6b36a; --rd-terra-ink: #e6c987;
+}
+html, body { background: var(--bg) !important; color: var(--text); }
+body { background-image: radial-gradient(1200px 600px at 70% -10%, rgba(214,179,106,.07), transparent 60%) !important; background-attachment: fixed !important; }
+::selection { background: rgba(214,179,106,.35); color: #fff; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline-color: var(--gold) !important; }
+
+/* chrome: sidebar, top bar, ticker */
+body > header { background: rgba(11,12,14,.92) !important; }
+@media (min-width: 1100px) { body > header { background: #0e1012 !important; border-right: 1px solid var(--line) !important; } }
+.ticker-bar { background: #0e1012 !important; border-bottom: 1px solid var(--line) !important; }
+.ticker-item strong { background: transparent !important; color: var(--gold-2) !important; border-color: rgba(214,179,106,.35) !important; }
+body > header nav a { color: var(--text-2) !important; }
+body > header nav a:hover, body > header nav a.active { color: var(--gold-2) !important; }
+
+/* cards: lifted dark glass */
+.card-box, .market-read, #breaking, .home-panel, body > .ryzm-dash, .calendar-card, .fw-card, .subscribe-inner, .hh-card, .brief-card, #close-list, .ledger table, .prose table, .hh-bar {
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 40%), var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+.hh-pulse { background: #08090a !important; border: 1px solid rgba(214,179,106,.25) !important; }
+.hh-live, .hh-date, .hh-handoff { color: var(--gold-2) !important; }
+.hh-asof { color: var(--text-muted) !important; }
+
+/* labels and chips: gold hairline, no fills */
+.hh-card h2, .hh-watch h2, .hh-k, .hh-signal .hh-k, .hh-noise .hh-k, .hh-more > summary .hh-k:nth-of-type(1), .hh-more > summary .hh-k:nth-of-type(2),
+.tag, .cat-label, .brief-card-cat, .tag.high, .tag.red, .tag.green, .tag.blue, .tag.mid, .hh-tag {
+  background: transparent !important; color: var(--gold-2) !important; border: 1px solid rgba(214,179,106,.35) !important;
+}
+.hh-watch h2, .hh-signal .hh-k, .hh-more > summary .hh-k:nth-of-type(1), .tag.green { color: var(--green) !important; border-color: rgba(111,207,158,.35) !important; }
+.hh-noise .hh-k, .hh-more > summary .hh-k:nth-of-type(2), .tag.high, .tag.red { color: var(--red) !important; border-color: rgba(240,132,112,.35) !important; }
+.tag.blue { color: var(--blue) !important; border-color: rgba(148,176,255,.35) !important; }
+.section-title { color: var(--gold-2) !important; }
+.section-title::before { background: var(--gold) !important; border: 0 !important; }
+#breaking .section-title::before { background: var(--seal) !important; box-shadow: 0 0 0 4px rgba(224,112,92,.18) !important; }
+
+/* headlines: ivory serif; the italic tagline in gold */
+h1, h2, h3, h4, .hh-q, .intro h1 { color: var(--text) !important; }
+.intro h1 em { color: var(--gold-2) !important; box-shadow: none !important; }
+.hh-take { color: var(--text) !important; border-left-color: var(--gold) !important; }
+.intro::after { color: var(--gold-2) !important; border-color: rgba(214,179,106,.35) !important; }
+
+/* buttons: champagne gold primary, ghost secondary */
+.header-cta, .intro-sub, .btn-subscribe, .subscribe .sub-form button, .sub-page-box .sub-form button, .sub-form button, .ryzm-dash .sc-pill[aria-pressed="true"],
+body:has(> section.market-read) > .ryzm-dash .sc-pill[aria-pressed="true"] {
+  background: linear-gradient(180deg, #e3c37f, #c9a35a) !important; color: #141210 !important; border: 1px solid #e8cf95 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px -12px rgba(214,179,106,.55) !important;
+}
+.header-cta::before, .ryzm-dash .sc-pill[aria-pressed="true"]::before { background: #141210 !important; }
+.header-cta:hover, .intro-sub:hover, .btn-subscribe:hover, .subscribe .sub-form button:hover, .sub-form button:hover { background: linear-gradient(180deg, #ecd096, #d6b36a) !important; color: #141210 !important; }
+.intro-mem, .feed-more, .pill, .ryzm-dash .sc-pill, .ryzm-dash .ck-tag, .ryzm-dash .ck-mode, .ryzm-dash .ck-reset, .ryzm-dash .ap-chip {
+  background: transparent !important; color: var(--text) !important; border: 1px solid var(--line-2) !important; box-shadow: none !important;
+}
+.intro-mem:hover, .feed-more:hover, .pill:hover, .ryzm-dash .sc-pill:hover { border-color: rgba(214,179,106,.55) !important; color: var(--gold-2) !important; }
+input[type="email"], input[type="search"], input[type="text"], .subscribe .sub-form input { background: #0e1012 !important; color: var(--text) !important; border: 1px solid var(--line-2) !important; }
+input::placeholder { color: #6f6a61 !important; }
+
+/* home strip and subscribe band */
+.hh-bar { border-color: rgba(214,179,106,.30) !important; }
+.hh-cta, .hh-book { color: var(--gold-2) !important; }
+.hh-cta::before { background: var(--gold) !important; box-shadow: 0 0 0 4px rgba(214,179,106,.18) !important; }
+.subscribe-inner { background: radial-gradient(700px 300px at 100% 0%, rgba(214,179,106,.16), transparent 60%), #101215 !important; border: 1px solid rgba(214,179,106,.28) !important; }
+.subscribe h2, .subscribe p { color: var(--text) !important; }
+
+/* market read, breaking, panels */
+.market-read .mr-row:first-child dd strong { background: rgba(157,142,224,.16) !important; color: #cfc5ff !important; }
+#breaking li { border-bottom-color: var(--line) !important; }
+.hh-if { background: var(--surface-3) !important; color: var(--text-2) !important; }
+.hh-x { border-color: var(--line-2) !important; color: var(--text) !important; background: transparent !important; }
+.hh-sec, .hh-watch li, .hh-signal li { border-color: var(--line) !important; }
+
+/* footer */
+body > footer { background: #08090a !important; border-top: 1px solid var(--line) !important; color: var(--text-2) !important; }
+body > footer a { color: var(--text-2) !important; }
+body > footer a:hover { color: var(--gold-2) !important; }
+
+/* article reading: ivory on charcoal, gold links, framed figures */
+.prose { color: #ddd6c7 !important; }
+.prose a, .hh-src a { color: var(--gold-2) !important; text-decoration-color: rgba(214,179,106,.5) !important; }
+.prose strong { color: var(--text) !important; }
+.prose blockquote { border-left-color: var(--gold) !important; color: var(--text-2) !important; }
+.prose img, .prose figure img { border: 1px solid var(--line) !important; border-radius: 12px !important; }
+.prose hr { border-color: var(--line) !important; }
+code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
+
+/* dashboard tokens are scoped on .ryzm-dash[data-theme="paper"], so the dark values must be set there too */
+.ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"] {
+  --rd-bg: #131518; --rd-surface: #131518; --rd-surface-2: #1a1d21;
+  --rd-border: rgba(236,229,214,.10); --rd-border-strong: rgba(236,229,214,.22);
+  --rd-text: #ece5d6; --rd-text-2: #c9c2b3; --rd-text-muted: #9a9385;
+  --rd-ink: #ece5d6; --rd-ink-line: rgba(236,229,214,.30); --rd-hair: rgba(236,229,214,.10); --rd-rule: rgba(236,229,214,.10); --rd-rule-strong: rgba(236,229,214,.30);
+  --rd-accent: #d6b36a; --rd-accent-ink: #e6c987; --rd-terra: #d6b36a; --rd-terra-ink: #e6c987;
+  color: var(--text);
+}
+body:has(> section.market-read) > .ryzm-dash { --rd-hair: rgba(236,229,214,.10); }
+.ryzm-dash .asset-panel { background: var(--surface-3) !important; }
+.ryzm-dash .asset-panel #ap-group { background: color-mix(in srgb, var(--nc, var(--gold)) 22%, transparent) !important; color: var(--text) !important; border-color: color-mix(in srgb, var(--nc, var(--gold)) 55%, transparent) !important; }
+.ryzm-dash .ck-slider input[type=range]::-webkit-slider-thumb { background: var(--gold) !important; border-color: #141210 !important; }
+.ryzm-dash .ck-slider input[type=range]::-moz-range-thumb { background: var(--gold) !important; border-color: #141210 !important; }
+.fw-card .fw-num, .fw-card .num { color: #141210 !important; }
