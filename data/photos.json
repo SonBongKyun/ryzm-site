@@ -1,0 +1,584 @@
+{
+ "_note": "CC0 or public-domain photos from Openverse (no attribution required). Files: /assets/img/photos/<file> (960x540) and /assets/img/photos/s/<file> (480x270).",
+ "topics": {
+  "bank": [
+   {
+    "file": "bank-1.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/exterior-columns-00W7BZB9IH",
+    "creator": "One Idea LLC"
+   },
+   {
+    "file": "bank-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/8043792/photo-image-public-domain-city-united-states",
+    "creator": "Carol M Highsmith"
+   },
+   {
+    "file": "bank-3.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/exterior-columns-WF0MNOA910",
+    "creator": "One Idea LLC"
+   }
+  ],
+  "bitcoin": [
+   {
+    "file": "bitcoin-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5914956/dark-bitcoin-coins",
+    "creator": null
+   },
+   {
+    "file": "bitcoin-2.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/cryptocurrency-finance-MEMYJEJ4VB",
+    "creator": "Icons8 team"
+   },
+   {
+    "file": "bitcoin-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5974412/bitcoin-free-public-domain-cc0-image",
+    "creator": null
+   },
+   {
+    "file": "bitcoin-4.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5973431/bitcoin-free-public-domain-cc0-image",
+    "creator": null
+   }
+  ],
+  "capitol": [
+   {
+    "file": "capitol-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6076005/united-states-capitol-washington",
+    "creator": null
+   },
+   {
+    "file": "capitol-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/421918/free-photo-image-capitol-government-election",
+    "creator": "Carol M Highsmith"
+   }
+  ],
+  "china": [
+   {
+    "file": "china-1.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/shanghai-skyline-GQKLNBJVKD",
+    "creator": "Burst"
+   },
+   {
+    "file": "china-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5920559/photo-image-public-domain-water-free",
+    "creator": null
+   },
+   {
+    "file": "china-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3305728/free-photo-image-city-shanghai-light",
+    "creator": null
+   }
+  ],
+  "chip": [
+   {
+    "file": "chip-1.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/technology-motherboard-PUWNNLCU1C",
+    "creator": "Lenharth Systems"
+   },
+   {
+    "file": "chip-2.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/computer-circuit-G2DF3R79ZS",
+    "creator": "Lenharth Systems"
+   },
+   {
+    "file": "chip-3.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/cpu-processor-9YQOWPBCGM",
+    "creator": "Tim Sullivan"
+   },
+   {
+    "file": "chip-4.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/cpu-processor-2C4WESLYBY",
+    "creator": "Tim Sullivan"
+   },
+   {
+    "file": "chip-5.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/130561288@N04/35686281913",
+    "creator": "FritzchensFritz"
+   },
+   {
+    "file": "chip-6.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/130561288@N04/35711400503",
+    "creator": "FritzchensFritz"
+   },
+   {
+    "file": "chip-7.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/130561288@N04/36382731521",
+    "creator": "FritzchensFritz"
+   },
+   {
+    "file": "chip-8.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/138831318@N06/28905287831",
+    "creator": "JLPhotoBlog"
+   },
+   {
+    "file": "chip-9.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/130561288@N04/35119487830",
+    "creator": "FritzchensFritz"
+   },
+   {
+    "file": "chip-10.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/29507259@N02/3777753546",
+    "creator": "D Coetzee"
+   }
+  ],
+  "datacenter": [
+   {
+    "file": "datacenter-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5906639/photo-image-light-desktop-wallpapers-public-domain",
+    "creator": null
+   },
+   {
+    "file": "datacenter-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5912401/image-public-domain-black-technology",
+    "creator": null
+   },
+   {
+    "file": "datacenter-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5914966/image-public-domain-technology-free",
+    "creator": null
+   },
+   {
+    "file": "datacenter-4.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/29507259@N02/6271734276",
+    "creator": "D Coetzee"
+   },
+   {
+    "file": "datacenter-5.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/117651732@N02/49922653286",
+    "creator": "Synaptic Geteka"
+   }
+  ],
+  "dollar": [
+   {
+    "file": "dollar-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5916187/photo-image-public-domain-money-free",
+    "creator": null
+   },
+   {
+    "file": "dollar-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5926417/photo-image-public-domain-money-free",
+    "creator": null
+   },
+   {
+    "file": "dollar-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5916168/image-public-domain-money-free",
+    "creator": null
+   },
+   {
+    "file": "dollar-4.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5907410/photo-image-public-domain-money-free",
+    "creator": null
+   }
+  ],
+  "europe": [
+   {
+    "file": "europe-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3283248/free-photo-image-germany-night-city",
+    "creator": null
+   },
+   {
+    "file": "europe-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3371696/free-photo-image-apartment-building-architecture-banister",
+    "creator": null
+   },
+   {
+    "file": "europe-3.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/60852899@N07/10913722125",
+    "creator": "Bankenverband"
+   }
+  ],
+  "ev": [
+   {
+    "file": "ev-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6020562/photo-image-public-domain-space-free",
+    "creator": null
+   },
+   {
+    "file": "ev-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3306898/free-photo-image-car-cc0-charger",
+    "creator": "U.S. Department of Agriculture"
+   },
+   {
+    "file": "ev-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6113478/tesla-car-location-unknown-date-unknown",
+    "creator": null
+   },
+   {
+    "file": "ev-4.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6077107/tesla-model-supercharger",
+    "creator": null
+   },
+   {
+    "file": "ev-5.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6112132/photo-image-public-domain-free-electric-car",
+    "creator": null
+   }
+  ],
+  "factory": [
+   {
+    "file": "factory-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/10993924/photo-image-face-person-public-domain",
+    "creator": "usdoe"
+   },
+   {
+    "file": "factory-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5964902/gerdau-st-paul-steel-mill-minnesota",
+    "creator": null
+   }
+  ],
+  "gold": [
+   {
+    "file": "gold-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3338321/free-photo-image-cc0-creative-commons",
+    "creator": null
+   },
+   {
+    "file": "gold-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3338209/free-photo-image-cc0-creative-commons",
+    "creator": null
+   },
+   {
+    "file": "gold-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5938633/gold-bars",
+    "creator": null
+   },
+   {
+    "file": "gold-4.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6037018/gold-bar-free-public-domain-cc0-photo",
+    "creator": null
+   }
+  ],
+  "jet": [
+   {
+    "file": "jet-1.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/47430793@N08/46689807695",
+    "creator": "aeroman3"
+   },
+   {
+    "file": "jet-2.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/47430793@N08/40639154213",
+    "creator": "aeroman3"
+   },
+   {
+    "file": "jet-3.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/47430793@N08/6121651535",
+    "creator": "aeroman3"
+   }
+  ],
+  "oil": [
+   {
+    "file": "oil-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5922225/photo-image-background-public-domain-ocean",
+    "creator": null
+   },
+   {
+    "file": "oil-2.webp",
+    "license": "cc0",
+    "provider": "wikimedia",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=109210046",
+    "creator": "Tvabutzku1234"
+   },
+   {
+    "file": "oil-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/3094090/free-photo-image-oil-industry-energy",
+    "creator": "Carol M Highsmith"
+   },
+   {
+    "file": "oil-4.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5921574/oil-refinery-free-public-domain-cc0-image",
+    "creator": null
+   },
+   {
+    "file": "oil-5.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/434213/free-photo-image-factory-oil-refinery",
+    "creator": "Carol M Highsmith"
+   }
+  ],
+  "phone": [
+   {
+    "file": "phone-1.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9",
+    "creator": "Adrianna Calvo"
+   },
+   {
+    "file": "phone-2.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/office-work-X4AAF4SU9Q",
+    "creator": "Fabian Irsara"
+   }
+  ],
+  "rocket": [
+   {
+    "file": "rocket-1.webp",
+    "license": "cc0",
+    "provider": "stocksnap",
+    "source": "https://stocksnap.io/photo/rocket-launch-7V1JEO2YXQ",
+    "creator": "SpaceX"
+   },
+   {
+    "file": "rocket-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5966032/space-rocket-launch",
+    "creator": null
+   },
+   {
+    "file": "rocket-3.webp",
+    "license": "cc0",
+    "provider": "wordpress",
+    "source": "https://wordpress.org/photos/photo/78693d19ee/",
+    "creator": "Nattanon Dungsunenarn"
+   },
+   {
+    "file": "rocket-4.webp",
+    "license": "cc0",
+    "provider": "wordpress",
+    "source": "https://wordpress.org/photos/photo/282693d1f2/",
+    "creator": "Nattanon Dungsunenarn"
+   }
+  ],
+  "ship": [
+   {
+    "file": "ship-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5925310/photo-image-background-public-domain-free",
+    "creator": null
+   },
+   {
+    "file": "ship-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/8732367/photo-image-public-domain-boat",
+    "creator": null
+   },
+   {
+    "file": "ship-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/8732306/photo-image-public-domain-water",
+    "creator": null
+   }
+  ],
+  "tokyo": [
+   {
+    "file": "tokyo-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6042841/photo-image-background-public-domain-free",
+    "creator": null
+   },
+   {
+    "file": "tokyo-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5915609/image-public-domain-free-city",
+    "creator": null
+   },
+   {
+    "file": "tokyo-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6075346/tokyotokyo-skyline",
+    "creator": null
+   }
+  ],
+  "wallst": [
+   {
+    "file": "wallst-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6111464/new-york-stock-exchange-usa-02282017",
+    "creator": null
+   },
+   {
+    "file": "wallst-2.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/6030242/photo-image-public-domain-free-black-and-white",
+    "creator": null
+   },
+   {
+    "file": "wallst-3.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5916235/photo-image-public-domain-office-free",
+    "creator": null
+   },
+   {
+    "file": "wallst-4.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/39735679@N00/508717757",
+    "creator": "pingnews.com"
+   },
+   {
+    "file": "wallst-5.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/39735679@N00/2884233032",
+    "creator": "pingnews.com"
+   }
+  ],
+  "seoul": [
+   {
+    "file": "seoul-1.webp",
+    "license": "cc0",
+    "provider": "rawpixel",
+    "source": "https://www.rawpixel.com/image/5963129/free-public-domain-cc0-photo",
+    "creator": null
+   },
+   {
+    "file": "seoul-2.webp",
+    "license": "cc0",
+    "provider": "wikimedia",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=164117974",
+    "creator": "Babaibiaobin"
+   },
+   {
+    "file": "seoul-3.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/140296773@N07/49515262107",
+    "creator": "Katsujiro Maekawa"
+   },
+   {
+    "file": "seoul-4.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/94173538@N00/2992050727",
+    "creator": "Tomas Forgac"
+   },
+   {
+    "file": "seoul-5.webp",
+    "license": "pdm",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/39735679@N00/1860098718",
+    "creator": "pingnews.com"
+   },
+   {
+    "file": "seoul-6.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/134651548@N06/20677772783",
+    "creator": "a participant"
+   }
+  ],
+  "news": [
+   {
+    "file": "news-1.webp",
+    "license": "cc0",
+    "provider": "flickr",
+    "source": "https://www.flickr.com/photos/155753322@N06/43712537211",
+    "creator": "www.readyelements.com"
+   }
+  ]
+ }
+}

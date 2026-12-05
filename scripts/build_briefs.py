@@ -61,6 +61,7 @@ SUBSTACK_ACTION = "https://ryzm6121.substack.com/subscribe"
 
 BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
 <link rel="stylesheet" href="/assets/css/palette.css">
+<link rel="stylesheet" href="/assets/css/thumbs.css">
 <style>
   .briefs-wrap { max-width: 960px; margin: 0 auto; padding: 12px 28px 64px; }
   .brief-head { max-width: 70ch; margin-bottom: 24px; }
@@ -921,6 +922,9 @@ def build_all(state=None, embeds_only=False):
     sync_search(briefs)
     import build_llms_full  # noqa: E402  (same scripts/ folder)
     build_llms_full.build()
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline"))
+    import thumbs  # noqa: E402  (photo thumbnails follow the brief list)
+    thumbs.write()
     return len(briefs)
 
 
