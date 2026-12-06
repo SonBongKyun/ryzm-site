@@ -766,6 +766,51 @@
     "text": "The won touched 1,314.6 per dollar in morning trading on December 4, 2026, its strongest level since Sept. 30, 2024, before ending the session at 1,322.7, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261204007000320"
    }
+  },
+  {
+   "date": "2026-12-06",
+   "snapshot_stamp": "Dec 7 08:33 KST",
+   "recorded_at": "2026-12-07T08:36+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -32.9,
+   "y": 20.4,
+   "stale": false,
+   "drivers": [
+    "DXY +2.6% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +21 bp in 20 sessions: more rate pressure.",
+    "US 10Y +11 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 61,
+     "priced_in": 29,
+     "flow": 2,
+     "delta": "+0.03 bp/8h (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 48,
+     "priced_in": 24,
+     "flow": 6,
+     "delta": "+3.6% (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 47,
+     "priced_in": 25,
+     "flow": 0,
+     "delta": "0 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
+    "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721"
+   }
   }
  ]
 }
