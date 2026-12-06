@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "enron-chewco-who-bore-the-risk",
   "november-2026-jobs-report-recap",
   "openai-revenue-gap-wsj-ramp-data",
   "korea-close-december-4-2026",
@@ -60,6 +61,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "enron-chewco-who-bore-the-risk",
+   "path": "/articles/enron-chewco-who-bore-the-risk/",
+   "title": "Taking Apart Enron's Chewco: Who Actually Bore the Risk?",
+   "date": "2026-12-07T00:55:00+09:00",
+   "type": "Research Summary",
+   "category": "Credit",
+   "categories": [
+    "Credit"
+   ],
+   "wp_categories": [
+    "Credit"
+   ],
+   "source": "local"
+  },
   {
    "slug": "november-2026-jobs-report-recap",
    "path": "/articles/november-2026-jobs-report-recap/",

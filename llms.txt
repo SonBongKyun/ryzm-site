@@ -26,6 +26,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [Taking Apart Enron's Chewco: Who Actually Bore the Risk?](https://ryzm.app/articles/enron-chewco-who-bore-the-risk/) (Dec 7, 2026, Research Summary): Chewco paid $383M for CalPERS's stake in JEDI, but about 97% was debt, and the 3% "outside equity" was borrowed too. We check each number against the Powers Report and Enron's 8-K.
 - [November Jobs Report Recap: Payrolls Fall 6,000 as Unemployment Rate Drops to 4.0%](https://ryzm.app/articles/november-2026-jobs-report-recap/) (Dec 5, 2026, Research Summary): Payrolls fell 6,000 in November, below every forecast in Bloomberg's survey, and September and October were revised down 78,000. The unemployment rate fell to 4.0%. We check each number against BLS.
 - [OpenAI's Revenue Gap: What the WSJ Report and Ramp Data Show](https://ryzm.app/articles/openai-revenue-gap-wsj-ramp-data/) (Dec 4, 2026, Research Summary): WSJ says OpenAI ended November near $50 billion in annualized revenue, flat for two months. We line up the numbers and check them against Ramp's token price and spend data.
 - [Korea Close | December 4, 2026](https://ryzm.app/articles/korea-close-december-4-2026/) (Dec 4, 2026, Market Close): The KOSPI fell 5.01 percent to 5,241.55 and the KOSDAQ 5.92 percent after a report that OpenAI's revenue growth stalled, while KTB yields fell and the won closed at 1,322.7 per dollar.
