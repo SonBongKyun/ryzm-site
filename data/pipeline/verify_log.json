@@ -1,65 +1,60 @@
 {
- "run_id": "20261206T0807",
+ "run_id": "20261207T0834",
  "verdicts": [
-  {
-   "claim_id": "dcdfd9dff04c",
-   "verdict": "keep",
-   "reason": "Fresh Yonhap fetch (Dec 4): KOSPI -5.01% to 5,241.55, six-session streak ended, foreigners net sold 957.9bn won; latest session, within 7 days."
-  },
-  {
-   "claim_id": "bcb262f2fa1e",
-   "verdict": "keep",
-   "reason": "Fresh Yonhap fetch (Dec 4): high 1,314.6 in morning trade, strongest since Sept. 30, 2024; 1,322.7 at 3:30 p.m.; within 7 days."
-  },
-  {
-   "claim_id": "ea8615fd3dcb",
-   "verdict": "keep",
-   "reason": "Fresh BOJ speech fetch (UEDA, Nagoya, Nov 30, 2026): policy rate around 1.25%, will continue to raise it, decide as appropriate at each MPM including the next; within 7 days."
-  },
-  {
-   "claim_id": "adaa97b66370",
-   "verdict": "keep",
-   "reason": "Fresh Binance fundingRate BTCUSDT: Dec 5 16:00 UTC 0.00006574 (mark 42,254.1); 08:00 UTC -0.00002168 (mark 44,842.27)."
-  },
-  {
-   "claim_id": "8b5b080f4768",
-   "verdict": "keep",
-   "reason": "Fresh Binance fundingRate ETHUSDT: Dec 5 16:00 UTC -0.00000371 (mark 1,287.35); 08:00 UTC -0.00001277 (mark 1,409.10)."
-  },
-  {
-   "claim_id": "d5e718cc7036",
-   "verdict": "keep",
-   "reason": "Fresh Binance openInterestHist ETHUSDT 4h: 20:00 UTC Dec 5 2,611,500.1 ETH ($3.427bn) vs 20:00 UTC Dec 4 2,772,188.3 ETH ($4.292bn)."
-  },
-  {
-   "claim_id": "95c5d62d97db",
-   "verdict": "keep",
-   "reason": "Fresh FRED CSVs: HY 3.48 on Dec 3 vs 3.77 Nov 26; IG 0.93 vs 0.99; latest observation."
-  },
-  {
-   "claim_id": "8fccc4c5c05a",
-   "verdict": "keep",
-   "reason": "Fresh BLS Employment Situation fetch (Dec 4, 2026): payrolls -6,000, unemployment 4.0%."
-  },
-  {
-   "claim_id": "f554be9cdc10",
-   "verdict": "keep",
-   "reason": "Fresh ISM release (PR Newswire, Dec 3, 2026): Services PMI 55.8 vs 54.5 in October; new orders 61.9; employment 48.9."
-  },
   {
    "claim_id": "36d8656abd83",
    "verdict": "keep",
-   "reason": "Fresh Treasury par-yield CSV: Dec 4 10Y 5.01, 2Y 4.79; Dec 3 10Y 5.08, 2Y 4.86."
+   "reason": "Treasury par yield CSV shows 10Y 5.01 (Dec 4) vs 5.08 (Dec 3), 2Y 4.79 vs 4.86."
   },
   {
    "claim_id": "5da7cfdf3507",
    "verdict": "keep",
-   "reason": "Fresh NY Fed SOFR API: Dec 3 3.93% (volume $3,298bn) vs Dec 2 3.99%."
+   "reason": "NY Fed SOFR API: 3.93% on Dec 3, 3.99% on Dec 2, volume $3,298bn."
   },
   {
-   "claim_id": "af330552a7cd",
+   "claim_id": "979b0cb54f39",
    "verdict": "keep",
-   "reason": "Fresh NY Fed RRP API: Dec 4 $504M, 6 counterparties, 3.75% award rate; Dec 3 $940M."
+   "reason": "TreasuryDirect upcoming list: 3Y $58bn Dec 7, 10Y reopen $39bn Dec 8, 30Y reopen $22bn Dec 10, issue Dec 15; announced Dec 3."
+  },
+  {
+   "claim_id": "95c5d62d97db",
+   "verdict": "keep",
+   "reason": "FRED BAMLH0A0HYM2 3.77 (Nov 26) -> 3.48 (Dec 3); BAMLC0A0CM 0.99 -> 0.93."
+  },
+  {
+   "claim_id": "e2630cd8de6b",
+   "verdict": "keep",
+   "reason": "ISM release on PR Newswire dated Dec 3, 2026: PMI 55.8 vs 54.5, new orders 61.9, employment 48.9."
+  },
+  {
+   "claim_id": "b1506539b5e1",
+   "verdict": "keep",
+   "reason": "Yonhap Infomax Dec 4 close report: low 1,314.60 (lowest since Sept 30, 2024), 3:30 p.m. 1,322.70."
+  },
+  {
+   "claim_id": "c0fada59838c",
+   "verdict": "keep",
+   "reason": "Seoul Economic Daily Dec 7: KOSPI 5,241.55, +6.63% w/w, -5.01% Dec 4, foreign net buy 4.6331tn won."
+  },
+  {
+   "claim_id": "8b81de990c88",
+   "verdict": "keep",
+   "reason": "Korea Herald Dec 1: chip exports record $62.98bn, 51.8% of $121.64bn total, per trade ministry."
+  },
+  {
+   "claim_id": "04ab6335c0e8",
+   "verdict": "keep",
+   "reason": "Binance fundingRate API: 0.00005857 @08:00 UTC Dec 6 (mark 43,993.6), -0.00002398 @16:00 UTC (mark 46,396.0)."
+  },
+  {
+   "claim_id": "0783735d19e4",
+   "verdict": "keep",
+   "reason": "Binance fundingRate API: 0.00008471 @08:00 UTC Dec 6 (mark 1,401.23), 0.00000519 @16:00 UTC (mark 1,435.92)."
+  },
+  {
+   "claim_id": "159e32ce27a8",
+   "verdict": "keep",
+   "reason": "Binance openInterestHist: 111,512.7 BTC ($5.205bn) @20:00 UTC Dec 6 vs 116,652.1 BTC ($5.038bn) @20:00 UTC Dec 5."
   }
  ]
 }
