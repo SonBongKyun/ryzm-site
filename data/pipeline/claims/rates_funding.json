@@ -1,6 +1,6 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-12-06T08:20+09:00",
+ "generated_at": "2026-12-07T08:45+09:00",
  "items": [
   {
    "node_id": "rates_funding",
@@ -28,15 +28,15 @@
   },
   {
    "node_id": "rates_funding",
-   "asset_or_theme": "Fed reverse repo (ON RRP)",
-   "metric_value": "$0.504bn",
-   "delta": "vs $0.94bn on Dec 3",
-   "priced_in_score": 50,
-   "momentum_score": -5,
-   "tension_score": 30,
-   "claim": "The New York Fed's overnight reverse repo facility took in $504 million from 6 counterparties on December 4, 2026 at a 3.75% award rate, down from $940 million on December 3.",
-   "source_url": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/3.json",
-   "published_at": "2026-12-04"
+   "asset_or_theme": "Treasury coupon supply",
+   "metric_value": "$119bn",
+   "delta": "3 auctions Dec 7-10",
+   "priced_in_score": 60,
+   "momentum_score": 5,
+   "tension_score": 45,
+   "claim": "The Treasury is auctioning $58 billion of 3-year notes on December 7, a $39 billion 10-year note reopening on December 8 and a $22 billion 30-year bond reopening on December 10, all settling December 15.",
+   "source_url": "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json",
+   "published_at": "2026-12-03"
   }
  ]
 }

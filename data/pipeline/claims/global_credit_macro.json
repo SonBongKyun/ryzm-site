@@ -1,14 +1,14 @@
 {
  "node_id": "global_credit_macro",
- "generated_at": "2026-12-06T08:20+09:00",
+ "generated_at": "2026-12-07T08:45+09:00",
  "items": [
   {
    "node_id": "global_credit_macro",
    "asset_or_theme": "US high-yield credit",
    "metric_value": "3.48%",
    "delta": "-29 bp vs Nov 26",
-   "priced_in_score": 72,
-   "momentum_score": 5,
+   "priced_in_score": 70,
+   "momentum_score": -10,
    "tension_score": 40,
    "claim": "The ICE BofA US High Yield option-adjusted spread held at 3.48% on December 3, 2026, down from 3.77% on November 26, while the investment-grade spread eased to 0.93% from 0.99%.",
    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
@@ -16,25 +16,13 @@
   },
   {
    "node_id": "global_credit_macro",
-   "asset_or_theme": "US payrolls (BLS)",
-   "metric_value": "-6,000",
-   "delta": "vs +144,000 in Oct (revised)",
-   "priced_in_score": 40,
-   "momentum_score": -25,
-   "tension_score": 60,
-   "claim": "US nonfarm payrolls were essentially unchanged in November 2026 at -6,000, and the unemployment rate changed little at 4.0%, the Bureau of Labor Statistics reported on December 4.",
-   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
-   "published_at": "2026-12-04"
-  },
-  {
-   "node_id": "global_credit_macro",
    "asset_or_theme": "US services activity (ISM)",
    "metric_value": 55.8,
-   "delta": "+1.3 pts m/m",
+   "delta": "+1.3 pts vs Oct",
    "priced_in_score": 60,
-   "momentum_score": 15,
-   "tension_score": 40,
-   "claim": "ISM's Services PMI rose to 55.8 in November 2026 from 54.5 in October, with new orders at 61.9 and employment back in contraction at 48.9.",
+   "momentum_score": 10,
+   "tension_score": 35,
+   "claim": "ISM's Services PMI rose to 55.8 in November 2026 from 54.5 in October, with new orders at 61.9 and employment in contraction at 48.9.",
    "source_url": "https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html",
    "published_at": "2026-12-03"
   }
