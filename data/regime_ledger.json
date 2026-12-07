@@ -811,6 +811,51 @@
     "text": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
     "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721"
    }
+  },
+  {
+   "date": "2026-12-07",
+   "snapshot_stamp": "Dec 7 15:37 KST",
+   "recorded_at": "2026-12-07T15:37+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -32.4,
+   "y": 20.4,
+   "stale": false,
+   "drivers": [
+    "DXY +2.6% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +21 bp in 20 sessions: more rate pressure.",
+    "US 10Y +11 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 47,
+     "priced_in": 25,
+     "flow": 0,
+     "delta": "0 bp (20 sessions)"
+    },
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 46,
+     "priced_in": 25,
+     "flow": 1,
+     "delta": "+0.01 bp/8h (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 41,
+     "priced_in": 99,
+     "flow": 35,
+     "delta": "+2.6% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
+    "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721"
+   }
   }
  ]
 }

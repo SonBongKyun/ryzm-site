@@ -1,60 +1,60 @@
 {
- "run_id": "20261207T0834",
+ "run_id": "20261207T1537",
  "verdicts": [
-  {
-   "claim_id": "36d8656abd83",
-   "verdict": "keep",
-   "reason": "Treasury par yield CSV shows 10Y 5.01 (Dec 4) vs 5.08 (Dec 3), 2Y 4.79 vs 4.86."
-  },
-  {
-   "claim_id": "5da7cfdf3507",
-   "verdict": "keep",
-   "reason": "NY Fed SOFR API: 3.93% on Dec 3, 3.99% on Dec 2, volume $3,298bn."
-  },
-  {
-   "claim_id": "979b0cb54f39",
-   "verdict": "keep",
-   "reason": "TreasuryDirect upcoming list: 3Y $58bn Dec 7, 10Y reopen $39bn Dec 8, 30Y reopen $22bn Dec 10, issue Dec 15; announced Dec 3."
-  },
-  {
-   "claim_id": "95c5d62d97db",
-   "verdict": "keep",
-   "reason": "FRED BAMLH0A0HYM2 3.77 (Nov 26) -> 3.48 (Dec 3); BAMLC0A0CM 0.99 -> 0.93."
-  },
-  {
-   "claim_id": "e2630cd8de6b",
-   "verdict": "keep",
-   "reason": "ISM release on PR Newswire dated Dec 3, 2026: PMI 55.8 vs 54.5, new orders 61.9, employment 48.9."
-  },
   {
    "claim_id": "b1506539b5e1",
    "verdict": "keep",
-   "reason": "Yonhap Infomax Dec 4 close report: low 1,314.60 (lowest since Sept 30, 2024), 3:30 p.m. 1,322.70."
+   "reason": "Yonhap Infomax Dec 4 report: intraday low 1,314.60, lowest since Sep 30 2024, 3:30pm close 1,322.70."
   },
   {
-   "claim_id": "c0fada59838c",
+   "claim_id": "bf908a795d73",
    "verdict": "keep",
-   "reason": "Seoul Economic Daily Dec 7: KOSPI 5,241.55, +6.63% w/w, -5.01% Dec 4, foreign net buy 4.6331tn won."
+   "reason": "Seoul Economic Daily Dec 7: KOSPI closed week at 5,241.55, up 6.63%; Dec 4 drop of 5.01% stated."
   },
   {
    "claim_id": "8b81de990c88",
    "verdict": "keep",
-   "reason": "Korea Herald Dec 1: chip exports record $62.98bn, 51.8% of $121.64bn total, per trade ministry."
+   "reason": "Korea Herald Dec 1: record $62.98bn chip exports, 51.8% of $121.64bn total."
   },
   {
-   "claim_id": "04ab6335c0e8",
+   "claim_id": "422a5415aa02",
    "verdict": "keep",
-   "reason": "Binance fundingRate API: 0.00005857 @08:00 UTC Dec 6 (mark 43,993.6), -0.00002398 @16:00 UTC (mark 46,396.0)."
+   "reason": "Binance API: 0.00001078 at 2026-12-07 00:00 UTC, -0.00002398 prior, mark 46,408."
   },
   {
-   "claim_id": "0783735d19e4",
+   "claim_id": "fa0475a6161a",
    "verdict": "keep",
-   "reason": "Binance fundingRate API: 0.00008471 @08:00 UTC Dec 6 (mark 1,401.23), 0.00000519 @16:00 UTC (mark 1,435.92)."
+   "reason": "Binance API: 0.00001202 at 2026-12-07 00:00 UTC, 0.00000519 prior, mark 1,431.6."
   },
   {
-   "claim_id": "159e32ce27a8",
+   "claim_id": "39a2ab834e24",
    "verdict": "keep",
-   "reason": "Binance openInterestHist: 111,512.7 BTC ($5.205bn) @20:00 UTC Dec 6 vs 116,652.1 BTC ($5.038bn) @20:00 UTC Dec 5."
+   "reason": "Binance openInterestHist: 111,054.6 BTC ($5.238bn) at 04:00 UTC Dec 7 vs 116,157.1 BTC ($5.126bn) 24h earlier."
+  },
+  {
+   "claim_id": "95c5d62d97db",
+   "verdict": "keep",
+   "reason": "FRED: HY OAS 3.48 on Dec 3 vs 3.77 Nov 26; IG 0.93 vs 0.99."
+  },
+  {
+   "claim_id": "e2630cd8de6b",
+   "verdict": "keep",
+   "reason": "ISM release Dec 3: Services PMI 55.8 vs 54.5, new orders 61.9, employment 48.9."
+  },
+  {
+   "claim_id": "36d8656abd83",
+   "verdict": "keep",
+   "reason": "Treasury par yield CSV: 10Y 5.01 Dec 4 vs 5.08 Dec 3; 2Y 4.79 vs 4.86."
+  },
+  {
+   "claim_id": "5da7cfdf3507",
+   "verdict": "keep",
+   "reason": "NY Fed API: SOFR 3.93 on Dec 3 vs 3.99 Dec 2, volume $3,298bn."
+  },
+  {
+   "claim_id": "979b0cb54f39",
+   "verdict": "keep",
+   "reason": "TreasuryDirect upcoming: 3Y $58bn close Dec 7, 10Y reopen $39bn, 30Y reopen $22bn, issue Dec 15."
   }
  ]
 }
