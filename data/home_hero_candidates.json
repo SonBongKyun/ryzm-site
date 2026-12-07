@@ -2,67 +2,138 @@
  "version": 1,
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
-  "kind": "us-close",
-  "slug": "us-close-december-4-2026",
-  "href": "/articles/us-close-december-4-2026/",
-  "title": "US Close | December 4, 2026",
-  "session": "2026-12-04",
-  "published": "2026-12-04T06:45:00+09:00",
-  "label": "US Close, Dec 4"
+  "kind": "korea-close",
+  "slug": "korea-close-december-7-2026",
+  "href": "/articles/korea-close-december-7-2026/",
+  "title": "Korea Close | December 7, 2026",
+  "session": "2026-12-07",
+  "published": "2026-12-07T17:00:00+09:00",
+  "label": "Korea Close, Dec 7"
  },
  "pulse": {
-  "date": "Dec 4, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 4 16:00 ET · data delayed"
+  "date": "Dec 7, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 7 15:30 KST · data delayed"
  },
  "spark": {
-  "label": "S&P 500 close",
+  "label": "KOSPI, last 21 sessions",
   "values": [
-   7297.07
+   5018.85,
+   5239.13,
+   5375.36,
+   5342.73,
+   5290.53,
+   5100.5,
+   4968.48,
+   5067.44,
+   5137.89,
+   4869.96,
+   4708.54,
+   5006.03,
+   4697.51,
+   4711.21,
+   4915.68,
+   5221.17,
+   5284.58,
+   5348.86,
+   5518.27,
+   5241.55,
+   5223.94
   ],
   "dates": [
-   "2026-12-04"
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07"
   ],
-  "official_close": 7297.07,
-  "source_note": "Dec 4 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
+  "official_close": 5223.94,
+  "source_note": "20 sessions to Dec 4 from data/pipeline/history_full.json; Dec 7 is the final close from the Korea Close."
  },
  "numbers": [
   {
-   "label": "S&P 500",
-   "value": "7,297.07",
-   "context": "S&P 500 7,297.07, down 108.91 points, or 1.47 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "label": "KTB 3-year",
+   "value": "3.704",
+   "context": "KTB 3-year 3.704 percent, down 3.7 basis points. KTB 10-year 3.878 percent, down 5.1 basis points. Both are Yonhap closing table values based on Yonhap Infomax data.",
+   "source": "/articles/korea-close-december-7-2026/"
   },
   {
-   "label": "Nasdaq Composite",
-   "value": "24,186.78",
-   "context": "Nasdaq Composite 24,186.78, down 586.24 points, or 2.37 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "label": "KTB 10-year",
+   "value": "3.878",
+   "context": "KTB 10-year 3.878 percent, down 5.1 basis points. Both are Yonhap closing table values based on Yonhap Infomax data.",
+   "source": "/articles/korea-close-december-7-2026/"
   },
   {
-   "label": "Dow Jones Industrial Average",
-   "value": "50,760.79",
-   "context": "Dow Jones Industrial Average 50,760.79, down 396.08 points, or 0.77 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "label": "USD/KRW",
+   "value": "1,314.4",
+   "context": "USD/KRW 1,314.4 at the 15:30 Seoul close, down 8.3 won from 1,322.7, per Yonhap.",
+   "source": "/articles/korea-close-december-7-2026/"
   },
   {
-   "label": "PHLX Semiconductor Index",
-   "value": "9,362.48",
-   "context": "PHLX Semiconductor Index 9,362.48, down 639.81 points, or 6.40 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "label": "KOSPI",
+   "value": "5,223.94",
+   "context": "KOSPI 5,223.94, down 17.61 points, or 0.34 percent. The session high was 5,341.44 and the low 5,128.12.",
+   "source": "/articles/korea-close-december-7-2026/"
   },
   {
-   "label": "Russell 2000",
-   "value": "2,772.90",
-   "context": "Russell 2000 2,772.90, down 0.21 percent.",
-   "source": "/articles/us-close-december-4-2026/"
-  },
-  {
-   "label": "VIX",
-   "value": "21.67",
-   "context": "VIX 21.67, up 3.21 points, per Yahoo Finance. Cboe had not posted its December 4 row, so the level is not independently verified.",
-   "source": "/articles/us-close-december-4-2026/"
+   "label": "KOSDAQ",
+   "value": "707.27",
+   "context": "KOSDAQ 707.27, down 4.12 points, or 0.58 percent.",
+   "source": "/articles/korea-close-december-7-2026/"
   }
  ],
- "next": []
+ "next": [
+  {
+   "text": "December 8, 8 a.m. KST: Bank of Korea October balance of payments (preliminary).",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "December 8 to 9, U.S. time: Federal Open Market Committee meeting. Yonhap puts the rate decision on December 10 KST.",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "December 9, 8 a.m. KST: Bank of Korea preliminary third-quarter national income.",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "December 9, after the U.S. close: Broadcom fiscal fourth-quarter results, with a call at 5 p.m. ET (7 a.m. KST, December 10).",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "Dec 8, 8:00 KST: BOK October 2026 balance of payments (preliminary) (BOK calendar)",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "Dec 8 to 9 US time: FOMC (Federal Reserve calendar). Yonhap: decision on Dec 10 (KST).",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "Dec 9, 8:00 KST: BOK Q3 2026 national income (preliminary) (BOK calendar)",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "Dec 9 after US close: Broadcom FQ4 2026 results, call 2:00 p.m. PT / 5:00 p.m. ET = 7:00 a.m. KST Dec 10 (Broadcom IR)",
+   "source": "/articles/korea-close-december-7-2026/"
+  },
+  {
+   "text": "KOSPI, KOSDAQ, KRX, Korea Exchange, KTB, Bank of Korea, Yonhap News Agency, Yonhap Infomax, Newspim, Newsis, Seoul Economic Daily (Signal), Global Economic, The Fact, Samsung Electronics, SK hynix, LG Energy Solution, Korea Zinc, Samsung SDS, Nvidia, OpenAI, Compal, Asus, CXMT, Morgan Stanley, Daishin Securities, Lee Kyung-min, Broadcom, Federal Open Market Committee, Federal Reserve, Nasdaq, S&P 500, Philadelphia Semiconductor Index, U.S. agencies (NSA, CISA, ONCD in source), Taiwan, China",
+   "source": "/articles/korea-close-december-7-2026/"
+  }
+ ]
 }
