@@ -384,6 +384,8 @@ a:is(.feat-item,.panel-feature,.item,.rel-item)[href="/briefs/stagflation-defens
 html:has(link[rel="canonical"][href="https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/"]) :is(.article-head,.brief-head)::before{display:block;--hero:url("/assets/img/photos/seoul-4.webp")}
 a:is(.feat-item,.panel-feature,.item,.rel-item)[href="/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/"],.brief-card:has(a[href="/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/"]){--thumb:url("/assets/img/photos/s/seoul-2.webp");--photo:url("/assets/img/photos/seoul-2.webp")}
 html:has(link[rel="canonical"][href="https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/"]) :is(.article-head,.brief-head)::before{display:block;--hero:url("/assets/img/photos/seoul-2.webp")}
+a:is(.feat-item,.panel-feature,.item,.rel-item)[href="/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/"],.brief-card:has(a[href="/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/"]){--thumb:url("/assets/img/photos/s/chip-2.webp");--photo:url("/assets/img/photos/chip-2.webp")}
+html:has(link[rel="canonical"][href="https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/"]) :is(.article-head,.brief-head)::before{display:block;--hero:url("/assets/img/photos/chip-2.webp")}
 .frameworks-grid .fw-card:nth-child(1){--thumb:url("/assets/img/photos/s/dollar-4.webp");--photo:url("/assets/img/photos/dollar-4.webp")}
 .frameworks-grid .fw-card:nth-child(2){--thumb:url("/assets/img/photos/s/bank-3.webp");--photo:url("/assets/img/photos/bank-3.webp")}
 .frameworks-grid .fw-card:nth-child(3){--thumb:url("/assets/img/photos/s/seoul-1.webp");--photo:url("/assets/img/photos/seoul-1.webp")}

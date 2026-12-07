@@ -1,10 +1,28 @@
 {
  "slugs": [
+  "won-chip-shield-faces-fomc-supply-test-2026-12-07",
   "us-five-percent-yields-ktb-won-split-2026-12-04",
   "stagflation-defense-won-divergence-2026-12-01",
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "won-chip-shield-faces-fomc-supply-test-2026-12-07",
+   "path": "/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/",
+   "title": "Korea's chip-dollar won shield faces a $119 billion US supply and FOMC week",
+   "date": "2026-12-07T09:00:00+09:00",
+   "modified": "2026-12-07T09:00:00+09:00",
+   "desc": "Even with KOSPI down 5.01% and DXY at 99% of its 1-year range, USD/KRW held near 1,318.80. US auctions, FOMC, and CPI now test that shield.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "USD/KRW",
+    "Dollar Liquidity",
+    "FOMC",
+    "Semiconductors"
+   ],
+   "og": "/assets/og/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07.png"
+  },
   {
    "slug": "us-five-percent-yields-ktb-won-split-2026-12-04",
    "path": "/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/",

@@ -99,11 +99,6 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
-    <loc>https://ryzm.app/briefs/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-  </url>
-  <url>
     <loc>https://ryzm.app/articles/november-2026-jobs-report-recap/</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
@@ -436,6 +431,19 @@
     <lastmod>2026-11-20</lastmod>
   </url>
   <url>
+    <loc>https://ryzm.app/articles/enron-chewco-who-bore-the-risk/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
@@ -446,9 +454,5 @@
   <url>
     <loc>https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/</loc>
     <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://ryzm.app/articles/enron-chewco-who-bore-the-risk/</loc>
-    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
