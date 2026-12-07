@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-4-2026/",
+  "korea_close": "/articles/korea-close-december-7-2026/",
   "us_close": "/articles/us-close-december-4-2026/",
-  "as_of": "Dec 4, 2026, 06:45 KST (US Close publication)"
+  "as_of": "Dec 7, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 4, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 4 16:00 ET · data delayed"
+  "date": "Dec 7, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 7 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,30 +29,21 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Nvidia dropped 7.81% on a likely filing delay, and a report that OpenAI's revenue was running about 20% below its internal target pulled the S&P 500 down 1.47% to 7,297.07 and the Nasdaq Composite down 2.37%. Payrolls fell 6,000 in November, and the 10-year Treasury yield eased to about 5.02%. Seoul had already reacted: the KOSPI fell 5.01% on December 4.",
+   "text": "The KOSPI slipped 0.34% to 5,223.94 after giving back a 1.9% opening gain, even as gainers outnumbered decliners by more than two to one. Samsung Electronics closed down 1.75% at 185,500 won and SK hynix down 1.52% at 1,234,000 won. The KTB 3-year yield fell to 3.704% and the 10-year to 3.878%, and the won gained 8.3 won to 1,314.4 per dollar.",
    "sources": [
-    "/articles/us-close-december-4-2026/",
-    "/articles/korea-close-december-4-2026/"
+    "/articles/korea-close-december-7-2026/"
    ]
   },
   "signal": [
    {
-    "head": "AI names carried the whole drop",
-    "text": "The PHLX Semiconductor Index fell 6.40% to 9,362.48. Oracle lost 9.4%, CoreWeave 12.2% and Arm 10.2%, and information technology was the worst S&P 500 sector, down 3.8%.",
+    "head": "The index drop was concentrated in two chipmakers",
+    "text": "KOSPI gainers numbered 626 against 243 decliners, with 40 unchanged. The loss came from Samsung Electronics, down 1.75% at 185,500 won, and SK hynix, down 1.52% at 1,234,000 won. Foreigners net sold 341.5 billion won of SK hynix and 146.9 billion won of Samsung.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
-    ]
-   },
-   {
-    "head": "Seoul took the OpenAI report first",
-    "text": "The KOSPI fell 5.01% to 5,241.55 on December 4, ending a six-session rally. Samsung Electronics closed at 188,800 won and SK hynix at 1,253,000 won, both down more than 6%.",
-    "sources": [
-     "/articles/korea-close-december-4-2026/"
+     "/articles/korea-close-december-7-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5059.69,
       5018.85,
       5239.13,
       5375.36,
@@ -72,10 +63,10 @@
       5284.58,
       5348.86,
       5518.27,
-      5241.55
+      5241.55,
+      5223.94
      ],
      "dates": [
-      "2026-11-06",
       "2026-11-09",
       "2026-11-10",
       "2026-11-11",
@@ -95,36 +86,44 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
-     "source_note": "20 sessions to Dec 3 from data/pipeline/history_full.json; Dec 4 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 4 from data/pipeline/history_full.json; Dec 7 is the final close from the Korea Close."
     }
+   },
+   {
+    "head": "Bonds and the won ignored the equity dip",
+    "text": "The KTB 3-year closed at 3.704%, down 3.7 basis points, and the 10-year at 3.878%, down 5.1. The won strengthened to 1,314.4 per dollar even as foreigners net sold 589.2 billion won of KOSPI shares.",
+    "sources": [
+     "/articles/korea-close-december-7-2026/"
+    ]
    }
   ],
   "noise": [
    {
-    "tag": "The average stock held up",
-    "text": "S&P 500 advancers outnumbered decliners by 1.3 to 1, with 30 new highs and 2 new lows. Small caps slipped only 0.21%, and volume was light at 17.8 billion shares.",
+    "tag": "Most stocks rose anyway",
+    "text": "Metals rose 4.16% and transport and warehousing 3.75%. Korea Zinc jumped 12.18% to 1,004,000 won. Security software stocks also surged, and Samsung SDS gained 10.08% to 262,000 won.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/korea-close-december-7-2026/"
     ]
    },
    {
-    "tag": "The payroll miss didn't move December odds",
-    "text": "CME FedWatch still showed more than a 94% chance of a quarter-point hike on December 9 after payrolls fell 6,000 against an 86,000 consensus, CNBC said.",
+    "tag": "A plant halt was not the index story",
+    "text": "LG Energy Solution fell 2.74% after disclosing that it had halted production at plants worldwide following a cyberattack. The affected operations account for 7.6616 trillion won of revenue, or 32.4% of the prior year's sales.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/korea-close-december-7-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 4",
-    "href": "/articles/us-close-december-4-2026/"
+    "label": "Korea Close, Dec 7",
+    "href": "/articles/korea-close-december-7-2026/"
    },
    {
-    "label": "Korea Close, Dec 4",
-    "href": "/articles/korea-close-december-4-2026/"
+    "label": "US Close, Dec 4",
+    "href": "/articles/us-close-december-4-2026/"
    }
   ]
  },
@@ -132,34 +131,35 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 8",
-    "kind": "Rates supply",
-    "head": "U.S. 10-year Treasury auction",
-    "if": "If the auction meets weak demand → it would land on a 10-year yield already near 5.02% after the payroll miss pulled it down about 6 basis points.",
+    "when": "Dec 8 · 08:00 KST",
+    "kind": "Korea data",
+    "head": "Bank of Korea October balance of payments",
+    "if": "If the preliminary October balance of payments is weaker than expected → it would meet a won that already gained 8.3 won to 1,314.4 per dollar.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/korea-close-december-7-2026/"
     ]
    },
    {
-    "when": "Dec 10 · 04:00 KST",
+    "when": "Dec 10 KST",
     "kind": "Risk, priced-in check",
-    "head": "FOMC decision (Dec 8 to 9 meeting)",
-    "if": "If the Fed hikes a quarter point (more than 94% priced) → that outcome is already in the market; if it hikes a half point (nearly 6% priced) → the surprise hits a 2-year yield near 4.81%.",
+    "head": "FOMC decision (December 8 to 9 meeting)",
+    "if": "If the Fed hikes a quarter point (more than 94% priced as of the December 4 U.S. close) → that outcome is already in the market; if it hikes a half point (nearly 6% priced) → the surprise hits a 2-year yield near 4.81%.",
     "sources": [
+     "/articles/korea-close-december-7-2026/",
      "/articles/us-close-december-4-2026/"
     ]
    },
    {
-    "when": "After Dec 4",
+    "when": "Dec 9 after the U.S. close · 07:00 KST Dec 10",
     "kind": "Company signal",
-    "head": "Nvidia's delayed 10-Q",
-    "if": "If Nvidia files its 10-Q within the five extra days an SEC notice allows → the filing question behind its 7.81% drop to $138.81 is answered; if not → it stays open for chip stocks.",
+    "head": "Broadcom fiscal fourth-quarter results",
+    "if": "If Broadcom's results, due after the U.S. close on December 9 with a call at 5 p.m. ET (7 a.m. KST, December 10), miss on AI hardware demand → that would follow a session when Samsung Electronics fell 1.75% and SK hynix 1.52% on Nvidia and OpenAI doubts.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/korea-close-december-7-2026/"
     ]
    }
   ],
-  "note": "Dates and odds: US Close, CNBC and CME FedWatch as of Dec 4. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 7, and FOMC odds from the US Close, Dec 4. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
