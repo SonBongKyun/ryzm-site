@@ -2,6 +2,7 @@
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
   "korea-close-december-7-2026",
+  "us-close-december-7-2026",
   "enron-chewco-who-bore-the-risk",
   "november-2026-jobs-report-recap",
   "openai-revenue-gap-wsj-ramp-data",
@@ -74,6 +75,21 @@
    ],
    "wp_categories": [
     "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "us-close-december-7-2026",
+   "path": "/articles/us-close-december-7-2026/",
+   "title": "US Close | December 7, 2026",
+   "date": "2026-12-07T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
    ],
    "source": "local"
   },
