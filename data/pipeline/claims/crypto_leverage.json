@@ -1,40 +1,40 @@
 {
  "node_id": "crypto_leverage",
- "generated_at": "2026-12-07T15:40+09:00",
+ "generated_at": "2026-12-07T22:45+09:00",
  "items": [
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.0011%/8h",
-   "delta": "vs -0.0024% at 16:00 UTC Dec 6",
+   "metric_value": "-0.0091%/8h",
+   "delta": "vs 0.0011% at 00:00 UTC Dec 7",
    "priced_in_score": 40,
-   "momentum_score": 5,
-   "tension_score": 30,
-   "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0011% per eight hours at 00:00 UTC on Dec. 7, 2026, up from -0.0024% at 16:00 UTC on Dec. 6, with the mark price near 46,408.",
+   "momentum_score": -10,
+   "tension_score": 35,
+   "claim": "Binance's BTCUSDT perpetual funding rate settled at -0.0091% per eight hours at 08:00 UTC on Dec. 7, 2026, down from 0.0011% at 00:00 UTC, with the mark price near 47,845.",
    "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=4",
    "published_at": "2026-12-07"
   },
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "ETH leverage (perp funding)",
-   "metric_value": "0.0012%/8h",
-   "delta": "vs 0.0005% at 16:00 UTC Dec 6",
+   "metric_value": "-0.0013%/8h",
+   "delta": "vs 0.0012% at 00:00 UTC Dec 7",
    "priced_in_score": 40,
-   "momentum_score": 5,
+   "momentum_score": -5,
    "tension_score": 30,
-   "claim": "Binance's ETHUSDT perpetual funding rate settled at 0.0012% per eight hours at 00:00 UTC on Dec. 7, 2026, up from 0.0005% at 16:00 UTC on Dec. 6, with the mark price near 1,432.",
+   "claim": "Binance's ETHUSDT perpetual funding rate settled at -0.0013% per eight hours at 08:00 UTC on Dec. 7, 2026, down from 0.0012% at 00:00 UTC, with the mark price near 1,489.",
    "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=4",
    "published_at": "2026-12-07"
   },
   {
    "node_id": "crypto_leverage",
    "asset_or_theme": "BTC open interest (Binance)",
-   "metric_value": "111,055 BTC",
-   "delta": "-4.4% vs 24h earlier",
+   "metric_value": "111,305 BTC",
+   "delta": "-5.3% vs 24h earlier",
    "priced_in_score": 45,
    "momentum_score": -10,
    "tension_score": 40,
-   "claim": "Open interest in Binance's BTCUSDT perpetual was about 111,055 BTC (about $5.24 billion) at 04:00 UTC on Dec. 7, 2026, down from about 116,157 BTC (about $5.13 billion) 24 hours earlier.",
+   "claim": "Open interest in Binance's BTCUSDT perpetual was about 111,305 BTC (about $5.29 billion) at 12:00 UTC on Dec. 7, 2026, down from about 117,585 BTC (about $5.29 billion) 24 hours earlier.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=8",
    "published_at": "2026-12-07"
   }

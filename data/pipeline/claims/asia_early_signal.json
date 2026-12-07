@@ -1,42 +1,42 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-07T15:40+09:00",
+ "generated_at": "2026-12-07T22:45+09:00",
  "items": [
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": 1322.7,
-   "delta": "+1.4 won d/d",
+   "metric_value": 1314.4,
+   "delta": "+8.3 won d/d",
    "priced_in_score": 60,
-   "momentum_score": -5,
+   "momentum_score": -10,
    "tension_score": 40,
-   "claim": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
-   "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721",
-   "published_at": "2026-12-04"
+   "claim": "The won closed the Seoul session at 1,314.4 per dollar on December 7, up 8.3 won, after touching 1,312.8, its strongest level since September 30, 2024.",
+   "source_url": "https://www.koreatimes.co.kr/economy/20261207/korean-won-strengthens-against-us-dollar-ahead-of-fed-meeting",
+   "published_at": "2026-12-07"
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": 5241.55,
-   "delta": "+6.63% w/w",
+   "metric_value": 5223.94,
+   "delta": "-0.34% d/d",
    "priced_in_score": 70,
-   "momentum_score": 10,
-   "tension_score": 65,
-   "claim": "The KOSPI ended the week of November 30 at 5,241.55, up 6.63% on the week despite a 5.01% drop on December 4.",
-   "source_url": "https://en.sedaily.com/market/2026/12/07/kospi-faces-test-as-openai-setback-jolts-market-despite",
+   "momentum_score": -5,
+   "tension_score": 60,
+   "claim": "The KOSPI fell 0.34% to 5,223.94 on December 7 after dropping as low as 5,128.12, as foreign investors sold a net 586.3 billion won of shares.",
+   "source_url": "https://en.yna.co.kr/view/AEN20261207006352320",
    "published_at": "2026-12-07"
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "$62.98bn",
-   "delta": "Nov chip exports, record",
-   "priced_in_score": 75,
-   "momentum_score": 15,
+   "metric_value": "-1.75% / -1.52%",
+   "delta": "2nd straight decline",
+   "priced_in_score": 70,
+   "momentum_score": -10,
    "tension_score": 55,
-   "claim": "South Korea's semiconductor exports reached a record $62.98 billion in November 2026, 51.8% of total exports of $121.64 billion, the trade ministry said on December 1.",
-   "source_url": "https://www.koreaherald.com/article/10955282",
-   "published_at": "2026-12-01"
+   "claim": "Samsung Electronics and SK hynix fell 1.75% and 1.52% on December 7, a second straight daily decline, with foreign investors net selling close to 490 billion won in the two stocks.",
+   "source_url": "https://news.sbs.co.kr/english/article.do?news_id=N1008881422",
+   "published_at": "2026-12-07"
   }
  ]
 }

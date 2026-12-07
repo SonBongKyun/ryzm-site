@@ -1,6 +1,6 @@
 {
  "node_id": "global_credit_macro",
- "generated_at": "2026-12-07T15:40+09:00",
+ "generated_at": "2026-12-07T22:45+09:00",
  "items": [
   {
    "node_id": "global_credit_macro",
@@ -13,6 +13,18 @@
    "claim": "The ICE BofA US High Yield option-adjusted spread held at 3.48% on December 3, 2026, down from 3.77% on November 26, while the investment-grade spread eased to 0.93% from 0.99%.",
    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
    "published_at": "2026-12-03"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US payrolls (BLS)",
+   "metric_value": "-6,000",
+   "delta": "Sep-Oct revised -78,000",
+   "priced_in_score": 55,
+   "momentum_score": -20,
+   "tension_score": 60,
+   "claim": "US nonfarm payrolls were essentially unchanged in November 2026 (-6,000) with unemployment at 4.0%, and September and October were revised down by a combined 78,000, BLS reported on December 4.",
+   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "published_at": "2026-12-04"
   },
   {
    "node_id": "global_credit_macro",

@@ -1,6 +1,6 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-12-07T15:40+09:00",
+ "generated_at": "2026-12-07T22:45+09:00",
  "items": [
   {
    "node_id": "rates_funding",
@@ -17,24 +17,24 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "SOFR (repo funding)",
-   "metric_value": "3.93%",
-   "delta": "-6 bp vs Dec 2",
+   "metric_value": "3.91%",
+   "delta": "-2 bp vs Dec 3",
    "priced_in_score": 50,
    "momentum_score": -10,
    "tension_score": 30,
-   "claim": "The Secured Overnight Financing Rate was 3.93% on December 3, 2026, down from 3.99% on December 2, on $3,298 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate was 3.91% on December 4, 2026, down from 3.93% on December 3 and 3.99% on December 2, on $3,243 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-04"
+   "published_at": "2026-12-07"
   },
   {
    "node_id": "rates_funding",
    "asset_or_theme": "Treasury coupon supply",
    "metric_value": "$119bn",
-   "delta": "3 auctions Dec 7-10",
+   "delta": "3 coupon offerings, settle Dec 15",
    "priced_in_score": 60,
    "momentum_score": 5,
    "tension_score": 45,
-   "claim": "The Treasury is auctioning $58 billion of 3-year notes on December 7, a $39 billion 10-year note reopening on December 8 and a $22 billion 30-year bond reopening on December 10, all settling December 15.",
+   "claim": "The Treasury announced on December 3 offerings of $58 billion of 3-year notes, a $39 billion 10-year note reopening and a $22 billion 30-year bond reopening, all to be issued December 15.",
    "source_url": "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json",
    "published_at": "2026-12-03"
   }
