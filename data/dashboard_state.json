@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-07T15:37+09:00",
- "run_id": "20261207T1537",
- "as_of": "Dec 7 15:37 KST",
+ "generated_at": "2026-12-07T22:37+09:00",
+ "run_id": "20261207T2235",
+ "as_of": "Dec 7 22:35 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -32.4,
-  "y": 20.4,
-  "rate_pressure": 20.4,
-  "liquidity_flow": -32.4,
-  "angle": 147.8,
-  "magnitude": 38.3,
+  "x": -30.2,
+  "y": 20.7,
+  "rate_pressure": 20.7,
+  "liquidity_flow": -30.2,
+  "angle": 145.6,
+  "magnitude": 36.6,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-07",
@@ -94,12 +94,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": -4.0,
+    "change": -3.0,
     "unit": "bp",
-    "end": 3.93,
-    "end_date": "2026-12-03",
-    "base": 3.97,
-    "base_date": "2026-11-03",
+    "end": 3.91,
+    "end_date": "2026-12-04",
+    "base": 3.94,
+    "base_date": "2026-11-04",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.561,
+    "change": 2.326,
     "unit": "pct",
-    "end": 104.92,
+    "end": 104.68,
     "end_date": "2026-12-07",
     "base": 102.3,
     "base_date": "2026-11-06",
@@ -124,11 +124,11 @@
   "contributions": {
    "US2Y": 0.35,
    "US10Y": 0.11,
-   "SOFR": -0.0267,
-   "DXY": -0.7683,
+   "SOFR": -0.02,
+   "DXY": -0.6978,
    "ONRRP": -0.0022
   },
-  "snapshot_stamp": "Dec 7 15:37 KST",
+  "snapshot_stamp": "Dec 7 22:35 KST",
   "prev_needle": {
    "x": -32.6,
    "y": 9.5,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.561,
+    "change": 2.326,
     "unit": "pct",
     "from_date": "2026-11-06",
     "to_date": "2026-12-07",
-    "text": "DXY +2.6% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.3% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US2Y",
@@ -183,8 +183,8 @@
    }
   ],
   "note": {
-   "text": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
-   "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721",
+   "text": "The won closed the Seoul session at 1,314.4 per dollar on December 7, up 8.3 won, after touching 1,312.8, its strongest level since September 30, 2024.",
+   "source_url": "https://www.koreatimes.co.kr/economy/20261207/korean-won-strengthens-against-us-dollar-ahead-of-fed-meeting",
    "kind": "verified_claim"
   }
  },
@@ -222,9 +222,9 @@
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [
      {
-      "claim": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
-      "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721",
-      "published_at": "2026-12-04"
+      "claim": "The won closed the Seoul session at 1,314.4 per dollar on December 7, up 8.3 won, after touching 1,312.8, its strongest level since September 30, 2024.",
+      "source_url": "https://www.koreatimes.co.kr/economy/20261207/korean-won-strengthens-against-us-dollar-ahead-of-fed-meeting",
+      "published_at": "2026-12-07"
      }
     ],
     "source": "Yahoo Finance (KRW=X)",
@@ -248,23 +248,23 @@
     "short": "KOSPI",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "5,226.92",
+    "metric_value": "5,223.94",
     "delta": "+4.1% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 24.1,
-    "flow": 6.5,
-    "tension": 30.4,
-    "priced_in_score": 24.1,
-    "momentum_score": 6.5,
-    "tension_score": 30.4,
-    "concentration": 30.4,
-    "disagreement": 30.4,
-    "claim": "KOSPI at 5,226.92 on Dec 7; +4.1% over 20 sessions; 24% of its 1-year range.",
+    "priced_in": 24.0,
+    "flow": 6.4,
+    "tension": 30.3,
+    "priced_in_score": 24.0,
+    "momentum_score": 6.4,
+    "tension_score": 30.3,
+    "concentration": 30.3,
+    "disagreement": 30.3,
+    "claim": "KOSPI at 5,223.94 on Dec 7; +4.1% over 20 sessions; 24% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
-      "claim": "The KOSPI ended the week of November 30 at 5,241.55, up 6.63% on the week despite a 5.01% drop on December 4.",
-      "source_url": "https://en.sedaily.com/market/2026/12/07/kospi-faces-test-as-openai-setback-jolts-market-despite",
+      "claim": "The KOSPI fell 0.34% to 5,223.94 on December 7 after dropping as low as 5,128.12, as foreign investors sold a net 586.3 billion won of shares.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261207006352320",
       "published_at": "2026-12-07"
      }
     ],
@@ -289,24 +289,24 @@
     "short": "KR Memory",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "191.9 (1y ago = 100)",
-    "delta": "+3.6% (20 sessions)",
+    "metric_value": "191.6 (1y ago = 100)",
+    "delta": "+3.5% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 30.6,
-    "flow": 3.6,
-    "tension": 21.0,
-    "priced_in_score": 30.6,
-    "momentum_score": 3.6,
-    "tension_score": 21.0,
-    "concentration": 21.0,
-    "disagreement": 21.0,
-    "claim": "Samsung + SK hynix at 191.9 (1y ago = 100) on Dec 7; +3.6% over 20 sessions; 31% of its 1-year range.",
+    "priced_in": 30.5,
+    "flow": 3.5,
+    "tension": 21.1,
+    "priced_in_score": 30.5,
+    "momentum_score": 3.5,
+    "tension_score": 21.1,
+    "concentration": 21.1,
+    "disagreement": 21.1,
+    "claim": "Samsung + SK hynix at 191.6 (1y ago = 100) on Dec 7; +3.5% over 20 sessions; 30% of its 1-year range.",
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
     "notes": [
      {
-      "claim": "South Korea's semiconductor exports reached a record $62.98 billion in November 2026, 51.8% of total exports of $121.64 billion, the trade ministry said on December 1.",
-      "source_url": "https://www.koreaherald.com/article/10955282",
-      "published_at": "2026-12-01"
+      "claim": "Samsung Electronics and SK hynix fell 1.75% and 1.52% on December 7, a second straight daily decline, with foreign investors net selling close to 490 billion won in the two stocks.",
+      "source_url": "https://news.sbs.co.kr/english/article.do?news_id=N1008881422",
+      "published_at": "2026-12-07"
      }
     ],
     "source": "Yahoo Finance (005930.KS, 000660.KS)",
@@ -322,6 +322,47 @@
      "flow_y": -0.05
     },
     "slot": "analysis:memory",
+    "detail_url": null
+   },
+   {
+    "id": "btc_lev",
+    "label": "BTC leverage (perp funding)",
+    "short": "BTC Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "-0.40 bp/8h",
+    "delta": "-0.49 bp/8h (20 sessions)",
+    "range_label": "166-day",
+    "priced_in": 0.0,
+    "flow": -26.9,
+    "tension": 47.3,
+    "priced_in_score": 0.0,
+    "momentum_score": -26.9,
+    "tension_score": 47.3,
+    "concentration": 47.3,
+    "disagreement": 47.3,
+    "claim": "BTC perp funding at -0.40 bp/8h on Dec 7; -0.49 bp/8h over 20 sessions; 0% of its 166-day range.",
+    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "notes": [
+     {
+      "claim": "Binance's BTCUSDT perpetual funding rate settled at -0.0091% per eight hours at 08:00 UTC on Dec. 7, 2026, down from 0.0011% at 00:00 UTC, with the mark price near 47,845.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=4",
+      "published_at": "2026-12-07"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2026-12-07",
+    "score_method": "deterministic",
+    "stale": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": 0.35,
+     "priced_in_y": -0.1,
+     "flow_x": 0.4,
+     "flow_y": -0.1
+    },
+    "slot": "analysis:btc_lev",
     "detail_url": null
    },
    {
@@ -366,64 +407,23 @@
     "detail_url": null
    },
    {
-    "id": "btc_lev",
-    "label": "BTC leverage (perp funding)",
-    "short": "BTC Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "0.11 bp/8h",
-    "delta": "+0.01 bp/8h (20 sessions)",
-    "range_label": "167-day",
-    "priced_in": 25.0,
-    "flow": 0.7,
-    "tension": 46.4,
-    "priced_in_score": 25.0,
-    "momentum_score": 0.7,
-    "tension_score": 46.4,
-    "concentration": 46.4,
-    "disagreement": 46.4,
-    "claim": "BTC perp funding at 0.11 bp/8h on Dec 7; +0.01 bp/8h over 20 sessions; 25% of its 167-day range.",
-    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-    "notes": [
-     {
-      "claim": "Binance's BTCUSDT perpetual funding rate settled at 0.0011% per eight hours at 00:00 UTC on Dec. 7, 2026, up from -0.0024% at 16:00 UTC on Dec. 6, with the mark price near 46,408.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=4",
-      "published_at": "2026-12-07"
-     }
-    ],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-07",
-    "score_method": "deterministic",
-    "stale": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:btc_lev",
-    "detail_url": null
-   },
-   {
     "id": "usd",
     "label": "US dollar (DXY)",
     "short": "DXY",
     "group": "FX",
     "node_id": "rates_funding",
-    "metric_value": "104.92",
-    "delta": "+2.6% (20 sessions)",
+    "metric_value": "104.68",
+    "delta": "+2.3% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 98.6,
-    "flow": 34.7,
-    "tension": 40.8,
-    "priced_in_score": 98.6,
-    "momentum_score": 34.7,
-    "tension_score": 40.8,
-    "concentration": 40.8,
-    "disagreement": 40.8,
-    "claim": "DXY at 104.92 on Dec 7; +2.6% over 20 sessions; 99% of its 1-year range.",
+    "priced_in": 95.9,
+    "flow": 32.6,
+    "tension": 38.7,
+    "priced_in_score": 95.9,
+    "momentum_score": 32.6,
+    "tension_score": 38.7,
+    "concentration": 38.7,
+    "disagreement": 38.7,
+    "claim": "DXY at 104.68 on Dec 7; +2.3% over 20 sessions; 96% of its 1-year range.",
     "read": "A firm dollar tightens global funding and reaches Korea through the won.",
     "notes": [],
     "source": "Yahoo Finance (DX-Y.NYB)",
@@ -479,8 +479,8 @@
   ]
  },
  "top_tension": [
-  "hy",
   "btc_lev",
+  "hy",
   "usd",
   "krw",
   "us2y",
@@ -490,16 +490,23 @@
  "editorial_items": [
   {
    "asset_or_theme": "SOFR (repo funding)",
-   "claim": "The Secured Overnight Financing Rate was 3.93% on December 3, 2026, down from 3.99% on December 2, on $3,298 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate was 3.91% on December 4, 2026, down from 3.93% on December 3 and 3.99% on December 2, on $3,243 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-04",
+   "published_at": "2026-12-07",
    "score_method": "llm"
   },
   {
    "asset_or_theme": "Treasury coupon supply",
-   "claim": "The Treasury is auctioning $58 billion of 3-year notes on December 7, a $39 billion 10-year note reopening on December 8 and a $22 billion 30-year bond reopening on December 10, all settling December 15.",
+   "claim": "The Treasury announced on December 3 offerings of $58 billion of 3-year notes, a $39 billion 10-year note reopening and a $22 billion 30-year bond reopening, all to be issued December 15.",
    "source_url": "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json",
    "published_at": "2026-12-03",
+   "score_method": "llm"
+  },
+  {
+   "asset_or_theme": "US payrolls (BLS)",
+   "claim": "US nonfarm payrolls were essentially unchanged in November 2026 (-6,000) with unemployment at 4.0%, and September and October were revised down by a combined 78,000, BLS reported on December 4.",
+   "source_url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "published_at": "2026-12-04",
    "score_method": "llm"
   },
   {
@@ -511,7 +518,7 @@
   },
   {
    "asset_or_theme": "BTC open interest (Binance)",
-   "claim": "Open interest in Binance's BTCUSDT perpetual was about 111,055 BTC (about $5.24 billion) at 04:00 UTC on Dec. 7, 2026, down from about 116,157 BTC (about $5.13 billion) 24 hours earlier.",
+   "claim": "Open interest in Binance's BTCUSDT perpetual was about 111,305 BTC (about $5.29 billion) at 12:00 UTC on Dec. 7, 2026, down from about 117,585 BTC (about $5.29 billion) 24 hours earlier.",
    "source_url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=8",
    "published_at": "2026-12-07",
    "score_method": "llm"
@@ -521,8 +528,8 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -32.4,
-   "y": 20.4,
+   "x": -30.2,
+   "y": 20.7,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
   },
@@ -557,30 +564,30 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-07T15:37+09:00",
+    "generated_at": "2026-12-07T22:35+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-07T15:37+09:00",
+    "generated_at": "2026-12-07T22:35+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-07T15:37+09:00",
+    "generated_at": "2026-12-07T22:35+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-07T15:37+09:00",
+    "generated_at": "2026-12-07T22:35+09:00",
     "items": 2
    }
   },
   "warnings": [],
-  "claims_kept": 11,
+  "claims_kept": 12,
   "claims_dropped": 0,
   "claims_rejected": 0,
   "stale_series": []
