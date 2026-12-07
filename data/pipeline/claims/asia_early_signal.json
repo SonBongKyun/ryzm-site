@@ -1,6 +1,6 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-07T08:45+09:00",
+ "generated_at": "2026-12-07T15:40+09:00",
  "items": [
   {
    "node_id": "asia_early_signal",
@@ -22,7 +22,7 @@
    "priced_in_score": 70,
    "momentum_score": 10,
    "tension_score": 65,
-   "claim": "The KOSPI ended the week of November 30 at 5,241.55, up 6.63% on the week despite a 5.01% drop on December 4, as foreigners bought a net 4.63 trillion won of shares.",
+   "claim": "The KOSPI ended the week of November 30 at 5,241.55, up 6.63% on the week despite a 5.01% drop on December 4.",
    "source_url": "https://en.sedaily.com/market/2026/12/07/kospi-faces-test-as-openai-setback-jolts-market-despite",
    "published_at": "2026-12-07"
   },
