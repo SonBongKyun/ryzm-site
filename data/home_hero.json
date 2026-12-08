@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-7-2026/",
+  "korea_close": "/articles/korea-close-december-8-2026/",
   "us_close": "/articles/us-close-december-7-2026/",
-  "as_of": "Dec 7, 2026, 06:45 KST (US Close publication)"
+  "as_of": "Dec 8, 2026, 18:45 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 7, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 7 16:00 ET · data delayed"
+  "date": "Dec 8, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 8 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,30 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Tesla lost 10.4% after its merger talks with SpaceX ended over valuation, and Nvidia fell another 5.7% to $130.87 as its delayed quarterly filing hung over chip stocks. The S&P 500 fell 1.02% to 7,222.54, its second straight loss of more than 1%, and the Nasdaq Composite dropped 1.49%. Seoul had already closed lower: the KOSPI slipped 0.34% to 5,223.94 on December 7.",
+   "text": "The KOSPI rose 2.00% to 5,328.41 and closed at its session high after opening 2.11% lower, as institutions and other corporations bought while foreigners sold 1,006.5 billion won. The KTB 3-year yield fell to 3.682%, but the won weakened 5.8 won to 1,320.2 per dollar ahead of the Fed.",
    "sources": [
-    "/articles/us-close-december-7-2026/",
-    "/articles/korea-close-december-7-2026/"
+    "/articles/korea-close-december-8-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Two company stories led a broader slide",
-    "text": "Tesla fell 10.4% and Nvidia 5.7%, and ten of the 11 S&P 500 sectors finished lower. Micron fell 6.7% and Broadcom 2.2%, AP said, while Caterpillar fell 3.9% and FedEx 4.7%.",
+    "head": "Rotation and buybacks did the lifting",
+    "text": "Institutions net bought 308.3 billion won and other corporations, the group that captures company buybacks, 914.2 billion won. SK hynix rose 2.92% to 1,270,000 won and Samsung Electronics 0.81% to 187,000 won, and gainers outnumbered decliners 718 to 172.",
     "sources": [
-     "/articles/us-close-december-7-2026/"
+     "/articles/korea-close-december-8-2026/"
     ]
    },
    {
-    "head": "Seoul's session was a narrower chip story",
-    "text": "Earlier on December 7 the KOSPI slipped 0.34% to 5,223.94 as Samsung Electronics closed down 1.75% at 185,500 won and SK hynix down 1.52%, while KOSPI gainers numbered 626 against 243 decliners.",
+    "head": "Foreign money kept leaving",
+    "text": "Foreigners net sold 1,006.5 billion won of KOSPI shares for a third straight session, including 496.6 billion won of SK hynix. The won weakened to 1,320.2 per dollar on a day the index rose 2.00%.",
     "sources": [
-     "/articles/korea-close-december-7-2026/"
+     "/articles/korea-close-december-8-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5018.85,
       5239.13,
       5375.36,
       5342.73,
@@ -72,10 +70,10 @@
       5348.86,
       5518.27,
       5241.55,
-      5223.94
+      5223.94,
+      5328.41
      ],
      "dates": [
-      "2026-11-09",
       "2026-11-10",
       "2026-11-11",
       "2026-11-12",
@@ -95,36 +93,37 @@
       "2026-12-02",
       "2026-12-03",
       "2026-12-04",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
      ],
-     "source_note": "20 sessions to Dec 4 from data/pipeline/history_full.json; Dec 7 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 7 from data/pipeline/history_full.json; Dec 8 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Bonds barely moved",
-    "text": "The 10-year Treasury yield slipped 1.8 basis points to 5.003% and the 2-year 1.0 basis point to 4.794%, Tradeweb 3 p.m. ET values reported by Dow Jones. Traders still expect a quarter point Fed hike on December 9, Reuters said.",
+    "tag": "Holding companies ran on policy",
+    "text": "Seoyon rose 17.87%, F&F Holdings 12.83% and AK Holdings 10.62% after the Capital Market Transformation Committee launched and an inheritance and gift tax amendment passed.",
     "sources": [
-     "/articles/us-close-december-7-2026/"
+     "/articles/korea-close-december-8-2026/"
     ]
    },
    {
-    "tag": "Oil kept sliding",
-    "text": "Brent (February) settled at $89.89 a barrel, down $1.74, or 1.9%, and WTI (January) at $81.59, down 1.88%. It was oil's third straight lower session, the Wall Street Journal said.",
+    "tag": "A cyberattack rebound",
+    "text": "LG Energy Solution jumped 7.95% a day after it halted global production following a cyberattack, and Samsung SDI gained 7.47%.",
     "sources": [
-     "/articles/us-close-december-7-2026/"
+     "/articles/korea-close-december-8-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 7",
-    "href": "/articles/us-close-december-7-2026/"
+    "label": "Korea Close, Dec 8",
+    "href": "/articles/korea-close-december-8-2026/"
    },
    {
-    "label": "Korea Close, Dec 7",
-    "href": "/articles/korea-close-december-7-2026/"
+    "label": "US Close, Dec 7",
+    "href": "/articles/us-close-december-7-2026/"
    }
   ]
  },
@@ -132,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 8 · 08:00 KST",
-    "kind": "Korea data",
-    "head": "Bank of Korea October balance of payments",
-    "if": "If the preliminary October balance of payments is weaker than expected → it would meet a won that already gained 8.3 won to 1,314.4 per dollar at the December 7 Seoul close.",
-    "sources": [
-     "/articles/korea-close-december-7-2026/"
-    ]
-   },
-   {
-    "when": "Dec 9",
-    "kind": "Company signal",
-    "head": "Nvidia's delayed 10-Q deadline",
-    "if": "If Nvidia files its 10-Q by December 9 → the filing question behind its 5.7% drop to $130.87 is answered; if not → it stays open for chip stocks.",
-    "sources": [
-     "/articles/us-close-december-7-2026/"
-    ]
-   },
-   {
-    "when": "Dec 10 KST",
+    "when": "Dec 10 · 04:00 KST",
     "kind": "Risk, priced-in check",
     "head": "FOMC decision (December 8 to 9 meeting)",
-    "if": "If the Fed raises rates by a quarter point on December 9, as traders still expect → that outcome is already in the market; if it moves a half point (about a 5% chance) → the surprise hits a 10-year yield at 5.003%.",
+    "if": "If the Fed hikes a quarter point, the outcome Yonhap says markets see as likely → it lands on a won that already weakened 5.8 won to 1,320.2 per dollar; if the statement leans toward more hikes → it meets foreign sellers who sold 1,006.5 billion won of KOSPI shares on December 8.",
     "sources": [
-     "/articles/us-close-december-7-2026/"
+     "/articles/korea-close-december-8-2026/"
+    ]
+   },
+   {
+    "when": "Dec 9 after the U.S. close · 07:00 KST Dec 10",
+    "kind": "Company signal",
+    "head": "Broadcom fiscal fourth-quarter results",
+    "if": "If Broadcom's results miss on AI hardware demand → that would test chipmakers that turned higher on December 8 even as foreigners sold 496.6 billion won of SK hynix.",
+    "sources": [
+     "/articles/korea-close-december-8-2026/"
+    ]
+   },
+   {
+    "when": "Dec 10 · 22:30 KST",
+    "kind": "US data",
+    "head": "U.S. consumer price index for November",
+    "if": "If November CPI runs hot → it would arrive after the Fed decision and meet a KTB 3-year yield that fell to 3.682% on December 8.",
+    "sources": [
+     "/articles/korea-close-december-8-2026/"
     ]
    }
   ],
-  "note": "Dates and odds: US Close, Dec 7 (Reuters), and Korea Close, Dec 7. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 8. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {

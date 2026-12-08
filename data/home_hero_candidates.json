@@ -2,85 +2,122 @@
  "version": 1,
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
-  "kind": "us-close",
-  "slug": "us-close-december-7-2026",
-  "href": "/articles/us-close-december-7-2026/",
-  "title": "US Close | December 7, 2026",
-  "session": "2026-12-07",
-  "published": "2026-12-07T06:45:00+09:00",
-  "label": "US Close, Dec 7"
+  "kind": "korea-close",
+  "slug": "korea-close-december-8-2026",
+  "href": "/articles/korea-close-december-8-2026/",
+  "title": "Korea Close | December 8, 2026",
+  "session": "2026-12-08",
+  "published": "2026-12-08T18:45:00+09:00",
+  "label": "Korea Close, Dec 8"
  },
  "pulse": {
-  "date": "Dec 7, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 7 16:00 ET · data delayed"
+  "date": "Dec 8, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 8 15:30 KST · data delayed"
  },
  "spark": {
-  "label": "S&P 500 close",
+  "label": "KOSPI, last 21 sessions",
   "values": [
-   7222.54
+   5239.13,
+   5375.36,
+   5342.73,
+   5290.53,
+   5100.5,
+   4968.48,
+   5067.44,
+   5137.89,
+   4869.96,
+   4708.54,
+   5006.03,
+   4697.51,
+   4711.21,
+   4915.68,
+   5221.17,
+   5284.58,
+   5348.86,
+   5518.27,
+   5241.55,
+   5223.94,
+   5328.41
   ],
   "dates": [
-   "2026-12-07"
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08"
   ],
-  "official_close": 7222.54,
-  "source_note": "Dec 7 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
+  "official_close": 5328.41,
+  "source_note": "20 sessions to Dec 7 from data/pipeline/history_full.json; Dec 8 is the final close from the Korea Close."
  },
  "numbers": [
   {
-   "label": "Treasury 10-year",
-   "value": "5.003",
-   "context": "Treasury 10-year 5.003 percent, down 1.8 basis points. Treasury 2-year 4.794 percent, down 1.0 basis point. Both are Tradeweb 3 p.m. ET values reported by Dow Jones. Treasury had not posted its official par curve for December 7.",
-   "source": "/articles/us-close-december-7-2026/"
+   "label": "KTB 3-year",
+   "value": "3.682",
+   "context": "KTB 3-year 3.682 percent, down 2.2 basis points. KTB 10-year 3.843 percent, down 3.5 basis points. Both are Yonhap closing table values based on Yonhap Infomax data.",
+   "source": "/articles/korea-close-december-8-2026/"
   },
   {
-   "label": "Treasury 2-year",
-   "value": "4.794",
-   "context": "Treasury 2-year 4.794 percent, down 1.0 basis point. Both are Tradeweb 3 p.m. ET values reported by Dow Jones. Treasury had not posted its official par curve for December 7.",
-   "source": "/articles/us-close-december-7-2026/"
+   "label": "KTB 10-year",
+   "value": "3.843",
+   "context": "KTB 10-year 3.843 percent, down 3.5 basis points. Both are Yonhap closing table values based on Yonhap Infomax data.",
+   "source": "/articles/korea-close-december-8-2026/"
   },
   {
-   "label": "Dollar index",
-   "value": "104.644",
-   "context": "Dollar index 104.644, down 0.24 percent, at 3 p.m. ET, per Xinhua. It is a late quote, so it is not a settlement value.",
-   "source": "/articles/us-close-december-7-2026/"
+   "label": "USD/KRW",
+   "value": "1,320.2",
+   "context": "USD/KRW 1,320.2 at the 15:30 Seoul close, up 5.8 won from 1,314.4, per Yonhap.",
+   "source": "/articles/korea-close-december-8-2026/"
   },
   {
-   "label": "S&P 500",
-   "value": "7,222.54",
-   "context": "S&P 500 7,222.54, down 74.53 points, or 1.02 percent.",
-   "source": "/articles/us-close-december-7-2026/"
+   "label": "KOSPI",
+   "value": "5,328.41",
+   "context": "KOSPI 5,328.41, up 104.47 points, or 2.00 percent. The session high was 5,328.41 and the low 5,105.98, per Naver Finance index data.",
+   "source": "/articles/korea-close-december-8-2026/"
   },
   {
-   "label": "Nasdaq Composite",
-   "value": "23,826.04",
-   "context": "Nasdaq Composite 23,826.04, down 360.74 points, or 1.49 percent.",
-   "source": "/articles/us-close-december-7-2026/"
-  },
-  {
-   "label": "Dow Jones Industrial Average",
-   "value": "50,420.61",
-   "context": "Dow Jones Industrial Average 50,420.61, down 340.18 points, or 0.67 percent.",
-   "source": "/articles/us-close-december-7-2026/"
-  },
-  {
-   "label": "PHLX Semiconductor Index",
-   "value": "8,991.8",
-   "context": "PHLX Semiconductor Index 8,991.8, down 3.96 percent. The level is from Investing.com and is not independently verified. The percentage matches Cailian Press.",
-   "source": "/articles/us-close-december-7-2026/"
-  },
-  {
-   "label": "Russell 2000",
-   "value": "2,725.26",
-   "context": "Russell 2000 2,725.26, down 1.72 percent, per market data pages. Not independently verified.",
-   "source": "/articles/us-close-december-7-2026/"
-  },
-  {
-   "label": "VIX",
-   "value": "23.26",
-   "context": "VIX 23.26, up 1.59 points, per market data pages. The Cboe file could not be checked, so the level is not independently verified.",
-   "source": "/articles/us-close-december-7-2026/"
+   "label": "KOSDAQ",
+   "value": "729.53",
+   "context": "KOSDAQ 729.53, up 22.26 points, or 3.15 percent.",
+   "source": "/articles/korea-close-december-8-2026/"
   }
  ],
- "next": []
+ "next": [
+  {
+   "text": "December 9, 8 a.m. KST: Bank of Korea preliminary third-quarter national income.",
+   "source": "/articles/korea-close-december-8-2026/"
+  },
+  {
+   "text": "December 9, 2 p.m. ET (4 a.m. KST, December 10): FOMC statement, with a press conference at 2:30 p.m. ET.",
+   "source": "/articles/korea-close-december-8-2026/"
+  },
+  {
+   "text": "December 9, after the U.S. close: Broadcom fiscal fourth-quarter results, with a call at 5 p.m. ET (7 a.m. KST, December 10).",
+   "source": "/articles/korea-close-december-8-2026/"
+  },
+  {
+   "text": "December 10, 8:30 a.m. ET (10:30 p.m. KST): U.S. consumer price index for November.",
+   "source": "/articles/korea-close-december-8-2026/"
+  },
+  {
+   "text": "December 22: deadline for the 7.6 billion dollar capital call on the Texas power project.",
+   "source": "/articles/korea-close-december-8-2026/"
+  }
+ ]
 }
