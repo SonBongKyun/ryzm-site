@@ -1,7 +1,19 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-09T22:40+09:00",
+ "generated_at": "2026-12-10T08:40+09:00",
  "items": [
+  {
+   "node_id": "asia_early_signal",
+   "asset_or_theme": "Korea-US policy-rate gap",
+   "metric_value": "1.00 pp",
+   "delta": "+0.25 pp after Fed hike",
+   "priced_in_score": 60,
+   "momentum_score": -10,
+   "tension_score": 55,
+   "claim": "After the Fed's December 9 hike, the gap between the US upper bound and the Bank of Korea's 3.25% base rate widened back to 1.00 percentage point, Yonhap reported.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261210018900002",
+   "published_at": "2026-12-10"
+  },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
@@ -12,18 +24,6 @@
    "tension_score": 60,
    "claim": "The KOSPI closed at 5,260.88 on December 9, down 67.53 points or 1.27%, as foreign investors net sold 923.4 billion won of shares for a fourth straight session, according to Korea Exchange data.",
    "source_url": "https://biz.heraldcorp.com/article/10964456",
-   "published_at": "2026-12-09"
-  },
-  {
-   "node_id": "asia_early_signal",
-   "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": 1319.9,
-   "delta": "-0.3 won d/d",
-   "priced_in_score": 60,
-   "momentum_score": -5,
-   "tension_score": 35,
-   "claim": "The dollar-won rate closed daytime trading at 1,319.9 won at 3:30 p.m. on December 9, down 0.3 won from the previous session, after touching 1,325.8 won around 9:40 a.m.",
-   "source_url": "https://www.yna.co.kr/view/AKR20261209143600002",
    "published_at": "2026-12-09"
   },
   {
