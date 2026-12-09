@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 7 22:35 KST
+Snapshot: Dec 9 15:30 KST
 
-**Stagflation Defense.** Rate pressure +20.7, liquidity flow −30.2.
+**Stagflation Defense.** Rate pressure +29.5, liquidity flow −31.7.
 
-- DXY +2.3% in 20 sessions: tighter dollar liquidity.
-- US 2Y +21 bp in 20 sessions: more rate pressure.
-- US 10Y +11 bp in 20 sessions: more rate pressure.
+- DXY +2.5% in 20 sessions: tighter dollar liquidity.
+- US 2Y +32 bp in 20 sessions: more rate pressure.
+- US 10Y +15 bp in 20 sessions: more rate pressure.
 
-Note: The won closed the Seoul session at 1,314.4 per dollar on December 7, up 8.3 won, after touching 1,312.8, its strongest level since September 30, 2024.
+Note: The dollar-won rate ended overnight trading at 1,319.00 won at 7:00 a.m. on December 9, down 1.20 won from the 1,320.20 won daytime close.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._
