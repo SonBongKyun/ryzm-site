@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-9-2026/",
-  "us_close": "/articles/us-close-december-7-2026/",
-  "as_of": "Dec 9, 2026, 17:00 KST (Korea Close publication)"
+  "us_close": "/articles/us-close-december-9-2026/",
+  "as_of": "Dec 9, 2026, 06:45 KST (US Close publication)"
  },
  "pulse": {
   "date": "Dec 9, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 9 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 9 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,23 +29,25 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI fell 1.27% to 5,260.88 as foreigners net sold 923.4 billion won and institutions 372.2 billion won, led by Samsung Electronics and SK hynix ahead of the December 10 Fed decision. Bonds rallied into the close: the KTB 3-year yield fell 4.2 basis points to 3.640% and the 10-year 6.7 basis points to 3.776%. The won slipped 0.3 won to 1,319.9 per dollar.",
+   "text": "The Fed raised rates a quarter point to 4 to 4.25 percent and penciled in at least two more hikes for 2027, yet the S&P 500 closed almost flat, up 0.01% at 7,258.07, as Micron jumped 11.11%. The 10-year Treasury yield fell 9 basis points to 4.92%. Seoul had already closed lower: the KOSPI fell 1.27% to 5,260.88 on December 9.",
    "sources": [
+    "/articles/us-close-december-9-2026/",
     "/articles/korea-close-december-9-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Foreign selling hit SK hynix hardest",
-    "text": "Foreigners net sold 629.3 billion won of SK hynix and 128.2 billion won of Samsung Electronics, and Yonhap said foreigners have been net sellers for four straight sessions. SK hynix dropped 3.23% to 1,229,000 won and Samsung Electronics fell 2.46% to 182,400 won.",
+    "head": "Chips carried a flat index past a hawkish Fed",
+    "text": "Micron rose 11.11% to $739.08 after a limit on large buybacks tied to CHIPS Act funding expired, and Nvidia gained 2.35% to $132.82. Five of 11 S&P 500 sectors fell, with Adobe down 5.66% and Tesla 4.30%.",
     "sources": [
-     "/articles/korea-close-december-9-2026/"
+     "/articles/us-close-december-9-2026/"
     ]
    },
    {
-    "head": "Most stocks rose anyway",
-    "text": "The KOSPI opened 1.63% lower at 5,241.31 and never recovered, yet KOSPI gainers outnumbered decliners 475 to 390, with 44 unchanged. Pharmaceuticals rose 2.84% and transport and warehousing 2.20%, while Samsung Biologics gained 4.84%.",
+    "head": "Seoul's session came before the Fed and the chip rally",
+    "text": "The KOSPI fell 1.27% to 5,260.88 on December 9 as foreign investors sold close to 922 billion won of shares, Yonhap said, before Micron's 11.11% jump in New York.",
     "sources": [
+     "/articles/us-close-december-9-2026/",
      "/articles/korea-close-december-9-2026/"
     ],
     "spark": {
@@ -102,28 +104,28 @@
   ],
   "noise": [
    {
-    "tag": "The won ended where it started",
-    "text": "USD/KRW opened at 1,322 and hit 1,325.8 around 9:40 a.m., then drifted back to 1,319.9 at the 15:30 Seoul close, down 0.3 won.",
+    "tag": "Yields fell after a hawkish hike",
+    "text": "The 10-year Treasury yield fell 9 basis points to 4.92% from 5.01%, and the 2-year fell 5 basis points to 4.78% from 4.83%, official Treasury par yield curve values.",
     "sources": [
-     "/articles/korea-close-december-9-2026/"
+     "/articles/us-close-december-9-2026/"
     ]
    },
    {
-    "tag": "Turnover thinned out",
-    "text": "KOSPI turnover came to 12.121 trillion won. News1 put that 19.6% below the December 8 level and called it the lowest of the year.",
+    "tag": "Oil slid on a supply build",
+    "text": "Brent (February) settled at $89.70 a barrel, down $1.05, or 1.16%, its lowest close in more than two weeks, and WTI (January) settled at $82.01, down 0.34%.",
     "sources": [
-     "/articles/korea-close-december-9-2026/"
+     "/articles/us-close-december-9-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 9",
-    "href": "/articles/korea-close-december-9-2026/"
+    "label": "US Close, Dec 9",
+    "href": "/articles/us-close-december-9-2026/"
    },
    {
-    "label": "US Close, Dec 7",
-    "href": "/articles/us-close-december-7-2026/"
+    "label": "Korea Close, Dec 9",
+    "href": "/articles/korea-close-december-9-2026/"
    }
   ]
  },
@@ -131,34 +133,35 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 10 · early morning KST",
-    "kind": "Risk, priced-in check",
-    "head": "FOMC decision",
-    "if": "If the Fed raises rates by 25 basis points, the outcome Yonhap says markets expect → it lands on a KTB 3-year yield that fell 4.2 basis points to 3.640% on December 9; if the statement leans toward more hikes → it meets foreign sellers who net sold 923.4 billion won of KOSPI shares.",
-    "sources": [
-     "/articles/korea-close-december-9-2026/"
-    ]
-   },
-   {
-    "when": "Dec 10 · 07:00 KST",
-    "kind": "Company signal",
-    "head": "Broadcom fiscal fourth-quarter results call",
-    "if": "If Broadcom's results, with a call at 5 p.m. ET on December 9 (7 a.m. KST, December 10), miss on AI hardware demand → that would test chipmakers after SK hynix dropped 3.23% and Samsung Electronics fell 2.46%.",
-    "sources": [
-     "/articles/korea-close-december-9-2026/"
-    ]
-   },
-   {
     "when": "Dec 10 · U.S. time",
-    "kind": "US data and company signal",
-    "head": "U.S. November CPI and Nvidia's 10-Q deadline",
-    "if": "If Nvidia's 10-Q is delayed further → it would extend the filing doubts that Yonhap tied to the chip selling, after foreigners net sold 629.3 billion won of SK hynix; if November CPI runs hot → it would follow a Fed decision where a 25 basis point hike is expected.",
+    "kind": "US data",
+    "head": "U.S. consumer price index for November",
+    "if": "If November CPI runs hot → it would follow a Fed that raised rates to 4 to 4.25 percent and penciled in more hikes for 2027; if it cools → it would meet a 10-year Treasury yield that fell 9 basis points to 4.92% on December 9.",
     "sources": [
+     "/articles/us-close-december-9-2026/"
+    ]
+   },
+   {
+    "when": "Dec 10",
+    "kind": "Company signal",
+    "head": "Nvidia's delayed 10-Q filing",
+    "if": "If Nvidia's delayed 10-Q is confirmed as filed → the filing question that hung over chip stocks is answered after Nvidia gained 2.35% to $132.82; if it stays unconfirmed → it remains open for chip stocks.",
+    "sources": [
+     "/articles/us-close-december-9-2026/"
+    ]
+   },
+   {
+    "when": "Dec 10 KST",
+    "kind": "Korea market event",
+    "head": "KOSPI 200 futures and options expiry",
+    "if": "If expiry flows add to selling → they would meet a KOSPI that fell 1.27% to 5,260.88 on December 9; if they fade → the Seoul session turns to how it reads Micron's 11.11% jump and Broadcom's results.",
+    "sources": [
+     "/articles/us-close-december-9-2026/",
      "/articles/korea-close-december-9-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 9. Scenarios, not forecasts."
+  "note": "Dates: US Close, Dec 9, and Korea Close, Dec 9. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
