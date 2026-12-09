@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-8-2026/",
+  "korea_close": "/articles/korea-close-december-9-2026/",
   "us_close": "/articles/us-close-december-7-2026/",
-  "as_of": "Dec 8, 2026, 18:45 KST (Korea Close publication)"
+  "as_of": "Dec 9, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 8, 2026",
+  "date": "Dec 9, 2026",
   "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 8 15:30 KST · data delayed"
+  "asof": "Seoul close, Dec 9 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI rose 2.00% to 5,328.41 and closed at its session high after opening 2.11% lower, as institutions and other corporations bought while foreigners sold 1,006.5 billion won. The KTB 3-year yield fell to 3.682%, but the won weakened 5.8 won to 1,320.2 per dollar ahead of the Fed.",
+   "text": "The KOSPI fell 1.27% to 5,260.88 as foreigners net sold 923.4 billion won and institutions 372.2 billion won, led by Samsung Electronics and SK hynix ahead of the December 10 Fed decision. Bonds rallied into the close: the KTB 3-year yield fell 4.2 basis points to 3.640% and the 10-year 6.7 basis points to 3.776%. The won slipped 0.3 won to 1,319.9 per dollar.",
    "sources": [
-    "/articles/korea-close-december-8-2026/"
+    "/articles/korea-close-december-9-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Rotation and buybacks did the lifting",
-    "text": "Institutions net bought 308.3 billion won and other corporations, the group that captures company buybacks, 914.2 billion won. SK hynix rose 2.92% to 1,270,000 won and Samsung Electronics 0.81% to 187,000 won, and gainers outnumbered decliners 718 to 172.",
+    "head": "Foreign selling hit SK hynix hardest",
+    "text": "Foreigners net sold 629.3 billion won of SK hynix and 128.2 billion won of Samsung Electronics, and Yonhap said foreigners have been net sellers for four straight sessions. SK hynix dropped 3.23% to 1,229,000 won and Samsung Electronics fell 2.46% to 182,400 won.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ]
    },
    {
-    "head": "Foreign money kept leaving",
-    "text": "Foreigners net sold 1,006.5 billion won of KOSPI shares for a third straight session, including 496.6 billion won of SK hynix. The won weakened to 1,320.2 per dollar on a day the index rose 2.00%.",
+    "head": "Most stocks rose anyway",
+    "text": "The KOSPI opened 1.63% lower at 5,241.31 and never recovered, yet KOSPI gainers outnumbered decliners 475 to 390, with 44 unchanged. Pharmaceuticals rose 2.84% and transport and warehousing 2.20%, while Samsung Biologics gained 4.84%.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5239.13,
       5375.36,
       5342.73,
       5290.53,
@@ -71,10 +70,10 @@
       5518.27,
       5241.55,
       5223.94,
-      5328.41
+      5328.41,
+      5260.88
      ],
      "dates": [
-      "2026-11-10",
       "2026-11-11",
       "2026-11-12",
       "2026-11-13",
@@ -94,32 +93,33 @@
       "2026-12-03",
       "2026-12-04",
       "2026-12-07",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-09"
      ],
-     "source_note": "20 sessions to Dec 7 from data/pipeline/history_full.json; Dec 8 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 8 from data/pipeline/history_full.json; Dec 9 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Holding companies ran on policy",
-    "text": "Seoyon rose 17.87%, F&F Holdings 12.83% and AK Holdings 10.62% after the Capital Market Transformation Committee launched and an inheritance and gift tax amendment passed.",
+    "tag": "The won ended where it started",
+    "text": "USD/KRW opened at 1,322 and hit 1,325.8 around 9:40 a.m., then drifted back to 1,319.9 at the 15:30 Seoul close, down 0.3 won.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ]
    },
    {
-    "tag": "A cyberattack rebound",
-    "text": "LG Energy Solution jumped 7.95% a day after it halted global production following a cyberattack, and Samsung SDI gained 7.47%.",
+    "tag": "Turnover thinned out",
+    "text": "KOSPI turnover came to 12.121 trillion won. News1 put that 19.6% below the December 8 level and called it the lowest of the year.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 8",
-    "href": "/articles/korea-close-december-8-2026/"
+    "label": "Korea Close, Dec 9",
+    "href": "/articles/korea-close-december-9-2026/"
    },
    {
     "label": "US Close, Dec 7",
@@ -131,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 10 · 04:00 KST",
+    "when": "Dec 10 · early morning KST",
     "kind": "Risk, priced-in check",
-    "head": "FOMC decision (December 8 to 9 meeting)",
-    "if": "If the Fed hikes a quarter point, the outcome Yonhap says markets see as likely → it lands on a won that already weakened 5.8 won to 1,320.2 per dollar; if the statement leans toward more hikes → it meets foreign sellers who sold 1,006.5 billion won of KOSPI shares on December 8.",
+    "head": "FOMC decision",
+    "if": "If the Fed raises rates by 25 basis points, the outcome Yonhap says markets expect → it lands on a KTB 3-year yield that fell 4.2 basis points to 3.640% on December 9; if the statement leans toward more hikes → it meets foreign sellers who net sold 923.4 billion won of KOSPI shares.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ]
    },
    {
-    "when": "Dec 9 after the U.S. close · 07:00 KST Dec 10",
+    "when": "Dec 10 · 07:00 KST",
     "kind": "Company signal",
-    "head": "Broadcom fiscal fourth-quarter results",
-    "if": "If Broadcom's results miss on AI hardware demand → that would test chipmakers that turned higher on December 8 even as foreigners sold 496.6 billion won of SK hynix.",
+    "head": "Broadcom fiscal fourth-quarter results call",
+    "if": "If Broadcom's results, with a call at 5 p.m. ET on December 9 (7 a.m. KST, December 10), miss on AI hardware demand → that would test chipmakers after SK hynix dropped 3.23% and Samsung Electronics fell 2.46%.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ]
    },
    {
-    "when": "Dec 10 · 22:30 KST",
-    "kind": "US data",
-    "head": "U.S. consumer price index for November",
-    "if": "If November CPI runs hot → it would arrive after the Fed decision and meet a KTB 3-year yield that fell to 3.682% on December 8.",
+    "when": "Dec 10 · U.S. time",
+    "kind": "US data and company signal",
+    "head": "U.S. November CPI and Nvidia's 10-Q deadline",
+    "if": "If Nvidia's 10-Q is delayed further → it would extend the filing doubts that Yonhap tied to the chip selling, after foreigners net sold 629.3 billion won of SK hynix; if November CPI runs hot → it would follow a Fed decision where a 25 basis point hike is expected.",
     "sources": [
-     "/articles/korea-close-december-8-2026/"
+     "/articles/korea-close-december-9-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 8. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 9. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
