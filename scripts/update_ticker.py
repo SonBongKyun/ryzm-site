@@ -23,8 +23,9 @@ tiny basis label, from the quote time Yahoo returns: "Seoul close" (USD/KRW only
 is the 15:30 KST mark), "close" (KOSPI once the quote is at or after the 15:30 KST close),
 otherwise "delayed". Treasury, SOFR and ON RRP keep just their as-of date. The stamp reads
 "Prices updated <time> KST"; the Market read block states when the dial was computed.
-An item whose source fails is dropped;
-if fewer than four items remain, nothing is written. Only the block between
+An item whose source fails keeps its previous value and date from index.html
+(carry_over), so a single failed fetch never drops a ticker item;
+if fewer than four items are fetched, nothing is written. Only the block between
 <!-- ticker --> and <!-- /ticker --> in index.html changes, and the file's
 existing line endings are kept. Python 3 standard library only.
 """
@@ -133,6 +134,32 @@ def collect():
     return items, errors
 
 
+ITEM_RE = re.compile(r'<span class="ticker-item"><strong>(.*?)</strong> (.*?) <em>(.*?)</em>'
+                     r'(?: <small class="tk-basis">(.*?)</small>)?</span>')
+
+
+def carry_over(items, raw):
+    """Merge fresh items with the ticker already in index.html.
+
+    Keeps the old item order. A label that is missing from the fresh fetch keeps its
+    previous value, date and basis. Returns (merged, kept_labels)."""
+    m = BLOCK_RE.search(raw)
+    old = [g for g in ITEM_RE.findall(m.group(2))] if m else []
+    fresh = {i[0]: i for i in items}
+    merged, kept, seen = [], [], set()
+    for label, val, d, basis in old:
+        if label in seen:
+            continue
+        seen.add(label)
+        if label in fresh:
+            merged.append(fresh[label])
+        else:
+            merged.append((label, val, d, basis) if basis else (label, val, d))
+            kept.append(label)
+    merged += [i for i in items if i[0] not in seen]
+    return merged, kept
+
+
 def render(items, nl, now=None):
     def one(label, val, d, basis=""):
         # the basis label goes after </em> so the date stays the first <em> (dashboard.js and
@@ -175,6 +202,9 @@ def main():
         return 1
     raw = open(INDEX, "rb").read().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
+    items, kept = carry_over(items, raw)
+    for label in kept:
+        print("source failed, kept previous value:", label, file=sys.stderr)
     block = render(items, nl)
     if dry:
         print(block)
