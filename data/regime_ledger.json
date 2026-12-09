@@ -901,6 +901,51 @@
     "text": "The won closed the Seoul session at 1,314.4 per dollar on December 7, up 8.3 won, after touching 1,312.8, its strongest level since September 30, 2024.",
     "source_url": "https://www.koreatimes.co.kr/economy/20261207/korean-won-strengthens-against-us-dollar-ahead-of-fed-meeting"
    }
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 9 15:30 KST",
+   "recorded_at": "2026-12-09T15:31+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -31.7,
+   "y": 29.5,
+   "stale": false,
+   "drivers": [
+    "DXY +2.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +32 bp in 20 sessions: more rate pressure.",
+    "US 10Y +15 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 40,
+     "priced_in": 6,
+     "flow": -34,
+     "delta": "+32 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 40,
+     "priced_in": 97,
+     "flow": 34,
+     "delta": "+2.5% (20 sessions)"
+    },
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 39,
+     "priced_in": 28,
+     "flow": -31,
+     "delta": "-0.60 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The dollar-won rate ended overnight trading at 1,319.00 won at 7:00 a.m. on December 9, down 1.20 won from the 1,320.20 won daytime close.",
+    "source_url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261209070102506"
+   }
   }
  ]
 }
