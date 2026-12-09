@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-09T15:30+09:00",
- "snapshot_stamp": "Dec 9 15:30 KST",
+ "generated_at": "2026-12-09T22:30+09:00",
+ "snapshot_stamp": "Dec 9 22:29 KST",
  "errors": [],
  "stale_series": [],
  "series": [
@@ -14,7 +14,7 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
     {
      "date": "2026-09-11",
@@ -267,7 +267,7 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
     {
      "date": "2026-09-11",
@@ -520,12 +520,8 @@
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
-    {
-     "date": "2026-09-10",
-     "value": 3.62
-    },
     {
      "date": "2026-09-11",
      "value": 3.62
@@ -761,6 +757,10 @@
     {
      "date": "2026-12-07",
      "value": 3.91
+    },
+    {
+     "date": "2026-12-08",
+     "value": 3.91
     }
    ]
   },
@@ -773,7 +773,7 @@
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
     {
      "date": "2026-09-11",
@@ -1026,7 +1026,7 @@
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
     {
      "date": "2026-09-15",
@@ -1266,7 +1266,7 @@
     },
     {
      "date": "2026-12-09",
-     "value": 104.767
+     "value": 104.616
     }
    ]
   },
@@ -1279,7 +1279,7 @@
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
     {
      "date": "2026-09-16",
@@ -1519,7 +1519,7 @@
     },
     {
      "date": "2026-12-09",
-     "value": 1319.57996
+     "value": 1319.68994
     }
    ]
   },
@@ -1532,7 +1532,7 @@
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-09T15:30+09:00",
+   "last_success": "2026-12-09T22:30+09:00",
    "history": [
     {
      "date": "2026-09-11",
@@ -1772,7 +1772,7 @@
     },
     {
      "date": "2026-12-09",
-     "value": 5253.47998
+     "value": 5260.87988
     }
    ]
   }
