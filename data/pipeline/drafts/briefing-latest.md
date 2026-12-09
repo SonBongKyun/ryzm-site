@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 9 22:29 KST
+Snapshot: Dec 10 07:57 KST
 
-**Stagflation Defense.** Rate pressure +30.1, liquidity flow −30.3.
+**Stagflation Defense.** Rate pressure +19.8, liquidity flow −29.8.
 
 - DXY +2.3% in 20 sessions: tighter dollar liquidity.
-- US 2Y +32 bp in 20 sessions: more rate pressure.
-- US 10Y +15 bp in 20 sessions: more rate pressure.
+- US 2Y +22 bp in 20 sessions: more rate pressure.
+- US 10Y +4 bp in 20 sessions: more rate pressure.
 
-Note: The dollar-won rate closed daytime trading at 1,319.9 won at 3:30 p.m. on December 9, down 0.3 won from the previous session, after touching 1,325.8 won around 9:40 a.m.
+Note: The KOSPI closed at 5,260.88 on December 9, down 67.53 points or 1.27%, as foreign investors net sold 923.4 billion won of shares for a fourth straight session, according to Korea Exchange data.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._
