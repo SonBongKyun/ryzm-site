@@ -991,6 +991,51 @@
     "text": "The dollar-won rate closed daytime trading at 1,319.9 won at 3:30 p.m. on December 9, down 0.3 won from the previous session, after touching 1,325.8 won around 9:40 a.m.",
     "source_url": "https://www.yna.co.kr/view/AKR20261209143600002"
    }
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 10 07:57 KST",
+   "recorded_at": "2026-12-10T08:35+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -29.8,
+   "y": 19.8,
+   "stale": false,
+   "drivers": [
+    "DXY +2.3% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +22 bp in 20 sessions: more rate pressure.",
+    "US 10Y +4 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 38,
+     "priced_in": 29,
+     "flow": -5,
+     "delta": "+4 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 38,
+     "priced_in": 95,
+     "flow": 32,
+     "delta": "+2.3% (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 38,
+     "priced_in": 59,
+     "flow": -24,
+     "delta": "-0.54 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI closed at 5,260.88 on December 9, down 67.53 points or 1.27%, as foreign investors net sold 923.4 billion won of shares for a fourth straight session, according to Korea Exchange data.",
+    "source_url": "https://biz.heraldcorp.com/article/10964456"
+   }
   }
  ]
 }

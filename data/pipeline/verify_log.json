@@ -1,60 +1,60 @@
 {
- "run_id": "20261209T2230",
+ "run_id": "20261210T0833",
  "verdicts": [
+  {
+   "claim_id": "8fdd57840d26",
+   "verdict": "keep",
+   "reason": "Re-fetched Yonhap Dec 10 06:49 KST article: Fed range 4.00-4.25%, BOK 3.25%, gap back to 1.00 pp."
+  },
   {
    "claim_id": "5eeaf69fb9ee",
    "verdict": "keep",
-   "reason": "Re-fetched Herald Business Dec 9 article: KOSPI 5,260.88, -67.53 (1.27%), foreigners net sold 923.4B won, fourth consecutive session."
-  },
-  {
-   "claim_id": "225f688909cc",
-   "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 9 16:13 KST article: 1,319.9 won at 3:30 p.m., down 0.3 won, intraday high 1,325.8 around 9:40 a.m."
+   "reason": "Re-fetched Herald Business Dec 9 article: KOSPI 5,260.88, -67.53, foreign net selling 923.4B won."
   },
   {
    "claim_id": "e469c229e64f",
    "verdict": "keep",
-   "reason": "Re-fetched Businesskorea Dec 9 article: foreign net selling of 629.36B won SK hynix and 128.27B won Samsung, about 82% of total."
+   "reason": "Re-fetched Businesskorea Dec 9 article: SK hynix 629.36B won, Samsung 128.27B won, about 82%."
   },
   {
-   "claim_id": "5c062d59fc26",
+   "claim_id": "606e2502e6dd",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT -0.000018 at 08:00 UTC Dec 9, -0.00004 at 00:00 UTC."
+   "reason": "Re-fetched Bitget API: BTCUSDT -0.000032 at 16:00 UTC Dec 9, -0.000018 at 08:00 UTC."
   },
   {
-   "claim_id": "5549a439aed6",
+   "claim_id": "46696624974d",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: ETHUSDT -0.000015 at 08:00 UTC Dec 9, 0.000018 at 00:00 UTC."
+   "reason": "Re-fetched Bitget API: ETHUSDT 0.000013 at 16:00 UTC Dec 9, -0.000015 at 08:00 UTC."
   },
   {
-   "claim_id": "efb894034d9b",
+   "claim_id": "56d7b6dee762",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT open interest about 36,953 BTC minutes later, consistent with about 36,956."
+   "reason": "Re-fetched Bitget API: BTCUSDT open interest about 37,644 BTC minutes later, consistent with about 37,656."
   },
   {
-   "claim_id": "023f656238d7",
+   "claim_id": "f45f77d71b25",
    "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLH0A0HYM2: 3.63 on 2026-12-07, 3.55 on 12-04, 3.48 on 12-03."
+   "reason": "Re-fetched FRED BAMLH0A0HYM2: 3.60 on 2026-12-08, 3.63 on 12-07, 3.48 on 12-03."
   },
   {
-   "claim_id": "be862e00680f",
+   "claim_id": "c0e9bad0cafe",
    "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLC0A0CM: 0.96 on 2026-12-07, 0.94 on 12-04."
+   "reason": "Re-fetched FRED BAMLC0A0CM: 0.95 on 2026-12-08, 0.96 on 12-07."
   },
   {
-   "claim_id": "506285bb146d",
+   "claim_id": "db078f16ad18",
    "verdict": "keep",
-   "reason": "Re-fetched Treasury 2026 par yield CSV: 2Y 4.83 on 12/08 vs 4.79 on 12/07; 10Y 5.01 both days."
+   "reason": "Re-fetched Fed Dec 9 FOMC statement: raise by 1/4 point to 4 to 4-1/4 percent, 12-0 vote."
   },
   {
-   "claim_id": "aff29596ee94",
+   "claim_id": "80d7a6670144",
    "verdict": "keep",
-   "reason": "Re-fetched TreasuryDirect auctioned (7 days): 10-year reopening $39B at 4.977%, b/c 2.64; 3-year $58B at 4.819%, b/c 2.74."
+   "reason": "Re-fetched Treasury par yield CSV: 2Y 4.78 (Dec 9) vs 4.83 (Dec 8); 10Y 4.92 vs 5.01."
   },
   {
    "claim_id": "d83c65936950",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed SOFR API: 3.91% on 2026-12-08 and 12-07, 3.99% on 12-02, volume $3,221B."
+   "reason": "Re-fetched NY Fed SOFR API: 3.91% on Dec 8 with $3,221B volume; 3.91 Dec 7, 3.99 Dec 2."
   }
  ]
 }
