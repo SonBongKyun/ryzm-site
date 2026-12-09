@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "how-dollar-liquidity-drives-asian-markets",
   "korea-close-december-8-2026",
   "korea-close-december-7-2026",
   "us-close-december-7-2026",
@@ -64,6 +65,23 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "how-dollar-liquidity-drives-asian-markets",
+   "path": "/articles/how-dollar-liquidity-drives-asian-markets/",
+   "title": "How Dollar Liquidity Drives Asian Markets",
+   "date": "2026-12-09T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Funding",
+    "FX"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-december-8-2026",
    "path": "/articles/korea-close-december-8-2026/",
