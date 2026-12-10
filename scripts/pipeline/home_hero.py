@@ -120,6 +120,37 @@ def sparkline(sp):
             '<circle cx="%s" cy="%s" r="3" fill="currentColor"/></svg>') % (w, h, e(label), d, pts[-1][0], pts[-1][1])
 
 
+def _close_label_for_href(href):
+    """'Korea Close, Dec 10' for /articles/korea-close-december-10-2026/."""
+    m = re.search(r"/articles/([^/]+)/?$", href or "")
+    if not m:
+        return None
+    kind, session = _slug_to_kind_date(m.group(1))
+    if not kind or not session:
+        return None
+    return "%s Close, %s" % ("Korea" if kind == "korea-close" else "US", _short_date(session))
+
+
+def watch_footer(wt):
+    """Watch footer 'Dates: ...' derived from the Closes the Watch lines cite.
+
+    Falls back to the stored watch.note when no Watch line cites a Close page.
+    """
+    labels = []
+    for it in wt.get("items") or []:
+        for src in it.get("sources") or []:
+            lab = _close_label_for_href(src)
+            if lab and lab not in labels:
+                labels.append(lab)
+    if not labels:
+        return wt.get("note", "")
+    if len(labels) == 1:
+        joined = labels[0]
+    else:
+        joined = ", ".join(labels[:-1]) + ", and " + labels[-1]
+    return "Dates: %s. Scenarios, not forecasts." % joined
+
+
 def block_html(d):
     r, wt, p, bar = d["recap"], d["watch"], d["pulse"], d["bar"]
     nav = []
@@ -197,7 +228,7 @@ def block_html(d):
         "\n      ".join(nav), e(p["date"]), e(p["handoff"]), e(p["asof"]),
         e(r["title"]), e(r["question"]), e(r["take"]["text"]),
         "\n".join(signal), "\n".join(noise), srcs,
-        e(wt["title"]), "\n".join(items), e(wt["note"]),
+        e(wt["title"]), "\n".join(items), e(watch_footer(wt)),
         _link(cta["href"], cta["label"], "hh-cta"), e(cta["note"]),
         _link(book["href"], book["label"], "hh-book") if book.get("href") else _soon(book["label"], book.get("note") or "Coming soon", "hh-soon hh-book"))
 
@@ -449,24 +480,29 @@ def _extract_close_lines(markdown):
     return out
 
 
-def _extract_next(markdown, facts=""):
+def _extract_next(markdown):
+    """Next/Watch events from the Close body (post.md Next section) only.
+
+    facts.txt is never read here: it can list events the author deliberately
+    cut from the body (e.g. the Korea Close Dec 10 Huang hearing).
+    """
     items = []
-    for text in (markdown, facts):
-        m_sec = re.search(r"^##+\s+next\s*$|^NEXT\b", text, re.I | re.M)
-        if not m_sec:
+    text = markdown or ""
+    m_sec = re.search(r"^##+\s+next\s*$|^NEXT\b", text, re.I | re.M)
+    if not m_sec:
+        return []
+    rest = text[m_sec.end():]
+    nxt = re.search(r"^##+\s+|^[A-Z][A-Z0-9 /]{3,}:", rest, re.M)
+    block = rest[:nxt.start()] if nxt else rest
+    for raw in block.splitlines():
+        line = raw.strip().lstrip("-").strip()
+        if len(line) < 16 or FORBIDDEN.search(line):
             continue
-        rest = text[m_sec.end():]
-        nxt = re.search(r"^##+\s+|^[A-Z][A-Z0-9 /]{3,}:", rest, re.M)
-        block = rest[:nxt.start()] if nxt else rest
-        for raw in block.splitlines():
-            line = raw.strip().lstrip("-").strip()
-            if len(line) < 16 or FORBIDDEN.search(line):
-                continue
-            if re.search(r"^https?://", line):
-                continue
-            if re.fullmatch(r"\(?verified\)?:?", line, re.I):
-                continue
-            items.append(line)
+        if re.search(r"^https?://", line):
+            continue
+        if re.fullmatch(r"\(?verified\)?:?", line, re.I):
+            continue
+        items.append(line)
     # unique, keep order
     seen, out = set(), []
     for it in items:
@@ -483,11 +519,11 @@ def candidates_from(close, spark):
         row = dict(row)
         row["source"] = href
         numbers.append(row)
-    next_items = [{"text": t, "source": href} for t in _extract_next(close["markdown"], close["facts"])]
+    next_items = [{"text": t, "source": href} for t in _extract_next(close["markdown"])]
     pub = close["published"].astimezone(KST)
     return {
         "version": 1,
-        "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
+        "note": "Prefill only. The publishing agent writes the take, signal/noise picks and the If X → Y watch lines (1 to 3, only events from the Close body's Next section, never from facts.txt) from these sourced numbers. Not a forecast.",
         "close": {
             "kind": close["kind"],
             "slug": close["slug"],
