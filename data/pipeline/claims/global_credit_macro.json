@@ -1,30 +1,30 @@
 {
-  "node_id": "global_credit_macro",
-  "generated_at": "2026-12-10T22:40+09:00",
-  "items": [
-    {
-      "node_id": "global_credit_macro",
-      "asset_or_theme": "US high-yield credit",
-      "metric_value": "3.60%",
-      "delta": "-3 bp vs Dec 7",
-      "priced_in_score": 65,
-      "momentum_score": 10,
-      "tension_score": 50,
-      "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.60% on December 8, 2026 from 3.63% on December 7, after 3.48% on December 3.",
-      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "published_at": "2026-12-08"
-    },
-    {
-      "node_id": "global_credit_macro",
-      "asset_or_theme": "US investment-grade credit",
-      "metric_value": "0.95%",
-      "delta": "-1 bp vs Dec 7",
-      "priced_in_score": 70,
-      "momentum_score": 5,
-      "tension_score": 30,
-      "claim": "The ICE BofA US Corporate Index option-adjusted spread eased to 0.95% on December 8, 2026 from 0.96% on December 7.",
-      "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-      "published_at": "2026-12-08"
-    }
-  ]
+ "node_id": "global_credit_macro",
+ "generated_at": "2026-12-10T15:45+09:00",
+ "items": [
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US high-yield credit",
+   "metric_value": "3.60%",
+   "delta": "-3 bp vs Dec 7",
+   "priced_in_score": 65,
+   "momentum_score": 10,
+   "tension_score": 50,
+   "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.60% on December 8, 2026 from 3.63% on December 7, after 3.48% on December 3.",
+   "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+   "published_at": "2026-12-08"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US investment-grade credit",
+   "metric_value": "0.95%",
+   "delta": "-1 bp vs Dec 7",
+   "priced_in_score": 70,
+   "momentum_score": 5,
+   "tension_score": 30,
+   "claim": "The ICE BofA US Corporate Index option-adjusted spread eased to 0.95% on December 8, 2026 from 0.96% on December 7.",
+   "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+   "published_at": "2026-12-08"
+  }
+ ]
 }

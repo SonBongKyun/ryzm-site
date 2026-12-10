@@ -1,42 +1,42 @@
 {
-  "node_id": "rates_funding",
-  "generated_at": "2026-12-10T22:40+09:00",
-  "items": [
-    {
-      "node_id": "rates_funding",
-      "asset_or_theme": "Fed policy rate",
-      "metric_value": "4.00-4.25%",
-      "delta": "+25 bp Dec 9",
-      "priced_in_score": 70,
-      "momentum_score": 15,
-      "tension_score": 65,
-      "claim": "The FOMC raised the federal funds target range by a quarter point to 4 to 4-1/4 percent on December 9, 2026, by a 12-0 vote.",
-      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "published_at": "2026-12-09"
-    },
-    {
-      "node_id": "rates_funding",
-      "asset_or_theme": "US 2Y Treasury",
-      "metric_value": "4.78%",
-      "delta": "-5 bp vs Dec 8",
-      "priced_in_score": 65,
-      "momentum_score": 5,
-      "tension_score": 55,
-      "claim": "The 2-year Treasury par yield fell to 4.78% on December 9, 2026 from 4.83% on December 8, and the 10-year yield fell to 4.92% from 5.01%.",
-      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
-      "published_at": "2026-12-09"
-    },
-    {
-      "node_id": "rates_funding",
-      "asset_or_theme": "SOFR (repo funding)",
-      "metric_value": 3.91,
-      "delta": "0 bp d/d",
-      "priced_in_score": 50,
-      "momentum_score": -5,
-      "tension_score": 30,
-      "claim": "The Secured Overnight Financing Rate was 3.91% on December 9, 2026, unchanged from December 8, on $3,255 billion of volume.",
-      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
-      "published_at": "2026-12-10"
-    }
-  ]
+ "node_id": "rates_funding",
+ "generated_at": "2026-12-10T15:45+09:00",
+ "items": [
+  {
+   "node_id": "rates_funding",
+   "asset_or_theme": "Fed policy rate",
+   "metric_value": "4.00-4.25%",
+   "delta": "+25 bp Dec 9",
+   "priced_in_score": 70,
+   "momentum_score": 15,
+   "tension_score": 65,
+   "claim": "The FOMC raised the federal funds target range by a quarter point to 4 to 4-1/4 percent on December 9, 2026, by a 12-0 vote.",
+   "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "published_at": "2026-12-09"
+  },
+  {
+   "node_id": "rates_funding",
+   "asset_or_theme": "US 2Y Treasury",
+   "metric_value": "4.78%",
+   "delta": "-5 bp vs Dec 8",
+   "priced_in_score": 65,
+   "momentum_score": 5,
+   "tension_score": 55,
+   "claim": "The 2-year Treasury par yield fell to 4.78% on December 9, 2026 from 4.83% on December 8, and the 10-year yield fell to 4.92% from 5.01%.",
+   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
+   "published_at": "2026-12-09"
+  },
+  {
+   "node_id": "rates_funding",
+   "asset_or_theme": "SOFR (repo funding)",
+   "metric_value": "3.91%",
+   "delta": "unchanged vs Dec 7",
+   "priced_in_score": 50,
+   "momentum_score": -5,
+   "tension_score": 30,
+   "claim": "The Secured Overnight Financing Rate was 3.91% on December 8, 2026, unchanged from December 7 and down from 3.99% on December 2, on $3,221 billion of volume.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
+   "published_at": "2026-12-09"
+  }
+ ]
 }
