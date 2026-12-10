@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
+ "note": "Prefill only. The publishing agent writes the take, signal/noise picks and the If X → Y watch lines (1 to 3, only events from the Close body's Next section, never from facts.txt) from these sourced numbers. Not a forecast.",
  "close": {
   "kind": "korea-close",
   "slug": "korea-close-december-10-2026",
@@ -105,14 +105,6 @@
   },
   {
    "text": "December 11: settlement of the Bank of Korea's 1.5 trillion won outright KTB purchase, per Maeil Ilbo.",
-   "source": "/articles/korea-close-december-10-2026/"
-  },
-  {
-   "text": ": US Nov CPI Dec 10 evening KST (Yonhap, Daishin/MK); Jensen Huang closed House Intelligence hearing Dec 10 2 p.m. ET = Dec 11 4 a.m. KST (house.gov); BOK 1.5 trillion won KTB purchase settlement Dec 11 (Maeil Ilbo)",
-   "source": "/articles/korea-close-december-10-2026/"
-  },
-  {
-   "text": "Proper nouns: Yonhap, Yonhap Infomax, Newsis, Newspim, Maeil Business Newspaper, Maeil Ilbo, Daishin Securities (Lee Kyung-min), Kevin Warsh, Jensen Huang, House Intelligence Committee, Philadelphia Semiconductor Index, Nasdaq, Micron, Nvidia, Broadcom, SEC, Samsung Electronics, SK hynix, SK REIT, Hanwha REIT, Bank of Korea, KOSPI, KOSDAQ, KRX",
    "source": "/articles/korea-close-december-10-2026/"
   }
  ]

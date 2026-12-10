@@ -232,6 +232,80 @@ class HomeHeroFromClose(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_next_events_come_from_close_body_not_facts_txt(self):
+        import shutil
+        import tempfile
+        # A QA folder whose facts.txt lists an event the author cut from the body.
+        body = (
+            "# Korea Close | December 10, 2026\n\n"
+            "## The close\n\nKOSPI 5,351.09, up 90.21 points, or 1.71 percent.\n\n"
+            "## Next\n\n"
+            "December 10, evening KST: U.S. November CPI, per Yonhap and Daishin Securities.\n\n"
+            "December 11: settlement of the Bank of Korea's 1.5 trillion won outright KTB purchase, per Maeil Ilbo.\n\n"
+            "## Sources\n\n- Yonhap.\n"
+        )
+        facts = (
+            "Korea Close | December 10, 2026 (Thursday) - facts check list\n"
+            "KOSPI close 5,351.09, +90.21 pts, +1.71% (Yonhap/KRX)\n"
+            "Next: US Nov CPI Dec 10 evening KST (Yonhap, Daishin/MK); "
+            "Jensen Huang closed House Intelligence hearing Dec 10 2 p.m. ET = Dec 11 4 a.m. KST (house.gov); "
+            "BOK 1.5 trillion won KTB purchase settlement Dec 11 (Maeil Ilbo)\n"
+            "Proper nouns: Yonhap, Jensen Huang, House Intelligence Committee\n"
+        )
+        tmp = Path(tempfile.mkdtemp(prefix="hero-next-body-"))
+        try:
+            folder = tmp / "korea-close-20261210"
+            folder.mkdir()
+            (folder / "post.md").write_text(body, encoding="utf-8")
+            (folder / "facts.txt").write_text(facts, encoding="utf-8")
+            (folder / "meta.txt").write_text(
+                "title: Korea Close | December 10, 2026\nslug: korea-close-december-10-2026\n"
+                "date: 2026-12-10\ntime: 17:00\n", encoding="utf-8")
+            data_path = tmp / "home_hero.json"
+            cand_path = tmp / "home_hero_candidates.json"
+            shutil.copy(ROOT / "data" / "home_hero.json", data_path)
+            k = home_hero.from_close(str(folder), data_path=str(data_path),
+                                     candidates_path=str(cand_path))
+            texts = [n["text"] for n in k["candidates"]["next"]]
+            self.assertEqual(texts, [
+                "December 10, evening KST: U.S. November CPI, per Yonhap and Daishin Securities.",
+                "December 11: settlement of the Bank of Korea's 1.5 trillion won outright KTB purchase, per Maeil Ilbo.",
+            ])
+            blob = json.dumps(k["candidates"]["next"])
+            self.assertNotIn("Huang", blob)
+            self.assertNotIn("Proper nouns", blob)
+            # Same result when the published Close is loaded by slug (no facts.txt).
+            by_slug = home_hero.from_close("korea-close-december-10-2026", data_path=str(data_path),
+                                           candidates_path=str(tmp / "cand2.json"))
+            self.assertEqual([n["text"] for n in by_slug["candidates"]["next"]], texts)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_watch_footer_is_derived_from_watch_line_sources(self):
+        import copy
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"<!-- home-hero -->(.*?)<!-- /home-hero -->", home, re.S)
+        block_live = m.group(1) if m else ""
+        d = json.loads((ROOT / "data" / "home_hero.json").read_text(encoding="utf-8"))
+        wt = d["watch"]
+        # Stale stored note must not leak into the rendered footer.
+        wt["note"] = "Dates: Korea Close, Dec 10, and Korea Close, Dec 9. Scenarios, not forecasts."
+        for it in wt["items"]:
+            it["sources"] = ["/articles/korea-close-december-10-2026/"]
+        self.assertEqual(home_hero.watch_footer(wt),
+                         "Dates: Korea Close, Dec 10. Scenarios, not forecasts.")
+        block = home_hero.block_html(d)
+        self.assertIn("Dates: Korea Close, Dec 10. Scenarios, not forecasts.", block)
+        self.assertNotIn("Korea Close, Dec 9. Scenarios", block)
+        # Two cited Closes: listed in order of first citation.
+        wt["items"][1]["sources"] = ["/articles/us-close-december-9-2026/"]
+        self.assertEqual(home_hero.watch_footer(wt),
+                         "Dates: Korea Close, Dec 10, and US Close, Dec 9. Scenarios, not forecasts.")
+        # The live page footer matches the Closes its Watch lines cite.
+        live = json.loads((ROOT / "data" / "home_hero.json").read_text(encoding="utf-8"))
+        live_footer = home_hero.watch_footer(live["watch"])
+        self.assertIn('<p class="hh-src">%s</p>' % live_footer, block_live)
+
     def test_sparkline_uses_official_close_not_delayed_history(self):
         """Last point is always the official Close. Delayed same-day history is
         ignored; a history row that already matches the official close is fine."""
