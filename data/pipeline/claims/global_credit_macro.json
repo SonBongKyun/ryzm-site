@@ -1,30 +1,42 @@
 {
  "node_id": "global_credit_macro",
- "generated_at": "2026-12-10T15:45+09:00",
+ "generated_at": "2026-12-11T08:40+09:00",
  "items": [
   {
    "node_id": "global_credit_macro",
    "asset_or_theme": "US high-yield credit",
-   "metric_value": "3.60%",
-   "delta": "-3 bp vs Dec 7",
-   "priced_in_score": 65,
-   "momentum_score": 10,
-   "tension_score": 50,
-   "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.60% on December 8, 2026 from 3.63% on December 7, after 3.48% on December 3.",
+   "metric_value": "3.65%",
+   "delta": "+5 bp vs Dec 8",
+   "priced_in_score": 60,
+   "momentum_score": -10,
+   "tension_score": 55,
+   "claim": "The ICE BofA US High Yield option-adjusted spread widened to 3.65% on December 9, 2026 from 3.60% on December 8, and from 3.48% on December 3.",
    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "published_at": "2026-12-08"
+   "published_at": "2026-12-10"
   },
   {
    "node_id": "global_credit_macro",
    "asset_or_theme": "US investment-grade credit",
    "metric_value": "0.95%",
-   "delta": "-1 bp vs Dec 7",
+   "delta": "unchanged vs Dec 8",
    "priced_in_score": 70,
-   "momentum_score": 5,
+   "momentum_score": 0,
    "tension_score": 30,
-   "claim": "The ICE BofA US Corporate Index option-adjusted spread eased to 0.95% on December 8, 2026 from 0.96% on December 7.",
+   "claim": "The ICE BofA US Corporate Index option-adjusted spread held at 0.95% on December 9, 2026, unchanged from December 8.",
    "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-   "published_at": "2026-12-08"
+   "published_at": "2026-12-10"
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US CPI inflation",
+   "metric_value": "3.7% y/y",
+   "delta": "-0.1% m/m in Nov",
+   "priced_in_score": 65,
+   "momentum_score": -5,
+   "tension_score": 60,
+   "claim": "US CPI fell 0.1% in November 2026 on a seasonally adjusted basis and rose 3.7% over 12 months, while core CPI rose 0.2% on the month and 2.9% on the year, BLS reported.",
+   "source_url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+   "published_at": "2026-12-10"
   }
  ]
 }
