@@ -16,7 +16,8 @@ Refresh when a Close is published (see scripts/CLOSE_PUBLISH.md):
         Prefills pulse, basis, source links and the KOSPI (or S&P) spark last
         point from that Close. Writes number/event candidates to
         data/home_hero_candidates.json. Does not invent the take, signal/noise
-        picks, or the three "If X → Y" watch lines — the publishing agent writes
+        picks, or the "If X → Y" watch lines (1 to 3, only events from the
+        Close's Next section, never from facts.txt) — the publishing agent writes
         those, then renders:
 
     python3 scripts/pipeline/home_hero.py

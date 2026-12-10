@@ -57,12 +57,14 @@ This updates only the mechanical fields in `data/home_hero.json` (pulse date
 and session label, basis, source chips, and the KOSPI spark's last point when
 the Close is a Korea Close). It writes sourced candidate numbers and "Next"
 items to `data/home_hero_candidates.json`. It does **not** write the take, the
-signal/noise picks, or the three "If X → Y" watch lines, and it does not touch
+signal/noise picks, or the "If X → Y" watch lines, and it does not touch
 `index.html`.
 
 Then the publishing agent writes those editorial lines in `data/home_hero.json`,
 using only numbers from the candidates (or from the cited Close / dashboard
 data). Watch lines are conditional scenarios, not forecasts. American English.
+Watch uses only events from the Close's Next section, as many as there
+are, from 1 to 3; never take Watch items from facts.txt.
 No `href="#"`, no X/x.com links, no SavePick label.
 
 Render and confirm the hero is not stale:
