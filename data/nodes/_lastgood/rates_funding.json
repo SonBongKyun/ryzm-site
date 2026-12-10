@@ -1,7 +1,7 @@
 {
  "node_id": "rates_funding",
- "run_id": "20261210T1539",
- "generated_at": "2026-12-10T15:39+09:00",
+ "run_id": "20261210T2230",
+ "generated_at": "2026-12-10T22:30+09:00",
  "producer": "code",
  "status": "ok",
  "items": [
@@ -74,12 +74,12 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "104.66",
-   "delta": "+1.7% (20 sessions)",
-   "priced_in_score": 95.7,
-   "momentum_score": 25.5,
-   "tension_score": 31.7,
-   "claim": "DXY at 104.66 on Dec 10; +1.7% over 20 sessions; 96% of its 1-year range.",
+   "metric_value": "104.87",
+   "delta": "+1.9% (20 sessions)",
+   "priced_in_score": 98.1,
+   "momentum_score": 27.9,
+   "tension_score": 34.1,
+   "claim": "DXY at 104.87 on Dec 10; +1.9% over 20 sessions; 98% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "published_at": "2026-12-10",
    "id": "usd",
@@ -89,9 +89,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (DX-Y.NYB)",
-   "z20": 1.13,
-   "z5": -0.46,
-   "delta_value": 1.701,
+   "z20": 1.26,
+   "z5": -0.21,
+   "delta_value": 1.905,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": -0.25,
@@ -101,7 +101,7 @@
    },
    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
    "short": "DXY",
-   "range_pct": 96,
+   "range_pct": 98,
    "range_label": "1-year"
   }
  ]
