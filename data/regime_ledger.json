@@ -1081,6 +1081,51 @@
     "text": "The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.",
     "source_url": "https://www.yna.co.kr/view/AKR20261210045451008"
    }
+  },
+  {
+   "date": "2026-12-10",
+   "snapshot_stamp": "Dec 11 08:30 KST",
+   "recorded_at": "2026-12-11T08:32+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -34.1,
+   "y": 2.7,
+   "stale": false,
+   "drivers": [
+    "DXY +2.7% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +5 bp in 20 sessions: more rate pressure.",
+    "US 10Y −5 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 56,
+     "priced_in": 28,
+     "flow": 7,
+     "delta": "-5 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 42,
+     "priced_in": 26,
+     "flow": -26,
+     "delta": "-16.7% (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 42,
+     "priced_in": 100,
+     "flow": 36,
+     "delta": "+2.7% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won closed overnight Seoul trading at 1,332.1 per dollar, 10.9 won weaker than its 3:30 p.m. close of 1,321.2 on December 10, Edaily reported citing Seoul Money Brokerage.",
+    "source_url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01849926645677536"
+   }
   }
  ]
 }
