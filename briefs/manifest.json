@@ -1,11 +1,29 @@
 {
  "slugs": [
+  "fed-hike-portfolio-drain-won-shield-2026-12-11",
   "won-chip-shield-faces-fomc-supply-test-2026-12-07",
   "us-five-percent-yields-ktb-won-split-2026-12-04",
   "stagflation-defense-won-divergence-2026-12-01",
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "fed-hike-portfolio-drain-won-shield-2026-12-11",
+   "path": "/briefs/fed-hike-portfolio-drain-won-shield-2026-12-11/",
+   "title": "Fed rate hike and $34.29 billion portfolio drain crack Korea's won shield",
+   "date": "2026-12-11T09:00:00+09:00",
+   "modified": "2026-12-11T09:00:00+09:00",
+   "desc": "The Fed raised rates to 4.00-4.25 percent as October portfolio outflows absorbed 68.1 percent of Korea's surplus, lifting USD/KRW NDF above 1,331.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "USD/KRW",
+    "FOMC",
+    "FX Swaps",
+    "Balance of Payments"
+   ],
+   "og": "/assets/og/briefs/fed-hike-portfolio-drain-won-shield-2026-12-11.png"
+  },
   {
    "slug": "won-chip-shield-faces-fomc-supply-test-2026-12-07",
    "path": "/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/",
