@@ -1081,6 +1081,51 @@
     "text": "The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.",
     "source_url": "https://www.yna.co.kr/view/AKR20261210045451008"
    }
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 11 22:32 KST",
+   "recorded_at": "2026-12-11T22:33+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -27.6,
+   "y": 10.2,
+   "stale": false,
+   "drivers": [
+    "DXY +2.0% in 20 sessions: tighter dollar liquidity.",
+    "SOFR +26 bp in 20 sessions: more rate pressure.",
+    "US 2Y +5 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 56,
+     "priced_in": 28,
+     "flow": 7,
+     "delta": "-5 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 42,
+     "priced_in": 26,
+     "flow": -26,
+     "delta": "-16.7% (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 41,
+     "priced_in": 62,
+     "flow": 35,
+     "delta": "+0.88 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261211125051008"
+   }
   }
  ]
 }
