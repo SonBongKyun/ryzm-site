@@ -99,11 +99,6 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
-    <loc>https://ryzm.app/briefs/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>daily</changefreq>
-  </url>
-  <url>
     <loc>https://ryzm.app/articles/korea-close-december-10-2026/</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -466,6 +461,15 @@
   <url>
     <loc>https://ryzm.app/notes/ryzm-weekend-brief-2026-11-01/</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/fed-hike-portfolio-drain-won-shield-2026-12-11/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/</loc>
