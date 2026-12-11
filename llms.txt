@@ -26,6 +26,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [What Samsung Told Investors About HBM, DRAM Supply and Long-Term Contracts | December 11, 2026](https://ryzm.app/articles/samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026/) (Dec 11, 2026, Research Summary): Goldman Sachs' note on a Dec. 10 investor meeting in Seoul relays what Samsung said about HBM, DRAM and NAND supply, five-year contracts, shareholder returns and smartphones.
 - [Korea Close | December 10, 2026](https://ryzm.app/articles/korea-close-december-10-2026/) (Dec 10, 2026, Market Close): The KOSPI rose 1.71 percent to 5,351.09 on a U.S. chip rally after the Fed hike, but decliners outnumbered gainers and foreigners sold for a fifth session.
 - [Korea Close | December 9, 2026](https://ryzm.app/articles/korea-close-december-9-2026/) (Dec 9, 2026, Market Close): The KOSPI fell 1.27 percent to 5,260.88 as foreigners sold Samsung and SK hynix ahead of the Fed decision, while KTB yields dropped sharply and the won held at 1,319.9 per dollar.
 - [How Dollar Liquidity Drives Asian Markets](https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/) (Dec 9, 2026, Framework): How Fed reserves, ON RRP, TGA swings, FX swaps, and offshore dollar credit transmit across Japan, Korea, Taiwan, and Hong Kong, with 2026 data.
