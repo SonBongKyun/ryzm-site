@@ -1,42 +1,42 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-10T15:45+09:00",
+ "generated_at": "2026-12-11T15:40+09:00",
  "items": [
   {
    "node_id": "asia_early_signal",
-   "asset_or_theme": "Korea-US policy-rate gap",
-   "metric_value": "1.00 pp",
-   "delta": "+0.25 pp after Fed hike",
-   "priced_in_score": 60,
-   "momentum_score": -10,
-   "tension_score": 55,
-   "claim": "After the Fed's December 9 hike, the gap between the US upper bound and the Bank of Korea's 3.25% base rate widened back to 1.00 percentage point, Yonhap reported.",
-   "source_url": "https://www.yna.co.kr/view/AKR20261210018900002",
-   "published_at": "2026-12-10"
-  },
-  {
-   "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": 5424.23,
-   "delta": "+3.10% at open Dec 10",
-   "priced_in_score": 60,
-   "momentum_score": 15,
-   "tension_score": 50,
-   "claim": "The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.",
-   "source_url": "https://www.yna.co.kr/view/AKR20261210045451008",
-   "published_at": "2026-12-10"
+   "metric_value": 5118.93,
+   "delta": "-4.34% at 11:25 a.m. Dec 11",
+   "priced_in_score": 55,
+   "momentum_score": -30,
+   "tension_score": 75,
+   "claim": "The KOSPI fell 232.16 points, or 4.34%, to 5,118.93 as of 11:25 a.m. on December 11 after a sell-side sidecar was triggered at the open, Yonhap reported.",
+   "source_url": "https://en.yna.co.kr/view/AEN20261211004400320",
+   "published_at": "2026-12-11"
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "+5.29% (SK hynix, 9:17 a.m.)",
-   "delta": "Samsung +4.17% early Dec 10",
-   "priced_in_score": 65,
-   "momentum_score": 15,
-   "tension_score": 50,
-   "claim": "Samsung Electronics and SK hynix rose 4.17% and 5.29% in early Seoul trading on December 10 after Micron jumped 11.11% and the Philadelphia Semiconductor Index gained 3.29% overnight, Yonhap reported.",
-   "source_url": "https://www.yna.co.kr/view/AKR20261210045451008",
-   "published_at": "2026-12-10"
+   "metric_value": "-7.18% (SK hynix, 11 a.m.)",
+   "delta": "Samsung -5.40% Dec 11",
+   "priced_in_score": 55,
+   "momentum_score": -30,
+   "tension_score": 75,
+   "claim": "Samsung Electronics fell 5.40% and SK hynix 7.18% as of 11 a.m. on December 11, while foreign investors net sold 1.28 trillion won of KOSPI shares, Yonhap reported.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261211075500008",
+   "published_at": "2026-12-11"
+  },
+  {
+   "node_id": "asia_early_signal",
+   "asset_or_theme": "KOSPI foreign flows",
+   "metric_value": "-$14.89 billion (November)",
+   "delta": "Jan-Nov -$179.22 billion",
+   "priced_in_score": 60,
+   "momentum_score": -20,
+   "tension_score": 70,
+   "claim": "Foreign investors pulled a net $14.89 billion from Korean stocks in November, bringing the January-November outflow to a record $179.22 billion, Bank of Korea data reported by Yonhap showed.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261211073000002",
+   "published_at": "2026-12-11"
   }
  ]
 }
