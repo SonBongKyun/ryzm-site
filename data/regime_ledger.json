@@ -1081,6 +1081,51 @@
     "text": "The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.",
     "source_url": "https://www.yna.co.kr/view/AKR20261210045451008"
    }
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 11 15:32 KST",
+   "recorded_at": "2026-12-11T15:35+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -30.8,
+   "y": 2.7,
+   "stale": false,
+   "drivers": [
+    "DXY +2.3% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +5 bp in 20 sessions: more rate pressure.",
+    "US 10Y −5 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 56,
+     "priced_in": 28,
+     "flow": 7,
+     "delta": "-5 bp (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 45,
+     "priced_in": 73,
+     "flow": 39,
+     "delta": "+1.08 bp/8h (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 42,
+     "priced_in": 26,
+     "flow": -26,
+     "delta": "-16.7% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 232.16 points, or 4.34%, to 5,118.93 as of 11:25 a.m. on December 11 after a sell-side sidecar was triggered at the open, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261211004400320"
+   }
   }
  ]
 }
