@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-10-2026/",
-  "us_close": "/articles/us-close-december-9-2026/",
-  "as_of": "Dec 10, 2026, 17:00 KST (Korea Close publication)"
+  "korea_close": "/articles/korea-close-december-11-2026/",
+  "us_close": "/articles/us-close-december-10-2026/",
+  "as_of": "Dec 11, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 10, 2026",
+  "date": "Dec 11, 2026",
   "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 10 15:30 KST · data delayed"
+  "asof": "Seoul close, Dec 11 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,29 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI rose 1.71% to 5,351.09 as Samsung Electronics and SK hynix tracked a 3.29% jump in U.S. chip stocks after the Fed hike. It opened 3.10% higher at 5,424.23 and gave back nearly half of that gain by the close. Decliners still outnumbered gainers 448 to 412, and foreigners net sold 456.9 billion won for a fifth straight session.",
+   "text": "The KOSPI fell 5.36% to 5,064.32 as a stall in U.S. AI data center financing hit Samsung Electronics and SK hynix. A sell-side sidecar halted program trading at about 9:07 a.m. Foreigners net sold 2,690.9 billion won of KOSPI shares, and KTB yields fell across the curve.",
    "sources": [
-    "/articles/korea-close-december-10-2026/"
+    "/articles/korea-close-december-11-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Two chipmakers carried the index",
-    "text": "Samsung Electronics closed up 2.47% at 186,900 won and SK hynix rose 3.17% to 1,268,000 won, after the Philadelphia Semiconductor Index rose 3.29% in the December 9 U.S. session and Nvidia filed its delayed 10-Q. Other corporations net bought 944.0 billion won of KOSPI shares.",
+    "head": "The U.S. selloff reached the two chip leaders",
+    "text": "SK hynix fell 8.12% to 1,165,000 won and Samsung Electronics 5.89% to 175,900 won, after the Philadelphia Semiconductor Index dropped 4.69% and the Nasdaq 3.03% in the December 10 U.S. session. Both erased their gains from the start of December.",
     "sources": [
-     "/articles/korea-close-december-10-2026/"
+     "/articles/korea-close-december-11-2026/",
+     "/articles/us-close-december-10-2026/"
     ]
    },
    {
-    "head": "Foreign selling kept going, mostly in SK hynix",
-    "text": "Foreigners net sold 456.9 billion won of KOSPI shares, including 427.5 billion won of SK hynix, while net buying 63.0 billion won of Samsung Electronics. Institutions net bought 207.9 billion won.",
+    "head": "Foreign selling was heavy, and almost all in two stocks",
+    "text": "Foreigners net sold 2,690.9 billion won of KOSPI shares, including 937.1 billion won of SK hynix and 926.2 billion won of Samsung Electronics, the top two foreign sales on the market. Individuals net bought 2,354.9 billion won.",
     "sources": [
-     "/articles/korea-close-december-10-2026/"
+     "/articles/korea-close-december-11-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5342.73,
       5290.53,
       5100.5,
       4968.48,
@@ -71,10 +71,10 @@
       5223.94,
       5328.41,
       5260.88,
-      5351.09
+      5367.07,
+      5064.32
      ],
      "dates": [
-      "2026-11-12",
       "2026-11-13",
       "2026-11-16",
       "2026-11-17",
@@ -94,36 +94,37 @@
       "2026-12-07",
       "2026-12-08",
       "2026-12-09",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-11"
      ],
-     "source_note": "20 sessions to Dec 9 from data/pipeline/history_full.json; Dec 10 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 10 from data/pipeline/history_full.json; Dec 11 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "The bond curve twisted",
-    "text": "The KTB 3-year yield fell 1.2 basis points to 3.628% and the 10-year 4.6 basis points to 3.730%, while the 2-year and 5-year each rose 1.9 basis points. The 3-year to 10-year spread narrowed to 10.2 basis points from 13.6.",
+    "tag": "Bonds rallied as stocks fell",
+    "text": "The KTB 3-year yield fell 7.3 basis points to 3.555% and the 10-year 8.8 basis points to 3.642%. The 3-year to 10-year spread narrowed to 8.7 basis points from 10.2.",
     "sources": [
-     "/articles/korea-close-december-10-2026/"
+     "/articles/korea-close-december-11-2026/"
     ]
    },
    {
-    "tag": "The won ended a touch weaker",
-    "text": "USD/KRW opened at 1,320.5, fell to 1,315.9 around 9:52 a.m. and then turned as importers bought dollars on the dip, closing at 1,321.2 at 15:30, up 1.3 won.",
+    "tag": "The won weakened but did not break",
+    "text": "USD/KRW opened at 1,334.0, hit 1,335.3 at about 11:54 a.m. and settled at 1,327.7 at 15:30, up 6.5 won. The dollar index rose 0.92 point to 105.582.",
     "sources": [
-     "/articles/korea-close-december-10-2026/"
+     "/articles/korea-close-december-11-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 10",
-    "href": "/articles/korea-close-december-10-2026/"
+    "label": "Korea Close, Dec 11",
+    "href": "/articles/korea-close-december-11-2026/"
    },
    {
-    "label": "US Close, Dec 9",
-    "href": "/articles/us-close-december-9-2026/"
+    "label": "US Close, Dec 10",
+    "href": "/articles/us-close-december-10-2026/"
    }
   ]
  },
@@ -131,25 +132,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 10 · evening KST",
-    "kind": "US data",
-    "head": "U.S. consumer price index for November",
-    "if": "If November CPI runs hot → it would follow a Fed hike to 4.00 to 4.25 percent and meet a KTB 10-year yield that fell 4.6 basis points to 3.730% on December 10; if it cools → it would test a Seoul rally that rested on two chipmakers.",
+    "when": "Dec 14 · U.S. time",
+    "kind": "AI funding",
+    "head": "Oracle earnings",
+    "if": "If Oracle's results ease worries about AI data center funding → they would speak to the stall that hit SK hynix, down 8.12% to 1,165,000 won, and Samsung Electronics, down 5.89% to 175,900 won; if they sharpen those worries → the chip leaders, which drew foreign sales of 937.1 billion won and 926.2 billion won, would face the same pressure again.",
     "sources": [
-     "/articles/korea-close-december-10-2026/"
+     "/articles/korea-close-december-11-2026/"
     ]
    },
    {
-    "when": "Dec 11",
-    "kind": "Korea bond market",
-    "head": "Bank of Korea 1.5 trillion won KTB purchase settlement",
-    "if": "If the settlement of the Bank of Korea's 1.5 trillion won outright KTB purchase adds to demand for bonds → it would follow a session when the KTB 3-year fell 1.2 basis points to 3.628%; if it is absorbed quietly → the curve twist, with the 2-year up 1.9 basis points, stays the story.",
+    "when": "Dec 15",
+    "kind": "US data",
+    "head": "U.S. producer price index for November",
+    "if": "If November PPI runs hot → it would add to a 3.7% annual CPI rate that already weighed on sentiment and test a KTB 10-year yield that fell 8.8 basis points to 3.642%; if it cools → it would fit the growth-scare reading in bonds, where the 3-year to 10-year spread narrowed to 8.7 basis points.",
     "sources": [
-     "/articles/korea-close-december-10-2026/"
+     "/articles/korea-close-december-11-2026/"
+    ]
+   },
+   {
+    "when": "Dec 17 · U.S. time",
+    "kind": "Chip earnings",
+    "head": "Micron earnings",
+    "if": "If Micron's results hold up → they would test the memory link that hit SK hynix and Samsung Electronics when the Philadelphia Semiconductor Index fell 4.69%; if they disappoint → it would add to a KOSPI that fell 5.36% to 5,064.32 on chip weakness.",
+    "sources": [
+     "/articles/korea-close-december-11-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 10, and Korea Close, Dec 9. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 11. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
