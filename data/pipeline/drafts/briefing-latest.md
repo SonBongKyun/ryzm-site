@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 10 15:39 KST
+Snapshot: Dec 11 15:32 KST
 
-**Stagflation Defense.** Rate pressure +19.8, liquidity flow −23.5.
+**Stagflation Defense.** Rate pressure +2.7, liquidity flow −30.8.
 
-- DXY +1.7% in 20 sessions: tighter dollar liquidity.
-- US 2Y +22 bp in 20 sessions: more rate pressure.
-- US 10Y +4 bp in 20 sessions: more rate pressure.
+- DXY +2.3% in 20 sessions: tighter dollar liquidity.
+- US 2Y +5 bp in 20 sessions: more rate pressure.
+- US 10Y −5 bp in 20 sessions: less rate pressure.
 
-Note: The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.
+Note: The KOSPI fell 232.16 points, or 4.34%, to 5,118.93 as of 11:25 a.m. on December 11 after a sell-side sidecar was triggered at the open, Yonhap reported.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._
