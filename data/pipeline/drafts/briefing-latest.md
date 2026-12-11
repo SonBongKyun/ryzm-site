@@ -1,12 +1,12 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 11 22:32 KST
+Snapshot: Dec 12 07:54 KST
 
-**Stagflation Defense.** Rate pressure +10.2, liquidity flow −27.6.
+**Safe-Haven Bond Crowding.** Rate pressure −12.1, liquidity flow −29.4.
 
-- DXY +2.0% in 20 sessions: tighter dollar liquidity.
-- SOFR +26 bp in 20 sessions: more rate pressure.
-- US 2Y +5 bp in 20 sessions: more rate pressure.
+- DXY +2.2% in 20 sessions: tighter dollar liquidity.
+- US 10Y −22 bp in 20 sessions: less rate pressure.
+- US 2Y −12 bp in 20 sessions: less rate pressure.
 
 Note: The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.
 
