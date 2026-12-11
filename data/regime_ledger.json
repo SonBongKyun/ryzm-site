@@ -1126,6 +1126,51 @@
     "text": "The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.",
     "source_url": "https://www.yna.co.kr/view/AKR20261211125051008"
    }
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 12 07:54 KST",
+   "recorded_at": "2026-12-12T08:39+09:00",
+   "regime": "Safe-Haven Bond Crowding",
+   "quadrant": "safe_haven",
+   "x": -29.4,
+   "y": -12.1,
+   "stale": false,
+   "drivers": [
+    "DXY +2.2% in 20 sessions: tighter dollar liquidity.",
+    "US 10Y −22 bp in 20 sessions: less rate pressure.",
+    "US 2Y −12 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 51,
+     "priced_in": 12,
+     "flow": 15,
+     "delta": "-12 bp (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 48,
+     "priced_in": 1,
+     "flow": -42,
+     "delta": "+56 bp (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 39,
+     "priced_in": 57,
+     "flow": 32,
+     "delta": "+0.78 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261211125051008"
+   }
   }
  ]
 }
