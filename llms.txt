@@ -26,7 +26,9 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [Korea Close | December 11, 2026](https://ryzm.app/articles/korea-close-december-11-2026/) (Dec 11, 2026, Market Close): The KOSPI fell 5.36 percent to 5,064.32 as AI data center funding worries hit Samsung and SK hynix, foreigners sold 2.69 trillion won and KTB yields dropped.
 - [Korea Close | December 10, 2026](https://ryzm.app/articles/korea-close-december-10-2026/) (Dec 10, 2026, Market Close): The KOSPI rose 1.71 percent to 5,351.09 on a U.S. chip rally after the Fed hike, but decliners outnumbered gainers and foreigners sold for a fifth session.
+- [US Close | December 10, 2026](https://ryzm.app/articles/us-close-december-10-2026/) (Dec 10, 2026, Market Close): The Dow fell 3.13 percent and the S&P 500 lost 2.91 percent to 7,046.57 on December 10, 2026, as Nscale's paused data center revived AI financing fears and November CPI kept Fed hike bets high.
 - [Korea Close | December 9, 2026](https://ryzm.app/articles/korea-close-december-9-2026/) (Dec 9, 2026, Market Close): The KOSPI fell 1.27 percent to 5,260.88 as foreigners sold Samsung and SK hynix ahead of the Fed decision, while KTB yields dropped sharply and the won held at 1,319.9 per dollar.
 - [How Dollar Liquidity Drives Asian Markets](https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/) (Dec 9, 2026, Framework): How Fed reserves, ON RRP, TGA swings, FX swaps, and offshore dollar credit transmit across Japan, Korea, Taiwan, and Hong Kong, with 2026 data.
 - [US Close | December 9, 2026](https://ryzm.app/articles/us-close-december-9-2026/) (Dec 9, 2026, Market Close): The Fed raised rates a quarter point and signaled more hikes in 2027, yet the S&P 500 closed flat at 7,258.07 as Micron jumped 11.11 percent and Treasury yields fell on December 9, 2026.
