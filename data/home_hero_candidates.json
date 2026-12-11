@@ -1,24 +1,23 @@
 {
  "version": 1,
- "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
+ "note": "Prefill only. The publishing agent writes the take, signal/noise picks and 1 to 3 If X → Y watch lines from these sourced numbers. Watch lines use only events from the Close's own Next section (listed under next), never facts.txt. Not a forecast.",
  "close": {
   "kind": "korea-close",
-  "slug": "korea-close-december-10-2026",
-  "href": "/articles/korea-close-december-10-2026/",
-  "title": "Korea Close | December 10, 2026",
-  "session": "2026-12-10",
-  "published": "2026-12-10T17:00:00+09:00",
-  "label": "Korea Close, Dec 10"
+  "slug": "korea-close-december-11-2026",
+  "href": "/articles/korea-close-december-11-2026/",
+  "title": "Korea Close | December 11, 2026",
+  "session": "2026-12-11",
+  "published": "2026-12-11T17:00:00+09:00",
+  "label": "Korea Close, Dec 11"
  },
  "pulse": {
-  "date": "Dec 10, 2026",
+  "date": "Dec 11, 2026",
   "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 10 15:30 KST · data delayed"
+  "asof": "Seoul close, Dec 11 15:30 KST · data delayed"
  },
  "spark": {
   "label": "KOSPI, last 21 sessions",
   "values": [
-   5342.73,
    5290.53,
    5100.5,
    4968.48,
@@ -38,10 +37,10 @@
    5223.94,
    5328.41,
    5260.88,
-   5351.09
+   5367.07,
+   5064.32
   ],
   "dates": [
-   "2026-11-12",
    "2026-11-13",
    "2026-11-16",
    "2026-11-17",
@@ -61,59 +60,64 @@
    "2026-12-07",
    "2026-12-08",
    "2026-12-09",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-11"
   ],
-  "official_close": 5351.09,
-  "source_note": "20 sessions to Dec 9 from data/pipeline/history_full.json; Dec 10 is the final close from the Korea Close."
+  "official_close": 5064.32,
+  "source_note": "20 sessions to Dec 10 from data/pipeline/history_full.json; Dec 11 is the final close from the Korea Close."
  },
  "numbers": [
   {
    "label": "KTB 3-year",
-   "value": "3.628",
-   "context": "KTB 3-year 3.628 percent, down 1.2 basis points. KTB 10-year 3.730 percent, down 4.6 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 2-year rose 1.9 basis points to 3.717 percent and the 5-year rose 1.9 basis points to 3.682 percent.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "value": "3.555",
+   "context": "KTB 3-year 3.555 percent, down 7.3 basis points. KTB 10-year 3.642 percent, down 8.8 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 30-year fell 9.0 basis points to 3.801 percent.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
    "label": "KTB 10-year",
-   "value": "3.730",
-   "context": "KTB 10-year 3.730 percent, down 4.6 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 2-year rose 1.9 basis points to 3.717 percent and the 5-year rose 1.9 basis points to 3.682 percent.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "value": "3.642",
+   "context": "KTB 10-year 3.642 percent, down 8.8 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 30-year fell 9.0 basis points to 3.801 percent.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
    "label": "USD/KRW",
-   "value": "1,321.2",
-   "context": "USD/KRW 1,321.2 at the 15:30 Seoul close, up 1.3 won, per Yonhap.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "value": "1,327.7",
+   "context": "USD/KRW 1,327.7 at the 15:30 Seoul close, up 6.5 won, per Yonhap.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
    "label": "KOSPI",
-   "value": "5,351.09",
-   "context": "KOSPI 5,351.09, up 90.21 points, or 1.71 percent.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "value": "5,064.32",
+   "context": "KOSPI 5,064.32, down 286.77 points, or 5.36 percent.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
    "label": "KOSDAQ",
-   "value": "733.78",
-   "context": "KOSDAQ 733.78, up 9.15 points, or 1.26 percent.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "value": "707.88",
+   "context": "KOSDAQ 707.88, down 25.90 points, or 3.53 percent.",
+   "source": "/articles/korea-close-december-11-2026/"
   }
  ],
  "next": [
   {
-   "text": "December 10, evening KST: U.S. November CPI, per Yonhap and Daishin Securities.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "text": "December 14, U.S. time: Oracle earnings, per Chosun Biz.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
-   "text": "December 11: settlement of the Bank of Korea's 1.5 trillion won outright KTB purchase, per Maeil Ilbo.",
-   "source": "/articles/korea-close-december-10-2026/"
+   "text": "December 15: U.S. November PPI, per Chosun Biz.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
-   "text": ": US Nov CPI Dec 10 evening KST (Yonhap, Daishin/MK); Jensen Huang closed House Intelligence hearing Dec 10 2 p.m. ET = Dec 11 4 a.m. KST (house.gov); BOK 1.5 trillion won KTB purchase settlement Dec 11 (Maeil Ilbo)",
-   "source": "/articles/korea-close-december-10-2026/"
+   "text": "December 16: U.S. November retail sales, per Chosun Biz.",
+   "source": "/articles/korea-close-december-11-2026/"
   },
   {
-   "text": "Proper nouns: Yonhap, Yonhap Infomax, Newsis, Newspim, Maeil Business Newspaper, Maeil Ilbo, Daishin Securities (Lee Kyung-min), Kevin Warsh, Jensen Huang, House Intelligence Committee, Philadelphia Semiconductor Index, Nasdaq, Micron, Nvidia, Broadcom, SEC, Samsung Electronics, SK hynix, SK REIT, Hanwha REIT, Bank of Korea, KOSPI, KOSDAQ, KRX",
-   "source": "/articles/korea-close-december-10-2026/"
+   "text": "December 17, U.S. time: Micron earnings, per Chosun Biz.",
+   "source": "/articles/korea-close-december-11-2026/"
+  },
+  {
+   "text": "December 18: Bank of Japan policy decision, per the Bank of Japan release schedule.",
+   "source": "/articles/korea-close-december-11-2026/"
   }
  ]
 }
