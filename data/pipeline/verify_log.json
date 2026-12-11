@@ -1,60 +1,60 @@
 {
- "run_id": "20261211T2232",
+ "run_id": "20261212T0837",
  "verdicts": [
-  {
-   "claim_id": "376869913563",
-   "verdict": "keep",
-   "reason": "Re-fetched NY Fed SOFR API: 4.15% on Dec 10 (vol $3,303bn), 3.91% on Dec 9."
-  },
-  {
-   "claim_id": "4a18d0a07af5",
-   "verdict": "keep",
-   "reason": "Re-fetched Treasury par yield CSV: 10Y 4.93% Dec 10 vs 4.92% Dec 9; 2Y 4.78% both days."
-  },
-  {
-   "claim_id": "db078f16ad18",
-   "verdict": "keep",
-   "reason": "Re-fetched Fed Dec 9 statement: raise to 4 to 4-1/4 percent, 12-0 vote."
-  },
-  {
-   "claim_id": "f387a468050d",
-   "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLH0A0HYM2: 3.65 Dec 9, 3.60 Dec 8, 3.48 Dec 3."
-  },
-  {
-   "claim_id": "ef2e67b5d321",
-   "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLC0A0CM: 0.95 Dec 9 and Dec 8, 0.93 Dec 3."
-  },
   {
    "claim_id": "e2f9cd5c3f33",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 11 15:59 KST article: KOSPI -286.77 (5.36%) to 5,064.32; foreigners net sold 2.6909tn won, 6th straight session."
+   "reason": "Yonhap Dec 11 article: KOSPI -286.77 pts (5.36%) to 5,064.32; foreigners net sold 2.6909 trillion won, 6th straight session."
   },
   {
    "claim_id": "06d337aa3aab",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 11 article: Samsung -5.89%, SK hynix -8.12%; SOX -4.69% overnight amid AI infrastructure financing concerns."
+   "reason": "Yonhap Dec 11 article: Samsung -5.89%, SK hynix -8.12%; SOX -4.69% overnight on AI infrastructure financing concerns."
   },
   {
    "claim_id": "35fdc474b00e",
    "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 11 article: won at 1,327.7 per dollar at 3:30 p.m., up 6.5 won."
+   "reason": "Yonhap Dec 11 article: won at 1,327.7 per dollar at 3:30 p.m., up 6.5 won (weaker)."
   },
   {
-   "claim_id": "92e83533e30c",
+   "claim_id": "93bbe4e802fe",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT 0.000033 at 08:00 UTC Dec 11, 0.000005 at 00:00 UTC."
+   "reason": "Bitget API: BTCUSDT fundingRate -0.000005 at 16:00 UTC Dec 11, 0.000033 at 08:00 UTC."
   },
   {
-   "claim_id": "8be6888b4790",
+   "claim_id": "651ba5c32bd9",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: ETHUSDT 0.0001 at 08:00 UTC Dec 11, 0.000074 at 00:00 UTC."
+   "reason": "Bitget API: ETHUSDT fundingRate 0.000044 at 16:00 UTC Dec 11, 0.0001 at 08:00 UTC."
   },
   {
-   "claim_id": "54bb84a2e0ed",
+   "claim_id": "7ab8c17ef744",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT open interest about 37,491 BTC at 13:33 UTC Dec 11, consistent with 37,484 a minute earlier."
+   "reason": "Bitget API: BTCUSDT open interest size 36,902.42 at ts 23:38 UTC Dec 11."
+  },
+  {
+   "claim_id": "10d1fa00a385",
+   "verdict": "keep",
+   "reason": "FRED BAMLH0A0HYM2: 3.76 (Dec 10), 3.65 (Dec 9), 3.48 (Dec 3)."
+  },
+  {
+   "claim_id": "4af2e8158ada",
+   "verdict": "keep",
+   "reason": "FRED BAMLC0A0CM: 0.97 (Dec 10), 0.95 (Dec 9), 0.93 (Dec 3)."
+  },
+  {
+   "claim_id": "376869913563",
+   "verdict": "keep",
+   "reason": "NY Fed API: SOFR 4.15% Dec 10 on $3,303B, 3.91% Dec 9; latest published value."
+  },
+  {
+   "claim_id": "042985dc1948",
+   "verdict": "keep",
+   "reason": "Treasury par yield CSV: 10Y 4.88 (12/11) vs 4.93 (12/10); 2Y 4.74 vs 4.78."
+  },
+  {
+   "claim_id": "db078f16ad18",
+   "verdict": "keep",
+   "reason": "Fed press release Dec 9, 2026: 12-0 vote, raised range 1/4 pt to 4 to 4-1/4 percent."
   }
  ]
 }
