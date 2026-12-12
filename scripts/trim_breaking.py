@@ -10,6 +10,10 @@ Older headlines are not copied to a Breaking archive: /archive/ is the
 articles / closes / briefs / frameworks library, not a Breaking archive.
 Trimmed items remain in git history of index.html.
 
+The Vercel build (scripts/decode_assets.sh) runs this on its copy of
+index.html, so the deployed home page shows at most 20 items even while the
+committed file grows between trims.
+
 This script is safe to run on index.html. It must not be wired into a hook
 that would reject or rewrite an incoming Breaking commit, so the hourly
 commit flow stays intact.

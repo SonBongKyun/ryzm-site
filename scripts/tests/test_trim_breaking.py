@@ -1,3 +1,4 @@
+from pathlib import Path
 import unittest
 
 from trim_breaking import DEFAULT_LIMIT, trim_breaking_list
@@ -60,6 +61,13 @@ class TrimBreakingTests(unittest.TestCase):
         self.assertNotIn("<li", out)
         self.assertIn('<ul class="breaking-list">', out)
         self.assertIn("</ul>", out)
+
+
+class BuildTrimTests(unittest.TestCase):
+    def test_vercel_build_trims_breaking_to_20(self):
+        root = Path(__file__).resolve().parents[2]
+        script = (root / "scripts/decode_assets.sh").read_text(encoding="utf-8")
+        self.assertIn("python3 scripts/trim_breaking.py index.html --limit 20", script)
 
 
 if __name__ == "__main__":
