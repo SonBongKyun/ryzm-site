@@ -1,6 +1,6 @@
 {
- "run_id": "20261212T1534",
- "generated_at": "2026-12-12T15:34+09:00",
+ "run_id": "20261212T2234",
+ "generated_at": "2026-12-12T22:34+09:00",
  "procedure": "scripts/pipeline/ROUTINE.md",
  "schema": "scripts/pipeline/schema/item.schema.json",
  "verify_log": "data/pipeline/verify_log.json",
@@ -105,15 +105,15 @@
    "context": [
     {
      "asset_or_theme": "BTC leverage (perp funding)",
-     "metric_value": "-0.01 bp/8h",
-     "delta": "-0.07 bp/8h (20 sessions)",
+     "metric_value": "0.11 bp/8h",
+     "delta": "+0.05 bp/8h (20 sessions)",
      "published_at": "2026-12-12",
      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history"
     },
     {
      "asset_or_theme": "ETH leverage (perp funding)",
-     "metric_value": "0.08 bp/8h",
-     "delta": "-0.02 bp/8h (20 sessions)",
+     "metric_value": "0.01 bp/8h",
+     "delta": "-0.09 bp/8h (20 sessions)",
      "published_at": "2026-12-12",
      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history"
     }

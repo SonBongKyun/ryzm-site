@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-12T15:36+09:00",
- "snapshot_stamp": "Dec 12 15:34 KST",
+ "generated_at": "2026-12-12T22:35+09:00",
+ "snapshot_stamp": "Dec 12 22:33 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-12T15:34+09:00",
+   "generated_at": "2026-12-12T22:34+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-12T15:34+09:00",
+   "generated_at": "2026-12-12T22:34+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-12T15:34+09:00",
+   "generated_at": "2026-12-12T22:34+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-12T15:34+09:00",
+   "generated_at": "2026-12-12T22:34+09:00",
    "items": 2
   }
  },
@@ -274,6 +274,46 @@
    "notes": []
   },
   {
+   "node_id": "crypto_leverage",
+   "asset_or_theme": "BTC leverage (perp funding)",
+   "metric_value": "0.11 bp/8h",
+   "delta": "+0.05 bp/8h (20 sessions)",
+   "priced_in_score": 36.3,
+   "momentum_score": 3.2,
+   "tension_score": 48.6,
+   "claim": "BTC perp funding at 0.11 bp/8h on Dec 12; +0.05 bp/8h over 20 sessions; 36% of its 166-day range.",
+   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+   "published_at": "2026-12-12",
+   "id": "btc_lev",
+   "series_key": "BTCFUND",
+   "group": "Crypto",
+   "orientation": 1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "Binance USD-M futures funding history",
+   "z20": 0.13,
+   "z5": 1.48,
+   "delta_value": 0.052,
+   "delta_unit": "level",
+   "sens": {
+    "priced_in_x": 0.35,
+    "priced_in_y": -0.1,
+    "flow_x": 0.4,
+    "flow_y": -0.1
+   },
+   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+   "short": "BTC Lev",
+   "range_pct": 36,
+   "range_label": "166-day",
+   "notes": [
+    {
+     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0046% per eight hours at 08:00 UTC on December 12, 2026, up from 0.0002% at 00:00 UTC.",
+     "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
+     "published_at": "2026-12-12"
+    }
+   ]
+  },
+  {
    "node_id": "global_credit_macro",
    "asset_or_theme": "US high-yield credit",
    "metric_value": "3.76%",
@@ -346,46 +386,6 @@
    "range_pct": 98,
    "range_label": "1-year",
    "notes": []
-  },
-  {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "-0.01 bp/8h",
-   "delta": "-0.07 bp/8h (20 sessions)",
-   "priced_in_score": 27.4,
-   "momentum_score": -4.4,
-   "tension_score": 31.6,
-   "claim": "BTC perp funding at -0.01 bp/8h on Dec 12; -0.07 bp/8h over 20 sessions; 27% of its 167-day range.",
-   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-   "published_at": "2026-12-12",
-   "id": "btc_lev",
-   "series_key": "BTCFUND",
-   "group": "Crypto",
-   "orientation": 1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "Binance USD-M futures funding history",
-   "z20": -0.17,
-   "z5": 1.12,
-   "delta_value": -0.071,
-   "delta_unit": "level",
-   "sens": {
-    "priced_in_x": 0.35,
-    "priced_in_y": -0.1,
-    "flow_x": 0.4,
-    "flow_y": -0.1
-   },
-   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-   "short": "BTC Lev",
-   "range_pct": 27,
-   "range_label": "167-day",
-   "notes": [
-    {
-     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0002% per eight hours at 00:00 UTC on December 12, 2026, up from -0.0005% at 16:00 UTC on December 11.",
-     "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
-     "published_at": "2026-12-12"
-    }
-   ]
   }
  ],
  "editorial": [
@@ -405,7 +405,7 @@
   },
   {
    "asset_or_theme": "BTC open interest (Bitget)",
-   "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,643 BTC at 06:34 UTC on December 12, 2026.",
+   "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,582 BTC at 13:34 UTC on December 12, 2026.",
    "source_url": "https://api.bitget.com/api/v2/mix/market/open-interest?symbol=BTCUSDT&productType=usdt-futures",
    "published_at": "2026-12-12",
    "score_method": "llm"
