@@ -4,6 +4,7 @@
   "installCommand": "",
   "buildCommand": "sh scripts/decode_assets.sh",
   "outputDirectory": ".",
+  "ignoreCommand": "if [ \"$VERCEL_ENV\" = \"preview\" ]; then exit 0; else exit 1; fi",
   "redirects": [
     {
       "source": "/:path*",

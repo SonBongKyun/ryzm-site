@@ -7,6 +7,9 @@ base64 -d assets/og-image.png.b64 > og-image.png
 base64 -d assets/favicon-32.png.b64 > favicon-32.png
 base64 -d assets/apple-touch-icon.png.b64 > apple-touch-icon.png
 find assets -name '*.b64' -exec sh -c 'base64 -d "$1" > "${1%.b64}"' _ {} \;
+# The decoded images are what the site serves; drop the base64 copies from
+# this deployment so each deploy uses less Vercel storage.
+find assets -name '*.b64' -delete
 cp assets/img/ryzm-mark-32.png favicon-32.png
 cp assets/img/ryzm-mark.png apple-touch-icon.png
 
