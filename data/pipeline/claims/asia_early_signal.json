@@ -1,42 +1,42 @@
 {
  "node_id": "asia_early_signal",
- "generated_at": "2026-12-06T08:20+09:00",
+ "generated_at": "2026-12-12T08:40+09:00",
  "items": [
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,241.55",
-   "delta": "-5.01% d/d (Dec 4)",
-   "priced_in_score": 55,
-   "momentum_score": -35,
-   "tension_score": 78,
-   "claim": "The KOSPI fell 5.01% to close at 5,241.55 on December 4, 2026, ending a six-session winning streak, as foreigners sold a net 957.9 billion won of stocks, Yonhap reported.",
-   "source_url": "https://en.yna.co.kr/view/AEN20261204005352320",
-   "published_at": "2026-12-04"
+   "metric_value": 5064.32,
+   "delta": "-5.36% d/d",
+   "priced_in_score": 50,
+   "momentum_score": -40,
+   "tension_score": 80,
+   "claim": "The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261211125051008",
+   "published_at": "2026-12-11"
+  },
+  {
+   "node_id": "asia_early_signal",
+   "asset_or_theme": "Memory chips (Samsung, SK hynix)",
+   "metric_value": "-8.12% (SK hynix)",
+   "delta": "Samsung -5.89% Dec 11",
+   "priced_in_score": 50,
+   "momentum_score": -40,
+   "tension_score": 80,
+   "claim": "Samsung Electronics and SK hynix fell 5.89% and 8.12% on December 11 after the Philadelphia Semiconductor Index dropped 4.69% overnight on AI infrastructure financing concerns, Yonhap reported.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261211125051008",
+   "published_at": "2026-12-11"
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,322.7",
-   "delta": "intraday 1,314.6 (Dec 4)",
-   "priced_in_score": 60,
-   "momentum_score": 15,
-   "tension_score": 45,
-   "claim": "The won touched 1,314.6 per dollar in morning trading on December 4, 2026, its strongest level since Sept. 30, 2024, before ending the session at 1,322.7, Yonhap reported.",
-   "source_url": "https://en.yna.co.kr/view/AEN20261204007000320",
-   "published_at": "2026-12-04"
-  },
-  {
-   "node_id": "asia_early_signal",
-   "asset_or_theme": "Yen carry (USD/JPY)",
-   "metric_value": "1.25% BOJ rate",
-   "delta": "Ueda speech (Nov 30)",
-   "priced_in_score": 70,
-   "momentum_score": 10,
-   "tension_score": 65,
-   "claim": "Bank of Japan Governor Kazuo Ueda said on November 30, 2026 that the Bank will continue to raise its policy rate, currently around 1.25%, and decide as appropriate at each meeting, including the next one.",
-   "source_url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261130a.htm",
-   "published_at": "2026-11-30"
+   "metric_value": 1327.7,
+   "delta": "+6.5 won d/d",
+   "priced_in_score": 55,
+   "momentum_score": -10,
+   "tension_score": 55,
+   "claim": "The won weakened by 6.5 won to 1,327.7 per dollar as of 3:30 p.m. in Seoul on December 11, Yonhap reported.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261211125051008",
+   "published_at": "2026-12-11"
   }
  ]
 }

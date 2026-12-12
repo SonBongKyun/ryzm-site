@@ -2,92 +2,92 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ryzm.app/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/rates/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/funding/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/fx/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/korea/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/credit/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/articles/frameworks/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/closes/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/archive/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/search/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/membership/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/community-guidelines/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/regime-dial/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/priced-in-map/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/book/priced-in/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/regime/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/llms.txt</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/subscribe/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/about/</loc>
@@ -100,8 +100,52 @@
   </url>
   <url>
     <loc>https://ryzm.app/briefs/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/us-close-december-11-2026/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/korea-close-december-11-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/korea-close-december-10-2026/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/us-close-december-10-2026/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/korea-close-december-9-2026/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/us-close-december-9-2026/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/korea-close-december-8-2026/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/korea-close-december-7-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/us-close-december-7-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/enron-chewco-who-bore-the-risk/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/articles/november-2026-jobs-report-recap/</loc>
@@ -434,6 +478,14 @@
   <url>
     <loc>https://ryzm.app/notes/ryzm-weekend-brief-2026-11-01/</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/fed-hike-portfolio-drain-won-shield-2026-12-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/</loc>

@@ -91,7 +91,8 @@ class HomeHero(unittest.TestCase):
 
     def test_watch_lines_are_conditional_scenarios(self):
         items = self.data["watch"]["items"]
-        self.assertEqual(len(items), 3)
+        # Watch uses only events from the Close's Next section: 1 to 3 lines.
+        self.assertIn(len(items), (1, 2, 3))
         for w in items:
             self.assertTrue(w["if"].startswith("If "), w["if"])
             self.assertIn("\u2192", w["if"])

@@ -1,42 +1,42 @@
 {
  "node_id": "rates_funding",
- "generated_at": "2026-12-06T08:20+09:00",
+ "generated_at": "2026-12-12T08:40+09:00",
  "items": [
   {
    "node_id": "rates_funding",
-   "asset_or_theme": "US 10Y Treasury",
-   "metric_value": 5.01,
-   "delta": "-7 bp vs Dec 3",
-   "priced_in_score": 65,
-   "momentum_score": -15,
+   "asset_or_theme": "SOFR funding rate",
+   "metric_value": "4.15%",
+   "delta": "+24 bp d/d",
+   "priced_in_score": 70,
+   "momentum_score": 20,
    "tension_score": 55,
-   "claim": "The 10-year Treasury par yield fell to 5.01% on December 4, 2026 from 5.08% on December 3, while the 2-year yield fell to 4.79% from 4.86%.",
-   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
-   "published_at": "2026-12-04"
+   "claim": "The Secured Overnight Financing Rate was 4.15% on December 10, 2026, up from 3.91% on December 9, on $3,303 billion of volume.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json",
+   "published_at": "2026-12-11"
   },
   {
    "node_id": "rates_funding",
-   "asset_or_theme": "SOFR (repo funding)",
-   "metric_value": "3.93%",
-   "delta": "-6 bp vs Dec 2",
-   "priced_in_score": 50,
+   "asset_or_theme": "US 10Y Treasury",
+   "metric_value": "4.88%",
+   "delta": "-5 bp d/d",
+   "priced_in_score": 65,
    "momentum_score": -10,
-   "tension_score": 30,
-   "claim": "The Secured Overnight Financing Rate was 3.93% on December 3, 2026, down from 3.99% on December 2, on $3,298 billion of volume.",
-   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-04"
+   "tension_score": 45,
+   "claim": "The 10-year Treasury par yield fell to 4.88% on December 11, 2026 from 4.93% on December 10, while the 2-year yield declined to 4.74% from 4.78%.",
+   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
+   "published_at": "2026-12-11"
   },
   {
    "node_id": "rates_funding",
-   "asset_or_theme": "Fed reverse repo (ON RRP)",
-   "metric_value": "$0.504bn",
-   "delta": "vs $0.94bn on Dec 3",
-   "priced_in_score": 50,
-   "momentum_score": -5,
-   "tension_score": 30,
-   "claim": "The New York Fed's overnight reverse repo facility took in $504 million from 6 counterparties on December 4, 2026 at a 3.75% award rate, down from $940 million on December 3.",
-   "source_url": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/3.json",
-   "published_at": "2026-12-04"
+   "asset_or_theme": "Fed policy rate",
+   "metric_value": "4.00-4.25%",
+   "delta": "+25 bp Dec 9",
+   "priced_in_score": 80,
+   "momentum_score": 10,
+   "tension_score": 55,
+   "claim": "The FOMC raised the federal funds target range by a quarter point to 4 to 4-1/4 percent on December 9, 2026, by a 12-0 vote.",
+   "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "published_at": "2026-12-09"
   }
  ]
 }

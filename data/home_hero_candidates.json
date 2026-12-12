@@ -3,66 +3,91 @@
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
   "kind": "us-close",
-  "slug": "us-close-december-4-2026",
-  "href": "/articles/us-close-december-4-2026/",
-  "title": "US Close | December 4, 2026",
-  "session": "2026-12-04",
-  "published": "2026-12-04T06:45:00+09:00",
-  "label": "US Close, Dec 4"
+  "slug": "us-close-december-11-2026",
+  "href": "/articles/us-close-december-11-2026/",
+  "title": "US Close | December 11, 2026",
+  "session": "2026-12-11",
+  "published": "2026-12-12T06:45:00+09:00",
+  "label": "US Close, Dec 11"
  },
  "pulse": {
-  "date": "Dec 4, 2026",
+  "date": "Dec 11, 2026",
   "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 4 16:00 ET · data delayed"
+  "asof": "New York close, Dec 11 16:00 ET · data delayed"
  },
  "spark": {
   "label": "S&P 500 close",
   "values": [
-   7297.07
+   7066.17
   ],
   "dates": [
-   "2026-12-04"
+   "2026-12-11"
   ],
-  "official_close": 7297.07,
-  "source_note": "Dec 4 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
+  "official_close": 7066.17,
+  "source_note": "Dec 11 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
  },
  "numbers": [
   {
+   "label": "Treasury 10-year",
+   "value": "4.88",
+   "context": "Treasury 10-year 4.88 percent, down 5 basis points from 4.93 percent. Treasury 2-year 4.74 percent, down 4 basis points from 4.78 percent. Both are official Treasury par yield curve values for December 11.",
+   "source": "/articles/us-close-december-11-2026/"
+  },
+  {
+   "label": "Treasury 2-year",
+   "value": "4.74",
+   "context": "Treasury 2-year 4.74 percent, down 4 basis points from 4.78 percent. Both are official Treasury par yield curve values for December 11.",
+   "source": "/articles/us-close-december-11-2026/"
+  },
+  {
+   "label": "Dollar index",
+   "value": "105.506",
+   "context": "Dollar index 105.506, down 0.16 percent, at the late New York quote, per Xinhua. It is a late quote, so it is not a settlement value. The euro rose to $1.0783 from $1.0766.",
+   "source": "/articles/us-close-december-11-2026/"
+  },
+  {
    "label": "S&P 500",
-   "value": "7,297.07",
-   "context": "S&P 500 7,297.07, down 108.91 points, or 1.47 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "value": "7,066.17",
+   "context": "S&P 500 7,066.17, up 19.60 points, or 0.28 percent.",
+   "source": "/articles/us-close-december-11-2026/"
   },
   {
    "label": "Nasdaq Composite",
-   "value": "24,186.78",
-   "context": "Nasdaq Composite 24,186.78, down 586.24 points, or 2.37 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "value": "23,587.96",
+   "context": "Nasdaq Composite 23,587.96, up 253.62 points, or 1.09 percent.",
+   "source": "/articles/us-close-december-11-2026/"
   },
   {
    "label": "Dow Jones Industrial Average",
-   "value": "50,760.79",
-   "context": "Dow Jones Industrial Average 50,760.79, down 396.08 points, or 0.77 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "value": "48,993.88",
+   "context": "Dow Jones Industrial Average 48,993.88, down 154.71 points, or 0.31 percent.",
+   "source": "/articles/us-close-december-11-2026/"
   },
   {
    "label": "PHLX Semiconductor Index",
-   "value": "9,362.48",
-   "context": "PHLX Semiconductor Index 9,362.48, down 639.81 points, or 6.40 percent.",
-   "source": "/articles/us-close-december-4-2026/"
-  },
-  {
-   "label": "Russell 2000",
-   "value": "2,772.90",
-   "context": "Russell 2000 2,772.90, down 0.21 percent.",
-   "source": "/articles/us-close-december-4-2026/"
+   "value": "9,167.84",
+   "context": "PHLX Semiconductor Index 9,167.84, up 4.24 percent, per Nasdaq index data.",
+   "source": "/articles/us-close-december-11-2026/"
   },
   {
    "label": "VIX",
-   "value": "21.67",
-   "context": "VIX 21.67, up 3.21 points, per Yahoo Finance. Cboe had not posted its December 4 row, so the level is not independently verified.",
-   "source": "/articles/us-close-december-4-2026/"
+   "value": "23.25",
+   "context": "VIX 23.25, down 11.36 percent, per Yahoo Finance data. Not independently verified against Cboe.",
+   "source": "/articles/us-close-december-11-2026/"
   }
  ],
- "next": []
+ "next": [
+  {
+   "text": "December 14, U.S. time: Oracle earnings, per Chosun Biz.",
+   "source": "/articles/us-close-december-11-2026/"
+  },
+  {
+   "text": "December 15: U.S. November producer price index, per Chosun Biz.",
+   "source": "/articles/us-close-december-11-2026/"
+  },
+  {
+   "text": "December 17, U.S. time: Micron earnings, per Chosun Biz.",
+   "source": "/articles/us-close-december-11-2026/"
+  }
+ ]
 }

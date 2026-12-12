@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-4-2026/",
-  "us_close": "/articles/us-close-december-4-2026/",
-  "as_of": "Dec 4, 2026, 06:45 KST (US Close publication)"
+  "korea_close": "/articles/korea-close-december-11-2026/",
+  "us_close": "/articles/us-close-december-11-2026/",
+  "as_of": "Dec 11, 2026, 06:45 KST (US Close publication)"
  },
  "pulse": {
-  "date": "Dec 4, 2026",
+  "date": "Dec 11, 2026",
   "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 4 16:00 ET · data delayed"
+  "asof": "New York close, Dec 11 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,34 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Nvidia dropped 7.81% on a likely filing delay, and a report that OpenAI's revenue was running about 20% below its internal target pulled the S&P 500 down 1.47% to 7,297.07 and the Nasdaq Composite down 2.37%. Payrolls fell 6,000 in November, and the 10-year Treasury yield eased to about 5.02%. Seoul had already reacted: the KOSPI fell 5.01% on December 4.",
+   "text": "The Nasdaq gained 1.09% to 23,587.96 and the S&P 500 rose 0.28% to 7,066.17 as Brent fell 6.0% to $84.77 and chip stocks rebounded. The Dow slipped 0.31% to 48,993.88.",
    "sources": [
-    "/articles/us-close-december-4-2026/",
-    "/articles/korea-close-december-4-2026/"
+    "/articles/us-close-december-11-2026/"
    ]
   },
   "signal": [
    {
-    "head": "AI names carried the whole drop",
-    "text": "The PHLX Semiconductor Index fell 6.40% to 9,362.48. Oracle lost 9.4%, CoreWeave 12.2% and Arm 10.2%, and information technology was the worst S&P 500 sector, down 3.8%.",
+    "head": "Cheaper oil lifted the airlines",
+    "text": "Brent settled at $84.77, down $5.41, or 6.0 percent, and WTI settled at $77.20, down $4.71, or 5.75 percent. United Airlines jumped 10.8 percent and American Airlines rose 9.3 percent.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ]
    },
    {
-    "head": "Seoul took the OpenAI report first",
-    "text": "The KOSPI fell 5.01% to 5,241.55 on December 4, ending a six-session rally. Samsung Electronics closed at 188,800 won and SK hynix at 1,253,000 won, both down more than 6%.",
+    "head": "Chips bounced after Seoul had already closed",
+    "text": "The PHLX Semiconductor Index rose 4.24 percent to 9,167.84. Broadcom rallied 8.7 percent, Micron gained 6.62 percent to $756.75, and Nvidia rose 1.45 percent. The KOSPI had already sunk 5.36 percent to 5,064.32, with SK hynix down 8.12 percent and Samsung Electronics down 5.89 percent.",
     "sources": [
-     "/articles/korea-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5059.69,
-      5018.85,
-      5239.13,
-      5375.36,
-      5342.73,
       5290.53,
       5100.5,
       4968.48,
@@ -72,14 +66,14 @@
       5284.58,
       5348.86,
       5518.27,
-      5241.55
+      5241.55,
+      5223.94,
+      5328.41,
+      5260.88,
+      5351.09,
+      5064.32
      ],
      "dates": [
-      "2026-11-06",
-      "2026-11-09",
-      "2026-11-10",
-      "2026-11-11",
-      "2026-11-12",
       "2026-11-13",
       "2026-11-16",
       "2026-11-17",
@@ -95,36 +89,41 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11"
      ],
-     "source_note": "20 sessions to Dec 3 from data/pipeline/history_full.json; Dec 4 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 10 from data/pipeline/history_full.json; Dec 11 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "The average stock held up",
-    "text": "S&P 500 advancers outnumbered decliners by 1.3 to 1, with 30 new highs and 2 new lows. Small caps slipped only 0.21%, and volume was light at 17.8 billion shares.",
+    "tag": "Yields eased, the Fed did not",
+    "text": "The Treasury 10-year fell 5 basis points to 4.88 percent and the 2-year fell 4 basis points to 4.74 percent. The dollar index was 105.506, down 0.16 percent.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ]
    },
    {
-    "tag": "The payroll miss didn't move December odds",
-    "text": "CME FedWatch still showed more than a 94% chance of a quarter-point hike on December 9 after payrolls fell 6,000 against an 86,000 consensus, CNBC said.",
+    "tag": "One bounce did not undo the week",
+    "text": "For the week ended December 11, the S&P 500 and the Dow each fell more than 3 percent, and the Nasdaq dropped more than 2 percent. VIX was 23.25, down 11.36 percent.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 4",
-    "href": "/articles/us-close-december-4-2026/"
+    "label": "US Close, Dec 11",
+    "href": "/articles/us-close-december-11-2026/"
    },
    {
-    "label": "Korea Close, Dec 4",
-    "href": "/articles/korea-close-december-4-2026/"
+    "label": "Korea Close, Dec 11",
+    "href": "/articles/korea-close-december-11-2026/"
    }
   ]
  },
@@ -132,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 8",
-    "kind": "Rates supply",
-    "head": "U.S. 10-year Treasury auction",
-    "if": "If the auction meets weak demand → it would land on a 10-year yield already near 5.02% after the payroll miss pulled it down about 6 basis points.",
+    "when": "Dec 14 · U.S. time",
+    "kind": "AI earnings",
+    "head": "Oracle earnings",
+    "if": "If Oracle's results ease worries about AI data center funding → they would speak to a chip rebound that lifted the PHLX Semiconductor Index 4.24 percent to 9,167.84, with Broadcom up 8.7 percent; if they sharpen those worries → they would meet a Nasdaq that gained 1.09 percent to 23,587.96 but still fell more than 2 percent on the week.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ]
    },
    {
-    "when": "Dec 10 · 04:00 KST",
-    "kind": "Risk, priced-in check",
-    "head": "FOMC decision (Dec 8 to 9 meeting)",
-    "if": "If the Fed hikes a quarter point (more than 94% priced) → that outcome is already in the market; if it hikes a half point (nearly 6% priced) → the surprise hits a 2-year yield near 4.81%.",
+    "when": "Dec 15",
+    "kind": "US data",
+    "head": "U.S. producer price index for November",
+    "if": "If November producer prices run hot → they would test Treasury yields that fell, the 10-year to 4.88 percent and the 2-year to 4.74 percent, after officials said more hikes are in order; if they cool → they would fit an oil drop that took Brent down 6.0 percent to $84.77.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ]
    },
    {
-    "when": "After Dec 4",
-    "kind": "Company signal",
-    "head": "Nvidia's delayed 10-Q",
-    "if": "If Nvidia files its 10-Q within the five extra days an SEC notice allows → the filing question behind its 7.81% drop to $138.81 is answered; if not → it stays open for chip stocks.",
+    "when": "Dec 17 · U.S. time",
+    "kind": "Chip earnings",
+    "head": "Micron earnings",
+    "if": "If Micron's results hold up → they would extend a 6.62 percent gain to $756.75 and a 4.24 percent rise in the Philadelphia chip index; if they disappoint → they would add to a KOSPI that sank 5.36 percent to 5,064.32 before the U.S. open, with SK hynix down 8.12 percent.",
     "sources": [
-     "/articles/us-close-december-4-2026/"
+     "/articles/us-close-december-11-2026/"
     ]
    }
   ],
-  "note": "Dates and odds: US Close, CNBC and CME FedWatch as of Dec 4. Scenarios, not forecasts."
+  "note": "Dates: US Close, Dec 11. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {

@@ -766,6 +766,411 @@
     "text": "The won touched 1,314.6 per dollar in morning trading on December 4, 2026, its strongest level since Sept. 30, 2024, before ending the session at 1,322.7, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261204007000320"
    }
+  },
+  {
+   "date": "2026-12-06",
+   "snapshot_stamp": "Dec 7 08:33 KST",
+   "recorded_at": "2026-12-07T08:36+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -32.9,
+   "y": 20.4,
+   "stale": false,
+   "drivers": [
+    "DXY +2.6% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +21 bp in 20 sessions: more rate pressure.",
+    "US 10Y +11 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 61,
+     "priced_in": 29,
+     "flow": 2,
+     "delta": "+0.03 bp/8h (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 48,
+     "priced_in": 24,
+     "flow": 6,
+     "delta": "+3.6% (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 47,
+     "priced_in": 25,
+     "flow": 0,
+     "delta": "0 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
+    "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "snapshot_stamp": "Dec 7 15:37 KST",
+   "recorded_at": "2026-12-07T15:37+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -32.4,
+   "y": 20.4,
+   "stale": false,
+   "drivers": [
+    "DXY +2.6% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +21 bp in 20 sessions: more rate pressure.",
+    "US 10Y +11 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 47,
+     "priced_in": 25,
+     "flow": 0,
+     "delta": "0 bp (20 sessions)"
+    },
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 46,
+     "priced_in": 25,
+     "flow": 1,
+     "delta": "+0.01 bp/8h (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 41,
+     "priced_in": 99,
+     "flow": 35,
+     "delta": "+2.6% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won hit 1,314.6 per dollar on December 4, its strongest since September 2024, before closing at 1,322.7.",
+    "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=151721"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "snapshot_stamp": "Dec 7 22:35 KST",
+   "recorded_at": "2026-12-07T22:37+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -30.2,
+   "y": 20.7,
+   "stale": false,
+   "drivers": [
+    "DXY +2.3% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +21 bp in 20 sessions: more rate pressure.",
+    "US 10Y +11 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 47,
+     "priced_in": 0,
+     "flow": -27,
+     "delta": "-0.49 bp/8h (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 47,
+     "priced_in": 25,
+     "flow": 0,
+     "delta": "0 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 39,
+     "priced_in": 96,
+     "flow": 33,
+     "delta": "+2.3% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The won closed the Seoul session at 1,314.4 per dollar on December 7, up 8.3 won, after touching 1,312.8, its strongest level since September 30, 2024.",
+    "source_url": "https://www.koreatimes.co.kr/economy/20261207/korean-won-strengthens-against-us-dollar-ahead-of-fed-meeting"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 9 15:30 KST",
+   "recorded_at": "2026-12-09T15:31+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -31.7,
+   "y": 29.5,
+   "stale": false,
+   "drivers": [
+    "DXY +2.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +32 bp in 20 sessions: more rate pressure.",
+    "US 10Y +15 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 40,
+     "priced_in": 6,
+     "flow": -34,
+     "delta": "+32 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 40,
+     "priced_in": 97,
+     "flow": 34,
+     "delta": "+2.5% (20 sessions)"
+    },
+    {
+     "label": "BTC leverage (perp funding)",
+     "short": "BTC Lev",
+     "tension": 39,
+     "priced_in": 28,
+     "flow": -31,
+     "delta": "-0.60 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The dollar-won rate ended overnight trading at 1,319.00 won at 7:00 a.m. on December 9, down 1.20 won from the 1,320.20 won daytime close.",
+    "source_url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261209070102506"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 9 22:29 KST",
+   "recorded_at": "2026-12-09T22:32+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -30.3,
+   "y": 30.1,
+   "stale": false,
+   "drivers": [
+    "DXY +2.3% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +32 bp in 20 sessions: more rate pressure.",
+    "US 10Y +15 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 40,
+     "priced_in": 6,
+     "flow": -34,
+     "delta": "+32 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 39,
+     "priced_in": 95,
+     "flow": 32,
+     "delta": "+2.3% (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 38,
+     "priced_in": 54,
+     "flow": -28,
+     "delta": "-0.63 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The dollar-won rate closed daytime trading at 1,319.9 won at 3:30 p.m. on December 9, down 0.3 won from the previous session, after touching 1,325.8 won around 9:40 a.m.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261209143600002"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 10 07:57 KST",
+   "recorded_at": "2026-12-10T08:35+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -29.8,
+   "y": 19.8,
+   "stale": false,
+   "drivers": [
+    "DXY +2.3% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +22 bp in 20 sessions: more rate pressure.",
+    "US 10Y +4 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 38,
+     "priced_in": 29,
+     "flow": -5,
+     "delta": "+4 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 38,
+     "priced_in": 95,
+     "flow": 32,
+     "delta": "+2.3% (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 38,
+     "priced_in": 59,
+     "flow": -24,
+     "delta": "-0.54 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI closed at 5,260.88 on December 9, down 67.53 points or 1.27%, as foreign investors net sold 923.4 billion won of shares for a fourth straight session, according to Korea Exchange data.",
+    "source_url": "https://biz.heraldcorp.com/article/10964456"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "snapshot_stamp": "Dec 10 15:39 KST",
+   "recorded_at": "2026-12-10T15:41+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -23.5,
+   "y": 19.8,
+   "stale": false,
+   "drivers": [
+    "DXY +1.7% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +22 bp in 20 sessions: more rate pressure.",
+    "US 10Y +4 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 38,
+     "priced_in": 29,
+     "flow": -5,
+     "delta": "+4 bp (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 37,
+     "priced_in": 27,
+     "flow": -31,
+     "delta": "-0.73 bp/8h (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 34,
+     "priced_in": 14,
+     "flow": -28,
+     "delta": "+30 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261210045451008"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 11 22:32 KST",
+   "recorded_at": "2026-12-11T22:33+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -27.6,
+   "y": 10.2,
+   "stale": false,
+   "drivers": [
+    "DXY +2.0% in 20 sessions: tighter dollar liquidity.",
+    "SOFR +26 bp in 20 sessions: more rate pressure.",
+    "US 2Y +5 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 56,
+     "priced_in": 28,
+     "flow": 7,
+     "delta": "-5 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 42,
+     "priced_in": 26,
+     "flow": -26,
+     "delta": "-16.7% (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 41,
+     "priced_in": 62,
+     "flow": 35,
+     "delta": "+0.88 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261211125051008"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 12 07:54 KST",
+   "recorded_at": "2026-12-12T08:39+09:00",
+   "regime": "Safe-Haven Bond Crowding",
+   "quadrant": "safe_haven",
+   "x": -29.4,
+   "y": -12.1,
+   "stale": false,
+   "drivers": [
+    "DXY +2.2% in 20 sessions: tighter dollar liquidity.",
+    "US 10Y −22 bp in 20 sessions: less rate pressure.",
+    "US 2Y −12 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 51,
+     "priced_in": 12,
+     "flow": 15,
+     "delta": "-12 bp (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 48,
+     "priced_in": 1,
+     "flow": -42,
+     "delta": "+56 bp (20 sessions)"
+    },
+    {
+     "label": "ETH leverage (perp funding)",
+     "short": "ETH Lev",
+     "tension": 39,
+     "priced_in": 57,
+     "flow": 32,
+     "delta": "+0.78 bp/8h (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 286.77 points, or 5.36%, to 5,064.32 on December 11 as foreign investors net sold 2.69 trillion won of shares for a sixth straight session, Yonhap reported.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261211125051008"
+   }
   }
  ]
 }

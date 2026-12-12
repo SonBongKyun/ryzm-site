@@ -1,6 +1,17 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "us-close-december-11-2026",
+  "korea-close-december-11-2026",
+  "korea-close-december-10-2026",
+  "us-close-december-10-2026",
+  "korea-close-december-9-2026",
+  "how-dollar-liquidity-drives-asian-markets",
+  "us-close-december-9-2026",
+  "korea-close-december-8-2026",
+  "korea-close-december-7-2026",
+  "us-close-december-7-2026",
+  "enron-chewco-who-bore-the-risk",
   "november-2026-jobs-report-recap",
   "openai-revenue-gap-wsj-ramp-data",
   "korea-close-december-4-2026",
@@ -60,6 +71,173 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "us-close-december-11-2026",
+   "path": "/articles/us-close-december-11-2026/",
+   "title": "US Close | December 11, 2026",
+   "date": "2026-12-12T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "korea-close-december-11-2026",
+   "path": "/articles/korea-close-december-11-2026/",
+   "title": "Korea Close | December 11, 2026",
+   "date": "2026-12-11T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "korea-close-december-10-2026",
+   "path": "/articles/korea-close-december-10-2026/",
+   "title": "Korea Close | December 10, 2026",
+   "date": "2026-12-10T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "us-close-december-10-2026",
+   "path": "/articles/us-close-december-10-2026/",
+   "title": "US Close | December 10, 2026",
+   "date": "2026-12-10T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "korea-close-december-9-2026",
+   "path": "/articles/korea-close-december-9-2026/",
+   "title": "Korea Close | December 9, 2026",
+   "date": "2026-12-09T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "how-dollar-liquidity-drives-asian-markets",
+   "path": "/articles/how-dollar-liquidity-drives-asian-markets/",
+   "title": "How Dollar Liquidity Drives Asian Markets",
+   "date": "2026-12-09T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Funding",
+    "FX"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "us-close-december-9-2026",
+   "path": "/articles/us-close-december-9-2026/",
+   "title": "US Close | December 9, 2026",
+   "date": "2026-12-09T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "korea-close-december-8-2026",
+   "path": "/articles/korea-close-december-8-2026/",
+   "title": "Korea Close | December 8, 2026",
+   "date": "2026-12-08T18:45:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "korea-close-december-7-2026",
+   "path": "/articles/korea-close-december-7-2026/",
+   "title": "Korea Close | December 7, 2026",
+   "date": "2026-12-07T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "us-close-december-7-2026",
+   "path": "/articles/us-close-december-7-2026/",
+   "title": "US Close | December 7, 2026",
+   "date": "2026-12-07T06:45:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "enron-chewco-who-bore-the-risk",
+   "path": "/articles/enron-chewco-who-bore-the-risk/",
+   "title": "Taking Apart Enron's Chewco: Who Actually Bore the Risk?",
+   "date": "2026-12-07T00:55:00+09:00",
+   "type": "Research Summary",
+   "category": "Credit",
+   "categories": [
+    "Credit"
+   ],
+   "wp_categories": [
+    "Credit"
+   ],
+   "source": "local"
+  },
   {
    "slug": "november-2026-jobs-report-recap",
    "path": "/articles/november-2026-jobs-report-recap/",

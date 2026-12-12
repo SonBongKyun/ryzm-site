@@ -161,6 +161,78 @@
    "y": 20.4,
    "quadrant": "stagflation_defense",
    "recorded_at": "2026-12-06T08:09+09:00"
+  },
+  {
+   "date": "2026-12-06",
+   "snapshot_stamp": "Dec 7 08:33 KST",
+   "x": -32.9,
+   "y": 20.4,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-07T08:36+09:00"
+  },
+  {
+   "date": "2026-12-07",
+   "snapshot_stamp": "Dec 7 15:37 KST",
+   "x": -32.4,
+   "y": 20.4,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-07T15:37+09:00"
+  },
+  {
+   "date": "2026-12-07",
+   "snapshot_stamp": "Dec 7 22:35 KST",
+   "x": -30.2,
+   "y": 20.7,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-07T22:37+09:00"
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 9 15:30 KST",
+   "x": -31.7,
+   "y": 29.5,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-09T15:31+09:00"
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 9 22:29 KST",
+   "x": -30.3,
+   "y": 30.1,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-09T22:32+09:00"
+  },
+  {
+   "date": "2026-12-09",
+   "snapshot_stamp": "Dec 10 07:57 KST",
+   "x": -29.8,
+   "y": 19.8,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-10T08:35+09:00"
+  },
+  {
+   "date": "2026-12-10",
+   "snapshot_stamp": "Dec 10 15:39 KST",
+   "x": -23.5,
+   "y": 19.8,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-10T15:41+09:00"
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 11 22:32 KST",
+   "x": -27.6,
+   "y": 10.2,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-11T22:33+09:00"
+  },
+  {
+   "date": "2026-12-11",
+   "snapshot_stamp": "Dec 12 07:54 KST",
+   "x": -29.4,
+   "y": -12.1,
+   "quadrant": "safe_haven",
+   "recorded_at": "2026-12-12T08:39+09:00"
   }
  ]
 }

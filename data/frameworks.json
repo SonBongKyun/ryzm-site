@@ -3,8 +3,28 @@
  "site": "https://ryzm.app",
  "name": "RYZM framework notes",
  "description": "Framework notes on how US rates, dollar funding and FX reach Korean markets. Not forecasts.",
- "count": 9,
+ "count": 10,
  "items": [
+  {
+   "slug": "how-dollar-liquidity-drives-asian-markets",
+   "title": "How Dollar Liquidity Drives Asian Markets",
+   "summary": "How Fed reserves, ON RRP, TGA swings, FX swaps, and offshore dollar credit transmit across Japan, Korea, Taiwan, and Hong Kong, with 2026 data.",
+   "url": "https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/",
+   "path": "/articles/how-dollar-liquidity-drives-asian-markets/",
+   "date": "2026-12-09T09:00:00+09:00",
+   "modified": "2026-12-09T09:00:00+09:00",
+   "tags": [
+    "Funding",
+    "FX",
+    "Korea",
+    "Rates"
+   ],
+   "topics": [
+    "Funding",
+    "FX"
+   ],
+   "type": "Framework"
+  },
   {
    "slug": "how-us-treasury-yields-affect-korean-equities",
    "title": "How US Treasury Yields Affect Korean Equities",

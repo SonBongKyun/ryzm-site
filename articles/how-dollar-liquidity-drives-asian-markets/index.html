@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Dollar Liquidity Drives Asian Markets · RYZM</title>
+<meta name="description" content="How Fed reserves, ON RRP, TGA swings, FX swaps, and offshore dollar credit transmit across Japan, Korea, Taiwan, and Hong Kong, with 2026 data.">
+<link rel="canonical" href="https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RYZM">
+<meta property="og:title" content="How Dollar Liquidity Drives Asian Markets · RYZM">
+<meta property="og:description" content="How Fed reserves, ON RRP, TGA swings, FX swaps, and offshore dollar credit transmit across Japan, Korea, Taiwan, and Hong Kong, with 2026 data.">
+<meta property="og:url" content="https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/">
+<meta property="og:image" content="https://ryzm.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://ryzm.app/og-image.png">
+<meta property="article:published_time" content="2026-12-09T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-09T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Dollar Liquidity Drives Asian Markets · RYZM">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/ryzm-mark-32.png">
+<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
+<link rel="apple-touch-icon" href="/assets/img/ryzm-mark.png">
+<link rel="alternate" type="application/rss+xml" title="RYZM RSS" href="/rss.xml">
+<meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/#article",
+ "headline": "How Dollar Liquidity Drives Asian Markets",
+ "description": "How Fed reserves, ON RRP, TGA swings, FX swaps, and offshore dollar credit transmit across Japan, Korea, Taiwan, and Hong Kong, with 2026 data.",
+ "url": "https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/",
+ "mainEntityOfPage": "https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/",
+ "datePublished": "2026-12-09T09:00:00+09:00",
+ "dateModified": "2026-12-09T09:00:00+09:00",
+ "inLanguage": "en-US",
+ "articleSection": "Framework",
+ "keywords": [
+  "Funding",
+  "FX",
+  "Korea",
+  "Rates"
+ ],
+ "author": {
+  "@type": "Organization",
+  "@id": "https://ryzm.app/#org",
+  "name": "RYZM",
+  "url": "https://ryzm.app/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ryzm.app/apple-touch-icon.png"
+  },
+  "sameAs": [
+   "https://bsky.app/profile/ryzm.app",
+   "https://ryzm6121.substack.com/",
+   "https://www.instagram.com/ryzm_6121/"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://ryzm.app/#org",
+  "name": "RYZM",
+  "url": "https://ryzm.app/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://ryzm.app/apple-touch-icon.png"
+  },
+  "sameAs": [
+   "https://bsky.app/profile/ryzm.app",
+   "https://ryzm6121.substack.com/",
+   "https://www.instagram.com/ryzm_6121/"
+  ]
+ },
+ "genre": "Framework Note",
+ "about": [
+  {
+   "@type": "Thing",
+   "name": "Funding"
+  },
+  {
+   "@type": "Thing",
+   "name": "FX"
+  }
+ ],
+ "isAccessibleForFree": true
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f2ec;
+    --surface: #fffdfa;
+    --surface-2: #f2ece4;
+    --border: #e6ddd2;
+    --border-strong: #d4c7b8;
+    --text: #1a1512;
+    --text-2: #463c35;
+    --text-muted: #7b6f65;
+    --accent: #c47b4a;
+    --accent-ink: #9c5729;
+    --accent-soft: rgba(196, 123, 74, 0.12);
+    --ink-band: #1a1512;
+    --ink-band-text: #d9cfc4;
+    --green: #2f7a5c;
+    --red: #b5402f;
+    --amber: #a87708;
+    --blue: #3c6c8c;
+    --purple: #6f5283;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --shadow: 0 1px 2px rgba(26, 21, 18, 0.04), 0 8px 24px -12px rgba(26, 21, 18, 0.10);
+    --radius: 12px;
+    --wrap: 1240px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12100e;
+      --surface: #1a1714;
+      --surface-2: #221e1a;
+      --border: #2f2924;
+      --border-strong: #433a33;
+      --text: #f3ede6;
+      --text-2: #d3c9bf;
+      --text-muted: #9a8e84;
+      --accent: #d38d5c;
+      --accent-ink: #e5a677;
+      --accent-soft: rgba(211, 141, 92, 0.14);
+      --ink-band: #0b0a09;
+      --green: #5fb08e;
+      --red: #e0705e;
+      --amber: #d9a93a;
+      --blue: #7aa8c7;
+      --purple: #a98bbd;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.006em;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent-soft); }
+
+  /* ---------- header ---------- */
+  body > header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 28px;
+  }
+  .logo, a.logo {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .logo::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #1a1512 url("/favicon.svg") center / cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    flex: none;
+    margin-right: 10px;
+  }
+  .logo span { color: var(--accent); font-weight: 700; }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  nav a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: color 0.15s, background-color 0.15s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a.active { color: var(--surface); background: var(--text); font-weight: 600; }
+  .header-cta {
+    background: var(--text);
+    color: var(--surface);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s, transform 0.15s;
+  }
+  .header-cta::before {
+    content: "";
+    display: inline-block;
+    vertical-align: 1px;
+    margin-right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .header-cta:hover { background: var(--accent-ink); }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: var(--ink-band);
+    color: var(--ink-band-text);
+    padding: 40px 28px;
+    margin-top: 72px;
+  }
+  .footer-inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .footer-inner > div:first-child { font-family: var(--serif); font-size: 18px; color: #fffdf9; letter-spacing: -0.01em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--ink-band-text); border-bottom: 1px solid transparent; transition: color 0.15s, border-color 0.15s; }
+  .footer-links a:hover { color: #fffdf9; border-color: var(--accent); }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex: none;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    padding: 3px 9px 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .tag.high { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+  .tag.mid { background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--amber); }
+  .tag.green { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
+  .tag.blue { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
+
+  @media (max-width: 900px) {
+    .header-top { flex-wrap: wrap; height: auto; padding: 10px 16px 0; gap: 10px 16px; }
+    nav {
+      order: 3;
+      width: calc(100% + 32px);
+      margin: 0 -16px;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { padding: 6px 12px; }
+    .header-cta { padding: 7px 13px; font-size: 12.5px; }
+    footer { padding: 32px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  main { max-width: var(--wrap); margin: 0 auto; padding: 48px 28px 32px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    transition: color 0.15s;
+  }
+  .back:hover { color: var(--accent-ink); }
+
+  /* ---------- article page ---------- */
+  .article-wrap { max-width: 720px; margin: 0 auto; }
+  .article-head { padding: 28px 0 32px; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+  .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
+  .article-head .meta { margin-bottom: 18px; }
+  h1.title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--text);
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  .prose {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--text-2);
+    max-width: 68ch;
+    font-optical-sizing: auto;
+    hanging-punctuation: first;
+  }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose strong, .prose b { font-weight: 600; color: var(--text); }
+  .prose h2 {
+    font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -0.02em;
+    font-weight: 500; color: var(--text); margin-top: 2.1em; scroll-margin-top: 96px;
+  }
+  .prose h3 {
+    font-family: var(--sans); font-size: 18px; line-height: 1.4; font-weight: 600;
+    letter-spacing: -0.01em; color: var(--text); margin-top: 1.9em;
+  }
+  .prose h4, .prose h5, .prose h6 {
+    font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted); margin-top: 1.8em;
+  }
+  .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.6em; }
+  .prose a {
+    color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    overflow-wrap: anywhere; transition: text-decoration-color 0.15s;
+  }
+  .prose a:hover { text-decoration-color: var(--accent); }
+  .prose ul, .prose ol { padding-left: 1.3em; }
+  .prose li { padding-left: 0.2em; }
+  .prose li + li { margin-top: 0.45em; }
+  .prose li::marker { color: var(--accent); }
+  .prose blockquote {
+    position: relative; margin-left: 0; padding: 4px 0 4px 26px;
+    border-left: 2px solid var(--accent); font-style: italic; color: var(--text);
+    font-size: 1.08em; line-height: 1.55;
+  }
+  .prose hr { border: none; height: 1px; background: var(--border); margin: 2.4em 0; }
+  .prose table {
+    width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14.5px; line-height: 1.5;
+    display: block; overflow-x: auto; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  }
+  .prose th, .prose td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .prose tr:last-child td { border-bottom: none; }
+  .prose th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; }
+  .prose td { color: var(--text-2); }
+  .prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+  .prose img { max-width: 100%; height: auto; border-radius: 10px; }
+  .prose figure { margin: 1.6em 0; }
+  .prose figcaption, .prose caption { font-family: var(--sans); font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+  .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 0.82em; }
+  .prose pre { background: var(--surface-2); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  .prose sup { font-size: 0.7em; }
+
+  .origin {
+    margin: 64px auto 0; max-width: 720px; padding: 20px 0 0; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .origin a { color: var(--text-2); }
+  .origin span a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+  .origin a:hover { color: var(--accent-ink); }
+
+  /* ---------- articles index ---------- */
+  .page-head { max-width: 920px; margin: 0 auto 40px; padding: 24px 0 32px; border-bottom: 1px solid var(--border); }
+  .page-head .section-title { margin-bottom: 18px; }
+  .page-head .section-title::before { background: var(--blue); }
+  .page-head .section-title::after { display: none; }
+  h1.page-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 64px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+  .page-lead { color: var(--text-2); font-size: 17px; margin-top: 16px; max-width: 40em; }
+  .page-count { margin-top: 12px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .list { max-width: 920px; margin: 0 auto; }
+  .month {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    padding: 36px 0 12px; display: flex; align-items: center; gap: 12px;
+  }
+  .month:first-child { padding-top: 0; }
+  .month::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .item {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "meta title" "meta desc";
+    column-gap: 32px; row-gap: 6px; padding: 22px 4px; border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s;
+  }
+  .item:hover h2 { color: var(--accent-ink); }
+  .item .meta { grid-area: meta; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px; font-size: 12.5px; }
+  .item h2 { grid-area: title; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.28; letter-spacing: -0.012em; transition: color 0.15s; color: var(--text); }
+  .item p { grid-area: desc; font-size: 14.5px; color: var(--text-muted); line-height: 1.6; max-width: 68ch; }
+
+  @media (max-width: 700px) {
+    main { padding: 28px 18px 24px; }
+    .article-head { padding: 20px 0 24px; margin-bottom: 28px; }
+    .prose { font-size: 18.5px; line-height: 1.68; }
+    .prose h2 { font-size: 25px; }
+    .prose table { font-size: 13.5px; }
+    .item { grid-template-columns: 1fr; grid-template-areas: "meta" "title" "desc"; padding: 18px 2px; }
+    .item .meta { flex-direction: row; align-items: center; padding-top: 0; }
+    .item h2 { font-size: 20px; }
+  }
+
+  /* ---------- library search + filter ---------- */
+  .lib-tools { max-width: 920px; margin: -12px auto 28px; display: flex; flex-direction: column; gap: 14px; }
+  .lib-tools[hidden] { display: none; }
+  .lib-search { position: relative; }
+  .lib-search input {
+    width: 100%; min-height: 46px; padding: 11px 16px 11px 42px; font: inherit; font-size: 16px;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 999px; outline: none; -webkit-appearance: none; appearance: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .lib-search input::placeholder { color: var(--text-muted); }
+  .lib-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .lib-search svg { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--text-muted); pointer-events: none; }
+  .lib-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    font-size: 13px; font-weight: 600; color: var(--text-2); transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill[aria-pressed="true"],
+  .pill[aria-current="page"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+  a.pill { text-decoration: none; color: inherit; }
+  a.pill:hover { color: var(--text); }
+  .pill .n { font-weight: 500; font-size: 11.5px; opacity: 0.65; font-variant-numeric: tabular-nums; }
+  .lib-empty { max-width: 920px; margin: 8px auto 0; padding: 28px 4px; color: var(--text-muted); font-size: 15px; border-bottom: 1px solid var(--border); }
+  .item[hidden], .month[hidden], .lib-empty[hidden] { display: none !important; }
+  .cat-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .meta a.cat-label:hover { color: var(--accent-ink); }
+
+  /* ---------- related articles ---------- */
+  .related { max-width: 720px; margin: 64px auto 0; }
+  .related .section-title { margin-bottom: 8px; }
+  .rel-item { display: block; padding: 18px 2px; border-bottom: 1px solid var(--border); }
+  .rel-item .meta { font-size: 12px; margin-bottom: 6px; }
+  .rel-item h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--text); transition: color 0.15s; }
+  .rel-item:hover h3 { color: var(--accent-ink); }
+  .related + .origin { margin-top: 40px; }
+
+  /* ---------- subscribe ---------- */
+  .subscribe { max-width: 720px; margin: 56px auto 0; }
+  .subscribe-inner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px 32px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 18px 28px;
+  }
+  .subscribe h2 {
+    font-family: var(--serif); font-size: 26px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; color: var(--text);
+  }
+  .subscribe p { color: var(--text-2); font-size: 15.5px; max-width: 36em; line-height: 1.5; }
+  .btn-subscribe {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fffdf9;
+    font-weight: 600; font-size: 15px; white-space: nowrap;
+    box-shadow: 0 6px 20px -8px rgba(156, 87, 41, 0.6);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .btn-subscribe:hover { background: var(--accent-ink); transform: translateY(-1px); }
+  .subscribe-page .btn-subscribe { margin-top: 28px; }
+
+  /* ---------- touch targets (phones/tablets) ---------- */
+  @media (max-width: 900px) {
+    nav a { display: inline-flex; align-items: center; min-height: 40px; }
+    nav {
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+      mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+    .header-cta { display: inline-flex; align-items: center; min-height: 40px; }
+    .logo, a.logo { min-height: 40px; }
+    .footer-links a, .back, .origin a, .btn-subscribe { display: inline-flex; align-items: center; min-height: 40px; }
+    .subscribe-inner { padding: 24px 20px; }
+    .subscribe h2 { font-size: 23px; }
+    .btn-subscribe { min-height: 44px; }
+    .origin { align-items: center; }
+    .meta a.cat-label { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  }
+
+  /* ---------- v2 shared (2026-11-27) ---------- */
+  .prose p, .prose li, .prose a, .prose td { overflow-wrap: anywhere; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  nav a.active { color: var(--surface); background: var(--text); font-weight: 600; }
+  .footer-v2 { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; align-items: start; }
+  .footer-brand .footer-logo { font-family: var(--serif); font-size: 22px; color: #fffdf9; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .footer-brand p { font-size: 13.5px; line-height: 1.6; max-width: 32em; color: var(--ink-band-text); }
+  .footer-v2 > div:first-child { font-family: var(--sans); font-size: 13px; color: inherit; }
+  .footer-col { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+  .footer-col a { color: var(--ink-band-text); padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+  .footer-col a:hover { color: #fffdf9; }
+  .footer-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffdf9; opacity: 0.7; margin-bottom: 6px; }
+  .footer-fine { max-width: var(--wrap); margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--ink-band-text); opacity: 0.75; }
+  .sub-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+  .sub-box, .sub-page-box { flex: 1 1 340px; max-width: 460px; }
+  .sub-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sub-form input { flex: 1 1 200px; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
+  .sub-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .sub-form button { min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fffdf9; font-weight: 600; font-size: 14.5px; }
+  .sub-form button:hover { background: var(--accent-ink); }
+  .sub-form [disabled] { opacity: 0.55; cursor: not-allowed; }
+  .sub-status { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; }
+  .sub-page-box { margin: 28px 0 8px; max-width: 560px; }
+  .sub-points { list-style: none; margin: 28px 0; display: grid; gap: 12px; max-width: 640px; }
+  .sub-points li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 15px; color: var(--text-2); }
+  .sub-points strong { color: var(--text); }
+  .page-lead.small { font-size: 14.5px; }
+  .page-lead a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .arch-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .arch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px 18px; display: flex; flex-direction: column; min-width: 0; }
+  .arch-card h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+  .arch-card h2 a:hover { color: var(--accent-ink); }
+  .arch-card .arch-count { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin: 4px 0 10px; }
+  .arch-card > p { font-size: 14.5px; color: var(--text-2); margin-bottom: 12px; }
+  .arch-card ul { list-style: none; border-top: 1px solid var(--border); margin-bottom: 8px; }
+  .arch-card li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 16.5px; line-height: 1.3; }
+  .arch-card li a:hover { color: var(--accent-ink); }
+  .arch-card li time { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+  .arch-card .panel-more { margin-top: auto; }
+  .arch-search { max-width: 1040px; margin: -12px auto 24px; }
+  .arch-search form { display: flex; gap: 8px; }
+  .arch-search input, .search-box input { flex: 1; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .arch-search button { min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--text); color: var(--surface); font-weight: 600; }
+  .search-box { max-width: 920px; margin: -12px auto 14px; display: flex; flex-direction: column; gap: 12px; }
+  .search-count { font-family: var(--mono); font-size: 12px; color: var(--text-muted); max-width: 920px; margin: 0 auto 8px; }
+  .item mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+  /* discussion placeholder, guidelines, membership */
+  .discussion { max-width: 720px; margin: 40px auto 0; padding: 20px 22px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); }
+  .disc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .disc-title { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0; }
+  .disc-badge { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); border: 1px dashed var(--accent); border-radius: 999px; padding: 3px 9px; }
+  .disc-lead, .disc-rule { font-size: 14.5px; line-height: 1.55; color: var(--text-2); margin: 10px 0 0; }
+  .disc-cats { margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+  .disc-cats li { margin: 4px 0; }
+  .disc-list:empty { display: none; }
+  .disc-rule a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .tiers { max-width: 880px; margin: 8px auto 0; padding: 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tier { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .tier-pro { border-color: var(--accent); }
+  .tier-name { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .tier-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); border: 1px dashed var(--accent); border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  .tier-price { font-family: var(--mono); font-size: 18px; color: var(--text); }
+  .tier-price.soon { font-size: 14px; color: var(--accent-ink); }
+  .tier ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--text-2); flex: 1; }
+  .tier-cta { align-self: flex-start; min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--text); color: var(--surface); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .tier-cta.disabled { background: transparent; color: var(--text-muted); border: 1px dashed var(--border-strong); }
+  .tiers-note { max-width: 880px; margin: 14px auto 0; padding: 0 28px; }
+  .guide-prose { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+  @media (max-width: 900px) {
+    .tiers { grid-template-columns: 1fr; }
+    .footer-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-brand { grid-column: 1 / -1; }
+    .arch-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- design pass 2 (2026-11-24) ---------- */
+  .b-time, .cal-time, .card-meta .time, .ticker-inner { font-family: var(--mono); letter-spacing: 0; }
+  .prose { letter-spacing: 0; }
+  @media (max-width: 900px) {
+    nav {
+      -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+      mask-image: linear-gradient(90deg, #000 80%, transparent);
+    }
+  }
+</style>
+<link rel="stylesheet" href="/assets/css/palette.css">
+<link rel="stylesheet" href="/assets/css/thumbs.css">
+<script defer src="/assets/js/rail.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <a class="logo" href="/">RY<span>ZM</span></a>
+    <nav>
+      <a href="/#feed">Feed</a>
+      <a href="/#breaking">Breaking</a>
+      <a href="/articles/" class="active">Articles</a>
+      <a href="/articles/frameworks/">Frameworks</a>
+      <a href="/briefs/">Briefs</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#calendar">Calendar</a>
+    </nav>
+    <a class="header-cta" href="/subscribe/">Subscribe</a>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+  <a class="back" href="/articles/">&larr; All articles</a>
+  <article>
+    <div class="article-head">
+      <div class="meta"><span class="tag">Framework</span><a class="cat-label" href="/articles/frameworks/">Frameworks</a><time datetime="2026-12-09T09:00:00+09:00">Dec 9, 2026</time><span class="dot"></span><span>8 min read</span></div>
+      <h1 class="title">How Dollar Liquidity Drives Asian Markets</h1>
+    </div>
+    <div class="prose">
+<p>As of December 9, 2026, US dollar liquidity drives Asian markets through four plumbing layers: Federal Reserve reserves and Treasury cash swings, offshore FX swap hedging costs, non-bank dollar credit, and each economy's external balance sheet. With the Fed's Overnight Reverse Repo (ON RRP) facility near zero ($0.481 billion on December 8, NY Fed), Treasury cash builds and reserve drains feed directly into global dollar funding. Between November 9 and December 7, 2026, the same dollar tightening pulled Hong Kong and Taiwan equities lower, pushed USD/JPY past 160, and still left the Korean won stronger, showing why investors must map local transmission structures instead of treating Asia as one dollar trade.</p>
+
+<p>This framework separates verified data from interpretation, without forecasts or trade calls.</p>
+
+<h2>Why dollar liquidity is a balance-sheet pipeline</h2>
+
+<p>Policy rates price overnight money; dollar liquidity measures the quantity and elasticity of dollar balance sheets financing global assets. Commercial bank reserves equal Federal Reserve assets minus currency, the Treasury General Account (TGA), ON RRP balances, and other liabilities. Three early December 2026 readings anchor that pipeline:</p>
+
+<ol>
+  <li>Thinner reserve buffers: On the Fed's H.4.1 release (December 3, week ended December 2), reserve balances stood at $2,911.2 billion on December 2, while the weekly average fell $58.2 billion to $2,905.4 billion as the TGA averaged $962.7 billion (+$60.7 billion).</li>
+  <li>Near-empty ON RRP cushion: Daily NY Fed ON RRP take-up printed at $0.242 billion on November 30, $0.504 billion on December 4, and $0.481 billion on December 8. When the TGA climbed to $1,031.8 billion on November 30 before easing to $885.7 billion on December 7 (US Treasury), no large ON RRP buffer remained to absorb the cash drain.</li>
+  <li>Repo-first stress signals: On November 30, SOFR jumped to 4.03% on $3,445 billion of volume (99th percentile 4.10%), above the 3.75%-4.00% federal funds target range (EFFR 3.89%), before easing to 3.91% on December 4 and December 7 ($3,243 billion and $3,204 billion, NY Fed). US 2-year and 10-year Treasury yields stood at 4.83% and 5.01% on December 8 (US Treasury).</li>
+</ol>
+
+<p>Interpretation: Once ON RRP approaches zero, TGA builds and Treasury settlements drain bank reserves directly. Dealers ration repo and FX swap balance sheets, lifting Asian offshore dollar costs before any Fed rate move. See <a href="/articles/sofr-vs-iorb-dollar-funding/">SOFR vs IORB</a> and <a href="/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/">How US Dollar Liquidity Moves USD/KRW</a>.</p>
+
+<h2>Four transmission channels from US dollar funding to Asia</h2>
+
+<h3>1. Exchange-rate regimes and rate pass-through</h3>
+
+<p>Under Hong Kong's Linked Exchange Rate System, the Hong Kong Monetary Authority (HKMA) ties its Discount Window Base Rate to US rates by formula, keeping it at 4.25% on December 8, 2026 (HKMA Open API). Because spot HKD trades inside a narrow band, US liquidity tightening in Hong Kong shows up more directly in local rates and equity valuations than in the exchange rate. Japan, Korea, and Taiwan split the shock across spot FX, official reserves, and local bond yields.</p>
+
+<h3>2. FX swaps, hedging costs, and central bank backstops</h3>
+
+<p>Asian insurers, pensions, and banks fund US Treasury holdings in yen, Taiwan dollars, or won and hedge FX risk via rolling swaps. On December 8, 2026, US 2-year yields (4.83%) sat 358 bp above the Bank of Japan's 1.25% call rate (held 8-1 on October 30, BOJ) and 158 bp above the Bank of Korea's 3.25% Base Rate (raised 25 bp on November 26, BOK). Wider short-rate gaps lift hedging costs and nudge institutions toward unhedged positions or repatriation. See <a href="/articles/fx-hedging-costs-korea/">FX Hedging Costs in Korea</a>.</p>
+
+<p>Access to Fed backstops is uneven. Since October 31, 2013, the Fed has held standing dollar swap lines with five central banks, including the BOJ (NY Fed), whereas Korea, Taiwan, and Southeast Asia rely on reserves or temporary lines. Central bank swaps totaled $118 million on December 2 (Fed H.4.1), showing minimal routine drawdowns.</p>
+
+<h3>3. Offshore dollar credit and cross-border bank lending</h3>
+
+<p>BIS data show global cross-border bank credit grew 11% year on year to $40.7 trillion at end-June 2026, with US dollar claims up $383 billion in Q2 (BIS end-June 2026 release). Across loans and international bonds, BIS Global Liquidity Indicators tracked $14.7 trillion in US dollar credit to non-bank borrowers outside the United States at end-March 2026 (+7.3% year on year), roughly 30% owed by emerging market and developing economy (EMDE) borrowers (BIS end-March 2026 release).</p>
+
+<p>Asia's funding mix has shifted. While EMDE cross-border bank credit grew 8.9% year on year at end-June 2026, credit to emerging Asia contracted 2.9% year on year despite a $25 billion Q2 uptick (BIS end-June 2026 release). Lighter bank-loan dependence lowers classic sudden-stop banking risk and pushes transmission into bond and equity flows.</p>
+
+<h3>4. Foreign portfolio overhangs versus export dollar supply</h3>
+
+<p>At end-November 2026, foreign holdings of Taiwanese securities and NTD deposits reached $1,552.7 billion, or 263% of Taiwan's $589.64 billion in foreign reserves (CBC, December 4). When global funds de-risk, portfolio outflows can exceed daily FX depth and force reserve smoothing. Conversely, surging export dollar receipts can absorb financial-account selling. See <a href="/articles/why-does-usd-krw-matter-for-global-investors/">Why Does USD/KRW Matter for Global Investors?</a> and <a href="/articles/understanding-koreas-foreign-investor-flows/">Understanding Korea's Foreign Investor Flows</a>.</p>
+
+<p>Interpretation: Dollar tightening hits each Asian market's main pressure valve: equity valuations in pegged Hong Kong, portfolio outflows and reserves in Taiwan, spot FX in low-rate Japan, and trade-versus-flow tension in Korea.</p>
+
+<h2>Case study: Four Asian divergences in November to December 2026</h2>
+
+<p>From November 9 to December 7, 2026, DXY climbed 2.9% from 101.65 to 104.64 (peaking at 105.04 on December 3, Yahoo Finance), US 2-year yields rose 21 bp in 20 sessions to 4.79% on December 4 (RYZM snapshot), and ON RRP stayed under $1 billion (NY Fed). Four Asian markets split four ways:</p>
+
+<ul>
+  <li>Hong Kong (pegged pass-through): With HKMA Base Rate at 4.25% (HKMA, December 8), the Hang Seng Index fell 8.6% from 24,448.95 to 22,351.86 (Yahoo Finance).</li>
+  <li>Taiwan (portfolio overhang and FX smoothing): the Taiwan dollar weakened as USD/TWD rose from 32.76 to 33.04 (Yahoo Finance; Fed H.10 33.02 on December 4), while the TAIEX fell 6.7% from 41,661.70 to 38,886.28. Reserves dropped $6.80 billion to $589.64 billion at end-November as the CBC smoothed volatile capital flows against its 263% foreign portfolio overhang (CBC, December 4).</li>
+  <li>Japan (rate-gap yen drag with exporter cushion): With BOJ policy at 1.25% (BOJ, October 30), USD/JPY rose from 158.29 to 160.74 (Yahoo Finance; Fed H.10 160.95 on December 2 and 160.55 on December 4), and reserves fell $10.661 billion to $1,168.458 billion at end-November (Japan MOF, December 7). Yet the Nikkei 225 gained 1.4% from 58,775.50 to 59,623.36, with a weaker yen supporting exporter earnings.</li>
+  <li>South Korea (chip-dollar shield overriding DXY): the won strengthened as USD/KRW fell 3.4% from 1,362.70 to 1,315.91 (Yahoo Finance; Fed H.10 1,317.46 on December 4; Seoul close 1,314.4 on December 7, RYZM snapshot), the KOSPI rose 4.1% from 5,018.85 to 5,223.94, and foreign reserves increased $6.10 billion to $449.26 billion at end-November (BOK via Korea.net). Two buffers drove the split: the BOK's November 26 hike to 3.25% and record November exports of $121.64 billion (+100.2% year on year), led by $62.98 billion in semiconductors (+264.9%, MOTIR, December 1).</li>
+</ul>
+
+<p>Interpretation: In this period, a higher DXY did not pull all four Asian markets down together. Hong Kong and Taiwan absorbed tightening in equities and reserves, Japan absorbed it in spot yen while cushioning exporter stocks, and Korea offset it with chip-export dollar inflows and a tighter BOK.</p>
+
+<h2>How to track dollar liquidity across Asia in RYZM tools</h2>
+
+<p>In the December 7, 2026 snapshot (data as of 22:35 KST), the <a href="/regime-dial/">RYZM Regime Dial</a> placed markets in Stagflation Defense, with a liquidity flow score of -30.2 and a rate pressure score of +20.7 on its -50 to +50 scale. Rate pressure was up from +9.5 on December 1, while the liquidity score was -32.6 on that date.</p>
+
+<p>On the <a href="/priced-in-map/">RYZM Priced-In Bubble Map</a> in the same snapshot, cross-asset ranges captured US tightness versus Korea's FX shield:</p>
+
+<ul>
+  <li>DXY (priced-in score 95.9) at 104.68 on December 7 (+2.3% in 20 sessions): 96% of its one-year range.</li>
+  <li>US 2Y (priced-in score 8.4, inverted) at 4.79% on December 4 (+21 bp): 92% of its one-year range (higher yields map to lower inverted scores).</li>
+  <li>US high-yield OAS (priced-in score 24.8, inverted) at 3.48% on December 3: 75% of its one-year range.</li>
+  <li>USD/KRW (priced-in score 100.0, inverted) at 1,313.50 on December 7 (-3.6%): 0% of its one-year USD/KRW range, placing the won at a one-year high despite tight dollar liquidity.</li>
+  <li>KOSPI (priced-in score 24.0) and Korean memory chips (priced-in score 30.5): lower third of their one-year ranges (24% and 30%).</li>
+  <li>BTC perpetual funding (priced-in score 0.0) at -0.40 bp per 8 hours on December 7: 0% of its 166-day range, consistent with flushed leverage.</li>
+</ul>
+
+<p>Three checks turn those inputs into a routine:</p>
+
+<ol>
+  <li>Check US plumbing first: Pair Fed H.4.1 reserves and TGA moves with NY Fed SOFR and ON RRP alongside the <a href="/regime-dial/">RYZM Regime Dial</a> and <a href="/regime/">Regime Ledger</a>.</li>
+  <li>Cross-check FX, rates, and credit: Compare DXY, US 2Y, and high-yield OAS with USD/KRW and KOSPI on the <a href="/priced-in-map/">Priced-In Bubble Map</a> and <a href="/articles/how-us-treasury-yields-affect-korean-equities/">How US Treasury Yields Affect Korean Equities</a>.</li>
+  <li>Audit external shields monthly: Track reserve releases (BOK, CBC, Japan MOF) and trade balances in <a href="/briefs/">RYZM Korea Bridge Briefs</a>.</li>
+</ol>
+
+<h2>Limitations and counter-scenarios</h2>
+
+<p>Four forces can override standard dollar liquidity transmission into Asia:</p>
+
+<ul>
+  <li>Central bank pivots and intervention: FX intervention, faster BOJ hikes (Hajime Takata dissented for 1.5% on October 30), or BOK shifts can dominate multi-week moves.</li>
+  <li>Export and AI capex cycles: Record dollar receipts such as Korea's $62.98 billion November chip shipments can anchor local FX under tight repo conditions, though an order slowdown removes that cushion quickly.</li>
+  <li>Non-dollar funding diversification: BIS end-June 2026 data show euro-denominated international debt securities growing 13% year on year versus 6.7% for dollars, gradually broadening corporate funding.</li>
+  <li>Reporting lags and crisis discontinuities: BIS and reserve releases lag live markets, while acute dollar freezes can trigger emergency Fed swap lines or FIMA repo backstops abruptly.</li>
+</ul>
+
+<p>Dollar liquidity describes the financing conditions Asian markets face. It is not a timing signal on its own.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li>Federal Reserve Board, <em>H.4.1</em> (Dec 3, 2026) and <em>H.10</em> (Dec 7, 2026): <a href="https://www.federalreserve.gov/releases/h41/current/" target="_blank" rel="noopener">h41</a> and <a href="https://www.federalreserve.gov/releases/h10/current/" target="_blank" rel="noopener">h10</a>.</li>
+  <li>NY Fed, <em>SOFR</em>, <em>EFFR</em>, <em>ON RRP</em> (through Dec 8, 2026), and <em>Swap Arrangements</em>: <a href="https://markets.newyorkfed.org/" target="_blank" rel="noopener">markets.newyorkfed.org</a> and <a href="https://www.newyorkfed.org/markets/international-market-operations/central-bank-swap-arrangements" target="_blank" rel="noopener">swaps</a>.</li>
+  <li>US Treasury, <em>TGA</em> (Dec 7, 2026) and <em>Par Yield Curve</em> (Dec 8, 2026): <a href="https://api.fiscaldata.treasury.gov/" target="_blank" rel="noopener">fiscaldata</a> and <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">treasury.gov</a>.</li>
+  <li>BIS, <em>IBS and GLI</em> (end-March and end-June 2026): <a href="https://www.bis.org/statistics/rppb2607.htm" target="_blank" rel="noopener">rppb2607.htm</a> and <a href="https://www.bis.org/publications/202610-commentary-ibs-gli" target="_blank" rel="noopener">202610-commentary-ibs-gli</a>.</li>
+  <li>HKMA, <em>Daily Monetary Statistics API</em> (Dec 8, 2026): <a href="https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity" target="_blank" rel="noopener">api.hkma.gov.hk</a>.</li>
+  <li>BOJ, <em>Monetary Policy Statement</em> (Oct 30, 2026): <a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf" target="_blank" rel="noopener">k261030a.pdf</a>; Japan MOF, <em>International Reserves</em> (Dec 7, 2026): <a href="https://www.mof.go.jp/english/policy/international_policy/reference/official_reserve_assets/e0811.html" target="_blank" rel="noopener">e0811.html</a>.</li>
+  <li>CBC Taiwan, <em>Foreign Exchange Reserves</em> (Dec 4, 2026): <a href="https://www.cbc.gov.tw/en/cp-448-195284-b016b-2.html" target="_blank" rel="noopener">cbc.gov.tw</a>.</li>
+  <li>BOK, <em>Monetary Policy Decision</em> (Nov 26, 2026): <a href="https://www.bok.or.kr/eng/bbs/E0000634/view.do?menuNo=400069&amp;nttId=11067086" target="_blank" rel="noopener">bok.or.kr</a> and Nov 2026 reserves (via Korea.net); MOTIR, <em>Nov 2026 Exports</em> (Dec 1, 2026): <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view" target="_blank" rel="noopener">motir.go.kr</a>.</li>
+  <li>Yahoo Finance daily closes (DXY, USD/JPY, USD/KRW, USD/TWD, Hang Seng, TAIEX, Nikkei 225, KOSPI, Nov 9 to Dec 7, 2026): <a href="https://finance.yahoo.com/" target="_blank" rel="noopener">finance.yahoo.com</a>.</li>
+  <li>RYZM dashboard snapshot, December 7, 2026, 22:35 KST: <a href="https://ryzm.app/data/dashboard_state.json" target="_blank" rel="noopener">ryzm.app/data/dashboard_state.json</a>.</li>
+</ul>
+    </div>
+  </article>
+  <section class="discussion" id="discussion" aria-labelledby="discussion-title" data-thread="how-dollar-liquidity-drives-asian-markets" data-status="closed">
+    <div class="disc-head">
+      <h2 class="disc-title" id="discussion-title">Discussion</h2>
+      <span class="disc-badge">Discussion opens soon</span>
+    </div>
+    <p class="disc-lead">Comments will open under each brief and note. Nothing is collected yet. Three kinds of comment will be welcome:</p>
+    <ul class="disc-cats">
+          <li data-category="path-check"><strong>Transmission-path check.</strong> Does the chain from US rates or dollar funding to Korean markets hold? Show where it breaks.</li>
+          <li data-category="data"><strong>Additional data.</strong> A dataset, release or chart that tests the note, with its source and date.</li>
+          <li data-category="korea-context"><strong>Korea local context.</strong> Local rules, flows, tax, household or corporate detail the note misses.</li>
+    </ul>
+    <p class="disc-rule">Forecasts, price targets and stock picks are off topic and may be removed. Read the <a href="/community-guidelines/">community guidelines</a>.</p>
+    <div class="disc-list" data-role="comments" aria-live="polite"></div>
+    <template id="comment-template">
+      <article class="comment" data-comment-id="" data-category="" data-status="visible">
+        <header class="comment-meta"><span class="comment-author"></span><span class="comment-cat"></span><time class="comment-time"></time></header>
+        <div class="comment-body"></div>
+        <button type="button" class="comment-report" data-action="report" disabled>Report</button>
+      </article>
+    </template>
+  </section>
+  </div>
+  <aside class="related" aria-label="Related articles">
+    <div class="section-title">Related articles</div>
+    <a class="rel-item" href="/articles/how-us-treasury-yields-affect-korean-equities/">
+      <div class="meta"><span class="cat-label">Frameworks</span><span class="dot"></span><time datetime="2026-12-02T09:00:00+09:00">Dec 2, 2026</time></div>
+      <h3>How US Treasury Yields Affect Korean Equities</h3>
+    </a>
+    <a class="rel-item" href="/articles/understanding-koreas-foreign-investor-flows/">
+      <div class="meta"><span class="cat-label">Frameworks</span><span class="dot"></span><time datetime="2026-11-30T09:00:00+09:00">Nov 30, 2026</time></div>
+      <h3>Understanding Korea&#x27;s Foreign Investor Flows</h3>
+    </a>
+    <a class="rel-item" href="/articles/why-does-usd-krw-matter-for-global-investors/">
+      <div class="meta"><span class="cat-label">Frameworks</span><span class="dot"></span><time datetime="2026-11-30T09:00:00+09:00">Nov 30, 2026</time></div>
+      <h3>Why Does USD/KRW Matter for Global Investors?</h3>
+    </a>
+  </aside>
+  <aside class="subscribe" aria-label="Email subscription">
+  <div class="subscribe-inner">
+    <div>
+      <div class="sub-kicker">Free market brief</div>
+      <h2>Get RYZM by email</h2>
+      <p>New frameworks and the latest key changes in US rates, dollar funding, FX and Korea. By email. Free.</p>
+    </div>
+    <div class="sub-box">
+    <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
+      <label class="sr-only" for="sub-email">Email address</label>
+      <input type="email" id="sub-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit">Get the free market brief</button>
+    </form>
+    <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
+    </div>
+  </div>
+</aside>
+  <div class="origin">
+    <a href="/articles/">&larr; Back to Articles</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner footer-v2">
+    <div class="footer-brand">
+      <div class="footer-logo">RYZM</div>
+      <p>Frameworks, not forecasts. How rates, dollar funding and FX move through global markets, with Korea as the early signal.</p>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Read">
+      <div class="footer-h">Read</div>
+      <a href="/briefs/">Briefs</a>
+      <a href="/notes/">Daily Briefs</a>
+      <a href="/closes/">Market Closes</a>
+      <a href="/articles/frameworks/">Frameworks</a>
+      <a href="/articles/">All articles</a>
+      <a href="/regime-dial/">Regime Dial</a>
+      <a href="/priced-in-map/">Priced-In Map</a>
+      <a href="/regime/">Regime ledger</a>
+      <a href="/archive/">Archive</a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Site">
+      <div class="footer-h">Site</div>
+      <a href="/about/">About</a>
+      <a href="/subscribe/">Free market brief</a>
+      <a href="/membership/">Membership</a>
+      <a href="/community-guidelines/">Community guidelines</a>
+      <a href="/search/">Search</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/data/frameworks.json">Frameworks API</a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Follow">
+      <div class="footer-h">Follow</div>
+      <a href="https://bsky.app/profile/ryzm.app" rel="noopener" target="_blank">Bluesky</a>
+      <a href="https://ryzm6121.substack.com/" rel="noopener" target="_blank">Substack</a>
+      <a href="https://www.instagram.com/ryzm_6121/" rel="noopener" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-fine">Market data is delayed and may be revised. RYZM reads market structure; nothing here is a forecast or investment advice.</div>
+</footer>
+<script data-ryzm-nav>(function(){var a=document.querySelector("header nav a.active");if(!a)return;var n=a.parentNode;if(n.scrollWidth<=n.clientWidth)return;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
+</body>
+</html>

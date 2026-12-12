@@ -5,6 +5,7 @@
 - Home: https://ryzm.app/
 - Regime Dial (live macro regime tool): https://ryzm.app/regime-dial/
 - Priced-In Bubble Map (cross-market tension tool): https://ryzm.app/priced-in-map/
+- PRICED IN (ebook): https://ryzm.app/book/priced-in/
 - Articles (full text on this site): https://ryzm.app/articles/
 - About: https://ryzm.app/about/
 - Daily briefs (full text on this site): https://ryzm.app/notes/
@@ -48,13 +49,13 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 4 08:40 KST (data through 2026-12-03)
+Snapshot: Dec 10 15:39 KST (data through 2026-12-10)
 
-Stagflation Defense: Rate pressure stands at +25.9 and liquidity flow stands at -39.1 on a -50 to +50 scale (1W ago: rates -3.8, liquidity -26.2).
+Stagflation Defense: Rate pressure stands at +19.8 and liquidity flow stands at -23.5 on a -50 to +50 scale (1W ago: rates +20.4, liquidity -38.2).
 
-Primary 20-session drivers: DXY +3.5% in 20 sessions: tighter dollar liquidity. US 2Y +25 bp in 20 sessions: more rate pressure. US 10Y +13 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +1.7% in 20 sessions: tighter dollar liquidity. US 2Y +22 bp in 20 sessions: more rate pressure. US 10Y +4 bp in 20 sessions: more rate pressure.
 
-Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI rose 3.17% on December 3, 2026 for a sixth straight gain, as foreigners bought a net 739.5 billion won of shares, Yonhap reported.
+Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI opened 163.35 points, or 3.10%, higher at 5,424.23 on December 10, on the day of Korea's quarterly futures and options expiry, Yonhap reported.
 
 ### What the Regime Dial reads
 
@@ -112,17 +113,17 @@ No. Inflation Re-acceleration Shock, Yen Carry Unwind / Liquidity Crunch, and Ra
 
 URL: https://ryzm.app/priced-in-map/
 Type: Tool
-Updated: 2026-12-04
+Updated: 2026-12-10
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 4 08:40 KST (data through 2026-12-03) · Backdrop: Stagflation Defense
+Snapshot: Dec 10 15:39 KST (data through 2026-12-10) · Backdrop: Stagflation Defense
 
-Highest tension signals: KOSPI (tension 64, priced-in 30%, flow +4), KR Memory (tension 56, priced-in 36%, flow +3), US 2Y (tension 48, priced-in 4%, flow -28).
+Highest tension signals: US 10Y (tension 38, priced-in 29%, flow -5), ETH Lev (tension 37, priced-in 27%, flow -31), HY Credit (tension 34, priced-in 14%, flow -28).
 
-Signals in the 75+ Crowded Zone: DXY (100%), KRW (100%).
+Signals in the 75+ Crowded Zone: DXY (96%), KRW (96%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +25.9, liquidity -39.1).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +19.8, liquidity -23.5).
 
 ### What the Priced-In Bubble Map reads
 
@@ -171,6 +172,154 @@ Live bubble size equals the tension score from 0 to 100. Scenario presets and Re
 ### Why does crypto funding sometimes display a range shorter than one year?
 
 A series is labeled 1-year only when fetched history covers at least 330 calendar days. Because exchange funding endpoints cap returned 8-hour records, ETH or BTC funding shows its exact covered span whenever shorter.
+
+---
+
+## Fed rate hike and $34.29 billion portfolio drain crack Korea's won shield
+
+URL: https://ryzm.app/briefs/fed-hike-portfolio-drain-won-shield-2026-12-11/
+Type: Korea Bridge brief
+Published: 2026-12-11
+
+The Fed raised rates to 4.00-4.25 percent as October portfolio outflows absorbed 68.1 percent of Korea's surplus, lifting USD/KRW NDF above 1,331.
+
+
+
+### The Fed raised the dollar floor inside Stagflation Defense
+
+At the RYZM dashboard snapshot generated at 2026-12-10T15:41+09:00 (inputs as of Dec 10 15:39 KST), the [Regime Dial](https://ryzm.app/regime-dial/) stayed in Stagflation Defense, with global liquidity at -23.5 and rate pressure at +19.8. Liquidity pressure eased from -38.2 on Dec 5, yet firm US yields and the dollar kept the dial in tighter-rates, tighter-liquidity territory. Over the 20 sessions through Dec 9-10, US 2-year yields rose 22 bp to 4.78 percent, US 10-year yields rose 4 bp to 4.92 percent, and DXY gained 1.7 percent to 104.66.
+
+(Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
+
+This week delivered the test flagged in the [Dec 7 brief](https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/). On Dec 9, the FOMC voted 12-0 to raise the federal funds target range 25 bp to 4.00-4.25 percent, its second hike of 2026 ([Dec 9 US Close](https://ryzm.app/articles/us-close-december-9-2026/)). Effective Dec 10, the Fed's implementation note lifted IORB to 4.15 percent, the Standing Repo rate to 4.25 percent, and the ON RRP rate to 4.00 percent. The Dec 9 Summary of Economic Projections moved the 2027 median dot to 4.6 percent from 4.1 percent in September, with 17 of 18 participants seeing at least two more hikes in 2027. That widened the upper-bound US-Korea policy-rate gap to 1.00 percentage point against the Bank of Korea's 3.25 percent base rate set Nov 26.
+
+Overnight funding absorbed the higher floor cleanly while $119 billion in Treasury coupon supply cleared near 5 percent. New York Fed data show SOFR printed at 3.91 percent on Dec 9 ($3,255 billion volume, 99th percentile 3.99 percent) ahead of the Dec 10 effective date. On Dec 10, ON RRP rose to $2.645 billion across 16 counterparties from $281 million across four counterparties on Dec 9, while Standing Repo take-up totaled $3 million ($2 million morning, $1 million afternoon), down from $9 million on Dec 9 and $106 million on Dec 8. TreasuryDirect results for the Dec 15 settlement slate show the $58 billion 3-year note cleared at 4.819 percent on Dec 7 (bid-to-cover 2.74, dealers 7.9 percent), the $39 billion 10-year reopening cleared at 4.977 percent on Dec 8 (bid-to-cover 2.64, dealers 4.0 percent), and the $22 billion 30-year reopening cleared at 5.300 percent on Dec 10 (bid-to-cover 2.57, dealers 8.1 percent), 1.1 bp above when-issued trading per Yonhap Infomax.
+
+Interpretation: Repo markets adjusted smoothly, so pressure on Korea came through a wider policy-rate gap and sticky long-end yields rather than overnight dollar stress.
+
+### Two Korea Bridge pipes tightened before spot broke
+
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the 2026-12-10T15:41+09:00 snapshot captures the divergence that held through Thursday's Seoul close.
+
+(Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
+
+DXY at 104.66 stood at 96 percent of its 1-year range (priced-in 95.7, flow +25.5). US 10-year yields at 4.92 percent stood at 71 percent of their 1-year range (inverted priced-in 29.1, top map tension 38.3), and US high-yield spreads at 3.60 percent on Dec 8 (+30 bp in 20 sessions) sat at 86 percent (inverted priced-in 14.5, tension 34.5). On Korea's equity leg, the snapshot quote for KOSPI at 5,366.01 sat at 27 percent of its 1-year range (tension 31.9) and the RYZM memory basket of Samsung Electronics and SK hynix at 195.3 sat at 32 percent (-3.8 percent in 20 sessions). Even as KOSPI closed up 1.71 percent at 5,351.09 on Dec 10 ([Dec 10 Korea Close](https://ryzm.app/articles/korea-close-december-10-2026/)), foreigners net sold 456.9 billion won for a fifth straight session.
+
+Yet USD/KRW in the Dec 10 snapshot sat at 1,320.90 (-1.1 percent in 20 sessions), 4 percent of its 1-year range (inverted priced-in 96.2, near the won's strongest level of the year). Underneath that spot level, two Korea Bridge pipes were already tightening.
+
+First, Seoul FX swap points edged lower as the market digested the hike ([FX hedging costs in Korea](https://ryzm.app/articles/fx-hedging-costs-korea/)). Yonhap Infomax reported on Dec 10 that 1-year USD/KRW swap points closed at -16.40 won (down 0.20 won from the open), 1-month at -1.20 won (-0.05 won), 3-month at -3.60 won, 6-month at -7.60 won, and tom-next at -0.150 won. A swap dealer told the outlet that prices reflected about two more US hikes next year against one Korean hike in the first half.
+
+Second, Bank of Korea October balance-of-payments figures reported by Yonhap Infomax on Dec 9 show capital outflows absorbing a larger share of Korea's chip surplus. October's current account surplus hit $50.36 billion, the second-largest on record, led by roughly $50 billion in goods trade. Net portfolio outflows, however, reached $34.29 billion, absorbing 68.1 percent of the surplus, up from 49.5 percent in September. Both sides drained dollars: residents added $16.90 billion in overseas securities ($13.08 billion in foreign stocks, with non-financial firms and individuals up more than fivefold to $5.71 billion from $1.10 billion in September), while foreigners pulled $17.40 billion from Korean securities (-$18.85 billion in stocks, a third straight monthly outflow, against +$1.45 billion in bonds). Subtracting $34.29 billion in portfolio outflows and $1.66 billion in direct investment outflows left $14.4 billion in net onshore FX supply, a little over half of September's $26.11 billion and the smallest buffer since May ($5.85 billion).
+
+Interpretation: Semiconductor exports stayed near record highs, yet the won shield thinned because two-way portfolio outflows, mostly in equities, absorbed more than two-thirds of October's surplus while the Fed raised the front-end carry penalty.
+
+### Overnight CPI and equity risk-off lifted NDF above 1,331
+
+The gap between Thursday's 1,321.20 Seoul close and global dollar pricing closed overnight after Nov 2026 US CPI on Dec 10. Official BLS Public API series show seasonally adjusted headline CPI fell 0.08 percent month-over-month (-0.1 percent reported, driven by an 8.6 percent gasoline drop), leaving unadjusted headline CPI up 3.7 percent year-over-year. Seasonally adjusted core CPI rose 0.245 percent month-over-month (+0.2 percent reported) and unadjusted core CPI rose 2.9 percent year-over-year.
+
+Firm core inflation kept the Fed's 2027 path intact. On the Dec 10 Treasury par curve, the 2-year yield held at 4.78 percent and the 10-year edged up 1 bp to 4.93 percent. Yahoo Finance Dec 10 closes show the S&P 500 fell 2.91 percent to 7,046.57, the Nasdaq Composite fell 3.03 percent to 23,334.34, and the PHLX Semiconductor Index dropped 4.69 percent to 8,794.95. DXY hit a 21-month intraday high of 105.76 and closed at 105.679 per Yonhap Infomax, while USD/JPY stood at 161.595.
+
+Yonhap Infomax reported early Dec 11 that 1-month USD/KRW NDF finished at 1,331.40 mid (1,331.20/1,331.60), an implied 11.40 won rise from Thursday's 1,321.20 Seoul close after factoring in the -1.20 won 1-month swap point. By 7:00 a.m. KST on Dec 11, spot traded at 1,332.10, up 10.90 won from the Seoul close.
+
+Interpretation: Once US chip stocks fell 4.69 percent alongside a 21-month DXY high, offshore dollar demand outran the thinner onshore FX supply buffer in a single session.
+
+### Limits and what could reverse the move
+
+Two caveats bound this reading. First, the dashboard snapshot (2026-12-10T15:41+09:00) reflects Dec 10 Seoul close inputs and predates US CPI and the Dec 11 NDF move above 1,331. Second, October balance-of-payments data lag by over a month, and cumulative January-October net FX supply still totals $125.5 billion (32.1 percent of the $391.02 billion current account surplus, versus $9.89 billion or 8.0 percent in 2025).
+
+The move could stabilize if exporters increase dollar sales above 1,330, if foreign equity selling pauses after five straight outflow sessions ([understanding Korea's foreign investor flows](https://ryzm.app/articles/understanding-koreas-foreign-investor-flows/)), or if the Bank of Korea acts on Deputy Governor Kwon Min-soo's Dec 10 pledge to watch closely how US tightening affects Korea's financial and FX markets. Conversely, sustained chip outflows under a 4.6 percent Fed dot path would keep testing whether trade dollars outpace capital flight ([how dollar liquidity drives Asian markets](https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/)).
+
+### Sources
+
+- RYZM dashboard_state.json, 2026-12-10T15:41+09:00 (https://ryzm.app/data/dashboard_state.json)
+- Federal Reserve, FOMC Statement, Implementation Note, and SEP, Dec 9, 2026 (https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm; https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm; https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm)
+- NY Fed, SOFR, Standing Repo, and ON RRP APIs, Dec 8-10, 2026 (https://markets.newyorkfed.org/api/rates/secured/sofr/last/6.json; https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json; https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/5.json)
+- US Treasury, Par Yield Curve (Dec 10) and TreasuryDirect Auctions (3Y, 10Y, 30Y), Dec 7-10, 2026 (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612&page&_format=csv; https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&pagesize=20)
+- US BLS, CPI-U Public API (CUSR0000SA0, CUSR0000SA0L1E, CUSR0000SETB01, CUUR0000SA0, CUUR0000SA0L1E), Dec 10, 2026 (https://api.bls.gov/publicAPI/v2/timeseries/data/)
+- Yahoo Finance, ^GSPC, ^IXIC, ^SOX Dec 10, 2026 closes (https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d)
+- Yonhap Infomax, Oct BOP citing BOK (Dec 9), BOK review (Dec 10), FX Swap (Dec 10), 30Y auction tail (Dec 11), NDF/FX morning (Dec 11) (https://news.einfomax.co.kr/news/articleView.html?idxno=4448689; https://news.einfomax.co.kr/news/articleView.html?idxno=4448937; https://news.einfomax.co.kr/news/articleView.html?idxno=4449034; https://news.einfomax.co.kr/news/articleView.html?idxno=4449073; https://news.einfomax.co.kr/news/articleView.html?idxno=4449132; https://news.einfomax.co.kr/news/articleView.html?idxno=4449127)
+- RYZM, Nov 26 Korea Close, Dec 7 Brief, Dec 9 US Close, Dec 10 Korea Close (https://ryzm.app/articles/korea-close-november-26-2026/; https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/; https://ryzm.app/articles/us-close-december-9-2026/; https://ryzm.app/articles/korea-close-december-10-2026/)
+
+---
+
+## Korea's chip-dollar won shield faces a $119 billion US supply and FOMC week
+
+URL: https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/
+Type: Korea Bridge brief
+Published: 2026-12-07
+
+Even with KOSPI down 5.01% and DXY at 99% of its 1-year range, USD/KRW held near 1,318.80. US auctions, FOMC, and CPI now test that shield.
+
+
+
+### Stagflation Defense eases slightly, but the Korea Bridge split widened
+
+At the RYZM dashboard snapshot generated at 2026-12-07T08:36+09:00 (inputs as of Dec 7 08:33 KST), the [Regime Dial](https://ryzm.app/regime-dial/) stays in Stagflation Defense. Global liquidity sits at -32.9 and rate pressure at +20.4, softer than -39.1 and +25.9 in the [Dec 4 brief](https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/), yet tighter on rates than -31.8 and +9.5 in the [Dec 1 brief](https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/).
+
+(Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
+
+Friday's US jobs report trimmed yield peaks without ending the regime. On Dec 4, the Bureau of Labor Statistics reported November payrolls fell 6,000, with September and October revised down 78,000 combined (to +3,000 and +144,000), while unemployment stayed at 4.0 percent ([November jobs report recap](https://ryzm.app/articles/november-2026-jobs-report-recap/)). In the Dec 7 dashboard, US 2-year yields sit at 4.79 percent (+21 bp in 20 sessions from 4.58 percent) and 10-year yields at 5.01 percent (+11 bp from 4.90 percent), off the US Treasury daily par curve's Dec 3 highs of 4.86 percent and 5.08 percent. DXY held at 104.98 on Dec 6 (+2.6 percent in 20 sessions).
+
+Overnight dollar funding cooled after month-end. New York Fed data show SOFR fell 6 bp to 3.93 percent on Dec 3 ($3,298 billion volume, -4 bp in 20 sessions), inside the 3.75-4.00 percent target range from the Federal Reserve's Oct 28 implementation note and 3 bp above IORB (3.90 percent; EFFR 3.89 percent). Standing Repo Facility take-up dropped to $1 million on Dec 4 morning ($0 afternoon) from $1.002 billion on Dec 3 morning and $2.60 billion on Dec 2, while ON RRP fell to $504 million across six counterparties at 3.75 percent, from $940 million on Dec 3.
+
+Interpretation: Repo stress cleared and soft payrolls trimmed yield highs, yet Stagflation Defense holds because DXY stays near 105 and front-end yields sit near 1-year highs.
+
+### Equity stress stayed onshore while the won held near 1-year highs
+
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the 2026-12-07T08:36+09:00 snapshot captures a three-way split across the Korea Bridge.
+
+(Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
+
+DXY at 104.98 sits at 99 percent of its 1-year range (priced-in 99.3, tension 41.3), and US 2-year yields at 4.79 percent sit at 92 percent (inverted priced-in 8.4, pricing minimal easing). On Korea's equity leg, Friday's AI selloff cut KOSPI 5.01 percent to 5,241.55 (24 percent of 1-year range, priced-in 24.4), lifting tension to 47.6, second only to BTC leverage (61.3). The RYZM memory basket of Samsung Electronics and SK hynix stands at 205.4 (1 year ago = 100), 32 percent of its 1-year range (tension 41.0).
+
+Yet USD/KRW sits at 1,318.80 (-3.2 percent in 20 sessions), 1 percent of its 1-year range (inverted priced-in 99.0, the won's strongest edge of the year). On Dec 4 in Seoul ([Dec 4 Korea Close](https://ryzm.app/articles/korea-close-december-4-2026/)), reports of stalled OpenAI revenue triggered sell sidecars on KOSDAQ (2:13 p.m. KST) and KOSPI (2:43 p.m. KST), ahead of Nvidia's 7.81 percent slide and a 6.40 percent PHLX Semiconductor Index drop ([Dec 4 US Close](https://ryzm.app/articles/us-close-december-4-2026/)). Foreigners net sold 926.5 billion won of KOSPI shares in Yonhap's 3:35 p.m. KRX tally (973 billion won in Infomax's close report). Even then, USD/KRW hit 1,314.60 intraday (strongest won since Sept 30, 2024) before late foreign-bank buying lifted the 3:30 p.m. close by 1.40 won to 1,322.70. KTB yields dipped on haven bids (3-year -2.5 bp to 3.741 percent, 10-year -2.7 bp to 3.929 percent).
+
+Two onshore buffers absorbed the hit. First, chip-export dollars dwarf single-day equity sales. On Dec 1, MOTIE reported record November exports of $121.64 billion (+100.2 percent year-on-year) against $73.03 billion in imports (+42.4 percent), yielding a $48.61 billion monthly trade surplus. Semiconductors reached $62.98 billion (+265 percent year-on-year, 51.8 percent of exports), lifting January-November exports to $1,051.8 billion. Roughly $700 million in Friday foreign stock outflows is small beside a $48.61 billion monthly surplus.
+
+Second, corporate buying absorbed foreign exits onshore. On Dec 5, Financial News cited KRX data through Dec 2 showing "other corporations" (buybacks, M&A, and affiliate stake deals) net bought 79.747 trillion won of KOSPI shares year-to-date, the largest annual total since 2000, led by SK hynix (52.355 trillion won) and Samsung Electronics (29.772 trillion won). Second-half buying was 82.3 percent of the total (about 65 trillion won against over 95 trillion won of foreign selling from June 23 to Dec 2). On Dec 4 alone, other corporations net bought 938.7 billion won ([Korea's foreign investor flows](https://ryzm.app/articles/understanding-koreas-foreign-investor-flows/)).
+
+Tokyo highlights the split. After Finance Minister Satsuki Katayama and Treasury Secretary Scott Bessent pledged "high vigilance" on Dec 3 (Japan MOF readout), the yen kept weakening, and Seoul Economic Daily reported it past 161 per dollar on Dec 6. At 10:20 a.m. KST on Dec 4, 100 yen fell to 816.98 won, the won's strongest cross since December 2007 (Aju Press).
+
+Interpretation: Record chip surpluses and corporate buying decoupled the won from both DXY and the yen, containing Friday's shock inside local equities.
+
+### The Dec 7-10 US calendar tests every link of this bridge
+
+Three overlapping events from Dec 7 to Dec 10 press on US yields, dollar funding, and Asian duration.
+
+First, $119 billion in US Treasury coupon supply hits a depleted ON RRP buffer. TreasuryDirect Dec 3 notices schedule $58 billion of 3-year notes on Dec 7 (CUSIP 91282CSB8), a $39 billion 10-year reopening on Dec 8 (CUSIP 91282CRX1, 5.000 percent coupon), and a $22 billion 30-year reopening on Dec 10 (CUSIP 912810UY2, 5.375 percent coupon), all settling Dec 15. With ON RRP at $504 million on Dec 4, settlement cash draws on reserves or repo ([how US dollar liquidity moves USD/KRW](https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/)).
+
+Second, policy guidance precedes inflation data. The Federal Reserve calendar sets the Dec 8-9 FOMC meeting with an updated Summary of Economic Projections (SEP), while BLS schedules November CPI on Dec 10 at 8:30 a.m. ET, the morning after the decision.
+
+Third, Tokyo adds parallel duration supply. Japan's MOF scheduled about 600 billion yen of 30-year JGB reopenings on Dec 8 (FOMC day one) and about 2.5 trillion yen of 5-year JGBs on Dec 10 (US CPI day). Weak bids in either market can push US 10-year yields past 5.08 percent and widen the US-Korea 10-year spread (108 bp using the Dec 4 dashboard 5.01 percent vs KTB 3.929 percent).
+
+Interpretation: Heavy coupon settlement into an empty ON RRP buffer around FOMC and CPI shifts risk back toward US funding and long-end rates.
+
+### Where this read can break
+
+Four limits keep this shield fragile.
+
+First, chip inflows depend on AI demand, which took fresh hits after the Dec 4 close. At 4:45 p.m. ET on Dec 4, Nvidia filed SEC Form 12b-25 (NT 10-Q) delaying its report for the quarter ended Oct 25, 2026, citing an independent board investigation into CEO Jensen Huang's relationships and possible export control violations, plus material weaknesses in internal control over financial reporting. Separately, Reuters (via Seoul Economic Daily, Dec 4) reported SK hynix unit Solidigm scrapped its $45 billion New York NAND plan, citing a slowing NAND market and pending US approvals to ship more chipmaking equipment to its China plant.
+
+Second, KRX's "other corporations" bucket mixes buybacks with M&A and affiliate deals, leaving persistence uncertain once buyback windows close.
+
+Third, credit or FX stress can override trade balances briefly. US high-yield OAS sits at 3.48 percent on Dec 3 (75 percent of 1-year range, inverted priced-in 24.8, tension 46.9). Wider spreads or a disorderly yen slide past 161 typically pull Asian dollar funding together.
+
+Fourth, Dec 4 US yields carry a reporting lag. As of Monday morning in Seoul, the US Treasury par curve CSV stopped at Dec 3 (2-year 4.86 percent, 10-year 5.08 percent), so Dec 4 dashboard values (4.79 and 5.01 percent) reflect snapshot feeds pending Treasury release.
+
+### Sources
+
+- RYZM dashboard_state.json, 2026-12-07T08:36+09:00 (https://ryzm.app/data/dashboard_state.json)
+- US BLS, Employment Situation - Nov 2026 (Dec 4) & Dec Schedule (https://www.bls.gov/news.release/empsit.nr0.htm; https://www.bls.gov/schedule/2026/12_sched_list.htm)
+- Federal Reserve, FOMC Calendars & Oct 28 Implementation Note (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm; https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm)
+- NY Fed, SOFR/EFFR/Repo/RRP APIs, Dec 3-4, 2026 (https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json; https://markets.newyorkfed.org/api/rp/repo/all/results/last/6.json; https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/5.json)
+- US Treasury, Par Yield Curve (Dec 3) & TreasuryDirect Upcoming API (Dec 3) (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve; https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json)
+- Korea MOTIE via Korea.kr, Nov 2026 Trade Trends, Dec 1, 2026 (https://www.korea.kr/news/policyNewsView.do?newsId=148976919)
+- Japan MOF, Dec 2026 30Y/5Y JGB Notices & Dec 3 Readout (https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20261201e.htm; https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20261203e.htm; https://www.mof.go.jp/english/policy/international_policy/convention/bilateral_meetings_between_finance_ministers/20261203171450.html)
+- US SEC EDGAR, NVIDIA Form 12b-25 (NT 10-Q), Dec 4, 2026 (https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095.txt)
+- Yonhap Infomax, Forex Close, Dec 4, 2026 (https://en.infomaxai.com/news/articleView.html?idxno=151721)
+- Financial News (KRX data through Dec 2), Dec 5, 2026 (https://www.fnnews.com/news/202612041656058574)
+- Aju Press, Chip dollars fuel Korean won's solo run, Dec 4, 2026 (https://www.ajupress.com/view/20261204143235692)
+- Seoul Economic Daily, Yen past 161 (Dec 6) & Solidigm NY NAND plan (Dec 4, citing Reuters) (https://en.sedaily.com/world/2026/12/06/yen-slides-past-161-as-us-japan-warnings-lose-bite; https://en.sedaily.com/world/2026/12/04/sk-hynix-scraps-45-billion-nand-plant-plan-in-new-york)
 
 ---
 
@@ -374,6 +523,130 @@ Nov 30, 2026: An earlier version said the won's high priced-in score placed it n
 - KOSPI session of Nov 27 and the foreign net buy: [Yonhap](https://en.yna.co.kr/view/AEN20261127006000320).
 - USD/KRW, KOSPI, the Samsung and SK hynix series, and the PHLX Semiconductor Index: Yahoo Finance series stored on the dashboard (KRW=X, ^KS11, 005930.KS, 000660.KS, ^SOX).
 - US high-yield option-adjusted spread: [FRED BAMLH0A0HYM2](https://fred.stlouisfed.org/series/BAMLH0A0HYM2).
+
+---
+
+## How Dollar Liquidity Drives Asian Markets
+
+URL: https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/
+Type: Framework
+Published: 2026-12-09
+
+As of December 9, 2026, US dollar liquidity drives Asian markets through four plumbing layers: Federal Reserve reserves and Treasury cash swings, offshore FX swap hedging costs, non-bank dollar credit, and each economy's external balance sheet. With the Fed's Overnight Reverse Repo (ON RRP) facility near zero ($0.481 billion on December 8, NY Fed), Treasury cash builds and reserve drains feed directly into global dollar funding. Between November 9 and December 7, 2026, the same dollar tightening pulled Hong Kong and Taiwan equities lower, pushed USD/JPY past 160, and still left the Korean won stronger, showing why investors must map local transmission structures instead of treating Asia as one dollar trade.
+
+This framework separates verified data from interpretation, without forecasts or trade calls.
+
+### Why dollar liquidity is a balance-sheet pipeline
+
+Policy rates price overnight money; dollar liquidity measures the quantity and elasticity of dollar balance sheets financing global assets. Commercial bank reserves equal Federal Reserve assets minus currency, the Treasury General Account (TGA), ON RRP balances, and other liabilities. Three early December 2026 readings anchor that pipeline:
+
+- Thinner reserve buffers: On the Fed's H.4.1 release (December 3, week ended December 2), reserve balances stood at $2,911.2 billion on December 2, while the weekly average fell $58.2 billion to $2,905.4 billion as the TGA averaged $962.7 billion (+$60.7 billion).
+
+- Near-empty ON RRP cushion: Daily NY Fed ON RRP take-up printed at $0.242 billion on November 30, $0.504 billion on December 4, and $0.481 billion on December 8. When the TGA climbed to $1,031.8 billion on November 30 before easing to $885.7 billion on December 7 (US Treasury), no large ON RRP buffer remained to absorb the cash drain.
+
+- Repo-first stress signals: On November 30, SOFR jumped to 4.03% on $3,445 billion of volume (99th percentile 4.10%), above the 3.75%-4.00% federal funds target range (EFFR 3.89%), before easing to 3.91% on December 4 and December 7 ($3,243 billion and $3,204 billion, NY Fed). US 2-year and 10-year Treasury yields stood at 4.83% and 5.01% on December 8 (US Treasury).
+
+Interpretation: Once ON RRP approaches zero, TGA builds and Treasury settlements drain bank reserves directly. Dealers ration repo and FX swap balance sheets, lifting Asian offshore dollar costs before any Fed rate move. See [SOFR vs IORB](https://ryzm.app/articles/sofr-vs-iorb-dollar-funding/) and [How US Dollar Liquidity Moves USD/KRW](https://ryzm.app/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/).
+
+### Four transmission channels from US dollar funding to Asia
+
+### 1. Exchange-rate regimes and rate pass-through
+
+Under Hong Kong's Linked Exchange Rate System, the Hong Kong Monetary Authority (HKMA) ties its Discount Window Base Rate to US rates by formula, keeping it at 4.25% on December 8, 2026 (HKMA Open API). Because spot HKD trades inside a narrow band, US liquidity tightening in Hong Kong shows up more directly in local rates and equity valuations than in the exchange rate. Japan, Korea, and Taiwan split the shock across spot FX, official reserves, and local bond yields.
+
+### 2. FX swaps, hedging costs, and central bank backstops
+
+Asian insurers, pensions, and banks fund US Treasury holdings in yen, Taiwan dollars, or won and hedge FX risk via rolling swaps. On December 8, 2026, US 2-year yields (4.83%) sat 358 bp above the Bank of Japan's 1.25% call rate (held 8-1 on October 30, BOJ) and 158 bp above the Bank of Korea's 3.25% Base Rate (raised 25 bp on November 26, BOK). Wider short-rate gaps lift hedging costs and nudge institutions toward unhedged positions or repatriation. See [FX Hedging Costs in Korea](https://ryzm.app/articles/fx-hedging-costs-korea/).
+
+Access to Fed backstops is uneven. Since October 31, 2013, the Fed has held standing dollar swap lines with five central banks, including the BOJ (NY Fed), whereas Korea, Taiwan, and Southeast Asia rely on reserves or temporary lines. Central bank swaps totaled $118 million on December 2 (Fed H.4.1), showing minimal routine drawdowns.
+
+### 3. Offshore dollar credit and cross-border bank lending
+
+BIS data show global cross-border bank credit grew 11% year on year to $40.7 trillion at end-June 2026, with US dollar claims up $383 billion in Q2 (BIS end-June 2026 release). Across loans and international bonds, BIS Global Liquidity Indicators tracked $14.7 trillion in US dollar credit to non-bank borrowers outside the United States at end-March 2026 (+7.3% year on year), roughly 30% owed by emerging market and developing economy (EMDE) borrowers (BIS end-March 2026 release).
+
+Asia's funding mix has shifted. While EMDE cross-border bank credit grew 8.9% year on year at end-June 2026, credit to emerging Asia contracted 2.9% year on year despite a $25 billion Q2 uptick (BIS end-June 2026 release). Lighter bank-loan dependence lowers classic sudden-stop banking risk and pushes transmission into bond and equity flows.
+
+### 4. Foreign portfolio overhangs versus export dollar supply
+
+At end-November 2026, foreign holdings of Taiwanese securities and NTD deposits reached $1,552.7 billion, or 263% of Taiwan's $589.64 billion in foreign reserves (CBC, December 4). When global funds de-risk, portfolio outflows can exceed daily FX depth and force reserve smoothing. Conversely, surging export dollar receipts can absorb financial-account selling. See [Why Does USD/KRW Matter for Global Investors?](https://ryzm.app/articles/why-does-usd-krw-matter-for-global-investors/) and [Understanding Korea's Foreign Investor Flows](https://ryzm.app/articles/understanding-koreas-foreign-investor-flows/).
+
+Interpretation: Dollar tightening hits each Asian market's main pressure valve: equity valuations in pegged Hong Kong, portfolio outflows and reserves in Taiwan, spot FX in low-rate Japan, and trade-versus-flow tension in Korea.
+
+### Case study: Four Asian divergences in November to December 2026
+
+From November 9 to December 7, 2026, DXY climbed 2.9% from 101.65 to 104.64 (peaking at 105.04 on December 3, Yahoo Finance), US 2-year yields rose 21 bp in 20 sessions to 4.79% on December 4 (RYZM snapshot), and ON RRP stayed under $1 billion (NY Fed). Four Asian markets split four ways:
+
+- Hong Kong (pegged pass-through): With HKMA Base Rate at 4.25% (HKMA, December 8), the Hang Seng Index fell 8.6% from 24,448.95 to 22,351.86 (Yahoo Finance).
+
+- Taiwan (portfolio overhang and FX smoothing): the Taiwan dollar weakened as USD/TWD rose from 32.76 to 33.04 (Yahoo Finance; Fed H.10 33.02 on December 4), while the TAIEX fell 6.7% from 41,661.70 to 38,886.28. Reserves dropped $6.80 billion to $589.64 billion at end-November as the CBC smoothed volatile capital flows against its 263% foreign portfolio overhang (CBC, December 4).
+
+- Japan (rate-gap yen drag with exporter cushion): With BOJ policy at 1.25% (BOJ, October 30), USD/JPY rose from 158.29 to 160.74 (Yahoo Finance; Fed H.10 160.95 on December 2 and 160.55 on December 4), and reserves fell $10.661 billion to $1,168.458 billion at end-November (Japan MOF, December 7). Yet the Nikkei 225 gained 1.4% from 58,775.50 to 59,623.36, with a weaker yen supporting exporter earnings.
+
+- South Korea (chip-dollar shield overriding DXY): the won strengthened as USD/KRW fell 3.4% from 1,362.70 to 1,315.91 (Yahoo Finance; Fed H.10 1,317.46 on December 4; Seoul close 1,314.4 on December 7, RYZM snapshot), the KOSPI rose 4.1% from 5,018.85 to 5,223.94, and foreign reserves increased $6.10 billion to $449.26 billion at end-November (BOK via Korea.net). Two buffers drove the split: the BOK's November 26 hike to 3.25% and record November exports of $121.64 billion (+100.2% year on year), led by $62.98 billion in semiconductors (+264.9%, MOTIR, December 1).
+
+Interpretation: In this period, a higher DXY did not pull all four Asian markets down together. Hong Kong and Taiwan absorbed tightening in equities and reserves, Japan absorbed it in spot yen while cushioning exporter stocks, and Korea offset it with chip-export dollar inflows and a tighter BOK.
+
+### How to track dollar liquidity across Asia in RYZM tools
+
+In the December 7, 2026 snapshot (data as of 22:35 KST), the [RYZM Regime Dial](https://ryzm.app/regime-dial/) placed markets in Stagflation Defense, with a liquidity flow score of -30.2 and a rate pressure score of +20.7 on its -50 to +50 scale. Rate pressure was up from +9.5 on December 1, while the liquidity score was -32.6 on that date.
+
+On the [RYZM Priced-In Bubble Map](https://ryzm.app/priced-in-map/) in the same snapshot, cross-asset ranges captured US tightness versus Korea's FX shield:
+
+- DXY (priced-in score 95.9) at 104.68 on December 7 (+2.3% in 20 sessions): 96% of its one-year range.
+
+- US 2Y (priced-in score 8.4, inverted) at 4.79% on December 4 (+21 bp): 92% of its one-year range (higher yields map to lower inverted scores).
+
+- US high-yield OAS (priced-in score 24.8, inverted) at 3.48% on December 3: 75% of its one-year range.
+
+- USD/KRW (priced-in score 100.0, inverted) at 1,313.50 on December 7 (-3.6%): 0% of its one-year USD/KRW range, placing the won at a one-year high despite tight dollar liquidity.
+
+- KOSPI (priced-in score 24.0) and Korean memory chips (priced-in score 30.5): lower third of their one-year ranges (24% and 30%).
+
+- BTC perpetual funding (priced-in score 0.0) at -0.40 bp per 8 hours on December 7: 0% of its 166-day range, consistent with flushed leverage.
+
+Three checks turn those inputs into a routine:
+
+- Check US plumbing first: Pair Fed H.4.1 reserves and TGA moves with NY Fed SOFR and ON RRP alongside the [RYZM Regime Dial](https://ryzm.app/regime-dial/) and [Regime Ledger](https://ryzm.app/regime/).
+
+- Cross-check FX, rates, and credit: Compare DXY, US 2Y, and high-yield OAS with USD/KRW and KOSPI on the [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) and [How US Treasury Yields Affect Korean Equities](https://ryzm.app/articles/how-us-treasury-yields-affect-korean-equities/).
+
+- Audit external shields monthly: Track reserve releases (BOK, CBC, Japan MOF) and trade balances in [RYZM Korea Bridge Briefs](https://ryzm.app/briefs/).
+
+### Limitations and counter-scenarios
+
+Four forces can override standard dollar liquidity transmission into Asia:
+
+- Central bank pivots and intervention: FX intervention, faster BOJ hikes (Hajime Takata dissented for 1.5% on October 30), or BOK shifts can dominate multi-week moves.
+
+- Export and AI capex cycles: Record dollar receipts such as Korea's $62.98 billion November chip shipments can anchor local FX under tight repo conditions, though an order slowdown removes that cushion quickly.
+
+- Non-dollar funding diversification: BIS end-June 2026 data show euro-denominated international debt securities growing 13% year on year versus 6.7% for dollars, gradually broadening corporate funding.
+
+- Reporting lags and crisis discontinuities: BIS and reserve releases lag live markets, while acute dollar freezes can trigger emergency Fed swap lines or FIMA repo backstops abruptly.
+
+Dollar liquidity describes the financing conditions Asian markets face. It is not a timing signal on its own.
+
+### Sources
+
+- Federal Reserve Board, H.4.1 (Dec 3, 2026) and H.10 (Dec 7, 2026): [h41](https://www.federalreserve.gov/releases/h41/current/) and [h10](https://www.federalreserve.gov/releases/h10/current/).
+
+- NY Fed, SOFR, EFFR, ON RRP (through Dec 8, 2026), and Swap Arrangements: [markets.newyorkfed.org](https://markets.newyorkfed.org/) and [swaps](https://www.newyorkfed.org/markets/international-market-operations/central-bank-swap-arrangements).
+
+- US Treasury, TGA (Dec 7, 2026) and Par Yield Curve (Dec 8, 2026): [fiscaldata](https://api.fiscaldata.treasury.gov/) and [treasury.gov](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve).
+
+- BIS, IBS and GLI (end-March and end-June 2026): [rppb2607.htm](https://www.bis.org/statistics/rppb2607.htm) and [202610-commentary-ibs-gli](https://www.bis.org/publications/202610-commentary-ibs-gli).
+
+- HKMA, Daily Monetary Statistics API (Dec 8, 2026): [api.hkma.gov.hk](https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity).
+
+- BOJ, Monetary Policy Statement (Oct 30, 2026): [k261030a.pdf](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf); Japan MOF, International Reserves (Dec 7, 2026): [e0811.html](https://www.mof.go.jp/english/policy/international_policy/reference/official_reserve_assets/e0811.html).
+
+- CBC Taiwan, Foreign Exchange Reserves (Dec 4, 2026): [cbc.gov.tw](https://www.cbc.gov.tw/en/cp-448-195284-b016b-2.html).
+
+- BOK, Monetary Policy Decision (Nov 26, 2026): [bok.or.kr](https://www.bok.or.kr/eng/bbs/E0000634/view.do?menuNo=400069&nttId=11067086) and Nov 2026 reserves (via Korea.net); MOTIR, Nov 2026 Exports (Dec 1, 2026): [motir.go.kr](https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view).
+
+- Yahoo Finance daily closes (DXY, USD/JPY, USD/KRW, USD/TWD, Hang Seng, TAIEX, Nikkei 225, KOSPI, Nov 9 to Dec 7, 2026): [finance.yahoo.com](https://finance.yahoo.com/).
+
+- RYZM dashboard snapshot, December 7, 2026, 22:35 KST: [ryzm.app/data/dashboard_state.json](https://ryzm.app/data/dashboard_state.json).
 
 ---
 
