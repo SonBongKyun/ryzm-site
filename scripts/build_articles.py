@@ -962,19 +962,20 @@ SUBSCRIBE_PROVIDER = "substack"
 SUBSCRIBE_METHOD = "get"
 
 
-def subscribe_form(uid, big=False):
+def subscribe_form(uid, big=False, *, placeholder="you@example.com",
+                   button="Get the free market brief", note="Sent by email via Substack. Free, unsubscribe any time."):
     live = bool(SUBSCRIBE_ACTION)
     attrs = (' action="%s" method="%s" target="_blank"' % (esc(SUBSCRIBE_ACTION), esc(SUBSCRIBE_METHOD))) if live else ""
     dis = "" if live else " disabled"
-    status = ("Sent by email via Substack. Free, unsubscribe any time." if live else
+    status = (note if live else
               "Sign-up opens soon. We are setting up the email service, so no address is collected yet.")
     return """<form class="sub-form%s" data-provider="%s"%s>
       <label class="sr-only" for="%s">Email address</label>
-      <input type="email" id="%s" name="email" placeholder="you@example.com" autocomplete="email" required%s>
-      <button type="submit"%s>Get the free market brief</button>
+      <input type="email" id="%s" name="email" placeholder="%s" autocomplete="email" required%s>
+      <button type="submit"%s>%s</button>
     </form>
     <p class="sub-status">%s</p>""" % (" sub-form-lg" if big else "", SUBSCRIBE_PROVIDER if live else "pending",
-                                        attrs, uid, uid, dis, dis, status)
+                                        attrs, uid, uid, esc(placeholder), dis, dis, esc(button), esc(status))
 
 
 SUBSCRIBE = """<aside class="subscribe" aria-label="Email subscription">
@@ -1362,7 +1363,7 @@ def render_about(pg, url_map):
     content = pg["content"] if pg.get("ready") else sanitize(pg["content"], url_map)
     content = re.sub(r"^\s*<h2>\s*%s\s*</h2>\s*" % re.escape(esc(title)), "", content)
     content = rewrite_subscribe_hrefs(korea_based(content))
-    desc = korea_based(description({"content": content, "excerpt": pg.get("excerpt") or pg.get("desc") or ""}))
+    desc = "RYZM is an independent, Korea-based research publication covering US rates, dollar funding, FX and Korean markets."
     ld = jsonld({
         "@context": "https://schema.org", "@type": "AboutPage", "@id": url, "url": url,
         "name": title, "description": desc, "inLanguage": "en-US",
@@ -1370,20 +1371,42 @@ def render_about(pg, url_map):
         "isPartOf": {"@id": SITE + "/#website"}, "about": ORG, "publisher": ORG,
         "isBasedOn": pg["URL"],
     })
+    # Keep the original editorial text in its own article for offline rebuilds
+    # and build_llms_full. The reader guide must never become its own source.
+    form = subscribe_form("sub-email", button="Subscribe free via Substack",
+                          note="Get briefs, market closes and frameworks as we publish them. Unsubscribe anytime.")
     body = """<main>
-  <div class="article-wrap">
-  <article>
-    <div class="article-head">
-      <div class="meta"><span class="tag">About</span></div>
-      <h1 class="title">{title}</h1>
+<link rel="stylesheet" href="/assets/css/dispatch.css">
+<div class="dispatch about-guide">
+  <div class="dispatch-head">
+    <div>
+      <p class="dispatch-kicker">ABOUT RYZM</p>
+      <h1 class="title">Macro structure without the forecast noise.</h1>
+      <p class="dispatch-lead">RYZM is an independent, Korea-based research publication. We track what US rates, dollar funding and FX markets already price in, how those flows reach Korea and which data could change the picture.</p>
     </div>
+    <section class="dispatch-box">
+      <h2>Start with the free email dispatch</h2>
+      {form}
+    </section>
+  </div>
+  <h2>Three ways to use RYZM</h2>
+  <ol class="dispatch-cards">
+    <li><h3>Check the posture</h3><p>See where cross-asset risk and dollar liquidity sit today.</p><a href="/regime-dial/">Open Regime Dial</a></li>
+    <li><h3>Spot crowded assumptions</h3><p>Check which market expectations are already reflected in prices.</p><a href="/priced-in-map/">Open Priced-In Map</a></li>
+    <li><h3>Read the transmission</h3><p>Follow the links between US funding, the won and Korean companies.</p><a href="/briefs/">Read Briefs</a></li>
+  </ol>
+  <h2>Editorial standards</h2>
+  <p>We separate market data from our interpretation, cite sources and flag uncertainty. We do not issue price targets or investment advice.</p>
+  <details class="dispatch-background">
+    <summary>More about our research</summary>
+  <article>
     <div class="prose">
 {content}
     </div>
   </article>
-  </div>
-{subscribe}
-</main>""".format(title=esc(title), content=content, subscribe=SUBSCRIBE)
+  </details>
+</div>
+</main>""".format(content=content, form=form)
     return page("%s · RYZM" % title, desc, url, "website", "", ld, body, "")
 
 
@@ -1866,28 +1889,49 @@ def write_subscribe():
     """In-site subscribe page with the pluggable email form (see SUBSCRIBE_ACTION)."""
     url = SITE + "/subscribe/"
     title = "Subscribe · RYZM"
-    desc = "Get RYZM market reads by email. New frameworks and the latest key changes. Free."
+    desc = "Get RYZM briefs, market closes and frameworks on US rates, dollar funding, FX and Korea by email as they publish. Free via Substack."
     ld = jsonld({
         "@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url,
         "name": "Subscribe to RYZM", "description": desc, "inLanguage": "en-US",
         "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG,
     })
     body = """<main>
-  <div class="page-head subscribe-page">
-    <div class="section-title">Subscribe</div>
-    <h1 class="page-title">The free RYZM market brief</h1>
-    <p class="page-lead">Market reads by email: new frameworks and the latest key changes in US rates, dollar funding, FX and Korean markets. Free, no forecasts.</p>
-    <div class="sub-page-box">
-    %s
+<link rel="stylesheet" href="/assets/css/dispatch.css">
+<div class="dispatch subscribe-page">
+  <div class="dispatch-head">
+    <div>
+      <p class="dispatch-kicker">FREE EMAIL DISPATCH</p>
+      <h1 class="page-title">How US rates and dollar funding reach Korea.</h1>
+      <p class="dispatch-lead">RYZM explains what bond and FX markets already price in and what could change the picture.</p>
     </div>
-    <ul class="sub-points">
-      <li><strong>Structure, not calls.</strong> How the week’s moves connect, from the Fed and Treasuries to the won and the KOSPI.</li>
-      <li><strong>New frameworks.</strong> Reusable notes for reading rates, funding and FX.</li>
-      <li><strong>Sourced numbers.</strong> Every figure comes with its source and date.</li>
-    </ul>
-    <p class="page-lead small">You can also read the <a href="/briefs/">Korea Bridge briefs</a>, the <a href="/notes/">Daily Briefs</a>, <a href="/closes/">Market Closes</a> or the <a href="/rss.xml">RSS feed</a>.</p>
+    <div class="dispatch-box sub-page-box">
+      %s
+    </div>
   </div>
-</main>""" % subscribe_form("sub-email-page", big=True)
+  <h2>What you get</h2>
+  <ul class="dispatch-cards">
+    <li><h3>Market Closes (US &amp; Korea)</h3><p>End-of-session reads connecting Treasuries, dollar funding and FX moves to Korean stocks and credit.</p><a href="/articles/korea-close-december-11-2026/">Read a Korea Close</a></li>
+    <li><h3>Korea Bridge Briefs</h3><p>How dollar liquidity, hedging costs and the global chip cycle affect Korea.</p><a href="/briefs/dollar-liquidity-and-the-won-2026-11-28/">Read a Korea Bridge Brief</a></li>
+    <li><h3>Reusable Frameworks</h3><p>Reference guides to bank reserves, repo markets, sovereign credit and currency hedging.</p><a href="/articles/how-dollar-liquidity-drives-asian-markets/">Read a framework</a></li>
+  </ul>
+  <div class="dispatch-notes">
+    <section>
+      <h2>What we never send</h2>
+      <p>No price targets, trade calls or buy/sell alerts. There is no fixed email schedule.</p>
+    </section>
+    <section>
+      <h2>Free and planned access</h2>
+      <dl>
+        <dt>Free</dt><dd>Email research, <a href="/regime-dial/">Regime Dial</a> and <a href="/priced-in-map/">Priced-In Map</a>.</dd>
+        <dt>Pro</dt><dd>Dashboard history and deeper notes are <a href="/membership/">planned</a>. Pro is not available yet.</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="dispatch-links"><a href="/briefs/">Korea Bridge briefs</a><a href="/closes/">Market Closes</a><a href="/notes/">Daily Briefs</a><a href="/rss.xml">RSS feed</a></div>
+</div>
+</main>""" % subscribe_form("sub-email-page", big=True, placeholder="Enter your email address",
+                            button="Subscribe free on Substack",
+                            note="We email briefs, market closes and frameworks via Substack as we publish them. Unsubscribe anytime.")
     out_dir = os.path.join(ROOT, "subscribe")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -2911,12 +2955,11 @@ def retemplate():
         with open(about_path, encoding="utf-8") as f:
             about_html = f.read()
         ld_m = re.search(r'<script type="application/ld\+json">\n(.*?)\n</script>', about_html, re.S)
-        title_m = re.search(r'<h1 class="title">(.*?)</h1>', about_html, re.S)
         start = about_html.index('<div class="prose">\n') + len('<div class="prose">\n')
         end = about_html.index('\n    </div>\n  </article>', start)
         ld = json.loads(ld_m.group(1)) if ld_m else {}
         about = {
-            "title": html.unescape(title_m.group(1)) if title_m else "About RYZM",
+            "title": ld.get("name") or "About RYZM",
             "content": about_html[start:end],
             "ready": True,
             "date": ld.get("datePublished", ""),
