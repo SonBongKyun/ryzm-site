@@ -1,3 +1,26 @@
+// Use the published snapshot. Scenario controls only change the cockpit.
+(function () {
+  var proof = document.querySelector('.live-proof');
+  if (!proof) return;
+  var name = document.getElementById('regime-name');
+  if (name) proof.querySelector('.proof-snapshot strong').textContent = name.textContent;
+  var latest = document.querySelector('#latest-brief-title + .panel-feature');
+  if (latest && latest.querySelector('h2')) {
+    var link = document.createElement('a');
+    link.className = 'proof-latest';
+    link.href = latest.href;
+    link.textContent = latest.querySelector('h2').textContent;
+    proof.querySelector('details').appendChild(link);
+  }
+  var panels = document.querySelectorAll('.live-proof details, .hh-schedule');
+  var wide = matchMedia('(min-width: 861px)');
+  function setPanels() {
+    panels.forEach(function (panel) { panel.open = wide.matches; });
+  }
+  setPanels();
+  if (wide.addEventListener) wide.addEventListener('change', setPanels);
+})();
+
 /* RYZM home refresh: on narrow screens the dashboard opens as a summary
    (compass + current reading) so Breaking stays near the top; one button expands the full board. */
 (function () {

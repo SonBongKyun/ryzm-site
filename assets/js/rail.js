@@ -161,7 +161,11 @@
   }
 
   const homeHero = document.querySelector("body > .home-hero");
-  const anchor = homeHero || document.querySelector("body > header");
+  // These pages need their heading or signup form ahead of the inline rail.
+  // The wide layout still pins the same panel to the right.
+  const readerPage = /^\/(subscribe|briefs|about)(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  const anchor = homeHero || (readerPage && document.querySelector("body > main")) ||
+    document.querySelector("body > header");
   if (!anchor || document.querySelector(".mkt-rail")) return;
 
   const wide = matchMedia(homeHero || document.querySelector("section.ryzm-dash, .layout")
