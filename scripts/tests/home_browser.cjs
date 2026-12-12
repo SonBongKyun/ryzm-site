@@ -74,6 +74,12 @@ async function checkHome(browser, width) {
   assert.equal(requests, 2);
   assert.equal(await page.locator('.feed .card').count(), cards.length);
   assert.deepEqual(errors, []);
+  // A direct hash visit must not anchor to content below the incoming list.
+  await page.goto('/#feed');
+  await page.locator('.feed .card').first().waitFor({ state: 'attached' });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const top = await page.locator('.feed-filters').evaluate(el => el.getBoundingClientRect().top);
+  assert(top >= (width < 900 ? 110 : 0) && top < 500, 'filters off screen after loading cards: ' + top);
   await page.goto('/regime-dial/', { waitUntil: 'domcontentloaded' });
   await checkDial(page);
   assert.deepEqual(errors, []);

@@ -222,6 +222,8 @@ body:not(.tab-mode) #calendar .calendar-item + .calendar-item { border-left: 1px
 #feed-status button, #feed-status a { color: var(--accent-ink); text-decoration: underline; }
 
 /* Hash navigation scrolls to the top. Put the active feed below the nav. */
+body.tab-mode:has(#feed.tab-active) { overflow-anchor: none; }
+body.tab-mode #feed.tab-active { scroll-margin-top: 144px; }
 body.tab-mode .layout:has(> #feed.tab-active) { order: -1; padding-top: 24px; }
 #feed > h1 { margin: 16px 0 28px; font: 400 42px/1.1 var(--display); }
 #feed > a { color: var(--accent-ink); text-decoration: underline; }
