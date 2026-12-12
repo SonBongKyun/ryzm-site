@@ -852,12 +852,49 @@ def build_all(state=None, embeds_only=False):
     if embeds_only:
         return len(briefs)
 
-    # Index page /briefs/index.html
+    write_index(briefs)
+
+    manifest = {
+        "slugs": [b["slug"] for b in briefs],
+        "items": [
+            {
+                "slug": b["slug"],
+                "path": b["path"],
+                "title": b["title"],
+                "date": _iso_dt(b["date"]),
+                "modified": _iso_dt(b["modified"]),
+                "desc": b["description"],
+                "type": b["category"],
+                "tags": b["tags"],
+                "og": b["og"],
+            }
+            for b in briefs
+        ],
+    }
+    with open(MANIFEST, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    sync_sitemap(briefs)
+    sync_rss(briefs)
+    sync_llms(briefs)
+    sync_search(briefs)
+    import build_llms_full  # noqa: E402  (same scripts/ folder)
+    build_llms_full.build()
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline"))
+    import thumbs  # noqa: E402  (photo thumbnails follow the brief list)
+    thumbs.write()
+    return len(briefs)
+
+
+def write_index(briefs):
+    """Render the archive without changing article pages, feeds or the homepage."""
+    from build_articles import subscribe_form
+
     idx_url = SITE + "/briefs/"
     idx_title = "Briefs · RYZM"
     idx_desc = (
-        "High-density English briefs on Korea Bridge macro transmission, US dollar funding, "
-        "rates, FX, and RYZM market frameworks."
+        "Korea Bridge briefs connect US rates, dollar liquidity and FX flows to Korean markets, "
+        "policy and corporate earnings. Get new briefs as they publish."
     )
     head, tail = _prepare_shell(idx_url, idx_title, idx_desc, "/og-image.png", og_type="website")
     cards = []
@@ -912,24 +949,31 @@ def build_all(state=None, embeds_only=False):
         ],
     }
     idx_main = """<main>
-<div class="briefs-wrap">
-  <header class="brief-head">
-    <div class="brief-crumb">RYZM Research</div>
-    <h1 class="brief-title">RYZM Briefs</h1>
-    <p class="brief-desc">High-density English briefs mapping how US rates and dollar funding transmit into Korean assets, paired with live <a href="/regime-dial/">Regime Dial</a> and <a href="/priced-in-map/">Priced-In Map</a> readings.</p>
-    <div class="brief-meta">
-      <span><a href="#sub-email-briefs-idx">Get new briefs by email when they publish.</a></span>
-      <span><a href="/articles/">Archived Articles</a></span>
-      <span><a href="/notes/">Archived Daily Notes</a></span>
-      <span><a href="/rss.xml">RSS</a></span>
+<link rel="stylesheet" href="/assets/css/dispatch.css">
+<div class="briefs-wrap dispatch">
+  <header class="dispatch-head">
+    <div>
+      <p class="dispatch-kicker">FLAGSHIP SERIES · KOREA BRIDGE</p>
+      <h1 class="brief-title">Macro briefs linking US funding to Korea.</h1>
+      <p class="dispatch-lead">RYZM connects US rates, dollar liquidity and FX flows to Korean markets, policy and corporate earnings. Each brief examines a market assumption and what could overturn it.</p>
     </div>
+    <section class="dispatch-box">
+      <h2>Get new briefs by email when they publish.</h2>
+      %s
+    </section>
   </header>
+  <div class="dispatch-links">
+    <a href="/regime-dial/">Regime Dial</a><a href="/priced-in-map/">Priced-In Map</a>
+    <a href="/articles/">Archived Articles</a><a href="/notes/">Archived Daily Notes</a><a href="/rss.xml">RSS</a>
+  </div>
   %s
   %s
 </div>
 <script type="application/ld+json">%s</script>
 <script type="application/ld+json">%s</script>
 </main>""" % (
+        subscribe_form("sub-email-briefs-top", placeholder="you@domain.com", button="Subscribe free",
+                       note="Free via Substack. Unsubscribe anytime."),
         list_html,
         _subscribe_block("sub-email-briefs-idx"),
         json.dumps(idx_ld, ensure_ascii=False).replace("</", "<\\/"),
@@ -937,37 +981,6 @@ def build_all(state=None, embeds_only=False):
     )
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(_activate_briefs_nav(head + idx_main + tail))
-
-    manifest = {
-        "slugs": [b["slug"] for b in briefs],
-        "items": [
-            {
-                "slug": b["slug"],
-                "path": b["path"],
-                "title": b["title"],
-                "date": _iso_dt(b["date"]),
-                "modified": _iso_dt(b["modified"]),
-                "desc": b["description"],
-                "type": b["category"],
-                "tags": b["tags"],
-                "og": b["og"],
-            }
-            for b in briefs
-        ],
-    }
-    with open(MANIFEST, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=1, ensure_ascii=False)
-        f.write("\n")
-    sync_sitemap(briefs)
-    sync_rss(briefs)
-    sync_llms(briefs)
-    sync_search(briefs)
-    import build_llms_full  # noqa: E402  (same scripts/ folder)
-    build_llms_full.build()
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline"))
-    import thumbs  # noqa: E402  (photo thumbnails follow the brief list)
-    thumbs.write()
-    return len(briefs)
 
 
 if __name__ == "__main__":

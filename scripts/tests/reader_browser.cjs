@@ -24,9 +24,18 @@ async function check(browser, width, height) {
     assert(rail.y >= main.y + main.height - 1 || rail.x >= main.x + main.width - 1, path);
     const tool = await page.locator('.tool-head').count();
     assert((await box('h1')).y <= (tool ? 240 : 140), path);
-    if (path === '/subscribe/') {
-      const button = await box('.sub-page-box button');
-      assert(button.y <= 700 && button.y + button.height < height);
+    if (!tool) {
+      const input = page.locator('.dispatch-box input');
+      const field = await input.boundingBox();
+      const button = await box('.dispatch-box button');
+      assert(button.y + button.height < height && field.y + field.height < height, path);
+      if (path === '/subscribe/') assert(field.y <= 320 && button.y <= 420);
+      // Exercise native validation and serialization without sending an address.
+      await input.fill('invalid');
+      assert.equal(await input.evaluate(el => el.checkValidity()), false);
+      await input.fill('reader+test@example.com');
+      assert.equal(await input.evaluate(el => el.checkValidity()), true);
+      assert.equal(await input.evaluate(el => new FormData(el.form).get('email')), 'reader+test@example.com');
     }
     if (path === '/briefs/') assert((await page.locator('.brief-card').first().boundingBox()).y < height);
   }
