@@ -197,7 +197,11 @@ def render_compass_svg(state, svg_id="compass-svg"):
         anchor = "start" if dx > 10 else "end" if dx < -10 else "middle"
         if abs(dy) < 14:
             lx, ly, anchor = gx, gy + 17.0, "middle"
-        lx = _clamp(lx, cx - radius + 22.0, cx + radius - 22.0)
+        # Match drawGhost in dashboard.js. Reserve 60 units for "1W AGO".
+        if (anchor == "end" and lx < 66) or (anchor == "start" and lx > 234):
+            lx, ly, anchor = gx, gy + (-10 if dy > 40 else 18), "middle"
+        lx = _clamp(lx, 36.0, 264.0)
+        ly = _clamp(ly, 17.0, 290.0)
         trail_op = "" if math.hypot(px - gx, py - gy) > 7.0 else ' style="opacity:0"'
         ghost_svg = (
             '<g class="cmp-ghost">'

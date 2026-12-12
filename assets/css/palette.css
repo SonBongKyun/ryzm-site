@@ -372,7 +372,7 @@ body > .ryzm-dash { padding: 20px 22px 14px !important; margin-bottom: 44px !imp
 .frameworks-grid { gap: 20px !important; }
 .fw-card { padding: 20px !important; }
 .fw-card::before { font-family: var(--mono) !important; font-style: normal !important; font-size: 12px !important; font-weight: 700; color: var(--ink) !important; border: 0 !important; display: inline-block !important; background: var(--yellow); border-radius: 4px; padding: 0 6px; margin-bottom: 14px !important; }
-.fw-card h4 { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em !important; font-size: 19px !important; }
+.fw-card h3 { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em !important; font-size: 19px !important; }
 #frameworks { margin-bottom: 20px; }
 .subscribe { margin-top: 40px !important; }
 .subscribe-inner { background: var(--mint) !important; padding: 28px 30px !important; }
@@ -1214,8 +1214,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .card-box, #breaking, .home-panel, body > .ryzm-dash, .calendar-card, .fw-card, .subscribe-inner, #close-list { box-shadow: var(--shadow-1) !important; }
 .home-panel h3 { font-family: var(--serif) !important; font-weight: 500 !important; font-size: 18.5px !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
 .market-read .mr-row:first-child dd strong { border-color: transparent !important; background: color-mix(in srgb, var(--lilac) 55%, var(--surface)) !important; font-weight: 700 !important; }
-.fw-card h4, .ryzm-dash .ck-title { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -0.012em !important; }
-.fw-card h4 { font-size: 21px !important; line-height: 1.2 !important; }
+.fw-card h3, .ryzm-dash .ck-title { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -0.012em !important; }
+.fw-card h3 { font-size: 21px !important; line-height: 1.2 !important; }
 
 /* dial header: title on its own row, scenario pills below it, so the pills never run past the card edge */
 .ryzm-dash .ck-head { flex-wrap: wrap !important; }
@@ -1371,8 +1371,9 @@ body > footer a:hover { color: var(--gold-2) !important; }
 .prose hr { border-color: var(--line) !important; }
 code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
 
-/* dashboard tokens are scoped on .ryzm-dash[data-theme="paper"], so the dark values must be set there too */
-.ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"] {
+/* The standalone dial loads dashboard.css last. Outrank its paper defaults. */
+.ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"],
+.ryzm-dash.tool-dial[data-theme="paper"] {
   --rd-bg: #131518; --rd-surface: #131518; --rd-surface-2: #1a1d21;
   --rd-border: rgba(236,229,214,.10); --rd-border-strong: rgba(236,229,214,.22);
   --rd-text: #ece5d6; --rd-text-2: #c9c2b3; --rd-text-muted: #9a9385;
@@ -1380,6 +1381,8 @@ code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
   --rd-accent: #d6b36a; --rd-accent-ink: #e6c987; --rd-terra: #d6b36a; --rd-terra-ink: #e6c987;
   color: var(--text);
 }
+.ryzm-dash.tool-dial .cmp-ql { fill: var(--rd-text-2) !important; }
+.ryzm-dash.tool-dial .cmp-ql.on { fill: var(--rd-accent-ink) !important; }
 body:has(> section.market-read) > .ryzm-dash { --rd-hair: rgba(236,229,214,.10); }
 .ryzm-dash .asset-panel { background: var(--surface-3) !important; }
 .ryzm-dash .asset-panel #ap-group { background: color-mix(in srgb, var(--nc, var(--gold)) 22%, transparent) !important; color: var(--text) !important; border-color: color-mix(in srgb, var(--nc, var(--gold)) 55%, transparent) !important; }
@@ -1405,13 +1408,13 @@ body:has(> section.market-read) > .ryzm-dash { --rd-hair: rgba(236,229,214,.10);
 
 /* Instrument Serif has one weight: never fake-bold it */
 .intro h1, .hh-q, h1.title, h1.page-title, .brief-title, .prose h2, .prose h3, .home-panel h2, .home-panel h3,
-.item h3, .item h2, .brief-card h2, .rel-title, .related h2, .subscribe h2, .fw-card h4, .tool-title,
+.item h3, .item h2, .brief-card h2, .rel-title, .related h2, .subscribe h2, .fw-card h3, .tool-title,
 .ryzm-dash .ck-title, .ryzm-dash .rg-name, .ryzm-dash .ap-name {
   font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -0.01em !important;
 }
 .hh-q { font-size: 30px !important; }
 .home-panel h3 { font-size: 21px !important; line-height: 1.2 !important; }
-.fw-card h4 { font-size: 24px !important; }
+.fw-card h3 { font-size: 24px !important; }
 h1.title, h1.page-title, .brief-title { font-size: clamp(36px, 4.2vw, 58px) !important; line-height: 1.04 !important; }
 .prose h2 { font-size: 32px !important; }
 .prose h3 { font-size: 24px !important; }
@@ -1576,6 +1579,7 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
 .breaking-list li[data-src] > .b-src { grid-column: 2 !important; grid-row: 3 !important; }
 
 /* Feed: magazine rows with a 16:10 photo */
+.feed .card.is-hidden { display: none !important; }
 .feed .card { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); column-gap: 24px; align-items: start; }
 .feed .card > * { grid-column: 2; }
 .feed .card::before { grid-column: 1; grid-row: 1 / span 4; width: 220px; aspect-ratio: 16 / 10; background-image: var(--thumb, var(--thumb-fallback)); }
@@ -1678,7 +1682,8 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
 .mkr-rates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 0; }
 .mkr-rate { padding: 8px 6px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
 .mkr-rate dt, .mkr-rate time { font: 11px/1.4 var(--mono); color: var(--text-muted); }
-.mkr-rate dd {
+.mkr-rate dd { margin: 0; }
+.mkr-rate dd:first-of-type {
   margin: 2px 0 0; color: var(--ink); font-size: clamp(12px, 2.8vw, 16px);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
