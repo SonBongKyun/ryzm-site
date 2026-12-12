@@ -17,6 +17,7 @@ cp assets/img/ryzm-mark.png apple-touch-icon.png
 # The hourly Breaking routine prepends items to index.html and never trims,
 # so the committed file keeps growing; the build trims its own copy.
 if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/pipeline/home_proof.py
   python3 scripts/trim_breaking.py index.html --limit 20
   # Split the hidden Feed tab and home CSS only in this deployment copy.
   python3 scripts/build_home.py

@@ -180,11 +180,14 @@ def block_html(d):
       <p class="hh-src">Sources: %s</p>
     </article>
     <article class="hh-card hh-watch">
-      <div class="hh-head"><h2>%s</h2><p class="hh-q">Next up, as conditions</p></div>
+      <div class="hh-head"><h2>%s</h2></div>
+      <details class="hh-schedule">
+      <summary>Next up, as conditions</summary>
       <ol>
 %s
       </ol>
       <p class="hh-src">%s</p>
+      </details>
     </article>
   </div>
   <div class="hh-bar">
@@ -198,7 +201,7 @@ def block_html(d):
         e(r["title"]), e(r["question"]), e(r["take"]["text"]),
         "\n".join(signal), "\n".join(noise), srcs,
         e(wt["title"]), "\n".join(items), e(wt["note"]),
-        _link(cta["href"], cta["label"], "hh-cta"), e(cta["note"]),
+        _link(cta["href"], "Subscribe free", "hh-cta"), e(cta["note"]),
         _link(book["href"], book["label"], "hh-book") if book.get("href") else _soon(book["label"], book.get("note") or "Coming soon", "hh-soon hh-book"))
 
 

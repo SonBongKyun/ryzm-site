@@ -1,4 +1,4 @@
-"""Compact home top: BREAKING sits right under a compact title, detail sits in closed <details>, nothing is dropped."""
+"""Compact home top: the intro and tools lead, detail sits in closed <details>, nothing is dropped."""
 import json
 import re
 import sys
@@ -73,8 +73,8 @@ class HeroMarkup(unittest.TestCase):
             self.assertIn(home_hero.e(it["if"]), BLOCK)
             self.assertIn("<h3>%s</h3></summary>" % home_hero.e(it["head"]), BLOCK)
             self.assertIn(home_hero.e(it["when"]), BLOCK)
-        self.assertEqual(BLOCK.count("</summary>"), len(evs) + 1)
-        self.assertEqual(BLOCK.count("<summary>"), len(evs) + 1)
+        self.assertEqual(BLOCK.count("</summary>"), len(evs) + 2)
+        self.assertEqual(BLOCK.count("<summary>"), len(evs) + 2)
 
     def test_summary_content_is_phrasing_or_headings_only(self):
         for tag, attrs, anc in tree():
@@ -93,37 +93,22 @@ class HeroMarkup(unittest.TestCase):
 
 
 class PageOrder(unittest.TestCase):
-    def test_lower_sections_keep_their_relative_order(self):
-        def order(sel):
-            m = re.search(r"body:has\(> section\.market-read\) %s \{ order: (-?\d+); \}" % re.escape(sel), CSS)
-            self.assertTrue(m, sel)
-            return int(m.group(1))
-        self.assertLess(order("> .market-read"), order(".home-panels-wrap"))
-        self.assertLess(order(".home-panels-wrap"), order("> .ryzm-dash"))
-        orders = [order(s) for s in ("> .market-read", ".home-panels-wrap", "> .ryzm-dash",
-                                     ".layout", "#frameworks", "> .subscribe", "> footer")]
-        self.assertEqual(len(set(orders)), len(orders))
+    def test_home_reading_order(self):
+        sections = ("> header", "> .intro", "> .home-hero", "> .ryzm-dash",
+                    ".home-panels-wrap", "#breaking", "> .market-read", "> .ticker-bar",
+                    ".layout", "#frameworks", "> .subscribe", "> footer")
+        orders = []
+        for sel in sections:
+            rules = re.findall(r"body:has\(> section\.market-read\) %s \{ order: (-?\d+);" % re.escape(sel), CSS)
+            self.assertTrue(rules, sel)
+            orders.append(int(rules[-1]))
+        self.assertEqual(orders, sorted(set(orders)))
 
-    def test_rd44_breaking_sits_under_the_compact_title_and_above_snapshot_hero_and_markets(self):
-        i = CSS.index("RD-44: BREAKING back on the first screen")
-        block = CSS[i:]
-        def last(sel):
-            hits = re.findall(r"%s \{ order: (-?\d+); \}" % re.escape(sel), block)
-            self.assertTrue(hits, sel)
-            return int(hits[-1])
-        pre = "body:has(> section.market-read)"
-        intro, breaking = last(pre + " > .intro"), last(pre + " #breaking")
-        m = re.search(r"(%s > \.ticker-bar,\s*%s > \.home-hero,\s*%s > \.mkt-rail) \{ order: (-?\d+); \}"
-                      % ((re.escape(pre),) * 3), block)
-        self.assertTrue(m, "snapshot, hero and Markets panel share one order rule")
-        below = int(m.group(2))
-        self.assertLess(intro, breaking)
-        self.assertLess(breaking, below)
-        self.assertLess(below, int(re.search(r"> \.market-read \{ order: (-?\d+); \}", CSS).group(1)))
-        # nothing later in the file may reorder these again
-        self.assertNotRegex(CSS[i + len(block) - 1:], "order")
-        # the title stays compact so the BREAKING heading is on the first screen
-        self.assertRegex(block, r"> \.intro h1 \{\s*font-size: clamp\(34px, 3\.9vw, 52px\) !important;")
+    def test_mobile_lead_is_visible(self):
+        self.assertIn('class="intro-lead"', INDEX)
+        self.assertNotRegex(CSS, r"\.intro-lead\s*\{[^}]*display:\s*none")
+        self.assertIn('class="hh-schedule"', BLOCK)
+        self.assertIn('<summary>Next up, as conditions</summary>', BLOCK)
 
     def test_protected_regions_and_markers_are_all_still_there_once(self):
         for m in ("<!-- ticker -->", "<!-- /ticker -->", "<!-- market-read -->", "<!-- /market-read -->",

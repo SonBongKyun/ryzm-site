@@ -1,4 +1,5 @@
 """Home 'Today's market read' must stay sourced, current and forecast-free."""
+import html
 import json
 import re
 import unittest
@@ -34,11 +35,31 @@ class MarketReadProperties(unittest.TestCase):
             self.assertNotIn(word, low)
         self.assertNotIn("—", self.block)
 
-    def test_hero_ctas_point_to_live_pages(self):
-        self.assertIn('href="/subscribe/">Get the free market brief</a>', self.home)
-        self.assertIn('href="/articles/frameworks/">Explore our frameworks</a>', self.home)
-        self.assertTrue((ROOT / "subscribe" / "index.html").exists())
-        self.assertTrue((ROOT / "articles" / "frameworks" / "index.html").exists())
+    def test_hero_uses_the_existing_substack_form_and_live_tools(self):
+        intro = self.home.split('<section class="intro">')[1].split('</section>')[0]
+        actions = re.findall(r'<form [^>]*action="([^"]+)"', self.home)
+        self.assertEqual(actions, ["https://ryzm6121.substack.com/subscribe"] * 2)
+        self.assertIn('method="get"', intro)
+        self.assertIn('type="email" id="intro-email" name="email"', intro)
+        self.assertIn('type="submit">Subscribe free</button>', intro)
+        self.assertIn('class="live-proof"', intro)
+        for slug in ("regime-dial", "priced-in-map", "briefs"):
+            self.assertIn('href="/%s/"' % slug, intro)
+            self.assertTrue((ROOT / slug / "index.html").exists())
+
+    def test_live_proof_is_static_and_tracks_the_published_state(self):
+        from pipeline.home_proof import with_snapshot
+        intro = self.home.split('<section class="intro">')[1].split('</section>')[0]
+        self.assertIn('<strong id="proof-regime">%s</strong>' % html.escape(self.state["regime"]["label"]), intro)
+        self.assertIn('Explore the live tools →</a>', intro)
+        self.assertEqual(with_snapshot(self.home, self.state), self.home)
+        for label in ('Risk & funding', 'A < B', 'C "D"', "Today's reading"):
+            changed = with_snapshot(self.home, {"regime": {"label": label}})
+            self.assertIn('<strong id="proof-regime">%s</strong>' % html.escape(label), changed)
+            self.assertEqual(with_snapshot(changed, self.state), self.home)
+        for source in ("", intro * 2):
+            with self.assertRaises(ValueError):
+                with_snapshot(source, self.state)
 
     def test_builder_is_idempotent(self):
         import sys
