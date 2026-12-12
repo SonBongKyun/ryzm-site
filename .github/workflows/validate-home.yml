@@ -16,8 +16,26 @@ jobs:
       PYTHONPATH: scripts
     steps:
       - uses: actions/checkout@v4
+      # The refresh and content routines write one change as several commits a
+      # few seconds apart. The commits in between are half-written (data files
+      # ahead of index.html) and fail on purpose. Wait a minute, and if main has
+      # already moved on, leave the check to the newest commit's run, which
+      # tests the whole finished tree.
+      - name: Skip if a newer commit already landed on main
+        id: latest
+        if: github.event_name == 'push'
+        run: |
+          sleep 60
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ -n "$latest" ] && [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Superseded by $latest on main; that commit's run validates the homepage."
+          fi
       - uses: actions/setup-python@v5
+        if: steps.latest.outputs.skip != 'true'
         with:
           python-version: '3.12'
-      - run: python -m pip install html5lib==1.1
-      - run: python -m unittest discover -s scripts/tests -v
+      - if: steps.latest.outputs.skip != 'true'
+        run: python -m pip install html5lib==1.1
+      - if: steps.latest.outputs.skip != 'true'
+        run: python -m unittest discover -s scripts/tests -v
