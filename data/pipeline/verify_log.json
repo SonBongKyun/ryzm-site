@@ -1,5 +1,5 @@
 {
- "run_id": "20261212T1534",
+ "run_id": "20261212T2234",
  "verdicts": [
   {
    "claim_id": "e2f9cd5c3f33",
@@ -17,19 +17,19 @@
    "reason": "Re-fetched Yonhap Dec 11 article: won at 1,327.7 per dollar at 3:30 p.m., up 6.5 won (weaker)."
   },
   {
-   "claim_id": "67fcd214c4be",
+   "claim_id": "6530620f3af3",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT fundingRate 0.000002 at 00:00 UTC Dec 12, -0.000005 at 16:00 UTC Dec 11."
+   "reason": "Re-fetched Bitget API: BTCUSDT fundingRate 0.000046 at 08:00 UTC Dec 12, 0.000002 at 00:00 UTC Dec 12."
   },
   {
-   "claim_id": "bacb5f5fbe29",
+   "claim_id": "d4d5a9f260b8",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: ETHUSDT fundingRate 0.000007 at 00:00 UTC Dec 12, 0.000044 at 16:00 UTC Dec 11."
+   "reason": "Re-fetched Bitget API: ETHUSDT fundingRate -0.000011 at 08:00 UTC Dec 12, 0.000007 at 00:00 UTC Dec 12."
   },
   {
-   "claim_id": "ea34ee22d9ee",
+   "claim_id": "86539fe9ef8b",
    "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT open interest about 36,642 BTC at 06:35 UTC Dec 12, consistent with about 36,643."
+   "reason": "Re-fetched Bitget API: BTCUSDT open interest 36,594 BTC at 13:35 UTC Dec 12, consistent with about 36,582 a minute earlier."
   },
   {
    "claim_id": "e99045be3947",
@@ -44,7 +44,7 @@
   {
    "claim_id": "7ccdac995021",
    "verdict": "keep",
-   "reason": "Re-fetched NY Fed API: SOFR 4.15% Dec 10 on $3,303B, 3.91% Dec 9; latest published value."
+   "reason": "Re-fetched NY Fed API: SOFR 4.15% Dec 10 on $3,303B, 3.91% Dec 9; still the latest published value."
   },
   {
    "claim_id": "042985dc1948",
