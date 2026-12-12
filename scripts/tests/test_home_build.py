@@ -4,10 +4,12 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 import html5lib
 
+import build_articles
 from build_home import build
 from pipeline.tools_pages import render_compass_svg
 from validate_home import validate_document
@@ -52,6 +54,51 @@ class HomeBuild(unittest.TestCase):
         build(self.root)
         self.assertEqual(home, self.page.read_text(encoding="utf-8"))
         self.assertEqual(archive, (self.root / "updates/index.html").read_text(encoding="utf-8"))
+
+    def test_updates_metadata_and_sitemap_survive_rebuild(self):
+        build(self.root)
+        url = "https://ryzm.app/updates/"
+        page = (self.root / "updates/index.html").read_text(encoding="utf-8")
+        head = html5lib.parse(page, namespaceHTMLElements=False).find("head")
+        self.assertEqual(head.find("link[@rel='canonical']").get("href"), url)
+        meta = {tag.get("property") or tag.get("name"): tag.get("content") for tag in head.findall("meta")}
+        self.assertEqual(meta["robots"], "index, follow, max-snippet:-1")
+        self.assertEqual(meta["og:url"], url)
+        self.assertEqual(meta["og:site_name"], "RYZM")
+        self.assertEqual(meta["og:type"], "website")
+        self.assertEqual(meta["twitter:card"], "summary_large_image")
+        for key in ("og:", "twitter:"):
+            self.assertEqual(meta[key + "title"], head.findtext("title"))
+            self.assertEqual(meta[key + "description"], meta["description"])
+            self.assertEqual(meta[key + "image"], "https://ryzm.app/og-image.png")
+        ld = [json.loads(t.text) for t in head.findall("script[@type='application/ld+json']")]
+        data = {t["@type"]: t for t in ld}
+        self.assertEqual(data["CollectionPage"]["url"], url)
+        crumbs = data["BreadcrumbList"]
+        self.assertEqual(data["CollectionPage"]["breadcrumb"]["@id"], crumbs["@id"])
+        self.assertEqual([x["item"] for x in crumbs["itemListElement"]], ["https://ryzm.app/", url])
+        with patch.object(build_articles, "ROOT", str(self.root)), patch.object(build_articles, "load_korea_briefs", return_value=[]):
+            build_articles.write_sitemap([])
+        for root in (ROOT, self.root):
+            sitemap = ElementTree.parse(root / "sitemap.xml")
+            self.assertEqual([e.text for e in sitemap.findall(".//{*}loc")].count(url), 1)
+
+    def test_updates_shell_works_without_home_tab_handlers(self):
+        build(self.root)
+        page = (self.root / "updates/index.html").read_text(encoding="utf-8")
+        body = html5lib.parse(page, namespaceHTMLElements=False).find("body")
+        self.assertEqual(body.find("header//a[@class='logo']").get("href"), "/")
+        nav = body.find("header//nav")
+        self.assertEqual(nav.find("a[@aria-current='page']").get("href"), "/updates/")
+        self.assertTrue({"/#breaking", "/#calendar"} <= {a.get("href") for a in nav.findall("a")})
+        self.assertNotIn("data-feed-link", page)
+        self.assertIsNotNone(body.find("header//a[@href='/subscribe/']"))
+        self.assertIsNotNone(body.find("footer"))
+        forms = body.findall(".//form")
+        self.assertEqual(len(forms), 1)
+        self.assertEqual(forms[0].get("action"), "https://ryzm6121.substack.com/subscribe")
+        ids = [node.get("id") for node in body.iter() if node.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_feed_growth_does_not_increase_landing_page_size(self):
         build(self.root)

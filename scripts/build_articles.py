@@ -1621,7 +1621,8 @@ def load_korea_briefs():
 def write_sitemap(arts, briefs=(), about_lastmod=None):
     today = datetime.now().astimezone().strftime("%Y-%m-%d")
     newest = max([a["modified"][:10] for a in arts] + [today])
-    urls = [(SITE + "/", today, "daily"), (SITE + "/articles/", newest, "daily")]
+    urls = [(SITE + "/", today, "daily"), (SITE + "/updates/", today, "daily"),
+            (SITE + "/articles/", newest, "daily")]
     for c in CATEGORY_ORDER:
         if any(c in a.get("categories", []) for a in arts):
             cat_mod = max(a["modified"][:10] for a in arts if c in a.get("categories", []))

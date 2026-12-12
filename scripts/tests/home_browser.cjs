@@ -85,10 +85,19 @@ async function checkHome(browser, width) {
   assert.deepEqual(errors, []);
   await page.close();
 
-  const plain = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  const plain = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: {width, height: 844} });
   await plain.goto('/');
   await plain.locator('.all-feed-link').click();
   assert.equal(await plain.locator('.feed .card:visible').count(), cards.length);
+  const header = await plain.locator('body > header').boundingBox();
+  const heading = await plain.locator('h1').boundingBox();
+  assert.equal(header.x, 0);
+  assert(width < 1100 ? heading.y >= header.height : header.width > 0 && heading.x >= header.width);
+  for (const selector of ['header nav', '.header-cta', 'footer', '.sub-form input']) {
+    assert(await plain.locator(selector).isVisible(), selector);
+  }
+  await plain.locator('header .logo').click();
+  assert.equal(new URL(plain.url()).pathname, '/');
   await plain.close();
   console.log(width, cards.length, 'cards, all categories, retry and static link OK');
 }

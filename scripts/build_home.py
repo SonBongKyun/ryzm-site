@@ -3,6 +3,7 @@
 The Feed tab is hidden on the landing page. Serve its contents as a linked,
 crawlable HTML page, also used by the tab. No second feed format or data file.
 """
+import json
 from pathlib import Path
 import re
 
@@ -11,6 +12,54 @@ FEED = '<div class="feed">'
 END = '<p id="feed-status"'
 CSS = '<link rel="stylesheet" href="/assets/css/home.css">'
 UPDATES = "/updates/"
+SITE = "https://ryzm.app"
+URL = SITE + UPDATES
+TITLE = "Market updates | RYZM"
+DESCRIPTION = "Market headlines, sources and RYZM analysis on rates, funding, FX and Korea."
+
+
+def archive_metadata():
+    collection = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "@id": URL, "url": URL, "name": TITLE, "description": DESCRIPTION,
+        "inLanguage": "en-US", "isPartOf": {"@id": SITE + "/#website"},
+        "publisher": {"@id": SITE + "/#org"}, "breadcrumb": {"@id": URL + "#breadcrumb"},
+    }
+    breadcrumb = {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "@id": URL + "#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Market updates", "item": URL},
+        ],
+    }
+    return f"""<title>{TITLE}</title>
+<meta name="description" content="{DESCRIPTION}">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<link rel="canonical" href="{URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RYZM">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="{DESCRIPTION}">
+<meta property="og:url" content="{URL}">
+<meta property="og:image" content="{SITE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{TITLE}">
+<meta name="twitter:description" content="{DESCRIPTION}">
+<meta name="twitter:image" content="{SITE}/og-image.png">
+<script type="application/ld+json">{json.dumps(collection)}</script>
+<script type="application/ld+json">{json.dumps(breadcrumb)}</script>"""
+
+
+def archive_shell(home):
+    # Reuse the published navigation and bottom signup, never the intro form.
+    head = home.index("<header>")
+    header = home[head:home.index("</header>", head) + len("</header>")]
+    header = re.sub(r' data-tab-link="[^"]+"', "", header)
+    header = header.replace('href="#', 'href="/#').replace(
+        ' data-feed-link', ' class="active" aria-current="page"')
+    start = home.index('<aside class="subscribe"', home.index("</main>"))
+    return header, home[start:home.index("</footer>", start) + len("</footer>")]
 
 
 def build(root):
@@ -42,26 +91,27 @@ def build(root):
     home = re.sub(r"^ +(?=<)", "", home, flags=re.M)
 
     styles = "\n".join(re.findall(r'<link [^>]*rel="(?:preconnect|stylesheet)"[^>]*>', home))
+    header, bottom = archive_shell(home)
     updates = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Market updates | RYZM</title>
-<meta name="description" content="Market headlines, sources and RYZM analysis on rates, funding, FX and Korea.">
-<link rel="canonical" href="https://ryzm.app{UPDATES}">
+{archive_metadata()}
+<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
 {styles}
 <script src="/assets/js/refresh.js" defer></script>
 <noscript><style>.feed-filters {{ display: none; }}</style></noscript>
 </head>
 <body class="tab-mode">
+{header}
 <main id="main">
 <div id="feed" class="tab-section tab-active">
-<a href="/">RYZM home</a>
 <h1>Market updates</h1>
 {filters}{feed}
 </div>
 </main>
+{bottom}
 </body>
 </html>
 """
