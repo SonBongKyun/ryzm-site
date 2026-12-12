@@ -34,11 +34,17 @@ class MarketReadProperties(unittest.TestCase):
             self.assertNotIn(word, low)
         self.assertNotIn("—", self.block)
 
-    def test_hero_ctas_point_to_live_pages(self):
-        self.assertIn('href="/subscribe/">Get the free market brief</a>', self.home)
-        self.assertIn('href="/articles/frameworks/">Explore our frameworks</a>', self.home)
-        self.assertTrue((ROOT / "subscribe" / "index.html").exists())
-        self.assertTrue((ROOT / "articles" / "frameworks" / "index.html").exists())
+    def test_hero_uses_the_existing_substack_form_and_live_tools(self):
+        intro = self.home.split('<section class="intro">')[1].split('</section>')[0]
+        actions = re.findall(r'<form [^>]*action="([^"]+)"', self.home)
+        self.assertEqual(actions, ["https://ryzm6121.substack.com/subscribe"] * 2)
+        self.assertIn('method="get"', intro)
+        self.assertIn('type="email" id="intro-email" name="email"', intro)
+        self.assertIn('type="submit">Subscribe free</button>', intro)
+        self.assertIn('class="live-proof"', intro)
+        for slug in ("regime-dial", "priced-in-map", "briefs"):
+            self.assertIn('href="/%s/"' % slug, intro)
+            self.assertTrue((ROOT / slug / "index.html").exists())
 
     def test_builder_is_idempotent(self):
         import sys

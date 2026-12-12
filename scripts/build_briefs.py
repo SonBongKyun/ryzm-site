@@ -901,7 +901,7 @@ def build_all(state=None, embeds_only=False):
     list_html = (
         '<ul class="brief-list">%s</ul>' % "".join(cards)
         if cards
-        else '<p class="brief-desc">New Korea Bridge briefs publish here each week.</p>'
+        else '<p class="brief-desc">New Korea Bridge briefs appear here.</p>'
     )
     idx_bc_ld = {
         "@context": "https://schema.org",
@@ -918,7 +918,7 @@ def build_all(state=None, embeds_only=False):
     <h1 class="brief-title">RYZM Briefs</h1>
     <p class="brief-desc">High-density English briefs mapping how US rates and dollar funding transmit into Korean assets, paired with live <a href="/regime-dial/">Regime Dial</a> and <a href="/priced-in-map/">Priced-In Map</a> readings.</p>
     <div class="brief-meta">
-      <span>2 to 3 briefs per week</span>
+      <span><a href="#sub-email-briefs-idx">Get new briefs by email when they publish.</a></span>
       <span><a href="/articles/">Archived Articles</a></span>
       <span><a href="/notes/">Archived Daily Notes</a></span>
       <span><a href="/rss.xml">RSS</a></span>
