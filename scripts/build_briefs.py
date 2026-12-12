@@ -972,7 +972,7 @@ def write_index(briefs):
 <script type="application/ld+json">%s</script>
 <script type="application/ld+json">%s</script>
 </main>""" % (
-        subscribe_form("sub-email-briefs-top", placeholder="you@domain.com", button="Subscribe free",
+        subscribe_form("sub-email-briefs-top", placeholder="you@example.com", button="Subscribe free",
                        note="Free via Substack. Unsubscribe anytime."),
         list_html,
         _subscribe_block("sub-email-briefs-idx"),
