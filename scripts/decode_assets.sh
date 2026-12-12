@@ -9,3 +9,12 @@ base64 -d assets/apple-touch-icon.png.b64 > apple-touch-icon.png
 find assets -name '*.b64' -exec sh -c 'base64 -d "$1" > "${1%.b64}"' _ {} \;
 cp assets/img/ryzm-mark-32.png favicon-32.png
 cp assets/img/ryzm-mark.png apple-touch-icon.png
+
+# Cap the home Breaking list at the newest 20 items in the deployed page.
+# The hourly Breaking routine prepends items to index.html and never trims,
+# so the committed file keeps growing; the build trims its own copy.
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/trim_breaking.py index.html --limit 20
+else
+  echo "warning: python3 not found, Breaking list left untrimmed" >&2
+fi
