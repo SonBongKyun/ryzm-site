@@ -777,7 +777,7 @@
     padding-bottom: 14px;
     border-bottom: 1px solid var(--border);
   }
-  .fw-card h4 { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 10px; color: var(--text); }
+  .fw-card h3 { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 10px; color: var(--text); }
   .fw-card p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
 
   /* notes */
@@ -914,6 +914,7 @@
 <link rel="stylesheet" href="/assets/css/palette.css">
 <link rel="stylesheet" href="/assets/css/thumbs.css">
 <script defer src="/assets/js/rail.js"></script>
+<script>if ("IntersectionObserver" in window) document.documentElement.classList.add("defer-photos");</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5835,7 +5836,7 @@
           
         </article>
       </div>
-      <button type="button" class="feed-more" id="feed-more">Show all updates</button>
+      <p id="feed-status" role="status" hidden></p>
     </div>
 
     <aside id="calendar" class="tab-section">
@@ -5872,22 +5873,22 @@
   </div>
 
   <div id="frameworks" class="tab-section">
-    <div class="section-title">Active frameworks</div>
+    <h2 class="section-title">Active frameworks</h2>
     <div class="frameworks-grid">
       <div class="fw-card">
-        <h4>Cash is a position</h4>
+        <h3>Cash is a position</h3>
         <p>Optionality has value. Forced binaries miss the third choice. Sitting is not losing when the risk premium is mispriced.</p>
       </div>
       <div class="fw-card">
-        <h4>Liquidity plumbing</h4>
+        <h3>Liquidity plumbing</h3>
         <p>RRP, TGA, QT, and reserves move before narrative. Track the mechanical drain.</p>
       </div>
       <div class="fw-card">
-        <h4>Korea as canary</h4>
+        <h3>Korea as canary</h3>
         <p>Energy import dependent. Semiconductor cycle. Export data leads global industrial activity.</p>
       </div>
       <div class="fw-card">
-        <h4>Credit leads equities</h4>
+        <h3>Credit leads equities</h3>
         <p>Spreads and issuance change before multiples. When credit disagrees with the tape, credit is usually earlier.</p>
       </div>
     </div>
@@ -5950,17 +5951,6 @@
 </footer>
 
 <script>
-document.querySelectorAll('.filter-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var cat=btn.getAttribute('data-cat');
-    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.toggle('active',b===btn);});
-    document.querySelectorAll('#feed .feed .card').forEach(function(c){
-      c.classList.toggle('is-hidden',cat!=='All'&&c.getAttribute('data-cat')!==cat);
-    });
-  });
-});
-</script>
-<script>
 (function(){
   var tabs=['feed','breaking','calendar','frameworks','notes'];
   function show(){
@@ -5985,50 +5975,6 @@ document.querySelectorAll('.filter-btn').forEach(function(btn){
   window.addEventListener('popstate',show);
   window.addEventListener('load',function(){if(document.body.classList.contains('tab-mode')){window.scrollTo(0,0);}});
   show();
-})();
-</script>
-<script>
-(function () {
-  var feed = document.getElementById('feed');
-  var more = document.getElementById('feed-more');
-  if (!feed || !more) return;
-  var total = feed.querySelectorAll('.feed > .card').length;
-  if (total <= 7) { more.hidden = true; return; }
-  more.textContent = 'Show all ' + total + ' updates';
-  more.addEventListener('click', function () { feed.classList.add('expanded'); });
-  document.querySelectorAll('.filter-btn').forEach(function (b) {
-    b.addEventListener('click', function () { feed.classList.add('expanded'); });
-  });
-})();
-</script>
-<script>
-(function () {
-  var breaking = document.getElementById('breaking');
-  var more = document.getElementById('breaking-more');
-  if (!breaking || !more) return;
-  var total = breaking.querySelectorAll('.breaking-list > li').length;
-  var limit = window.matchMedia('(max-width: 900px)').matches ? 4 : 6;
-  if (total <= limit) { more.hidden = true; return; }
-  more.textContent = 'Show all ' + total + ' headlines';
-  more.addEventListener('click', function () { breaking.classList.add('expanded'); });
-})();
-</script>
-<script>
-(function () {
-  var el = document.getElementById('b-status');
-  if (!el) return;
-  var first = document.querySelector('#breaking .breaking-list > li .b-time');
-  var parts = [];
-  if (first) parts.push('Latest ' + first.textContent.trim());
-  var kst = new Date(Date.now() + 9 * 3600 * 1000), d = kst.getUTCDay(), h = kst.getUTCHours();
-  var weekend = d === 0 || (d === 6 && h >= 7) || (d === 1 && h < 7);
-  function done() {
-    if (weekend) parts.push('Weekend: fewer headlines until Monday');
-    if (parts.length) { el.textContent = parts.join(' \u00b7 '); el.hidden = false; }
-  }
-  fetch('/data/dashboard_state.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { if (j && j.as_of) parts.push('Market data ' + j.as_of); done(); })
-    .catch(done);
 })();
 </script>
 <script src="/assets/js/dashboard.js" defer></script>

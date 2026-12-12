@@ -15,6 +15,8 @@ cp assets/img/ryzm-mark.png apple-touch-icon.png
 # so the committed file keeps growing; the build trims its own copy.
 if command -v python3 >/dev/null 2>&1; then
   python3 scripts/trim_breaking.py index.html --limit 20
+  # Split the hidden Feed tab and home CSS only in this deployment copy.
+  python3 scripts/build_home.py
 else
-  echo "warning: python3 not found, Breaking list left untrimmed" >&2
+  echo "warning: python3 not found, serving the full source homepage" >&2
 fi

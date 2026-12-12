@@ -176,7 +176,7 @@ body:not(.tab-mode) #calendar .calendar-item + .calendar-item { border-left: 1px
 .footer-col a { color: var(--ink-band-text); padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
 .footer-col a:hover { color: #fffdf9; }
 .footer-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffdf9; opacity: 0.7; margin-bottom: 6px; }
-.footer-fine { max-width: var(--wrap); margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--ink-band-text); opacity: 0.75; }
+.footer-fine { max-width: var(--wrap); margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--ink-band-text); }
 @media (max-width: 900px) {
   .footer-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
@@ -214,3 +214,14 @@ body:not(.tab-mode) #calendar .calendar-item + .calendar-item { border-left: 1px
 @media (max-width: 720px) { .intro .intro-cta { display: flex; flex: 1 1 100%; max-width: 100%; } }
 /* v3: the mobile summary compass is the first chart a phone visitor sees; keep it readable */
 @media (max-width: 720px) { .ryzm-dash.is-summary #compass-svg { max-width: 300px; } }
+
+@media screen {
+  .defer-photos :is(.hh-recap, .panel-feature, .feat-item):not(.photo-ready)::before,
+  .defer-photos .fw-card:not(.photo-ready)::after { background-image: none !important; }
+}
+#feed-status button, #feed-status a { color: var(--accent-ink); text-decoration: underline; }
+
+/* Hash navigation scrolls to the top. Put the active feed below the nav. */
+body.tab-mode .layout:has(> #feed.tab-active) { order: -1; padding-top: 24px; }
+#feed > h1 { margin: 16px 0 28px; font: 400 42px/1.1 var(--display); }
+#feed > a { color: var(--accent-ink); text-decoration: underline; }
