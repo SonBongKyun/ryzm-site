@@ -206,7 +206,7 @@ CATEGORY_DESCRIPTIONS = {
     "Frameworks": "RYZM Frameworks: reading frameworks on how US rates, dollar funding, and FX move into Korean markets. Not forecasts.",
     "Rates": "RYZM articles on US rates, Treasuries, and the yield curve, and how they reach Korean markets.",
     "Funding": "RYZM articles on dollar funding, SOFR, reserves, and liquidity plumbing.",
-    "FX": "RYZM articles on the dollar, the won, and FX hedging.",
+    "FX": "RYZM articles on the US dollar, the Korean won, FX swap basis, and currency hedging costs.",
     "Korea": "RYZM articles on Korean markets, the won, and how US rates and funding reach Korea.",
     "Credit": "RYZM articles on credit, spreads, and related market structure.",
 }
@@ -271,13 +271,34 @@ def apply_categories(a):
 
 
 def related_for(a, arts, n=3):
-    """Same primary category first, then most recent; never the article itself."""
-    others = [b for b in arts if b["slug"] != a["slug"]]
-    others.sort(key=lambda b: b["date"], reverse=True)
-    same = [b for b in others if b["category"] == a["category"]]
-    shared = [b for b in others if b not in same and set(b["categories"]) & set(a["categories"])]
-    rest = [b for b in others if b not in same and b not in shared]
-    return (same + shared + rest)[:n]
+    """Chronological neighbors in the same primary category plus recent peers; zero orphan leaves."""
+    all_sorted = sorted(arts, key=lambda b: (b["date"], b["slug"]), reverse=True)
+    same_cat = [b for b in all_sorted if b["category"] == a["category"]]
+    picks = []
+
+    def add(b):
+        if b["slug"] != a["slug"] and all(x["slug"] != b["slug"] for x in picks):
+            picks.append(b)
+
+    pool = same_cat if len(same_cat) >= 2 else all_sorted
+    idx = next((i for i, b in enumerate(pool) if b["slug"] == a["slug"]), None)
+    if idx is not None and len(pool) >= 2:
+        add(pool[(idx + 1) % len(pool)])
+        add(pool[(idx - 1) % len(pool)])
+    for b in same_cat:
+        if len(picks) >= n:
+            break
+        add(b)
+    for b in all_sorted:
+        if len(picks) >= n:
+            break
+        if set(b.get("categories") or ()) & set(a.get("categories") or ()):
+            add(b)
+    for b in all_sorted:
+        if len(picks) >= n:
+            break
+        add(b)
+    return picks[:n]
 
 
 def norm_url(u):
@@ -381,6 +402,16 @@ def sanitize(content, link_map):
     return body.strip()
 
 
+def clip_desc(text, limit=155):
+    t = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(",;:.") + "…"
+
+
 def description(p):
     paras = [plain(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", p.get("content") or "", re.S)]
     for t in paras:
@@ -389,9 +420,18 @@ def description(p):
     else:
         t = plain(p.get("excerpt"))
     t = t.replace("[…]", "").replace("[&hellip;]", "").strip()
-    if len(t) > 200:
-        t = t[:197].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
-    return t
+    return clip_desc(t, 155)
+
+
+def breadcrumb_ld(items):
+    return jsonld({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": url}
+            for i, (name, url) in enumerate(items)
+        ],
+    })
 
 
 def fmt_date(iso):
@@ -1043,7 +1083,8 @@ def update_home_chrome(path=None):
 
 
 def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles",
-         og_image=None):
+         og_image=None, breadcrumb=None):
+    meta_desc = clip_desc(desc, 155)
     if og_image:
         og_tags = (
             '<meta property="og:image" content="%s">\n'
@@ -1053,6 +1094,11 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
         )
     else:
         og_tags = OG_TAGS
+    bc_block = (
+        '\n<script type="application/ld+json">\n%s\n</script>' % breadcrumb
+        if breadcrumb
+        else ""
+    )
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1069,13 +1115,14 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
 <meta property="og:url" content="{canonical}">
 {og_tags}{extra_meta}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
 {favicons}
 <meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
 <script type="application/ld+json">
 {ld}
-</script>
+</script>{bc_block}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -1105,8 +1152,8 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
 {footer}
 </body>
 </html>
-""".format(title=esc(title), desc=esc(desc), canonical=canonical, og_type=og_type,
-           extra_meta=extra_meta, favicons=FAVICON_LINKS, og_tags=og_tags, ld=ld, css=CSS,
+""".format(title=esc(title), desc=esc(meta_desc), canonical=canonical, og_type=og_type,
+           extra_meta=extra_meta, favicons=FAVICON_LINKS, og_tags=og_tags, ld=ld, bc_block=bc_block, css=CSS,
            header=HEADER.format(**{"act_" + k: (' class="active"' if active == k else "")
                                    for k in ("articles", "notes", "briefs", "closes", "frameworks", "archive", "search")}),
            body=body, footer=FOOTER)
@@ -1140,6 +1187,25 @@ def render_related(rel):
   </aside>""" % "\n".join(rows)
 
 
+def render_tools_strip():
+    return """
+  <aside class="related" aria-label="Live RYZM tools">
+    <div class="section-title">Read it on the live tools</div>
+    <a class="rel-item" href="/regime-dial/">
+      <div class="meta"><span class="cat-label">Live tool</span></div>
+      <h3>RYZM Regime Dial: US rate pressure vs dollar liquidity</h3>
+    </a>
+    <a class="rel-item" href="/priced-in-map/">
+      <div class="meta"><span class="cat-label">Live tool</span></div>
+      <h3>RYZM Priced-In Bubble Map: cross-market crowding and tension</h3>
+    </a>
+    <a class="rel-item" href="/regime/">
+      <div class="meta"><span class="cat-label">Public archive</span></div>
+      <h3>Regime Ledger: every published dial reading</h3>
+    </a>
+  </aside>"""
+
+
 def render_article(a, back_href="/articles/", back_short="All articles", back_long="Back to Articles",
                    active="articles", related=None):
     url = SITE + a["path"]
@@ -1150,7 +1216,7 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
         "@type": "Article",
         "@id": url + "#article",
         "headline": a["title"][:110],
-        "description": a["desc"],
+        "description": clip_desc(a["desc"], 155),
         "url": url,
         "mainEntityOfPage": url,
         "datePublished": a["date"],
@@ -1171,8 +1237,16 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
     if a.get("image"):
         img = a["image"]
         og_image = img if img.startswith("http") else (SITE + img)
-        ld_obj["image"] = og_image
+    ld_obj["image"] = og_image or (SITE + "/og-image.png")
     ld = jsonld(ld_obj)
+    if active == "notes":
+        bc_items = [("Home", SITE + "/"), ("Daily Briefs", SITE + "/notes/"), (a["title"], url)]
+    else:
+        bc_items = [("Home", SITE + "/"), ("Articles", SITE + "/articles/")]
+        if a.get("category"):
+            bc_items.append((a["category"], SITE + cat_href(a["category"])))
+        bc_items.append((a["title"], url))
+    bc = breadcrumb_ld(bc_items)
     extra = ('<meta property="article:published_time" content="%s">\n'
              '<meta property="article:modified_time" content="%s">\n' % (a["date"], a["modified"]))
     words = len(plain(a["html"]).split())
@@ -1195,7 +1269,7 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
     </div>
   </article>
 {discussion}
-  </div>{related}
+  </div>{related}{tools}
   {subscribe}
   <div class="origin">
     <a href="{back_href}">&larr; {back_long}</a>{origin_span}
@@ -1206,10 +1280,10 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
                   title=esc(a["title"]), content=fix_wp_link_text(a["html"]),
                   cat=('<a class="cat-label" href="%s">%s</a>' % (cat_href(a["category"]), esc(a["category"]))
                        if a.get("category") else ""),
-                  related=render_related(related), subscribe=SUBSCRIBE,
+                  related=render_related(related), tools=render_tools_strip(), subscribe=SUBSCRIBE,
                   discussion=discussion_block(a.get("slug") or "", a.get("type") or ""))
     return page("%s · RYZM" % a["title"], a["desc"], url, "article", extra, ld, body, active,
-                og_image=og_image)
+                og_image=og_image, breadcrumb=bc)
 
 
 def render_brief(a, related=None):
@@ -1218,9 +1292,23 @@ def render_brief(a, related=None):
 
 
 def brief_related(briefs, a, n=3):
-    others = [b for b in briefs if b["slug"] != a["slug"]]
+    ordered = sorted(briefs, key=lambda b: (b["date"], b["slug"]), reverse=True)
+    picks = []
+
+    def add(b):
+        if b["slug"] != a["slug"] and all(x["slug"] != b["slug"] for x in picks):
+            picks.append(b)
+
+    idx = next((i for i, b in enumerate(ordered) if b["slug"] == a["slug"]), None)
+    if idx is not None and len(ordered) >= 2:
+        add(ordered[(idx + 1) % len(ordered)])
+        add(ordered[(idx - 1) % len(ordered)])
+    for b in ordered:
+        if len(picks) >= n:
+            break
+        add(b)
     return [{"path": b["path"], "category": b.get("type") or "Daily Brief",
-             "date": b["date"], "title": b["title"]} for b in others[:n]]
+             "date": b["date"], "title": b["title"]} for b in picks[:n]]
 
 
 def short_brief_title(title):
@@ -1264,7 +1352,8 @@ def render_notes_index(briefs):
 %s
   </div>
 </main>""" % (len(briefs), "\n".join(rows))
-    return page("Daily Briefs · RYZM", desc, url, "website", "", ld, body, "notes")
+    bc = breadcrumb_ld([("Home", SITE + "/"), ("Daily Briefs", url)])
+    return page("Daily Briefs · RYZM", desc, url, "website", "", ld, body, "notes", breadcrumb=bc)
 
 
 def render_about(pg, url_map):
@@ -1441,7 +1530,10 @@ def render_index(arts, category=None, all_arts=None):
 <script>
 %s
 </script>""" % (esc(title_h), esc(lead), len(listed), "\n      ".join(pills), items, LIBRARY_JS)
-    return page(name, desc, url, "website", "", ld, body)
+    bc_items = [("Home", SITE + "/"), ("Articles", SITE + "/articles/")]
+    if category:
+        bc_items.append((category, url))
+    return page(name, desc, url, "website", "", ld, body, breadcrumb=breadcrumb_ld(bc_items))
 
 
 # ---------------------------------------------------------------- site files
