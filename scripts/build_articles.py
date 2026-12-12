@@ -1929,7 +1929,7 @@ def write_subscribe():
   </div>
   <div class="dispatch-links"><a href="/briefs/">Korea Bridge briefs</a><a href="/closes/">Market Closes</a><a href="/notes/">Daily Briefs</a><a href="/rss.xml">RSS feed</a></div>
 </div>
-</main>""" % subscribe_form("sub-email-page", big=True, placeholder="Enter your email address",
+</main>""" % subscribe_form("sub-email-page", big=True, placeholder="you@example.com",
                             button="Subscribe free on Substack",
                             note="We email briefs, market closes and frameworks via Substack as we publish them. Unsubscribe anytime.")
     out_dir = os.path.join(ROOT, "subscribe")
