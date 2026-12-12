@@ -2,6 +2,7 @@
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
   "us-close-december-11-2026",
+  "samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026",
   "korea-close-december-11-2026",
   "korea-close-december-10-2026",
   "us-close-december-10-2026",
@@ -83,6 +84,22 @@
    ],
    "wp_categories": [
     "US Close"
+   ],
+   "source": "local"
+  },
+  {
+   "slug": "samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026",
+   "path": "/articles/samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026/",
+   "title": "What Samsung Told Investors About HBM, DRAM Supply and Long-Term Contracts | December 11, 2026",
+   "date": "2026-12-11T20:45:00+09:00",
+   "type": "Research Summary",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Korea Bridge"
    ],
    "source": "local"
   },
