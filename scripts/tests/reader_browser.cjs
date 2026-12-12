@@ -18,17 +18,24 @@ async function check(browser, width, height) {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, path);
   }
 
-  for (const path of ['/subscribe/', '/briefs/', '/about/']) {
+  for (const path of ['/subscribe/', '/briefs/', '/about/', '/regime-dial/', '/priced-in-map/']) {
     await visit(path);
     const main = await box('main'), rail = await box('.mkt-rail');
     assert(rail.y >= main.y + main.height - 1 || rail.x >= main.x + main.width - 1, path);
-    assert((await box('h1')).y <= 140, path);
+    const tool = await page.locator('.tool-head').count();
+    assert((await box('h1')).y <= (tool ? 240 : 140), path);
     if (path === '/subscribe/') {
       const button = await box('.sub-page-box button');
       assert(button.y <= 700 && button.y + button.height < height);
     }
     if (path === '/briefs/') assert((await page.locator('.brief-card').first().boundingBox()).y < height);
   }
+
+  const plain = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: {width, height} });
+  await plain.goto('/');
+  const state = await (await plain.request.get('/data/dashboard_state.json')).json();
+  assert.equal(await plain.locator('#proof-regime').innerText(), state.regime.label);
+  await plain.close();
 
   await visit('/');
   const input = await box('#intro-email');

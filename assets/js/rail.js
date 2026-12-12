@@ -163,7 +163,7 @@
   const homeHero = document.querySelector("body > .home-hero");
   // These pages need their heading or signup form ahead of the inline rail.
   // The wide layout still pins the same panel to the right.
-  const readerPage = /^\/(subscribe|briefs|about)(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  const readerPage = /^\/(subscribe|briefs|about|regime-dial|priced-in-map)(?:\/(?:index\.html)?)?$/.test(location.pathname);
   const anchor = homeHero || (readerPage && document.querySelector("body > main")) ||
     document.querySelector("body > header");
   if (!anchor || document.querySelector(".mkt-rail")) return;

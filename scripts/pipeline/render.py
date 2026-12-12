@@ -2,8 +2,8 @@
 plain-HTML regime summary in index.html (label + 3 drivers + 1 note + JSON-LD)
 and an unpublished briefing draft (data/pipeline/drafts/briefing-latest.md).
 
-Only the block between <!-- regime-summary --> and <!-- /regime-summary --> in
-index.html changes. Ticker, Breaking and Feed bytes are never touched.
+Update the regime summary, Live Proof label and market read in index.html.
+Ticker, Breaking and Feed bytes are never touched.
 
 Scope: render writes only its dashboard outputs (data/dashboard_state.json,
 data/compass_history.json, data/regime_ledger.json, /regime/, /regime-dial/,
@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import common as c  # noqa: E402
 from pipeline import scoring  # noqa: E402
+from pipeline.home_proof import with_snapshot  # noqa: E402
 
 DISCLAIMER = "Reads recent market structure. Not a forecast, signal or investment advice."
 SCENARIOS = [
@@ -153,6 +154,8 @@ def write_summary(state):
     text = open(c.INDEX, encoding="utf-8").read()
     new, n = re.subn(r"<!-- regime-summary -->.*?<!-- /regime-summary -->",
                      lambda _m: summary_html(state), text, count=1, flags=re.S)
+    if n:
+        new = with_snapshot(new, state)
     if n and new != text:
         open(c.INDEX, "w", encoding="utf-8").write(new)
         return True

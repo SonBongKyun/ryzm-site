@@ -619,6 +619,8 @@
 
   function init(reg, tr) {
     data = reg; trends = tr || { series: [] };
+    // Update the static intro once from fresh data, never from simulated scenarios.
+    if (!reg._cached && reg.regime && reg.regime.label) put($('proof-regime'), reg.regime.label);
     (reg.quadrants || []).forEach(function (q) { quadrants[q.id] = q; });
     var tk = readTicker(), ch = changes(tk, 0), now = score(ch);
     var stampEl = document.querySelector('.ticker-stamp');

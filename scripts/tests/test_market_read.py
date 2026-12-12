@@ -1,4 +1,5 @@
 """Home 'Today's market read' must stay sourced, current and forecast-free."""
+import html
 import json
 import re
 import unittest
@@ -45,6 +46,20 @@ class MarketReadProperties(unittest.TestCase):
         for slug in ("regime-dial", "priced-in-map", "briefs"):
             self.assertIn('href="/%s/"' % slug, intro)
             self.assertTrue((ROOT / slug / "index.html").exists())
+
+    def test_live_proof_is_static_and_tracks_the_published_state(self):
+        from pipeline.home_proof import with_snapshot
+        intro = self.home.split('<section class="intro">')[1].split('</section>')[0]
+        self.assertIn('<strong id="proof-regime">%s</strong>' % html.escape(self.state["regime"]["label"]), intro)
+        self.assertIn('Explore the live tools →</a>', intro)
+        self.assertEqual(with_snapshot(self.home, self.state), self.home)
+        for label in ('Risk & funding', 'A < B', 'C "D"', "Today's reading"):
+            changed = with_snapshot(self.home, {"regime": {"label": label}})
+            self.assertIn('<strong id="proof-regime">%s</strong>' % html.escape(label), changed)
+            self.assertEqual(with_snapshot(changed, self.state), self.home)
+        for source in ("", intro * 2):
+            with self.assertRaises(ValueError):
+                with_snapshot(source, self.state)
 
     def test_builder_is_idempotent(self):
         import sys

@@ -1,9 +1,7 @@
-// Use the published snapshot. Scenario controls only change the cockpit.
+// Show the latest published brief and adapt the disclosures to the viewport.
 (function () {
   var proof = document.querySelector('.live-proof');
   if (!proof) return;
-  var name = document.getElementById('regime-name');
-  if (name) proof.querySelector('.proof-snapshot strong').textContent = name.textContent;
   var latest = document.querySelector('#latest-brief-title + .panel-feature');
   if (latest && latest.querySelector('h2')) {
     var link = document.createElement('a');
