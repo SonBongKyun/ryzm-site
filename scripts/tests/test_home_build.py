@@ -1,0 +1,146 @@
+"""Deployment invariants and dial geometry, without a network or a browser."""
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree
+
+import html5lib
+
+import build_articles
+from build_home import build
+from pipeline.tools_pages import render_compass_svg
+from validate_home import validate_document
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class HomeBuild(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / "assets/css").mkdir(parents=True)
+        self.page = self.root / "index.html"
+        self.source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.page.write_text(self.source, encoding="utf-8")
+
+    def test_build_keeps_the_news_and_transfers_every_card_once(self):
+        breaking, cards = validate_document(self.source)
+        build(self.root)
+        home = self.page.read_text(encoding="utf-8")
+        rows, feed = validate_document(home)
+        self.assertEqual(len(feed), 0)
+        self.assertEqual([list(row.itertext()) for row in rows],
+                         [list(row.itertext()) for row in breaking])
+        self.assertIn('href="/updates/" data-feed-link', home)
+        archive = (self.root / "updates/index.html").read_text(encoding="utf-8")
+        tree = html5lib.parse(archive, namespaceHTMLElements=False)
+        self.assertIn('href="/assets/css/home.css"', archive)
+        self.assertIn('href="/assets/css/palette.css"', archive)
+        articles = tree.findall(".//div[@class='feed']/article")
+        self.assertGreater(len(articles), 0)
+        self.assertEqual([(c.attrib, list(c.itertext())) for c in cards],
+                         [(c.attrib, list(c.itertext())) for c in articles])
+        self.assertNotIn("<style>", home)
+        self.assertEqual((self.root / "assets/css/home.css").read_text(encoding="utf-8"),
+                         self.source.split("<style>", 1)[1].split("</style>", 1)[0])
+        def metadata(s):
+            return [json.loads(v) for v in re.findall(
+                r'<script type="application/ld\+json"[^>]*>(.*?)</script>', s, re.S)]
+        self.assertEqual(metadata(home), metadata(self.source))
+        build(self.root)
+        self.assertEqual(home, self.page.read_text(encoding="utf-8"))
+        self.assertEqual(archive, (self.root / "updates/index.html").read_text(encoding="utf-8"))
+
+    def test_updates_metadata_and_sitemap_survive_rebuild(self):
+        build(self.root)
+        url = "https://ryzm.app/updates/"
+        page = (self.root / "updates/index.html").read_text(encoding="utf-8")
+        head = html5lib.parse(page, namespaceHTMLElements=False).find("head")
+        self.assertEqual(head.find("link[@rel='canonical']").get("href"), url)
+        meta = {tag.get("property") or tag.get("name"): tag.get("content") for tag in head.findall("meta")}
+        self.assertEqual(meta["robots"], "index, follow, max-snippet:-1")
+        self.assertEqual(meta["og:url"], url)
+        self.assertEqual(meta["og:site_name"], "RYZM")
+        self.assertEqual(meta["og:type"], "website")
+        self.assertEqual(meta["twitter:card"], "summary_large_image")
+        for key in ("og:", "twitter:"):
+            self.assertEqual(meta[key + "title"], head.findtext("title"))
+            self.assertEqual(meta[key + "description"], meta["description"])
+            self.assertEqual(meta[key + "image"], "https://ryzm.app/og-image.png")
+        ld = [json.loads(t.text) for t in head.findall("script[@type='application/ld+json']")]
+        data = {t["@type"]: t for t in ld}
+        self.assertEqual(data["CollectionPage"]["url"], url)
+        crumbs = data["BreadcrumbList"]
+        self.assertEqual(data["CollectionPage"]["breadcrumb"]["@id"], crumbs["@id"])
+        self.assertEqual([x["item"] for x in crumbs["itemListElement"]], ["https://ryzm.app/", url])
+        with patch.object(build_articles, "ROOT", str(self.root)), patch.object(build_articles, "load_korea_briefs", return_value=[]):
+            build_articles.write_sitemap([])
+        for root in (ROOT, self.root):
+            sitemap = ElementTree.parse(root / "sitemap.xml")
+            self.assertEqual([e.text for e in sitemap.findall(".//{*}loc")].count(url), 1)
+
+    def test_updates_shell_works_without_home_tab_handlers(self):
+        build(self.root)
+        page = (self.root / "updates/index.html").read_text(encoding="utf-8")
+        body = html5lib.parse(page, namespaceHTMLElements=False).find("body")
+        self.assertEqual(body.find("header//a[@class='logo']").get("href"), "/")
+        nav = body.find("header//nav")
+        self.assertEqual(nav.find("a[@aria-current='page']").get("href"), "/updates/")
+        self.assertTrue({"/#breaking", "/#calendar"} <= {a.get("href") for a in nav.findall("a")})
+        self.assertNotIn("data-feed-link", page)
+        self.assertIsNotNone(body.find("header//a[@href='/subscribe/']"))
+        self.assertIsNotNone(body.find("footer"))
+        forms = body.findall(".//form")
+        self.assertEqual(len(forms), 1)
+        self.assertEqual(forms[0].get("action"), "https://ryzm6121.substack.com/subscribe")
+        ids = [node.get("id") for node in body.iter() if node.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_feed_growth_does_not_increase_landing_page_size(self):
+        build(self.root)
+        original = self.page.read_bytes()
+        card = '<article class="card" data-cat="FX"><h3>Example</h3></article>'
+        self.page.write_text(self.source.replace('<div class="feed">', '<div class="feed">' + card * 100),
+                             encoding="utf-8")
+        build(self.root)
+        self.assertEqual(self.page.read_bytes(), original)
+        self.assertEqual((self.root / "updates/index.html").read_text(encoding="utf-8").count(card), 100)
+
+    def test_changed_boundaries_fail_before_overwriting_the_page(self):
+        source = self.source.replace('id="feed-status"', 'id="other"')
+        self.page.write_text(source, encoding="utf-8")
+        with self.assertRaises(ValueError):
+            build(self.root)
+        self.assertEqual(source, self.page.read_text(encoding="utf-8"))
+
+
+class Dial(unittest.TestCase):
+    def test_previous_week_label_fits_at_both_rims_and_inside(self):
+        # Allow 60 SVG units for six tracked monospace glyphs plus a halo.
+        points = [(x, y) for x in range(-50, 51, 5) for y in range(-50, 51, 5)]
+        for x, y in points + [(-38.2, 20.4), (38.2, 20.4)]:
+            with self.subTest(x=x, y=y):
+                svg = render_compass_svg({"compass": {"prev_needle": {"x": x, "y": y}}})
+                node = ElementTree.fromstring(svg).find(".//text[@class='cmp-ghost-t']")
+                self.assertEqual(node.text, "1W AGO")
+                left = float(node.get("x")) - {"start": 0, "middle": 30, "end": 60}[node.get("text-anchor")]
+                self.assertGreaterEqual(left, 4)
+                self.assertLessEqual(left + 60, 296)
+                self.assertTrue(16 <= float(node.get("y")) <= 290)
+
+    def test_dark_dial_overrides_paper_even_when_loaded_first(self):
+        css = (ROOT / "assets/css/palette.css").read_text(encoding="utf-8")
+        dial = (ROOT / "regime-dial/index.html").read_text(encoding="utf-8")
+        self.assertIn('class="ryzm-dash tool-dial', dial)
+        rule = css.split('.ryzm-dash.tool-dial[data-theme="paper"] {', 1)[1].split("}", 1)[0]
+        def luminance(var):
+            color = re.search(var + r": #([0-9a-f]{6});", rule)[1]
+            rgb = [int(color[i:i+2], 16) / 255 for i in (0, 2, 4)]
+            linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
+            return sum(c * w for c, w in zip(linear, (.2126, .7152, .0722)))
+        for text in ("--rd-ink", "--rd-text", "--rd-text-2", "--rd-text-muted"):
+            self.assertGreaterEqual((luminance(text) + .05) / (luminance("--rd-bg") + .05), 4.5)

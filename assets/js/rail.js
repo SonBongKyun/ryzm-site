@@ -57,7 +57,9 @@
         const date = el("time", "", rate.date_label || rate.date);
         date.dateTime = rate.date;
         if (rate.source) date.title = rate.source;
-        row.append(date);
+        const asOf = el("dd");
+        asOf.append(date);
+        row.append(asOf);
         list.append(row);
       }
       if (!list.childElementCount) return;

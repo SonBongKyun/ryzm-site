@@ -186,7 +186,13 @@
        clear of the CONTRACTION / EXPANSION captions that sit just above the axis */
     var lx = p[0] + dx / L * 14, ly = p[1] + dy / L * 14 + 3.5, an = dx > 10 ? 'start' : dx < -10 ? 'end' : 'middle';
     if (Math.abs(dy) < 14) { lx = p[0]; ly = p[1] + 17; an = 'middle'; }
-    lx = clamp(lx, C - R + 22, C + R - 22);
+    // Leave room for all six letters, tracking and stroke inside the 2..298 viewBox.
+    // At the rim, put the label above/below the dot instead of pushing it over the dot.
+    if ((an === 'end' && lx < 66) || (an === 'start' && lx > 234)) {
+      lx = p[0]; ly = p[1] + (dy > 40 ? -10 : 18); an = 'middle';
+    }
+    lx = clamp(lx, 36, 264);
+    ly = clamp(ly, 17, 290);
     cmp.gt.setAttribute('x', lx.toFixed(1)); cmp.gt.setAttribute('y', ly.toFixed(1)); cmp.gt.setAttribute('text-anchor', an);
   }
 
@@ -229,7 +235,9 @@
     lg.parentNode.insertBefore(box, lg);
   }
   function buildBubbles() {
-    var svg = $('bubble-svg'); if (!svg) return; svg.textContent = '';
+    var svg = $('bubble-svg');
+    if (!svg || root.classList.contains('is-summary')) return;
+    svg.textContent = '';
     var w = Math.max(280, Math.round(svg.parentNode.clientWidth || 520));
     var narrow = w < 460;
     W = w; H = narrow ? Math.round(clamp(w * 1.0, 300, 420)) : Math.round(clamp(parseFloat(getComputedStyle(svg.parentNode).getPropertyValue('--bm-h')) || 300, 180, 420));
@@ -583,7 +591,7 @@
   /* o: { ts, tn } time constants in ms (state, needle); sync: move the slider thumbs too */
   function animateTo(x, y, o) {
     tcfg = { ts: (o && o.ts) || 95, tn: (o && o.tn) || 120, sync: !o || o.sync !== false };
-    tgt.x = x; tgt.y = y; labelsDirty = true;
+    tgt.x = x; tgt.y = y; labelsDirty = !!bm.nodes;
     if (reduce) { settle(); return; }
     var side = root.querySelector('.ck-side'); if (side) side.setAttribute('aria-busy', 'true');
     kick();
@@ -647,15 +655,44 @@
       (nStale ? ' \u00b7 ' + nStale + ' signal group' + (nStale > 1 ? 's' : '') + ' on cached data' : '') + (trends._cached || reg._cached ? ' \u00b7 cached copy' : ''));
     render(true);
     root.classList.add('is-ready');
-    setTimeout(function () { setScenario('current', { ts: 80, tn: 230 }); }, reduce ? 0 : 350);
+    setTimeout(function () { if (!touched) setScenario('current', { ts: 80, tn: 230 }); }, reduce ? 0 : 350);
     if (window.IntersectionObserver) { try { new IntersectionObserver(function (es) { root.classList.toggle('is-offscreen', !es[es.length - 1].isIntersecting); }, { threshold: 0 }).observe(root); } catch (e) { /* pulses keep running */ } }
     if (rmq && rmq.addEventListener) rmq.addEventListener('change', function (e) { reduce = e.matches; if (reduce) settle(); });
     document.addEventListener('click', function (e) { if (bm.tipFor && !(e.target.closest && e.target.closest('.bm-b'))) hideTip(null, true); });
+    root.addEventListener('dashboard-open', buildBubbles);
     var rt = null, lw = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { buildBubbles(); }, 120); });
     if ($('ap-room')) $('ap-room').addEventListener('click', function () { put($('ap-room-note'), 'Not open yet'); });
   }
   var hist = load('/data/snapshot_history.json', 'ryzm.hist.v3').catch(function () { return null; });
-  Promise.all([load('/data/dashboard_state.json', 'ryzm.state.v3'), hist])
+  // Use the same response for the Breaking timestamp and the dial.
+  function showStatus(reg) {
+    var el = document.getElementById('b-status');
+    if (!el) return;
+    var first = document.querySelector('#breaking .breaking-list > li .b-time');
+    var parts = [];
+    if (first) parts.push('Latest ' + first.textContent.trim());
+    var kst = new Date(Date.now() + 9 * 3600 * 1000), d = kst.getUTCDay(), h = kst.getUTCHours();
+    var weekend = d === 0 || (d === 6 && h >= 7) || (d === 1 && h < 7);
+    if (reg && !reg._cached && reg.as_of) parts.push('Market data ' + reg.as_of);
+    if (weekend) parts.push('Weekend: fewer headlines until Monday');
+    if (parts.length) { el.textContent = parts.join(' \u00b7 '); el.hidden = false; }
+  }
+  var snapshot = load('/data/dashboard_state.json', 'ryzm.state.v3');
+  snapshot.then(showStatus, function () { showStatus(null); });
+  // The home board is several screens down. Keep the published reading in
+  // HTML and prepare its interactive charts one viewport before they appear.
+  function nearBoard() {
+    if (!$('breaking') || !window.IntersectionObserver) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        observer.disconnect();
+        resolve();
+      }, { rootMargin: '1000px' });
+      observer.observe(root);
+    });
+  }
+  Promise.all([snapshot, hist, nearBoard()])
     .then(function (r) { init(r[0], r[1]); })
     .catch(function () { root.classList.add('is-error'); var e = $('cockpit-error'); if (e) e.hidden = false; });
 })();

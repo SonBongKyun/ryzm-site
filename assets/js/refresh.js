@@ -18,7 +18,97 @@
   btn.addEventListener('click', function () {
     var open = dash.classList.contains('is-summary');
     set(!open);
-    if (open) window.dispatchEvent(new Event('resize'));
+    if (open) dash.dispatchEvent(new Event('dashboard-open'));
   });
   if (mq.addEventListener) mq.addEventListener('change', function (e) { set(e.matches); });
+})();
+
+(function () {
+  var breaking = document.getElementById('breaking');
+  var more = document.getElementById('breaking-more');
+  if (!breaking || !more) return;
+  var total = breaking.querySelectorAll('.breaking-list > li').length;
+  var limit = window.matchMedia('(max-width: 900px)').matches ? 4 : 6;
+  if (total <= limit) { more.hidden = true; return; }
+  more.textContent = 'Show all ' + total + ' headlines';
+  more.addEventListener('click', function () { breaking.classList.add('expanded'); });
+})();
+
+// Both the standalone HTML and the home tab use the publisher's original cards.
+(function () {
+  var feed = document.querySelector('#feed .feed');
+  if (!feed) return;
+  var filters = document.querySelectorAll('#feed .filter-btn');
+  var category = 'All';
+  function filter() {
+    filters.forEach(function (button) {
+      var active = button.dataset.cat === category;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    feed.querySelectorAll('.card').forEach(function (card) {
+      card.classList.toggle('is-hidden', category !== 'All' && card.dataset.cat !== category);
+    });
+  }
+  filters.forEach(function (button) {
+    button.addEventListener('click', function () {
+      category = button.dataset.cat;
+      filter();
+    });
+  });
+  filter();
+
+  var link = document.querySelector('[data-feed-link]');
+  if (!link || !window.fetch) return;
+  var url = link.href;
+  document.querySelectorAll('[data-feed-link]').forEach(function (a) { a.href = '#feed'; });
+  var status = document.getElementById('feed-status');
+  var pending = false;
+  async function loadFeed() {
+    if (location.hash !== '#feed' || pending || feed.childElementCount) return;
+    pending = true;
+    status.hidden = false;
+    status.textContent = 'Loading updates...';
+    try {
+      var response = await fetch(url);
+      if (!response.ok) throw new Error('Feed unavailable');
+      var doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      var cards = doc.querySelectorAll('#feed .feed > article.card');
+      if (!cards.length) throw new Error('Missing updates');
+      var fragment = document.createDocumentFragment();
+      cards.forEach(function (card) { fragment.appendChild(card); });
+      feed.appendChild(fragment);
+      filter();
+      status.hidden = true;
+    } catch {
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', loadFeed);
+      var fallback = document.createElement('a');
+      fallback.href = url;
+      fallback.textContent = 'Open all updates';
+      status.textContent = 'Could not load updates. ';
+      status.append(retry, ' ', fallback);
+    } finally {
+      pending = false;
+    }
+  }
+  window.addEventListener('hashchange', loadFeed);
+  loadFeed();
+})();
+
+// Keep the reserved photo boxes, but fetch below-the-fold backgrounds on approach.
+(function () {
+  if (!document.documentElement.classList.contains('defer-photos')) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('photo-ready');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '400px' });
+  document.querySelectorAll('.hh-recap, .panel-feature, .feat-item, .fw-card').forEach(function (node) {
+    observer.observe(node);
+  });
 })();
