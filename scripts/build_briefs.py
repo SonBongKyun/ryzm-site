@@ -352,7 +352,18 @@ def _iso_dt(iso):
     return iso[:10] + "T09:00:00+09:00"
 
 
+def _clip_desc(text, limit=155):
+    t = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(",;:.") + "…"
+
+
 def _prepare_shell(url, title, desc, og_image, og_type="article", published=None):
+    desc = _clip_desc(desc, 155)
     shell = open(SHELL, encoding="utf-8").read()
     head, rest = shell.split("<main>", 1)
     _old_main, tail = rest.split("</main>", 1)
@@ -763,7 +774,17 @@ def build_all(state=None, embeds_only=False):
             if b["tags"]
             else ""
         )
-        others = [x for x in briefs if x["slug"] != b["slug"]][:3]
+        others = []
+        idx = next((i for i, x in enumerate(briefs) if x["slug"] == b["slug"]), None)
+        if idx is not None and len(briefs) >= 2:
+            for cand in (briefs[(idx + 1) % len(briefs)], briefs[(idx - 1) % len(briefs)]):
+                if cand["slug"] != b["slug"] and all(o["slug"] != cand["slug"] for o in others):
+                    others.append(cand)
+        for cand in briefs:
+            if len(others) >= 3:
+                break
+            if cand["slug"] != b["slug"] and all(o["slug"] != cand["slug"] for o in others):
+                others.append(cand)
         rel_html = ""
         if others:
             rel_items = "".join(
@@ -774,6 +795,15 @@ def build_all(state=None, embeds_only=False):
             rel_html = '<section class="brief-related"><h2>More RYZM Briefs</h2><ul>%s</ul></section>' % rel_items
         rel_html += TOOLS_RELATED
 
+        bc_ld = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Briefs", "item": SITE + "/briefs/"},
+                {"@type": "ListItem", "position": 3, "name": b["title"], "item": url},
+            ],
+        }
         embed_js = '<script src="/assets/js/brief-embeds.js" defer></script>' if has_embeds else ""
         main = """<main>
 <div class="briefs-wrap">
@@ -798,6 +828,7 @@ def build_all(state=None, embeds_only=False):
   %s
 </div>
 <script type="application/ld+json">%s</script>
+<script type="application/ld+json">%s</script>
 %s
 </main>""" % (
             html.escape(b["category"]),
@@ -810,6 +841,7 @@ def build_all(state=None, embeds_only=False):
             rel_html,
             _subscribe_block("sub-email-brief"),
             json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+            json.dumps(bc_ld, ensure_ascii=False).replace("</", "<\\/"),
             embed_js,
         )
         d = os.path.join(OUT_DIR, b["slug"])
@@ -871,6 +903,14 @@ def build_all(state=None, embeds_only=False):
         if cards
         else '<p class="brief-desc">New Korea Bridge briefs publish here each week.</p>'
     )
+    idx_bc_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Briefs", "item": idx_url},
+        ],
+    }
     idx_main = """<main>
 <div class="briefs-wrap">
   <header class="brief-head">
@@ -888,10 +928,12 @@ def build_all(state=None, embeds_only=False):
   %s
 </div>
 <script type="application/ld+json">%s</script>
+<script type="application/ld+json">%s</script>
 </main>""" % (
         list_html,
         _subscribe_block("sub-email-briefs-idx"),
         json.dumps(idx_ld, ensure_ascii=False).replace("</", "<\\/"),
+        json.dumps(idx_bc_ld, ensure_ascii=False).replace("</", "<\\/"),
     )
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(_activate_briefs_nav(head + idx_main + tail))

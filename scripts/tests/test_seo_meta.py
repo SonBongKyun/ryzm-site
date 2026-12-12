@@ -187,6 +187,70 @@ class SeoMetaChecks(unittest.TestCase):
             self.assertIn("SoftwareApplication", types, f"{rel}: missing SoftwareApplication JSON-LD")
             self.assertIn("FAQPage", types, f"{rel}: missing FAQPage JSON-LD")
 
+    def test_content_pages_have_breadcrumbs_article_image_meta_bounds_and_zero_orphans(self):
+        import html as _html
+        from collections import defaultdict
+
+        section_roots = {
+            "/articles/", "/briefs/", "/notes/",
+            "/articles/frameworks/", "/articles/rates/", "/articles/funding/",
+            "/articles/fx/", "/articles/korea/", "/articles/credit/",
+        }
+        titles, descs = {}, {}
+        inbound_peer = defaultdict(set)
+        leaf_urls = []
+
+        for path in iter_html_pages():
+            rel = str(path.relative_to(ROOT))
+            if not rel.startswith(("articles/", "briefs/", "notes/")):
+                continue
+            url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
+            text = path.read_text(encoding="utf-8")
+
+            tm = TITLE_RE.search(text)
+            self.assertIsNotNone(tm, f"{rel}: missing <title>")
+            title = _html.unescape(tm.group(1)).strip()
+            self.assertNotIn(title, titles, f"duplicate title across {titles.get(title)} and {rel}")
+            titles[title] = rel
+
+            dm = DESC_RE.search(text)
+            self.assertIsNotNone(dm, f"{rel}: missing meta description")
+            desc = _html.unescape(dm.group(1)).strip()
+            self.assertGreaterEqual(len(desc), 60, f"{rel}: description too short ({len(desc)})")
+            self.assertLessEqual(len(desc), 160, f"{rel}: description too long ({len(desc)})")
+            self.assertNotIn(desc, descs, f"duplicate description across {descs.get(desc)} and {rel}")
+            descs[desc] = rel
+            self.assertIn('name="twitter:description"', text, f"{rel}: missing twitter:description")
+
+            nodes = []
+            for lm in JSONLD_RE.finditer(text):
+                doc = json.loads(lm.group(1))
+                nodes.extend(doc.get("@graph", [doc]))
+            bcs = [n for n in nodes if n.get("@type") == "BreadcrumbList"]
+            self.assertTrue(bcs, f"{rel}: missing BreadcrumbList JSON-LD")
+            self.assertGreaterEqual(len(bcs[0].get("itemListElement") or []), 2, f"{rel}: breadcrumb too short")
+
+            if url_path not in section_roots:
+                leaf_urls.append(url_path)
+                arts = [n for n in nodes if n.get("@type") in ("Article", "NewsArticle", "BlogPosting")]
+                self.assertTrue(arts, f"{rel}: missing Article JSON-LD")
+                for req in ("headline", "description", "datePublished", "dateModified", "author", "publisher", "image", "mainEntityOfPage"):
+                    self.assertTrue(arts[0].get(req), f"{rel}: Article JSON-LD missing {req}")
+
+                main_m = re.search(r"<main[^>]*>(.*?)</main>", text, re.S)
+                main_html = main_m.group(1) if main_m else text
+                hrefs = set(re.findall(r'href="(/[^"#?]*)"', main_html))
+                self.assertTrue(
+                    any(h in ("/regime-dial/", "/priced-in-map/", "/regime/") for h in hrefs),
+                    f"{rel}: missing link to live RYZM tools",
+                )
+                for h in hrefs:
+                    if h != url_path and h.startswith(("/articles/", "/briefs/", "/notes/")) and h not in section_roots:
+                        inbound_peer[h].add(url_path)
+
+        orphans = [u for u in leaf_urls if not inbound_peer[u]]
+        self.assertEqual(orphans, [], f"content pages with zero peer inbound links: {orphans[:10]}")
+
 
 if __name__ == "__main__":
     unittest.main()
