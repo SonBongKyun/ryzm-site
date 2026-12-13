@@ -39,6 +39,9 @@ async function checkHome(browser, width) {
   await page.route('**/updates/', route => ++requests === 1 ? route.abort() : route.continue());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   assert.equal(requests, 0);
+  // RD-44: the BREAKING heading must be on the first screen.
+  const breakingTop = await page.locator('#breaking .section-title').first().evaluate(el => el.getBoundingClientRect().top + scrollY);
+  assert(breakingTop < 844, `BREAKING heading top ${breakingTop} at ${width}px`);
   const headlines = page.locator('#breaking li');
   assert.equal(await page.locator('#breaking li:visible').count(), Math.min(width < 900 ? 4 : 6, await headlines.count()));
   await page.locator('#breaking-more').click();

@@ -94,8 +94,9 @@ class HeroMarkup(unittest.TestCase):
 
 class PageOrder(unittest.TestCase):
     def test_home_reading_order(self):
-        sections = ("> header", "> .intro", "> .home-hero", "> .ryzm-dash",
-                    ".home-panels-wrap", "#breaking", "> .market-read", "> .ticker-bar",
+        # BREAKING sits right under the intro: nothing may be placed between them (RD-44).
+        sections = ("> header", "> .intro", "#breaking", "> .home-hero", "> .ryzm-dash",
+                    ".home-panels-wrap", "> .market-read", "> .ticker-bar",
                     ".layout", "#frameworks", "> .subscribe", "> footer")
         orders = []
         for sel in sections:
@@ -103,6 +104,21 @@ class PageOrder(unittest.TestCase):
             self.assertTrue(rules, sel)
             orders.append(int(rules[-1]))
         self.assertEqual(orders, sorted(set(orders)))
+
+    def test_breaking_is_the_first_block_after_the_intro(self):
+        def order(sel):
+            rules = re.findall(r"body:has\(> section\.market-read\) %s \{ order: (-?\d+);" % re.escape(sel), CSS)
+            self.assertTrue(rules, sel)
+            return int(rules[-1])
+        breaking = order("#breaking")
+        self.assertLess(order("> .intro"), breaking)
+        for sel in ("> .home-hero", "> .ryzm-dash", ".home-panels-wrap", "> .market-read", "> .ticker-bar",
+                    "> .mkt-rail", ".layout", "#frameworks", "> .subscribe"):
+            self.assertGreater(order(sel), breaking, sel)
+        # after the reading-order block, only one plain rule may set the order of #breaking
+        tail = CSS[CSS.index("/* Home reading order."):]
+        plain = re.findall(r"^[^\n{]*#breaking\s*\{[^}]*\border:\s*(-?\d+)", tail, re.M)
+        self.assertEqual(plain, ["0"])
 
     def test_mobile_lead_is_visible(self):
         self.assertIn('class="intro-lead"', INDEX)

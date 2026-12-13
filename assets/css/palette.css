@@ -1719,12 +1719,15 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
   .subscribe-page .sub-page-box { margin-top: 16px; }
 }
 
-/* Home reading order. Keep the publisher's source regions in place. */
+/* Home reading order. Keep the publisher's source regions in place.
+   BREAKING stays directly under the intro so its heading is on the first screen
+   (RD-44, guarded by test_home_compact.PageOrder and home_browser.cjs). Do not move
+   anything between .intro and #breaking. */
 body:has(> section.market-read) > .intro { order: -1; }
-body:has(> section.market-read) > .home-hero { order: 0; }
-body:has(> section.market-read) > .ryzm-dash { order: 1; }
-body:has(> section.market-read) .home-panels-wrap { order: 2; }
-body:has(> section.market-read) #breaking { order: 3; }
+body:has(> section.market-read) #breaking { order: 0; }
+body:has(> section.market-read) > .home-hero { order: 1; }
+body:has(> section.market-read) > .ryzm-dash { order: 2; }
+body:has(> section.market-read) .home-panels-wrap { order: 3; }
 body:has(> section.market-read) > .market-read { order: 4; }
 body:has(> section.market-read) > .ticker-bar { order: 5; }
 body:has(> section.market-read) > .mkt-rail { order: 6; }
