@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ryzm.app/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://ryzm.app/articles/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -41,6 +41,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://ryzm.app/articles/equities/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://ryzm.app/articles/frameworks/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -52,7 +57,7 @@
   </url>
   <url>
     <loc>https://ryzm.app/archive/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -107,6 +112,10 @@
     <loc>https://ryzm.app/briefs/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://ryzm.app/articles/wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/articles/us-close-december-11-2026/</loc>
