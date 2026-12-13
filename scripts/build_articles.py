@@ -201,7 +201,7 @@ def type_label(p):
 #    c. else, by post type: Korea Close -> Korea, US Close -> Rates;
 #    d. else the first WordPress-category match in the order Funding, FX, Credit, Rates, Korea;
 #    e. else "Rates".
-CATEGORY_ORDER = ["Rates", "Funding", "FX", "Korea", "Credit", "Frameworks"]
+CATEGORY_ORDER = ["Rates", "Funding", "FX", "Korea", "Credit", "Equities", "Frameworks"]
 CATEGORY_DESCRIPTIONS = {
     "Frameworks": "RYZM Frameworks: reading frameworks on how US rates, dollar funding, and FX move into Korean markets. Not forecasts.",
     "Rates": "RYZM articles on US rates, Treasuries, and the yield curve, and how they reach Korean markets.",
@@ -209,6 +209,7 @@ CATEGORY_DESCRIPTIONS = {
     "FX": "RYZM articles on the US dollar, the Korean won, FX swap basis, and currency hedging costs.",
     "Korea": "RYZM articles on Korean markets, the won, and how US rates and funding reach Korea.",
     "Credit": "RYZM articles on credit, spreads, and related market structure.",
+    "Equities": "RYZM articles on equity strategy and sell-side outlooks, summarized with attribution.",
 }
 
 
@@ -233,7 +234,7 @@ TITLE_KEYWORDS = [
     ("FX", r"\b(fx|dollar|currency|hedging)\b"),
     ("Rates", r"\b(treasury|yields?|curve|term premium|bonds?|long end|rates?|fed|fomc|mortgage)\b"),
 ]
-WP_CATEGORY_MAP = [("Funding", {"Funding & Liquidity"}), ("FX", {"FX"}), ("Credit", {"Credit"}),
+WP_CATEGORY_MAP = [("Funding", {"Funding & Liquidity"}), ("FX", {"FX"}), ("Credit", {"Credit"}), ("Equities", {"Equities"}),
                    ("Rates", {"Rates & Bonds", "US Close"}), ("Korea", {"Korea Close"}),
                    ("Frameworks", {"Framework Note"})]
 
@@ -1483,6 +1484,7 @@ def render_index(arts, category=None, all_arts=None):
             "FX": "The dollar, the won, and FX hedging. Full text on RYZM.",
             "Korea": "Korean markets and the path from US rates and funding. Full text on RYZM.",
             "Credit": "Credit, spreads, and related market structure. Full text on RYZM.",
+            "Equities": "Equity strategy and sell-side outlooks, summarized with attribution. Full text on RYZM.",
         }.get(category, "Research summaries, framework notes, and market closes. Full text on RYZM.")
         ld_name = "RYZM %s" % category
     else:
