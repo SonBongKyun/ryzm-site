@@ -1,10 +1,10 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 12 22:33 KST
+Snapshot: Dec 14 08:38 KST
 
-**Safe-Haven Bond Crowding.** Rate pressure −12.1, liquidity flow −29.4.
+**Safe-Haven Bond Crowding.** Rate pressure −12.1, liquidity flow −27.1.
 
-- DXY +2.2% in 20 sessions: tighter dollar liquidity.
+- DXY +2.0% in 20 sessions: tighter dollar liquidity.
 - US 10Y −22 bp in 20 sessions: less rate pressure.
 - US 2Y −12 bp in 20 sessions: less rate pressure.
 

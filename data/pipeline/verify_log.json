@@ -1,60 +1,60 @@
 {
- "run_id": "20261212T2234",
- "verdicts": [
-  {
-   "claim_id": "e2f9cd5c3f33",
-   "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 11 article: KOSPI -286.77 pts (5.36%) to 5,064.32; foreigners net sold 2.6909 trillion won, 6th straight session."
-  },
-  {
-   "claim_id": "06d337aa3aab",
-   "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 11 article: Samsung -5.89%, SK hynix -8.12%; SOX -4.69% overnight on AI infrastructure financing concerns."
-  },
-  {
-   "claim_id": "35fdc474b00e",
-   "verdict": "keep",
-   "reason": "Re-fetched Yonhap Dec 11 article: won at 1,327.7 per dollar at 3:30 p.m., up 6.5 won (weaker)."
-  },
-  {
-   "claim_id": "6530620f3af3",
-   "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT fundingRate 0.000046 at 08:00 UTC Dec 12, 0.000002 at 00:00 UTC Dec 12."
-  },
-  {
-   "claim_id": "d4d5a9f260b8",
-   "verdict": "keep",
-   "reason": "Re-fetched Bitget API: ETHUSDT fundingRate -0.000011 at 08:00 UTC Dec 12, 0.000007 at 00:00 UTC Dec 12."
-  },
-  {
-   "claim_id": "86539fe9ef8b",
-   "verdict": "keep",
-   "reason": "Re-fetched Bitget API: BTCUSDT open interest 36,594 BTC at 13:35 UTC Dec 12, consistent with about 36,582 a minute earlier."
-  },
-  {
-   "claim_id": "e99045be3947",
-   "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLH0A0HYM2: 3.76 (Dec 10), 3.65 (Dec 9), 3.60 (Dec 8); Dec 10 is the latest observation."
-  },
-  {
-   "claim_id": "486f36604690",
-   "verdict": "keep",
-   "reason": "Re-fetched FRED BAMLC0A0CM: 0.97 (Dec 10), 0.95 (Dec 9); Dec 10 is the latest observation."
-  },
-  {
-   "claim_id": "7ccdac995021",
-   "verdict": "keep",
-   "reason": "Re-fetched NY Fed API: SOFR 4.15% Dec 10 on $3,303B, 3.91% Dec 9; still the latest published value."
-  },
-  {
-   "claim_id": "042985dc1948",
-   "verdict": "keep",
-   "reason": "Re-fetched Treasury 2026 par yield CSV: 10Y 4.88/4.93 and 2Y 4.74/4.78 on Dec 11/Dec 10."
-  },
-  {
-   "claim_id": "db078f16ad18",
-   "verdict": "keep",
-   "reason": "Re-fetched Fed press release Dec 9, 2026: target range raised 1/4 point to 4 to 4-1/4 percent, 12-0 vote."
-  }
- ]
+  "run_id": "20261214T0838",
+  "verdicts": [
+    {
+      "claim_id": "e2f9cd5c3f33",
+      "verdict": "keep",
+      "reason": "Yonhap Dec 11 article: KOSPI -286.77 (5.36%) to 5,064.32; foreigners net sold 2.6909 trillion won, sixth straight session."
+    },
+    {
+      "claim_id": "06d337aa3aab",
+      "verdict": "keep",
+      "reason": "Yonhap Dec 11: Samsung -5.89%, SK hynix -8.12%; SOX -4.69% overnight on AI infrastructure financing concerns."
+    },
+    {
+      "claim_id": "35fdc474b00e",
+      "verdict": "keep",
+      "reason": "Yonhap Dec 11: won/dollar rate up 6.5 won to 1,327.7 at 3:30 p.m. (decision model miss on Korean text; checked manually)."
+    },
+    {
+      "claim_id": "f91d820a844f",
+      "verdict": "keep",
+      "reason": "Bitget API: 0.000009 at 16:00 UTC Dec 13, -0.000022 at 08:00 UTC."
+    },
+    {
+      "claim_id": "41af72a9834a",
+      "verdict": "keep",
+      "reason": "Bitget API: 0.000012 at 16:00 UTC Dec 13, 0.000002 at 08:00 UTC (decision model miss; checked manually)."
+    },
+    {
+      "claim_id": "8d45b5644da7",
+      "verdict": "keep",
+      "reason": "Bitget API: size 36,560.3 BTC at ts 1797205107280 (Dec 13 23:38 UTC)."
+    },
+    {
+      "claim_id": "e99045be3947",
+      "verdict": "keep",
+      "reason": "FRED BAMLH0A0HYM2: 3.60, 3.65, 3.76 on Dec 8-10."
+    },
+    {
+      "claim_id": "486f36604690",
+      "verdict": "keep",
+      "reason": "FRED BAMLC0A0CM: 0.95 Dec 9, 0.97 Dec 10."
+    },
+    {
+      "claim_id": "7ccdac995021",
+      "verdict": "keep",
+      "reason": "NY Fed API: SOFR 4.15% Dec 10 on $3,303B, 3.91% Dec 9."
+    },
+    {
+      "claim_id": "042985dc1948",
+      "verdict": "keep",
+      "reason": "Treasury par curve CSV: 10Y 4.88 Dec 11 vs 4.93; 2Y 4.74 vs 4.78."
+    },
+    {
+      "claim_id": "db078f16ad18",
+      "verdict": "keep",
+      "reason": "Fed press release Dec 9, 2026: target range raised to 4 to 4-1/4 percent."
+    }
+  ]
 }
