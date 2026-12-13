@@ -194,7 +194,7 @@ class SeoMetaChecks(unittest.TestCase):
         section_roots = {
             "/articles/", "/briefs/", "/notes/",
             "/articles/frameworks/", "/articles/rates/", "/articles/funding/",
-            "/articles/fx/", "/articles/korea/", "/articles/credit/",
+            "/articles/fx/", "/articles/korea/", "/articles/credit/", "/articles/equities/",
         }
         titles, descs = {}, {}
         inbound_peer = defaultdict(set)

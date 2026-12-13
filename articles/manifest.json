@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care",
   "us-close-december-11-2026",
   "samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026",
   "korea-close-december-11-2026",
@@ -72,6 +73,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care",
+   "path": "/articles/wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care/",
+   "title": "Wells Fargo's 2027 Outlook: Hyperscalers, Health Care, High Quality | S&P 500 Target 8,200",
+   "date": "2026-12-13T19:15:00+09:00",
+   "type": "Research Summary",
+   "category": "Equities",
+   "categories": [
+    "Equities"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Equities"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-11-2026",
    "path": "/articles/us-close-december-11-2026/",
