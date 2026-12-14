@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-14T15:36+09:00",
- "snapshot_stamp": "Dec 14 15:35 KST",
+ "generated_at": "2026-12-14T22:38+09:00",
+ "snapshot_stamp": "Dec 14 22:37 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-14T15:35+09:00",
+   "generated_at": "2026-12-14T22:37+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-14T15:35+09:00",
+   "generated_at": "2026-12-14T22:37+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-14T15:35+09:00",
+   "generated_at": "2026-12-14T22:37+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-14T15:35+09:00",
+   "generated_at": "2026-12-14T22:37+09:00",
    "items": 2
   }
  },
  "warnings": [],
  "compass": {
-  "x": -27.8,
-  "y": -12.1,
-  "rate_pressure": -12.1,
-  "liquidity_flow": -27.8,
+  "x": -30.0,
+  "y": -13.0,
+  "rate_pressure": -13.0,
+  "liquidity_flow": -30.0,
   "angle": -156.5,
-  "magnitude": 30.3,
+  "magnitude": 32.7,
   "quadrant": "safe_haven",
   "quadrant_label": "Safe-Haven Bond Crowding",
   "as_of_data": "2026-12-14",
@@ -59,12 +59,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 26.0,
+    "change": 23.0,
     "unit": "bp",
-    "end": 4.15,
-    "end_date": "2026-12-10",
-    "base": 3.89,
-    "base_date": "2026-11-10",
+    "end": 4.13,
+    "end_date": "2026-12-11",
+    "base": 3.9,
+    "base_date": "2026-11-12",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -77,9 +77,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.089,
+    "change": 2.302,
     "unit": "pct",
-    "end": 105.57,
+    "end": 105.79,
     "end_date": "2026-12-14",
     "base": 103.41,
     "base_date": "2026-11-13",
@@ -89,8 +89,8 @@
   "contributions": {
    "US2Y": -0.2,
    "US10Y": -0.22,
-   "SOFR": 0.1733,
-   "DXY": -0.6267,
+   "SOFR": 0.1533,
+   "DXY": -0.6906,
    "ONRRP": -0.001
   }
  },
@@ -105,11 +105,11 @@
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 2.089,
+   "change": 2.302,
    "unit": "pct",
    "from_date": "2026-11-13",
    "to_date": "2026-12-14",
-   "text": "DXY +2.1% in 20 sessions: tighter dollar liquidity."
+   "text": "DXY +2.3% in 20 sessions: tighter dollar liquidity."
   },
   {
    "key": "US10Y",
@@ -134,12 +134,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,321.50",
-   "delta": "-0.9% (20 sessions)",
-   "priced_in_score": 96.0,
-   "momentum_score": 7.9,
-   "tension_score": 11.4,
-   "claim": "USD/KRW at 1,321.50 on Dec 14; -0.9% over 20 sessions; 4% of its 1-year range.",
+   "metric_value": "1,324.60",
+   "delta": "-0.6% (20 sessions)",
+   "priced_in_score": 94.7,
+   "momentum_score": 5.8,
+   "tension_score": 16.4,
+   "claim": "USD/KRW at 1,324.60 on Dec 14; -0.6% over 20 sessions; 5% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "published_at": "2026-12-14",
    "id": "krw",
@@ -149,9 +149,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": -0.32,
-   "z5": 0.31,
-   "delta_value": -0.881,
+   "z20": -0.23,
+   "z5": 0.48,
+   "delta_value": -0.649,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -161,19 +161,19 @@
    },
    "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
    "short": "KRW",
-   "range_pct": 4,
+   "range_pct": 5,
    "range_label": "1-year",
    "notes": []
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,139.65",
-   "delta": "+0.8% (20 sessions)",
-   "priced_in_score": 22.4,
-   "momentum_score": 1.2,
-   "tension_score": 30.3,
-   "claim": "KOSPI at 5,139.65 on Dec 14; +0.8% over 20 sessions; 22% of its 1-year range.",
+   "metric_value": "5,131.24",
+   "delta": "+0.6% (20 sessions)",
+   "priced_in_score": 22.2,
+   "momentum_score": 1.0,
+   "tension_score": 31.2,
+   "claim": "KOSPI at 5,131.24 on Dec 14; +0.6% over 20 sessions; 22% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "published_at": "2026-12-14",
    "id": "kospi",
@@ -183,9 +183,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (^KS11)",
-   "z20": 0.05,
-   "z5": -0.22,
-   "delta_value": 0.768,
+   "z20": 0.04,
+   "z5": -0.24,
+   "delta_value": 0.603,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.35,
@@ -199,8 +199,8 @@
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "The KOSPI rose 82.31 points, or 1.63%, to 5,146.63 as of 11:20 a.m. on December 14 after falling 5.36% on Friday, Yonhap reported.",
-     "source_url": "https://en.yna.co.kr/view/AEN20261214005600320",
+     "claim": "The KOSPI rose 66.92 points, or 1.32%, to close at 5,131.24 on December 14 after falling 5.36% on Friday, Yonhap reported.",
+     "source_url": "https://en.yna.co.kr/view/AEN20261214006552320",
      "published_at": "2026-12-14"
     }
    ]
@@ -208,12 +208,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "191.7 (1y ago = 100)",
-   "delta": "-1.7% (20 sessions)",
-   "priced_in_score": 28.1,
-   "momentum_score": -1.7,
-   "tension_score": 13.0,
-   "claim": "Samsung + SK hynix at 191.7 (1y ago = 100) on Dec 14; -1.7% over 20 sessions; 28% of its 1-year range.",
+   "metric_value": "191.2 (1y ago = 100)",
+   "delta": "-1.9% (20 sessions)",
+   "priced_in_score": 28.0,
+   "momentum_score": -1.9,
+   "tension_score": 13.8,
+   "claim": "Samsung + SK hynix at 191.2 (1y ago = 100) on Dec 14; -1.9% over 20 sessions; 28% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
    "published_at": "2026-12-14",
    "id": "memory",
@@ -223,9 +223,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (005930.KS, 000660.KS)",
-   "z20": -0.07,
-   "z5": -0.37,
-   "delta_value": -1.664,
+   "z20": -0.08,
+   "z5": -0.39,
+   "delta_value": -1.926,
    "delta_unit": "index100",
    "sens": {
     "priced_in_x": 0.3,
@@ -316,12 +316,12 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "105.57",
-   "delta": "+2.1% (20 sessions)",
-   "priced_in_score": 98.9,
-   "momentum_score": 29.8,
-   "tension_score": 36.0,
-   "claim": "DXY at 105.57 on Dec 14; +2.1% over 20 sessions; 99% of its 1-year range.",
+   "metric_value": "105.79",
+   "delta": "+2.3% (20 sessions)",
+   "priced_in_score": 100.0,
+   "momentum_score": 31.9,
+   "tension_score": 38.1,
+   "claim": "DXY at 105.79 on Dec 14; +2.3% over 20 sessions; 100% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "published_at": "2026-12-14",
    "id": "usd",
@@ -331,9 +331,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (DX-Y.NYB)",
-   "z20": 1.37,
-   "z5": 1.13,
-   "delta_value": 2.089,
+   "z20": 1.51,
+   "z5": 1.4,
+   "delta_value": 2.302,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": -0.25,
@@ -343,7 +343,7 @@
    },
    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
    "short": "DXY",
-   "range_pct": 99,
+   "range_pct": 100,
    "range_label": "1-year",
    "notes": []
   },
@@ -385,21 +385,21 @@
  "editorial": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate was 4.15% on December 10, 2026, up from 3.91% on December 9, on $3,303 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate was 4.13% on December 11, 2026, down from 4.15% on December 10, on $3,222 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-11",
+   "published_at": "2026-12-12",
    "score_method": "llm"
   },
   {
    "asset_or_theme": "Fed policy rate",
-   "claim": "The FOMC raised the federal funds target range by a quarter point to 4 to 4-1/4 percent on December 9, 2026, by a 12-0 vote.",
-   "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-   "published_at": "2026-12-09",
+   "claim": "The effective federal funds rate was 4.14% on December 10, 2026, within the new 4.00% to 4.25% target range, up from 3.89% on December 9.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json",
+   "published_at": "2026-12-11",
    "score_method": "llm"
   },
   {
    "asset_or_theme": "BTC open interest (Bitget)",
-   "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,520 BTC at 06:35 UTC on December 14, 2026.",
+   "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 37,241 BTC at 13:37 UTC on December 14, 2026.",
    "source_url": "https://api.bitget.com/api/v2/mix/market/open-interest?symbol=BTCUSDT&productType=usdt-futures",
    "published_at": "2026-12-14",
    "score_method": "llm"
