@@ -2269,32 +2269,67 @@ def render_archive(arts, briefs):
 SEARCH_JS = r"""(function(){
   var q=document.getElementById('s-q'),list=document.getElementById('s-list'),count=document.getElementById('s-count');
   var pills=[].slice.call(document.querySelectorAll('#s-pills .pill'));if(!q||!list)return;
-  var data=[],kind='All';
+  var data=null,kind='All',loading=false;
   function norm(v){return (v||'').toLowerCase().replace(/\u2019/g,"'").replace(/\s+/g,' ').trim();}
   function esc(v){return String(v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function hl(t,words){var h=esc(t);words.forEach(function(w){if(w.length<2)return;var re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark>$1</mark>');});return h;}
+  function hl(t,re){
+    if(!re)return esc(t);
+    // Escape original text once. Never highlight the markup we just inserted.
+    return t.split(re).map(function(part,i){return i%2?'<mark>'+esc(part)+'</mark>':esc(part);}).join('');
+  }
   function run(){
-    var words=norm(q.value).split(' ').filter(Boolean),out=[];
+    if(!data)return;
+    var words=Array.from(new Set(norm(q.value).split(' ').filter(Boolean))),out=[];
+    var terms=words.filter(function(w){return w.length>1;}).map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');});
+    var re=terms.length?new RegExp('('+terms.join('|')+')','ig'):null;
     data.forEach(function(d){
       if(kind!=='All'&&d.kind!==kind)return;
       var hay=d._h;if(!words.every(function(w){return hay.indexOf(w)!==-1;}))return;
       var sc=0;words.forEach(function(w){if(norm(d.title).indexOf(w)!==-1)sc+=3;if((d.tags||[]).join(' ').toLowerCase().indexOf(w)!==-1)sc+=1;});
       out.push([sc,d]);
     });
-    out.sort(function(a,b){return b[0]-a[0]||(a[1].date<b[1].date?1:-1);});
+    out.sort(function(a,b){return b[0]-a[0]||b[1].date.localeCompare(a[1].date);});
     list.innerHTML=out.slice(0,60).map(function(r){var d=r[1];
-      return '<a class="item" href="'+esc(d.url)+'"><div class="meta"><time datetime="'+esc(d.date)+'">'+esc(d.date_label)+'</time><span class="tag">'+esc(d.kind)+'</span></div><h2>'+hl(d.title,words)+'</h2><p>'+hl(d.summary||'',words)+'</p></a>';}).join('');
+      return '<a class="item" href="'+esc(d.url)+'"><div class="meta"><time datetime="'+esc(d.date)+'">'+esc(d.date_label)+'</time><span class="tag">'+esc(d.kind)+'</span></div><h2>'+hl(d.title,re)+'</h2><p>'+hl(d.summary||'',re)+'</p></a>';}).join('');
     count.textContent=(words.length||kind!=='All'?out.length+' result'+(out.length===1?'':'s'):data.length+' items')+(out.length>60?' (showing 60)':'');
-    if(history.replaceState){var ps=[];if(q.value.trim())ps.push('q='+encodeURIComponent(q.value.trim()));if(kind!=='All')ps.push('type='+encodeURIComponent(kind));history.replaceState(null,'',location.pathname+(ps.length?'?'+ps.join('&'):''));}
+    try{if(history.replaceState){var ps=[];if(q.value.trim())ps.push('q='+encodeURIComponent(q.value.trim()));if(kind!=='All')ps.push('type='+encodeURIComponent(kind));history.replaceState(null,'',location.pathname+(ps.length?'?'+ps.join('&'):''));}}catch(e){ /* History may be unavailable. Keep the results. */ }
   }
   function param(n){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search);try{return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';}catch(e){return '';}}
   pills.forEach(function(p){p.addEventListener('click',function(){kind=p.getAttribute('data-kind');pills.forEach(function(x){x.setAttribute('aria-pressed',x===p?'true':'false');});run();});});
-  q.value=param('q');var t=param('type');if(t){kind=t;pills.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-kind')===t?'true':'false');});}
+  q.value=param('q');var t=param('type');if(pills.some(function(p){return p.getAttribute('data-kind')===t;})){kind=t;pills.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-kind')===t?'true':'false');});}
   q.addEventListener('input',run);
-  count.textContent='Loading index…';
-  fetch('/search-index.json').then(function(r){return r.json();}).then(function(j){
-    data=(j.items||[]).map(function(d){d._h=norm([d.title,d.summary,d.kind,(d.tags||[]).join(' '),(d.categories||[]).join(' ')].join(' '));return d;});run();
-  }).catch(function(){count.textContent='Search index could not load. Try the archive instead.';});
+  q.form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(data)run();else if(!loading)load();
+  });
+  async function load(){
+    loading=true;
+    count.textContent='Loading index…';
+    var timer;
+    try{
+      var controller=new AbortController();
+      var deadline=new Promise(function(_,reject){
+        timer=setTimeout(function(){reject(new Error('Timeout'));controller.abort();},10000);
+      });
+      var body=fetch('/search-index.json',{signal:controller.signal}).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        return r.json();
+      });
+      var index=await Promise.race([body,deadline]);
+      if(!Array.isArray(index.items))throw new Error('Missing items');
+      data=index.items.map(function(d){
+        if(!d || typeof d.title!=='string' || typeof d.url!=='string' || typeof d.kind!=='string' ||
+           typeof d.date!=='string' || (d.summary!=null && typeof d.summary!=='string'))throw new Error('Invalid item');
+        d._h=norm([d.title,d.summary,d.kind,(d.tags||[]).join(' '),(d.categories||[]).join(' ')].join(' '));
+        return d;
+      });
+    }catch(e){
+      count.textContent='Search index could not load. Try the archive instead.';
+      return;
+    }finally{clearTimeout(timer);loading=false;}
+    run();
+  }
+  load();
 })();"""
 
 
@@ -2304,7 +2339,7 @@ def render_search():
     ld = jsonld({"@context": "https://schema.org", "@type": "SearchResultsPage", "@id": url, "url": url,
                  "name": "Search RYZM", "description": desc, "inLanguage": "en-US",
                  "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG})
-    kinds = ["All", "Framework", "Korea Close", "US Close", "Daily Brief", "Article"]
+    kinds = ["All", "Framework", "Korea Close", "US Close", "Daily Brief", "Brief", "Article"]
     pills = "\n      ".join('<button type="button" class="pill" data-kind="%s" aria-pressed="%s">%s</button>' % (
         k, "true" if k == "All" else "false", k) for k in kinds)
     body = """<main>

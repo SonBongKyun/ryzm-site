@@ -111,7 +111,10 @@ def main():
     before = {k: rx.findall(s) for k, rx in LIVE}
     m = re.search(r"<!-- regime-summary -->.*?<!-- /regime-summary -->", s, re.S)
     block = BLOCK % {"regime": m.group(0) if m else PLACEHOLDER}
-    if "<!-- ryzm-dash -->" in s:
+    start, end = "<!-- ryzm-dash -->", "<!-- /ryzm-dash -->"
+    if start in s or end in s:
+        if s.count(start) != 1 or s.count(end) != 1 or s.index(start) >= s.index(end):
+            raise SystemExit("ambiguous dashboard markers; refusing to write")
         s = re.sub(r"<!-- ryzm-dash -->.*?<!-- /ryzm-dash -->", lambda _m: block, s, count=1, flags=re.S)
     else:
         intro = re.search(r'<section class="intro">.*?</section>\n', s, re.S)

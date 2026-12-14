@@ -84,6 +84,33 @@ def read_json(path, default=None):
         return default
 
 
+def history_rows(path, key):
+    """Only absence starts a history. A read or format error must stop replacement."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except FileNotFoundError:
+        return []
+    rows = doc.get(key) if isinstance(doc, dict) else None
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError(f"Invalid history: {path}")
+    return rows
+
+
+def upsert_reading(path, reading):
+    """Only a missing file starts a history. Do not lose entries on a failed read.
+
+    The pipeline records ISO timestamps in KST. A delayed replay must not
+    replace a later correction to the same snapshot. Return None if stale.
+    """
+    entries = history_rows(path, "entries")
+    stamp = reading["snapshot_stamp"]
+    if any(row.get("snapshot_stamp") == stamp and
+           (row.get("recorded_at") or "") > (reading.get("recorded_at") or "") for row in entries):
+        return None
+    return [row for row in entries if row.get("snapshot_stamp") != stamp] + [reading]
+
+
 def write_json(path, obj):
     """Atomic write so a crash never leaves half a file behind."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -138,10 +165,13 @@ def label_to_iso(mon_day, ref_iso):
     try:
         mon, day = mon_day.split()
         y = int(ref_iso[:4])
-        d = "%04d-%02d-%02d" % (y, MONTHS[mon], int(day))
-        if d > ref_iso and MONTHS[mon] == 12 and ref_iso[5:7] == "01":
-            d = "%04d-%02d-%02d" % (y - 1, MONTHS[mon], int(day))
-        return d
+        # A nearby exchange close can be on either side of New Year.
+        gap = MONTHS[mon] - int(ref_iso[5:7])
+        if gap > 6:
+            y -= 1
+        elif gap < -6:
+            y += 1
+        return datetime(y, MONTHS[mon], int(day)).date().isoformat()
     except Exception:
         return None
 

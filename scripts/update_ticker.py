@@ -156,7 +156,7 @@ def carry_over(items, raw):
         else:
             merged.append((label, val, d, basis) if basis else (label, val, d))
             kept.append(label)
-    merged += [i for i in items if i[0] not in seen]
+    merged += [value for label, value in fresh.items() if label not in seen]
     return merged, kept
 
 
@@ -192,16 +192,23 @@ def write_json_snapshot():
 def main():
     dry = "--dry-run" in sys.argv
     if "--json-only" in sys.argv:
+        if dry:
+            print("DRY_RUN: JSON snapshot unchanged")
+            return 0
         write_json_snapshot()
         return 0
     items, errors = collect()
     for e in errors:
         print("source error:", e, file=sys.stderr)
-    if len(items) < 4:
-        print("ABORT: only %d ticker items fetched; index.html unchanged" % len(items))
+    distinct = len({item[0] for item in items})
+    if distinct < 4:
+        print("ABORT: only %d ticker items fetched; index.html unchanged" % distinct)
         return 1
     raw = open(INDEX, "rb").read().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
+    if raw.count("<!-- ticker -->") != 1 or raw.count("<!-- /ticker -->") != 1 or not BLOCK_RE.search(raw):
+        print("ABORT: expected one ticker block in index.html")
+        return 1
     items, kept = carry_over(items, raw)
     for label in kept:
         print("source failed, kept previous value:", label, file=sys.stderr)

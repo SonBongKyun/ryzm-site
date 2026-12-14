@@ -49,8 +49,10 @@
   var more = document.getElementById('breaking-more');
   if (!breaking || !more) return;
   var total = breaking.querySelectorAll('.breaking-list > li').length;
-  var limit = window.matchMedia('(max-width: 900px)').matches ? 4 : 6;
-  if (total <= limit) { more.hidden = true; return; }
+  var narrow = window.matchMedia('(max-width: 900px)');
+  function updateLimit() { more.hidden = total <= (narrow.matches ? 4 : 6); }
+  updateLimit();
+  if (narrow.addEventListener) narrow.addEventListener('change', updateLimit);
   more.textContent = 'Show all ' + total + ' headlines';
   more.addEventListener('click', function () { breaking.classList.add('expanded'); });
 })();
@@ -90,10 +92,18 @@
     pending = true;
     status.hidden = false;
     status.textContent = 'Loading updates...';
+    var timer;
     try {
-      var response = await fetch(url);
-      if (!response.ok) throw new Error('Feed unavailable');
-      var doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      var controller = new AbortController();
+      var deadline = new Promise(function (_, reject) {
+        timer = setTimeout(function () { reject(new Error('Feed timeout')); controller.abort(); }, 10000);
+      });
+      var body = fetch(url, { signal: controller.signal }).then(function (response) {
+        if (!response.ok) throw new Error('Feed unavailable');
+        return response.text();
+      });
+      var html = await Promise.race([body, deadline]);
+      var doc = new DOMParser().parseFromString(html, 'text/html');
       var cards = doc.querySelectorAll('#feed .feed > article.card');
       if (!cards.length) throw new Error('Missing updates');
       var fragment = document.createDocumentFragment();
@@ -112,6 +122,7 @@
       status.textContent = 'Could not load updates. ';
       status.append(retry, ' ', fallback);
     } finally {
+      clearTimeout(timer);
       pending = false;
     }
   }

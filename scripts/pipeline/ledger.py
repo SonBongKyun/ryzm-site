@@ -53,12 +53,12 @@ def entry_from_state(state):
 
 
 def append(state):
-    led = c.read_json(LEDGER, {}) or {}
-    entries = led.get("entries", [])
     e = entry_from_state(state)
-    if not e["snapshot_stamp"] or e["x"] is None:
+    if not e["snapshot_stamp"] or not c.finite(e["x"], e["y"]):
         return False
-    entries = [x for x in entries if x.get("snapshot_stamp") != e["snapshot_stamp"]] + [e]
+    entries = c.upsert_reading(LEDGER, e)
+    if entries is None:
+        return False
     entries.sort(key=lambda x: x.get("recorded_at") or "")
     c.write_json(LEDGER, {"version": 1, "description": DESC, "entries": entries[-MAX_ENTRIES:]})
     return True
