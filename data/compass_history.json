@@ -265,6 +265,14 @@
    "y": -12.1,
    "quadrant": "safe_haven",
    "recorded_at": "2026-12-14T15:36+09:00"
+  },
+  {
+   "date": "2026-12-14",
+   "snapshot_stamp": "Dec 14 22:37 KST",
+   "x": -30.0,
+   "y": -13.0,
+   "quadrant": "safe_haven",
+   "recorded_at": "2026-12-14T22:38+09:00"
   }
  ]
 }
