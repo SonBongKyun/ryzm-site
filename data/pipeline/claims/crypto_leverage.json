@@ -1,42 +1,42 @@
 {
   "node_id": "crypto_leverage",
+  "generated_at": "2026-12-14T15:45+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.0009%/8h",
-      "delta": "+0.0031 pp vs prior",
+      "metric_value": "0.0006%/8h",
+      "delta": "-0.0003 pp vs prior",
       "priced_in_score": 45,
-      "momentum_score": 5,
+      "momentum_score": 0,
       "tension_score": 30,
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0009% per eight hours at 16:00 UTC on December 13, 2026, up from -0.0022% at 08:00 UTC.",
+      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0006% per eight hours at 00:00 UTC on December 14, 2026, down from 0.0009% at 16:00 UTC on December 13.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
-      "published_at": "2026-12-13"
+      "published_at": "2026-12-14"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
       "metric_value": "0.0012%/8h",
-      "delta": "+0.0010 pp vs prior",
+      "delta": "unchanged vs prior",
       "priced_in_score": 40,
-      "momentum_score": 5,
+      "momentum_score": 0,
       "tension_score": 30,
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0012% per eight hours at 16:00 UTC on December 13, 2026, up from 0.0002% at 08:00 UTC.",
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0012% per eight hours at 00:00 UTC on December 14, 2026, unchanged from 16:00 UTC on December 13.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
-      "published_at": "2026-12-13"
+      "published_at": "2026-12-14"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC open interest (Bitget)",
-      "metric_value": "36,560 BTC",
-      "delta": "-22 BTC vs Dec 12 13:34 UTC",
+      "metric_value": "36,520 BTC",
+      "delta": "-40 BTC vs Dec 13 23:38 UTC",
       "priced_in_score": 50,
       "momentum_score": -5,
       "tension_score": 35,
-      "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,560 BTC at 23:38 UTC on December 13, 2026.",
+      "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,520 BTC at 06:35 UTC on December 14, 2026.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/open-interest?symbol=BTCUSDT&productType=usdt-futures",
-      "published_at": "2026-12-13"
+      "published_at": "2026-12-14"
     }
-  ],
-  "generated_at": "2026-12-14T08:45+09:00"
+  ]
 }
