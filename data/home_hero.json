@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-11-2026/",
+  "korea_close": "/articles/korea-close-december-14-2026/",
   "us_close": "/articles/us-close-december-11-2026/",
-  "as_of": "Dec 11, 2026, 06:45 KST (US Close publication)"
+  "as_of": "Dec 14, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 11, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 11 16:00 ET · data delayed"
+  "date": "Dec 14, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 14 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The Nasdaq gained 1.09% to 23,587.96 and the S&P 500 rose 0.28% to 7,066.17 as Brent fell 6.0% to $84.77 and chip stocks rebounded. The Dow slipped 0.31% to 48,993.88.",
+   "text": "The KOSPI rose 1.32% to 5,131.24, winning back part of a 5.36% drop, and the KOSDAQ jumped 3.71% to 734.17. It opened 1.95% higher at 5,163.16. Foreigners net sold 961.6 billion won for a seventh straight session, and other corporations net bought 938.2 billion won.",
    "sources": [
-    "/articles/us-close-december-11-2026/"
+    "/articles/korea-close-december-14-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Cheaper oil lifted the airlines",
-    "text": "Brent settled at $84.77, down $5.41, or 6.0 percent, and WTI settled at $77.20, down $4.71, or 5.75 percent. United Airlines jumped 10.8 percent and American Airlines rose 9.3 percent.",
+    "head": "Buybacks and institutions took the foreign supply",
+    "text": "Foreigners net sold 961.6 billion won and individuals 392.2 billion won. Other corporations net bought 938.2 billion won and institutions 418.3 billion won. SK hynix has bought 14.80 million of the 14.92 million shares in its announced program, including 750,000 in this session.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ]
    },
    {
-    "head": "Chips bounced after Seoul had already closed",
-    "text": "The PHLX Semiconductor Index rose 4.24 percent to 9,167.84. Broadcom rallied 8.7 percent, Micron gained 6.62 percent to $756.75, and Nvidia rose 1.45 percent. The KOSPI had already sunk 5.36 percent to 5,064.32, with SK hynix down 8.12 percent and Samsung Electronics down 5.89 percent.",
+    "head": "The bounce was broad, and it skipped Samsung",
+    "text": "On the KOSPI, 640 stocks rose and 231 fell. Samsung Electronics slipped 0.23 percent to 175,500 won, while SK hynix rose 2.23 percent to 1,191,000 won. Samsung Biologics gained 5.04 percent and the KOSDAQ rose 3.71 percent to 734.17.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5290.53,
       5100.5,
       4968.48,
       5067.44,
@@ -71,10 +70,10 @@
       5328.41,
       5260.88,
       5351.09,
-      5064.32
+      5064.32,
+      5131.24
      ],
      "dates": [
-      "2026-11-13",
       "2026-11-16",
       "2026-11-17",
       "2026-11-18",
@@ -94,36 +93,37 @@
       "2026-12-08",
       "2026-12-09",
       "2026-12-10",
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-14"
      ],
-     "source_note": "20 sessions to Dec 10 from data/pipeline/history_full.json; Dec 11 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 11 from data/pipeline/history_full.json; Dec 14 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Yields eased, the Fed did not",
-    "text": "The Treasury 10-year fell 5 basis points to 4.88 percent and the 2-year fell 4 basis points to 4.74 percent. The dollar index was 105.506, down 0.16 percent.",
+    "tag": "Bonds did not treat it as a turn",
+    "text": "The KTB 3-year rose 0.3 basis point to 3.558 percent and the 10-year fell 1.9 basis points to 3.623 percent. The 3-year to 10-year spread narrowed to 6.5 basis points from 8.7.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ]
    },
    {
-    "tag": "One bounce did not undo the week",
-    "text": "For the week ended December 11, the S&P 500 and the Dow each fell more than 3 percent, and the Nasdaq dropped more than 2 percent. VIX was 23.25, down 11.36 percent.",
+    "tag": "The won firmed without foreign equity buying",
+    "text": "USD/KRW opened at 1,328.5, touched 1,318.5 at about 10:20 a.m. and closed at 1,322.3 at 15:30, down 5.4 won.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 11",
-    "href": "/articles/us-close-december-11-2026/"
+    "label": "Korea Close, Dec 14",
+    "href": "/articles/korea-close-december-14-2026/"
    },
    {
-    "label": "Korea Close, Dec 11",
-    "href": "/articles/korea-close-december-11-2026/"
+    "label": "US Close, Dec 11",
+    "href": "/articles/us-close-december-11-2026/"
    }
   ]
  },
@@ -134,31 +134,31 @@
     "when": "Dec 14 · U.S. time",
     "kind": "AI earnings",
     "head": "Oracle earnings",
-    "if": "If Oracle's results ease worries about AI data center funding → they would speak to a chip rebound that lifted the PHLX Semiconductor Index 4.24 percent to 9,167.84, with Broadcom up 8.7 percent; if they sharpen those worries → they would meet a Nasdaq that gained 1.09 percent to 23,587.96 but still fell more than 2 percent on the week.",
+    "if": "If Oracle's results ease worries about AI infrastructure spending → they would speak to a bounce that lifted the KOSPI 1.32 percent to 5,131.24 after a 5.36 percent drop; if they sharpen those worries → they would meet foreign selling of 961.6 billion won that other corporations offset with 938.2 billion won of buying.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ]
    },
    {
     "when": "Dec 15",
     "kind": "US data",
     "head": "U.S. producer price index for November",
-    "if": "If November producer prices run hot → they would test Treasury yields that fell, the 10-year to 4.88 percent and the 2-year to 4.74 percent, after officials said more hikes are in order; if they cool → they would fit an oil drop that took Brent down 6.0 percent to $84.77.",
+    "if": "If November PPI runs hot → it would test a session in which the KTB 10-year fell 1.9 basis points to 3.623 percent while the 3-year rose 0.3 basis point to 3.558 percent; if it cools → it would fit the lower U.S. Treasury yields that lifted risk appetite.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ]
    },
    {
-    "when": "Dec 17 · U.S. time",
-    "kind": "Chip earnings",
-    "head": "Micron earnings",
-    "if": "If Micron's results hold up → they would extend a 6.62 percent gain to $756.75 and a 4.24 percent rise in the Philadelphia chip index; if they disappoint → they would add to a KOSPI that sank 5.36 percent to 5,064.32 before the U.S. open, with SK hynix down 8.12 percent.",
+    "when": "Dec 16",
+    "kind": "US data",
+    "head": "U.S. retail sales for November",
+    "if": "If November retail sales hold up → they would meet a KOSDAQ that rose 3.71 percent to 734.17 and a KOSPI on which 640 stocks rose; if they weaken → they would add to a rally whose main buyer, other corporations, net bought 938.2 billion won against foreign sales of 961.6 billion won.",
     "sources": [
-     "/articles/us-close-december-11-2026/"
+     "/articles/korea-close-december-14-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 11. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 14. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
