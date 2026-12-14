@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "korea-close-december-14-2026",
   "wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care",
   "us-close-december-11-2026",
   "samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026",
@@ -73,6 +74,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "korea-close-december-14-2026",
+   "path": "/articles/korea-close-december-14-2026/",
+   "title": "Korea Close | December 14, 2026",
+   "date": "2026-12-14T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care",
    "path": "/articles/wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care/",

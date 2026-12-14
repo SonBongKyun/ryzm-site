@@ -26,6 +26,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [Korea Close | December 14, 2026](https://ryzm.app/articles/korea-close-december-14-2026/) (Dec 14, 2026, Market Close): The KOSPI rose 1.32 percent to 5,131.24 and the KOSDAQ 3.71 percent as buybacks and institutions absorbed a seventh straight session of foreign selling.
 - [Wells Fargo's 2027 Outlook: Hyperscalers, Health Care, High Quality | S&P 500 Target 8,200](https://ryzm.app/articles/wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care/) (Dec 13, 2026, Research Summary): Wells Fargo's Ohsung Kwon sets an 8,200 S&P 500 target for end-2027 and favors hyperscalers, health care and high-quality stocks over semiconductors, citing AI capex debt and a 5.25% 10-year.
 - [US Close | December 11, 2026](https://ryzm.app/articles/us-close-december-11-2026/) (Dec 12, 2026, Market Close): The Nasdaq rose 1.09 percent and the S&P 500 gained 0.28 percent to 7,066.17 on December 11, 2026, as Brent fell 6 percent and chip stocks rebounded, while the Dow slipped 0.31 percent on hawkish Fed comments.
 - [What Samsung Told Investors About HBM, DRAM Supply and Long-Term Contracts | December 11, 2026](https://ryzm.app/articles/samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026/) (Dec 11, 2026, Research Summary): Goldman Sachs' note on a Dec. 10 investor meeting in Seoul relays what Samsung said about HBM, DRAM and NAND supply, five-year contracts, shareholder returns and smartphones.

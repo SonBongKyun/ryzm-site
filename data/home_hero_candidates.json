@@ -2,92 +2,122 @@
  "version": 1,
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
-  "kind": "us-close",
-  "slug": "us-close-december-11-2026",
-  "href": "/articles/us-close-december-11-2026/",
-  "title": "US Close | December 11, 2026",
-  "session": "2026-12-11",
-  "published": "2026-12-12T06:45:00+09:00",
-  "label": "US Close, Dec 11"
+  "kind": "korea-close",
+  "slug": "korea-close-december-14-2026",
+  "href": "/articles/korea-close-december-14-2026/",
+  "title": "Korea Close | December 14, 2026",
+  "session": "2026-12-14",
+  "published": "2026-12-14T17:00:00+09:00",
+  "label": "Korea Close, Dec 14"
  },
  "pulse": {
-  "date": "Dec 11, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 11 16:00 ET · data delayed"
+  "date": "Dec 14, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 14 15:30 KST · data delayed"
  },
  "spark": {
-  "label": "S&P 500 close",
+  "label": "KOSPI, last 21 sessions",
   "values": [
-   7066.17
+   5100.5,
+   4968.48,
+   5067.44,
+   5137.89,
+   4869.96,
+   4708.54,
+   5006.03,
+   4697.51,
+   4711.21,
+   4915.68,
+   5221.17,
+   5284.58,
+   5348.86,
+   5518.27,
+   5241.55,
+   5223.94,
+   5328.41,
+   5260.88,
+   5351.09,
+   5064.32,
+   5131.24
   ],
   "dates": [
-   "2026-12-11"
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14"
   ],
-  "official_close": 7066.17,
-  "source_note": "Dec 11 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
+  "official_close": 5131.24,
+  "source_note": "20 sessions to Dec 11 from data/pipeline/history_full.json; Dec 14 is the final close from the Korea Close."
  },
  "numbers": [
   {
-   "label": "Treasury 10-year",
-   "value": "4.88",
-   "context": "Treasury 10-year 4.88 percent, down 5 basis points from 4.93 percent. Treasury 2-year 4.74 percent, down 4 basis points from 4.78 percent. Both are official Treasury par yield curve values for December 11.",
-   "source": "/articles/us-close-december-11-2026/"
+   "label": "KTB 3-year",
+   "value": "3.558",
+   "context": "KTB 3-year 3.558 percent, up 0.3 basis point. KTB 10-year 3.623 percent, down 1.9 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 30-year fell 1.9 basis points to 3.782 percent.",
+   "source": "/articles/korea-close-december-14-2026/"
   },
   {
-   "label": "Treasury 2-year",
-   "value": "4.74",
-   "context": "Treasury 2-year 4.74 percent, down 4 basis points from 4.78 percent. Both are official Treasury par yield curve values for December 11.",
-   "source": "/articles/us-close-december-11-2026/"
+   "label": "KTB 10-year",
+   "value": "3.623",
+   "context": "KTB 10-year 3.623 percent, down 1.9 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 30-year fell 1.9 basis points to 3.782 percent.",
+   "source": "/articles/korea-close-december-14-2026/"
   },
   {
-   "label": "Dollar index",
-   "value": "105.506",
-   "context": "Dollar index 105.506, down 0.16 percent, at the late New York quote, per Xinhua. It is a late quote, so it is not a settlement value. The euro rose to $1.0783 from $1.0766.",
-   "source": "/articles/us-close-december-11-2026/"
+   "label": "USD/KRW",
+   "value": "1,322.3",
+   "context": "USD/KRW 1,322.3 at the 15:30 Seoul close, down 5.4 won, per Yonhap.",
+   "source": "/articles/korea-close-december-14-2026/"
   },
   {
-   "label": "S&P 500",
-   "value": "7,066.17",
-   "context": "S&P 500 7,066.17, up 19.60 points, or 0.28 percent.",
-   "source": "/articles/us-close-december-11-2026/"
+   "label": "KOSPI",
+   "value": "5,131.24",
+   "context": "KOSPI 5,131.24, up 66.92 points, or 1.32 percent.",
+   "source": "/articles/korea-close-december-14-2026/"
   },
   {
-   "label": "Nasdaq Composite",
-   "value": "23,587.96",
-   "context": "Nasdaq Composite 23,587.96, up 253.62 points, or 1.09 percent.",
-   "source": "/articles/us-close-december-11-2026/"
-  },
-  {
-   "label": "Dow Jones Industrial Average",
-   "value": "48,993.88",
-   "context": "Dow Jones Industrial Average 48,993.88, down 154.71 points, or 0.31 percent.",
-   "source": "/articles/us-close-december-11-2026/"
-  },
-  {
-   "label": "PHLX Semiconductor Index",
-   "value": "9,167.84",
-   "context": "PHLX Semiconductor Index 9,167.84, up 4.24 percent, per Nasdaq index data.",
-   "source": "/articles/us-close-december-11-2026/"
-  },
-  {
-   "label": "VIX",
-   "value": "23.25",
-   "context": "VIX 23.25, down 11.36 percent, per Yahoo Finance data. Not independently verified against Cboe.",
-   "source": "/articles/us-close-december-11-2026/"
+   "label": "KOSDAQ",
+   "value": "734.17",
+   "context": "KOSDAQ 734.17, up 26.29 points, or 3.71 percent.",
+   "source": "/articles/korea-close-december-14-2026/"
   }
  ],
  "next": [
   {
-   "text": "December 14, U.S. time: Oracle earnings, per Chosun Biz.",
-   "source": "/articles/us-close-december-11-2026/"
+   "text": "December 14, U.S. time: Oracle earnings, per Yonhap.",
+   "source": "/articles/korea-close-december-14-2026/"
   },
   {
-   "text": "December 15: U.S. November producer price index, per Chosun Biz.",
-   "source": "/articles/us-close-december-11-2026/"
+   "text": "December 15: U.S. November PPI, per Chosun Biz.",
+   "source": "/articles/korea-close-december-14-2026/"
   },
   {
-   "text": "December 17, U.S. time: Micron earnings, per Chosun Biz.",
-   "source": "/articles/us-close-december-11-2026/"
+   "text": "December 16: U.S. November retail sales, per Chosun Biz.",
+   "source": "/articles/korea-close-december-14-2026/"
+  },
+  {
+   "text": "December 17, U.S. time: Micron earnings, per Yonhap.",
+   "source": "/articles/korea-close-december-14-2026/"
+  },
+  {
+   "text": "December 17 and 18: Bank of Japan policy meeting, per the Bank of Japan release schedule.",
+   "source": "/articles/korea-close-december-14-2026/"
   }
  ]
 }
