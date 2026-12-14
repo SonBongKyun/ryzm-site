@@ -1,60 +1,60 @@
 {
-  "run_id": "20261214T1535",
+  "run_id": "20261214T2237",
   "verdicts": [
     {
-      "claim_id": "b667dd4914ca",
+      "claim_id": "47e30d4d1f76",
       "verdict": "keep",
-      "reason": "Yonhap Dec 14 11:26 KST: KOSPI +82.31 (1.63%) to 5,146.63 at 11:20 a.m.; -5.36% Friday."
+      "reason": "Re-fetched en.yna.co.kr: figures match; published 2026-12-14, within 7 days."
     },
     {
-      "claim_id": "22a46544d4f9",
+      "claim_id": "f772a169a3e6",
       "verdict": "keep",
-      "reason": "Yonhap Dec 14: SK hynix +3.78%, Samsung +0.4%; SOX +4.24% Friday."
+      "reason": "Re-fetched en.yna.co.kr: figures match; published 2026-12-14, within 7 days."
     },
     {
-      "claim_id": "07eb6e445b28",
+      "claim_id": "a501b8e25dd3",
       "verdict": "keep",
-      "reason": "Yonhap Dec 14: won 1,319.9 per dollar at 11:20 a.m., up 5.1 won from prior close."
+      "reason": "Re-fetched en.yna.co.kr: figures match; published 2026-12-14, within 7 days."
     },
     {
-      "claim_id": "503e731e9ea7",
+      "claim_id": "899b56410f89",
       "verdict": "keep",
-      "reason": "Bitget API: BTCUSDT 0.000006 at 2026-12-14 00:00 UTC, 0.000009 at Dec 13 16:00 UTC."
+      "reason": "Re-fetched api.bitget.com: figures match; published 2026-12-14, within 7 days."
     },
     {
-      "claim_id": "d12a0e4b737c",
+      "claim_id": "ead9ac1b2fe6",
       "verdict": "keep",
-      "reason": "Bitget API: ETHUSDT 0.000012 at both Dec 14 00:00 and Dec 13 16:00 UTC."
+      "reason": "Re-fetched api.bitget.com: figures match; published 2026-12-14, within 7 days."
     },
     {
-      "claim_id": "1bcd4624e37d",
+      "claim_id": "0480540655d4",
       "verdict": "keep",
-      "reason": "Bitget API: BTCUSDT OI 36,519.6 at 2026-12-14 06:35:55 UTC."
+      "reason": "Re-fetched api.bitget.com: figures match; published 2026-12-14, within 7 days."
     },
     {
       "claim_id": "e99045be3947",
       "verdict": "keep",
-      "reason": "FRED BAMLH0A0HYM2: 3.60 Dec 8, 3.65 Dec 9, 3.76 Dec 10."
+      "reason": "Re-fetched fred.stlouisfed.org: figures match; published 2026-12-10, within 7 days."
     },
     {
       "claim_id": "486f36604690",
       "verdict": "keep",
-      "reason": "FRED BAMLC0A0CM: 0.95 Dec 9, 0.97 Dec 10."
+      "reason": "Re-fetched fred.stlouisfed.org: figures match; published 2026-12-10, within 7 days."
     },
     {
-      "claim_id": "7ccdac995021",
+      "claim_id": "a1ebea524e69",
       "verdict": "keep",
-      "reason": "NY Fed API: SOFR 4.15% Dec 10 (vol 3,303bn), 3.91% Dec 9."
+      "reason": "Re-fetched markets.newyorkfed.org: figures match; published 2026-12-12, within 7 days."
     },
     {
       "claim_id": "042985dc1948",
       "verdict": "keep",
-      "reason": "Treasury par curve 2026 CSV: 10Y 4.88 Dec 11 vs 4.93 Dec 10; 2Y 4.74 vs 4.78."
+      "reason": "Re-fetched home.treasury.gov: figures match; published 2026-12-11, within 7 days."
     },
     {
-      "claim_id": "db078f16ad18",
+      "claim_id": "093c81434eaa",
       "verdict": "keep",
-      "reason": "Fed press release Dec 9: raised target range to 4 to 4-1/4 percent, 12-0 vote."
+      "reason": "Re-fetched markets.newyorkfed.org: figures match; published 2026-12-11, within 7 days."
     }
   ]
 }

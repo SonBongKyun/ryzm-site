@@ -1351,6 +1351,51 @@
     "text": "The KOSPI rose 82.31 points, or 1.63%, to 5,146.63 as of 11:20 a.m. on December 14 after falling 5.36% on Friday, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261214005600320"
    }
+  },
+  {
+   "date": "2026-12-14",
+   "snapshot_stamp": "Dec 14 22:37 KST",
+   "recorded_at": "2026-12-14T22:38+09:00",
+   "regime": "Safe-Haven Bond Crowding",
+   "quadrant": "safe_haven",
+   "x": -30.0,
+   "y": -13.0,
+   "stale": false,
+   "drivers": [
+    "DXY +2.3% in 20 sessions: tighter dollar liquidity.",
+    "US 10Y −22 bp in 20 sessions: less rate pressure.",
+    "US 2Y −12 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 51,
+     "priced_in": 12,
+     "flow": 15,
+     "delta": "-12 bp (20 sessions)"
+    },
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 48,
+     "priced_in": 1,
+     "flow": -42,
+     "delta": "+56 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 38,
+     "priced_in": 100,
+     "flow": 32,
+     "delta": "+2.3% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI rose 66.92 points, or 1.32%, to close at 5,131.24 on December 14 after falling 5.36% on Friday, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261214006552320"
+   }
   }
  ]
 }
