@@ -164,14 +164,15 @@ def write_summary(state):
 
 def append_history(state):
     path = os.path.join(c.DATA, "compass_history.json")
-    doc = c.read_json(path, {}) or {}
-    entries = doc.get("entries", [])
     cp = state.get("compass")
-    if cp and not cp.get("stale") and c.finite(cp.get("x"), cp.get("y")):
-        e = {"date": cp["as_of_data"], "snapshot_stamp": cp.get("snapshot_stamp"), "x": cp["x"], "y": cp["y"],
-             "quadrant": cp["quadrant"], "recorded_at": state["generated_at"]}
-        entries = [x for x in entries if x.get("snapshot_stamp") != e["snapshot_stamp"]] + [e]
-        entries.sort(key=lambda x: (x.get("date") or "", x.get("recorded_at") or ""))
+    if not cp or not cp.get("snapshot_stamp") or cp.get("stale") or not c.finite(cp.get("x"), cp.get("y")):
+        return
+    e = {"date": cp["as_of_data"], "snapshot_stamp": cp["snapshot_stamp"], "x": cp["x"], "y": cp["y"],
+         "quadrant": cp["quadrant"], "recorded_at": state["generated_at"]}
+    entries = c.upsert_reading(path, e)
+    if entries is None:
+        return
+    entries.sort(key=lambda x: (x.get("date") or "", x.get("recorded_at") or ""))
     c.write_json(path, {"version": 1, "note": "One entry per published snapshot; the ghost needle reads the entry about a week back.",
                         "entries": entries[-180:]})
 

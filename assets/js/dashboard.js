@@ -39,10 +39,64 @@
   function md(iso) { var p = iso.slice(0, 10).split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]); }
   function quadrantOf(x, y) { return x >= 0 && y < 0 ? 'liquidity_rally' : x >= 0 ? 'selective_growth' : y >= 0 ? 'stagflation_defense' : 'safe_haven'; }
   function cache(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
-  function load(url, key) {
-    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { cache(key, j); j._cached = false; return j; })
-      .catch(function () { var c = cache(key); if (c) { c._cached = true; return c; } throw new Error('no data'); });
+  // Check what we render before replacing the last usable copy.
+  function point(p) {
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) && Math.abs(p.x) <= 50 && Math.abs(p.y) <= 50;
+  }
+  function named(row) {
+    return row && typeof row.id === 'string' && row.id && typeof row.label === 'string' && row.label;
+  }
+  function validState(reg) {
+    var map = reg && reg.bubble_map;
+    var ids = ['selective_growth', 'stagflation_defense', 'safe_haven', 'liquidity_rally'];
+    return reg && point(reg.compass) && (!reg.compass.prev_needle || point(reg.compass.prev_needle)) &&
+      Array.isArray(reg.scenarios) && reg.scenarios.every(function (s) { return named(s) && point(s); }) &&
+      reg.scenarios.some(function (s) { return s.id === 'current'; }) &&
+      new Set(reg.scenarios.map(function (s) { return s.id; })).size === reg.scenarios.length &&
+      Array.isArray(reg.quadrants) && reg.quadrants.length === 4 &&
+      reg.quadrants.every(function (q) { return named(q) && Array.isArray(q.read); }) &&
+      reg.quadrants.every(function (q) { return ids.includes(q.id); }) &&
+      new Set(reg.quadrants.map(function (q) { return q.id; })).size === ids.length &&
+      map && Array.isArray(map.bubbles) && map.bubbles.every(function (b) {
+        return named(b) && Number.isFinite(b.priced_in) && Number.isFinite(b.flow) &&
+          Number.isFinite(b.concentration) && Number.isFinite(b.disagreement) &&
+          (!b.short || typeof b.short === 'string') &&
+          (!b.published_at || typeof b.published_at === 'string') &&
+          (!b.sens || Object.values(b.sens).every(Number.isFinite));
+      }) && new Set(map.bubbles.map(function (b) { return b.id; })).size === map.bubbles.length;
+  }
+  function validHistory(tr) {
+    return tr && Array.isArray(tr.series) && tr.series.length > 0 && tr.series.every(function (s) {
+      return s && typeof s.key === 'string' && typeof s.available === 'boolean' && (!s.available ||
+        (Array.isArray(s.history) && s.history.length > 0 && s.history.every(function (h, i, rows) {
+          return h && typeof h.date === 'string' && Number.isFinite(h.value) &&
+            (!i || h.date > rows[i - 1].date);
+        })));
+    });
+  }
+  async function load(url, key, valid) {
+    var controller = new AbortController(), timer;
+    try {
+      var deadline = new Promise(function (_, reject) {
+        timer = setTimeout(function () { reject(new Error('Timeout')); controller.abort(); }, 10000);
+      });
+      var body = fetch(url, { cache: 'no-cache', signal: controller.signal }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+      var data = await Promise.race([body, deadline]);
+      if (!valid(data)) throw new Error('Invalid snapshot');
+      cache(key, data);
+      data._cached = false;
+      return data;
+    } catch (error) {
+      var saved = cache(key);
+      if (!valid(saved)) throw error;
+      saved._cached = true;
+      return saved;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   /* ---------------- snapshot -> compass (same formula as compute_regime.py) ---------------- */
@@ -63,6 +117,9 @@
     if (!hist.length) return -1;
     var p = monDay.split(' '), mi = MON.indexOf(p[0]), y = +hist[hist.length - 1].date.slice(0, 4);
     if (mi < 0) return hist.length - 1;
+    // Match pipeline.common.label_to_iso on both sides of New Year.
+    var gap = mi + 1 - Number(hist[hist.length - 1].date.slice(5, 7));
+    if (gap > 6) y--; else if (gap < -6) y++;
     var want = y + '-' + ('0' + (mi + 1)).slice(-2) + '-' + ('0' + (+p[1])).slice(-2), idx = -1;
     hist.forEach(function (h, i) { if (h.date <= want) idx = i; });
     return idx;
@@ -236,6 +293,7 @@
   }
   function buildBubbles() {
     var svg = $('bubble-svg');
+    hideTip(null);
     if (!svg || root.classList.contains('is-summary')) return;
     svg.textContent = '';
     var w = Math.max(280, Math.round(svg.parentNode.clientWidth || 520));
@@ -282,12 +340,12 @@
       var nd = { b: b, g: node, c: c, ring: ring, ring2: ring2, sel: sel, t: t, hover: false, cls: '' };
       /* stagger the pulse so rings do not beat in unison */
       var ph = ((i * 0.83) % 2.6).toFixed(2); node.style.setProperty('--pd', '-' + ph + 's');
-      var hov = function (on, sticky) { nd.hover = on; node.classList.toggle('is-hover', on); bm.layer.classList.toggle('has-hover', on); if (on) showTip(nd, sticky); else hideTip(nd); };
+      var hov = function (on, sticky) { if (on) showTip(nd, sticky); else hideTip(nd); };
       node.addEventListener('mouseenter', function () { hov(true); }); node.addEventListener('mouseleave', function () { hov(false); });
       node.addEventListener('focus', function () { hov(true); }); node.addEventListener('blur', function () { hov(false); });
       node.addEventListener('pointerdown', function (e) { nd.ptype = e.pointerType; });
       node.addEventListener('click', function () { select(b.id, true); if (nd.ptype === 'touch') { hov(true, true); } });
-      node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(b.id, true); } else if (e.key === 'Escape') hideTip(nd, true); });
+      node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(b.id, true); } else if (e.key === 'Escape') hideTip(nd); });
       return nd;
     });
     drawBubbles(true);
@@ -422,10 +480,14 @@
   function flowWord(f) { return f > 12 ? 'inflow' : f < -12 ? 'outflow' : 'neutral'; }
   function showTip(n, sticky) {
     var t = bm.tip; if (!t || !n.m) return;
+    if (bm.tipFor && bm.tipFor !== n) hideTip(bm.tipFor);
+    n.hover = true;
+    n.g.classList.add('is-hover');
+    bm.layer.classList.add('has-hover');
     clearTimeout(bm.tipTimer); bm.tipFor = n; bm.tipH = '';
     t.className = 'bm-tip n-' + nodeKey(n.b); n.g.setAttribute('aria-describedby', 'bm-tip');
     refreshTip(); t.classList.add('on');
-    if (sticky) bm.tipTimer = setTimeout(function () { hideTip(n, true); }, 3600);
+    if (sticky) bm.tipTimer = setTimeout(function () { hideTip(n); }, 3600);
   }
   function refreshTip() {
     var n = bm.tipFor, t = bm.tip; if (!n || !t || !n.m) return;
@@ -437,9 +499,9 @@
     if (h !== bm.tipH) { t.innerHTML = h; bm.tipH = h; }
     placeTip();
   }
-  function hideTip(n, force) {
+  function hideTip(n) {
     if (!bm.tip) return;
-    if (n && bm.tipFor && bm.tipFor !== n && !force) return;
+    if (n && bm.tipFor !== n) return;
     clearTimeout(bm.tipTimer);
     var f = bm.tipFor; bm.tipFor = null; bm.tip.classList.remove('on');
     if (f) { f.g.removeAttribute('aria-describedby'); if (f.hover) { f.hover = false; f.g.classList.toggle('is-hover', false); f.cls = ''; } }
@@ -599,7 +661,10 @@
   function pressed(id) { [].forEach.call(document.querySelectorAll('#scenario-pills button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false'); }); }
   function setScenario(id, o) {
     var s = null; data.scenarios.forEach(function (x) { if (x.id === id) s = x; }); if (!s) return;
-    activeScenario = id; touched = id !== 'current'; pressed(id); put($('scenario-note'), s.note || ''); animateTo(s.x, s.y, o);
+    activeScenario = id; touched = id !== 'current'; pressed(id); put($('scenario-note'), s.note || '');
+    animateTo(s.x, s.y, o);
+    // Reset must never show an intermediate simulation as a sourced value.
+    if (!touched && !o && !reduce) settle();
   }
   function buildControls() {
     var wrap = $('scenario-pills');
@@ -630,14 +695,14 @@
     // Update the static intro once from fresh data, never from simulated scenarios.
     if (!reg._cached && reg.regime && reg.regime.label) put($('proof-regime'), reg.regime.label);
     (reg.quadrants || []).forEach(function (q) { quadrants[q.id] = q; });
-    var tk = readTicker(), ch = changes(tk, 0), now = score(ch);
+    var tk = readTicker();
+    // Standalone tools have no ticker. Never replace the published point
+    // with history alone or pair a current endpoint with old cached sessions.
+    var now = !trends._cached && tk.US2Y && tk.US10Y && tk.DXY ? score(changes(tk, 0)) : null;
     var stampEl = document.querySelector('.ticker-stamp');
-    data.snapshotStamp = stampEl ? stampEl.textContent.replace(/^(?:Prices\s+)?updated\s*/i, '') : (reg.as_of || '');
-    var st = $('regime-static');
-    if (!now && reg.compass) now = { x: reg.compass.x, y: reg.compass.y };
-    if (!now && st && st.getAttribute('data-x') !== null) now = { x: +st.getAttribute('data-x'), y: +st.getAttribute('data-y') };
-    base = now || { x: 0, y: 0 };
-    ghost = (reg.compass && reg.compass.prev_needle) || score(changes(tk, WEEK)) || null;
+    data.snapshotStamp = now && stampEl ? stampEl.textContent.replace(/^(?:Prices\s+)?updated\s*/i, '') : (reg.compass.snapshot_stamp || reg.as_of || '');
+    base = now || { x: reg.compass.x, y: reg.compass.y };
+    ghost = reg.compass.prev_needle || (now && score(changes(tk, WEEK))) || null;
     reg.scenarios.forEach(function (s) { if (s.id === 'current') { s.x = base.x; s.y = base.y; } });
     bubbles = (reg.bubble_map && reg.bubble_map.bubbles) || [];
     selected = (reg.bubble_map && reg.bubble_map.default_selected) || (bubbles[0] && bubbles[0].id);
@@ -648,7 +713,7 @@
     buildCompass(); drawGhost(); buildControls(); buildNodeLegend(); buildBubbles(); buildList();
     put($('ghost-note'), ghost ? '1W ago: rates ' + sgn(ghost.y, 1) + ' \u00b7 liq. ' + sgn(ghost.x, 1) : 'n/a');
     var hist = (trends.series || []).filter(function (s) { return s.available && s.history && s.history.length; }).map(function (s) { return s.history[s.history.length - 1].date; }).sort();
-    var p = reg.pipeline || {}, nStale = 0; for (var k in (p.nodes || {})) if (p.nodes[k].status !== 'ok') nStale++;
+    var p = reg.pipeline || {}, nStale = 0; for (var k in (p.nodes || {})) if (!p.nodes[k] || p.nodes[k].status !== 'ok') nStale++;
     /* the compass is recomputed from the ticker; the bubbles come from the last pipeline run: show both when they differ */
     var bubbleStamp = (reg.compass && reg.compass.snapshot_stamp) || reg.as_of || '';
     var stampText = !bubbleStamp || bubbleStamp === data.snapshotStamp ? 'Snapshot ' + data.snapshotStamp
@@ -660,12 +725,12 @@
     setTimeout(function () { if (!touched) setScenario('current', { ts: 80, tn: 230 }); }, reduce ? 0 : 350);
     if (window.IntersectionObserver) { try { new IntersectionObserver(function (es) { root.classList.toggle('is-offscreen', !es[es.length - 1].isIntersecting); }, { threshold: 0 }).observe(root); } catch (e) { /* pulses keep running */ } }
     if (rmq && rmq.addEventListener) rmq.addEventListener('change', function (e) { reduce = e.matches; if (reduce) settle(); });
-    document.addEventListener('click', function (e) { if (bm.tipFor && !(e.target.closest && e.target.closest('.bm-b'))) hideTip(null, true); });
+    document.addEventListener('click', function (e) { if (bm.tipFor && !(e.target.closest && e.target.closest('.bm-b'))) hideTip(null); });
     root.addEventListener('dashboard-open', buildBubbles);
     var rt = null, lw = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { buildBubbles(); }, 120); });
     if ($('ap-room')) $('ap-room').addEventListener('click', function () { put($('ap-room-note'), 'Not open yet'); });
   }
-  var hist = load('/data/snapshot_history.json', 'ryzm.hist.v3').catch(function () { return null; });
+  var hist = load('/data/snapshot_history.json', 'ryzm.hist.v3', validHistory).catch(function () { return null; });
   // Use the same response for the Breaking timestamp and the dial.
   function showStatus(reg) {
     var el = document.getElementById('b-status');
@@ -679,7 +744,7 @@
     if (weekend) parts.push('Weekend: fewer headlines until Monday');
     if (parts.length) { el.textContent = parts.join(' \u00b7 '); el.hidden = false; }
   }
-  var snapshot = load('/data/dashboard_state.json', 'ryzm.state.v3');
+  var snapshot = load('/data/dashboard_state.json', 'ryzm.state.v3', validState);
   snapshot.then(showStatus, function () { showStatus(null); });
   // The home board is several screens down. Keep the published reading in
   // HTML and prepare its interactive charts one viewport before they appear.

@@ -77,8 +77,8 @@ def fetch_all():
 
 def refresh(fetch=True):
     """Refresh history_full.json, snapshot_history.json and snapshot.json. Returns a status dict."""
-    old = c.read_json(os.path.join(c.PIPE, "history_full.json"), {}) or {}
-    prev = {s["key"]: s for s in old.get("series", [])}
+    old = c.history_rows(os.path.join(c.PIPE, "history_full.json"), "series")
+    prev = {s["key"]: s for s in old}
     got, errors = fetch_all() if fetch else ({}, ["fetch disabled"])
     series, stale = [], []
     for key, label, unit, src, url, node in SERIES:
@@ -95,6 +95,8 @@ def refresh(fetch=True):
                        "last_success": (prev.get(key) or {}).get("last_success") if is_stale else c.iso_now(),
                        "history": [{"date": d, "value": round(v, 5)} for d, v in s[-c.KEEP:]]})
     ticker, stamp = c.read_ticker()
+    if not ticker or not stamp:
+        return {"ok": False, "errors": ["Missing ticker or timestamp"]}
     full = {"version": 1, "generated_at": c.iso_now(), "snapshot_stamp": stamp,
             "errors": errors, "stale_series": stale, "series": series}
     if not any(s["available"] for s in series):

@@ -132,7 +132,10 @@
       ...widget.options,
     });
 
+    let settled = false;
     const failed = () => {
+      if (settled) return;
+      settled = true;
       observer.disconnect();
       clearTimeout(timeout);
       container.remove();
@@ -141,7 +144,9 @@
     };
     const observer = new MutationObserver(() => {
       const frame = container.querySelector("iframe");
-      if (!frame) return;
+      if (!frame || settled) return;
+      settled = true;
+      embed.removeEventListener("error", failed);
       frame.title = widget.title;
       observer.disconnect();
       clearTimeout(timeout);

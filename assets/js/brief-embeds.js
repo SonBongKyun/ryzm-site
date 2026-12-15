@@ -16,8 +16,16 @@
     .then(function (st) {
       var cp = st.compass || {}, rg = st.regime || {};
       var stamp = cp.snapshot_stamp || st.as_of || '';
-      var bubbles = ((st.bubble_map && st.bubble_map.bubbles) || []).slice()
-        .sort(function (a, b) { return (b.tension || 0) - (a.tension || 0); });
+      if (typeof stamp !== 'string' || !stamp.trim()) return;
+      // Validate each readout as a unit before touching its build-time fields.
+      var dialReady = Number.isFinite(cp.x) && Number.isFinite(cp.y) &&
+        typeof rg.label === 'string' && rg.label.trim() && Array.isArray(rg.drivers) &&
+        rg.drivers.every(function (d) { return d && typeof d.text === 'string' && d.text.trim(); });
+      var rows = st.bubble_map && st.bubble_map.bubbles;
+      var bubbles = Array.isArray(rows) && rows.every(function (b) {
+        return b && Number.isFinite(b.tension) && typeof (b.short || b.label) === 'string' &&
+          (b.short || b.label).trim();
+      }) ? rows.slice().sort(function (a, b) { return b.tension - a.tension; }) : [];
       var top = bubbles.slice(0, 3).map(function (b) {
         return (b.short || b.label) + ' (' + Math.round(b.tension || 0) + ')';
       }).join(', ');
@@ -25,8 +33,7 @@
       [].forEach.call(embeds, function (box) {
         var kind = box.getAttribute('data-embed');
         var stEl = box.querySelector('[data-be-field="stamp"]');
-        if (stEl && stamp) stEl.textContent = 'Live snapshot: ' + stamp;
-        if (kind === 'regime-dial') {
+        if (kind === 'regime-dial' && dialReady) {
           var regEl = box.querySelector('[data-be-field="regime"]');
           var numEl = box.querySelector('[data-be-field="nums"]');
           var drvEl = box.querySelector('[data-be-field="drivers"]');
@@ -34,7 +41,7 @@
           if (numEl && cp.x != null && cp.y != null) {
             numEl.textContent = 'Rate pressure ' + sgn(cp.y) + ' \u00b7 Liquidity flow ' + sgn(cp.x);
           }
-          if (drvEl && rg.drivers && rg.drivers.length) {
+          if (drvEl) {
             drvEl.textContent = '';
             rg.drivers.slice(0, 3).forEach(function (d) {
               var li = document.createElement('li');
@@ -42,10 +49,11 @@
               drvEl.appendChild(li);
             });
           }
-        } else if (kind === 'priced-in-map') {
+        } else if (kind === 'priced-in-map' && top) {
           var topEl = box.querySelector('[data-be-field="top-tension"]');
           if (topEl && top) topEl.textContent = 'Highest tension: ' + top;
-        }
+        } else return;
+        if (stEl) stEl.textContent = 'Live snapshot: ' + stamp;
       });
     })
     .catch(function () { /* Keep the build-time snapshot already rendered in HTML. */ });

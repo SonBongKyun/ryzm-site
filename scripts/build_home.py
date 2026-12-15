@@ -68,7 +68,7 @@ def build(root):
     sheet = root / "assets/css/home.css"
     home = page.read_text(encoding="utf-8")
     if CSS in home:
-        if not (archive.is_file() and sheet.is_file()):
+        if not all(path.is_file() and path.stat().st_size for path in (archive, sheet)):
             raise ValueError("Incomplete home build. Start from the source index.")
         return
 
