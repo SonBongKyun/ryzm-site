@@ -156,7 +156,7 @@ def write_card(item):
     with open(png_path, "wb") as f:
         f.write(data)
     wrapped = "\n".join(_chunks(base64.b64encode(data).decode("ascii"))) + "\n"
-    with open(b64_path, "w", encoding="utf-8") as f:
+    with open(b64_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(wrapped)
     return b64_path, len(data)
 

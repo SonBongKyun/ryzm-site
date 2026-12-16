@@ -115,7 +115,7 @@ def write_json(path, obj):
     """Atomic write so a crash never leaves half a file behind."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, indent=1, ensure_ascii=False)
         f.write("\n")
     os.chmod(tmp, 0o644)

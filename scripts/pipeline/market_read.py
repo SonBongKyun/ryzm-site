@@ -132,7 +132,7 @@ def build(state=None, path=None):
         new = text[:m.end()] + "\n" + block + "\n" + text[m.end():]
     if new == text:
         return False
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(new)
     return True
 

@@ -220,7 +220,7 @@ def build(path=None, data=None):
         new = text[:m.start()] + block + "\n\n" + text[m.start():]
     if new == text:
         return False
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(new)
     return True
 
@@ -645,7 +645,7 @@ def _dump_json(path, obj):
         old = open(path, encoding="utf-8").read()
         if old == text or old.rstrip("\n") == text:
             return False
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     return True
 

@@ -63,7 +63,7 @@ def trim_breaking_file(path, limit: int = DEFAULT_LIMIT) -> bool:
     updated = trim_breaking_list(original, limit=limit)
     if updated == original:
         return False
-    path.write_text(updated, encoding="utf-8")
+    path.write_text(updated, encoding="utf-8", newline="\n")
     return True
 
 
