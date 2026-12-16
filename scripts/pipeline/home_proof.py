@@ -22,4 +22,4 @@ if __name__ == "__main__":
     source = page.read_text(encoding="utf-8")
     updated = with_snapshot(source, state)
     if updated != source:
-        page.write_text(updated, encoding="utf-8")
+        page.write_text(updated, encoding="utf-8", newline="\n")

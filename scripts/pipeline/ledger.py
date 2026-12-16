@@ -178,7 +178,7 @@ def build_page():
 </aside>
 </main>""" % (STYLE, body_rows, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(head + main + tail)
     return len(rows)
 

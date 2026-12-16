@@ -199,7 +199,7 @@ def build(path=OUT):
     )
     text = header + "\n" + "\n---\n\n".join(docs)
     text = text.replace("—", ", ").replace("–", "-")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text.rstrip("\n") + "\n")
     return len(docs)
 

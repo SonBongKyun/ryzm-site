@@ -157,7 +157,7 @@ def write_summary(state):
     if n:
         new = with_snapshot(new, state)
     if n and new != text:
-        open(c.INDEX, "w", encoding="utf-8").write(new)
+        open(c.INDEX, "w", encoding="utf-8", newline="\n").write(new)
         return True
     return False
 
@@ -186,7 +186,7 @@ def draft(state):
     lines += ["", "Note: %s" % rg["note"]["text"], "", "_%s_" % DISCLAIMER, ""]
     path = os.path.join(c.PIPE, "drafts", "briefing-latest.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w", encoding="utf-8").write("\n".join(lines))
+    open(path, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
 
 
 def main():

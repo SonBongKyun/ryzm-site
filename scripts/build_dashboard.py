@@ -129,7 +129,7 @@ def main():
     for k in before:
         if before[k] != after[k] or len(after[k]) != 1:
             raise SystemExit("live block %s changed or not unique; refusing to write" % k)
-    open(INDEX, "w", encoding="utf-8").write(s)
+    open(INDEX, "w", encoding="utf-8", newline="\n").write(s)
     print("DASHBOARD_BLOCK_WRITTEN")
     return 0
 

@@ -116,9 +116,9 @@ def build(root):
 </html>
 """
     archive.parent.mkdir(exist_ok=True)
-    sheet.write_text(css, encoding="utf-8")
-    archive.write_text(updates, encoding="utf-8")
-    page.write_text(home, encoding="utf-8")
+    sheet.write_text(css, encoding="utf-8", newline="\n")
+    archive.write_text(updates, encoding="utf-8", newline="\n")
+    page.write_text(home, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

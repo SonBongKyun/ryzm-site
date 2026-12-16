@@ -518,7 +518,7 @@ def patch_chrome(root=None):
             if "data-ryzm-nav" not in text and "<header>" in text and "</body>" in text:
                 text = text.replace("</body>", NAV_SCRIPT + "\n</body>", 1)
             if text != orig:
-                with open(path, "w", encoding="utf-8") as f:
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
                     f.write(text)
                 changed += 1
     return changed
@@ -558,7 +558,7 @@ def sync_sitemap(briefs):
         return False
     text = _BRIEF_URL_RE.sub("", text)
     text = text.replace("</urlset>", "".join(blocks) + "</urlset>", 1)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     return True
 
@@ -620,7 +620,7 @@ def sync_rss(briefs):
                 raise SystemExit("%s is missing the channel header" % name)
             text = text.replace(anchor, anchor + blob, 1)
         if text != orig:
-            with open(path, "w", encoding="utf-8") as f:
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
 
 
@@ -649,7 +649,7 @@ def sync_llms(briefs):
             s = s.rstrip("\n") + "\n\n" + block
     if not s.endswith("\n"):
         s += "\n"
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(s)
 
 
@@ -671,7 +671,7 @@ def sync_search(briefs):
     data["count"] = len(data["items"])
     out = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if out != _read_text(path):
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(out)
 
 
@@ -711,7 +711,7 @@ def update_home_latest(briefs, path=None):
     new, n = HOME_LATEST_RE.subn(lambda _m: block, text, count=1)
     if not n or new == text:
         return False
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(new)
     return True
 
@@ -846,7 +846,7 @@ def build_all(state=None, embeds_only=False):
         )
         d = os.path.join(OUT_DIR, b["slug"])
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(_activate_briefs_nav(head + main + tail))
 
     if embeds_only:
@@ -871,7 +871,7 @@ def build_all(state=None, embeds_only=False):
             for b in briefs
         ],
     }
-    with open(MANIFEST, "w", encoding="utf-8") as f:
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
         f.write("\n")
     sync_sitemap(briefs)
@@ -979,7 +979,7 @@ def write_index(briefs):
         json.dumps(idx_ld, ensure_ascii=False).replace("</", "<\\/"),
         json.dumps(idx_bc_ld, ensure_ascii=False).replace("</", "<\\/"),
     )
-    with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(_activate_briefs_nav(head + idx_main + tail))
 
 

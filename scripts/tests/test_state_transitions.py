@@ -30,7 +30,7 @@ class ClientTransitions(unittest.TestCase):
     def test_client_transitions(self):
         # The existing unittest job runs on Ubuntu with Node already installed.
         result = subprocess.run(["node", "--test", "scripts/tests/state.test.cjs"], cwd=ROOT,
-                                text=True, capture_output=True, timeout=60)
+                                text=True, encoding="utf-8", capture_output=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

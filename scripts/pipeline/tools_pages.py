@@ -792,7 +792,7 @@ def build_regime_dial(state):
     out_dir = os.path.join(ROOT, "regime-dial")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "index.html")
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(head + main + tail)
     return out_path
 
@@ -1058,7 +1058,7 @@ def build_priced_in_map(state):
     out_dir = os.path.join(ROOT, "priced-in-map")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "index.html")
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(head + main + tail)
     return out_path
 

@@ -448,7 +448,7 @@ def breadcrumb_ld(items):
 
 def fmt_date(iso):
     d = datetime.fromisoformat(iso)
-    return d.strftime("%b %-d, %Y")
+    return (d.strftime("%b ") + str(d.day) + d.strftime(", %Y"))
 
 
 def esc(s):
@@ -1643,7 +1643,7 @@ def write_index_html(path, new_html):
         current = f.read()
     new_html = restore_live_index_sections(new_html, snapshot_live_index_sections(current))
     if new_html != current:
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(new_html)
         return True
     return False
@@ -1694,7 +1694,7 @@ def update_llms(arts, url_map):
         s = re.sub(r"^## Articles\b.*?(?=^## |\Z)", lambda m: block, s, count=1, flags=re.M | re.S)
     else:
         s = s.rstrip("\n") + "\n\n" + block
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(s.rstrip("\n") + "\n")
 
 
@@ -1714,11 +1714,11 @@ def write_section(out_dir, manifest, items, render_one, render_list, with_relate
         d = os.path.join(out_dir, a["slug"])
         os.makedirs(d, exist_ok=True)
         html_out = render_one(a, related=brief_related(items, a)) if with_related else render_one(a)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(html_out)
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(render_list(items))
-    with open(manifest, "w", encoding="utf-8") as f:
+    with open(manifest, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"source": API, "slugs": new}, f, indent=1)
         f.write("\n")
 
@@ -1778,7 +1778,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
         out.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>" % (
             loc, lm, "\n    <changefreq>%s</changefreq>" % cf if cf else ""))
     out.append("</urlset>")
-    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out) + "\n")
 
 
@@ -1822,7 +1822,7 @@ def write_category_pages(arts):
                 shutil.rmtree(d)
             continue
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_index(items, category=name, all_arts=arts))
 
 
@@ -1836,7 +1836,7 @@ def write_manifest(arts):
         if a.get("source") == "local":
             item["source"] = "local"
         items.append(item)
-    with open(MANIFEST, "w", encoding="utf-8") as f:
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"source": API, "slugs": [a["slug"] for a in arts], "items": items},
                   f, indent=1, ensure_ascii=False)
         f.write("\n")
@@ -1894,7 +1894,7 @@ def write_rss(arts, briefs):
     out += ["</channel>", "</rss>", ""]
     xml = "\n".join(out)
     for name in ("rss.xml", "feed.xml"):
-        with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(xml)
 
 
@@ -1947,7 +1947,7 @@ def write_subscribe():
                             note="We email briefs, market closes and frameworks via Substack as we publish them. Unsubscribe anytime.")
     out_dir = os.path.join(ROOT, "subscribe")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page(title, desc, url, "website", "", ld, body, ""))
 
 
@@ -2427,7 +2427,7 @@ def _simple_page(sub, title, desc, h1, lead, inner, name):
 </main>""" % (sub, esc(name), h1, lead, inner)
     d = os.path.join(ROOT, sub)
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page(title, desc, url, "website", "", ld, body, ""))
 
 
@@ -2496,7 +2496,7 @@ def write_v2_pages(arts, briefs):
                           ("search", render_search())):
         d = os.path.join(ROOT, sub)
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(html_out)
     items = []
     for a in list(arts) + list(briefs) + load_korea_briefs():
@@ -2506,7 +2506,7 @@ def write_v2_pages(arts, briefs):
             "tags": a.get("tags") or [], "categories": a.get("categories") or [],
         })
     items.sort(key=lambda d: d["date"], reverse=True)
-    with open(os.path.join(ROOT, "search-index.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "search-index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"version": 1, "site": SITE, "count": len(items), "items": items}, f,
                   ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
@@ -2524,7 +2524,7 @@ def write_v2_pages(arts, briefs):
         } for a in fws],
     }
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
-    with open(os.path.join(ROOT, "data", "frameworks.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "data", "frameworks.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(fw_json, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
@@ -2762,7 +2762,7 @@ def encode_featured_png(png_path, slug):
     rel = "assets/articles/%s.png.b64" % slug
     dest = os.path.join(ROOT, rel)
     wrapped = "\n".join(textwrap.wrap(base64.b64encode(data).decode("ascii"), 76)) + "\n"
-    with open(dest, "w", encoding="ascii") as f:
+    with open(dest, "w", encoding="ascii", newline="\n") as f:
         f.write(wrapped)
     return rel, "/assets/articles/%s.png" % slug
 
@@ -2787,7 +2787,7 @@ def write_local_record(article, markdown=None):
     if markdown is not None:
         rec["markdown"] = markdown
     path = os.path.join(SOURCES, article["slug"] + ".json")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(rec, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return path
@@ -2901,7 +2901,7 @@ def ingest_close_folder(folder):
         else:
             meta["title"] = "%s Close | %s" % (
                 "Korea" if kind == "korea-close" else "US",
-                session.strftime("%B %-d, %Y"))
+                (session.strftime("%B ") + str(session.day) + session.strftime(", %Y")))
             print("warning: no title in meta.txt or post.md; using %s" % meta["title"])
     if not meta.get("description"):
         dm = re.search(r"^\*\*Meta description:\*\*\s*(.+)$", markdown, re.M | re.I)
@@ -2983,9 +2983,9 @@ def retemplate():
     for a in arts:
         d = os.path.join(OUT, a["slug"])
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_article(a, related=related_for(a, arts)))
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(render_index(arts))
     write_category_pages(arts)
     write_manifest(arts)
@@ -3014,7 +3014,7 @@ def retemplate():
             "modified": ld.get("dateModified", ""),
             "URL": ld.get("isBasedOn") or ld.get("url") or (SITE + "/about/"),
         }
-        with open(about_path, "w", encoding="utf-8") as f:
+        with open(about_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(render_about(about, {}))
         about_lastmod = about.get("modified", "")[:10]
     else:
@@ -3083,9 +3083,9 @@ def main():
     for a in arts:
         d = os.path.join(OUT, a["slug"])
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_article(a, related=related_for(a, arts)))
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(render_index(arts))
     write_category_pages(arts)
     write_manifest(arts)
@@ -3100,7 +3100,7 @@ def main():
     write_section(NOTES_OUT, NOTES_MANIFEST, briefs, render_brief, render_notes_index, with_related=True)
     if about.get("content"):
         os.makedirs(ABOUT_OUT, exist_ok=True)
-        with open(os.path.join(ABOUT_OUT, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(ABOUT_OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_about(about, url_map))
 
     update_index_html(url_map)
