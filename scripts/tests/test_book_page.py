@@ -35,7 +35,7 @@ class BookLandingPage(unittest.TestCase):
         self.assertGreaterEqual(self.text.count(PLAY), 1)
         self.assertIn('href="%s" target="_blank" rel="noopener"' % PLAY, self.text)
         self.assertIn("Buy on Google Play", self.text)
-        self.assertIn("Currently available in the US Google Play Books store", self.text)
+        self.assertIn("Available on the U.S. Google Play Books store", self.text)
         self.assertIn("US$3.99", self.text)
         self.assertIn("101 pages", self.text)
         self.assertIn("October 2026", self.text)
