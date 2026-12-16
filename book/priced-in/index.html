@@ -693,6 +693,8 @@
     max-width: 100%;
     text-align: center;
   }
+  .book-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .book-cta-secondary { background: transparent; box-shadow: none; }
   .book-cta:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
   .book-cta:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
   .book-note {
@@ -823,18 +825,20 @@
         <span class="book-fact">101 pages</span>
         <span class="book-fact">US$3.99</span>
       </div>
-      <p class="book-tagline">Four chapters. One careful reading method.</p>
-      <a class="book-cta" href="https://play.google.com/store/books/details?id=WT0XEgAAQBAJ" target="_blank" rel="noopener">Buy on Google Play</a>
-      <p class="book-note">Currently available in the US Google Play Books store. A free sample is available on the same listing.</p>
+      <p class="book-tagline">Inflation fell. Was it good news?</p>
+      <div class="book-actions">
+        <a class="book-cta" href="/assets/book/priced-in-free-preview.pdf">Read the free preview</a>
+        <a class="book-cta book-cta-secondary" href="https://play.google.com/store/books/details?id=WT0XEgAAQBAJ" target="_blank" rel="noopener">Buy on Google Play · US$3.99</a>
+      </div>
+      <p class="book-note">Available on the U.S. Google Play Books store.</p>
     </div>
   </section>
 
   <section class="book-section" aria-labelledby="book-about">
     <h2 id="book-about">About this book</h2>
     <div class="book-prose">
-      <p>Inflation slows. The market falls. A central bank cuts rates. Long-term bond yields rise. Why can both headlines be true?</p>
-      <p>PRICED IN gives you a clearer place to start. Across four focused chapters, RYZM uses visual explanations, step-by-step calculations and short conversations to unpack interest rates and the market reactions that can seem to contradict the news.</p>
-      <p>A headline tells you what happened. It rarely tells you what was expected, which rate changed or why an asset moved. This book slows that jump down. Across four chapters, you will compare a report with a benchmark, label interest rates, follow a bond's payments and separate a policy decision from a longer-term yield.</p>
+      <p>The last reading was 3.4%. The new one is 3.2%. If the forecast was 3.0%, inflation came in 0.2 percentage points higher than expected. If the forecast was 3.4%, it came in 0.2 points lower. Same headline, different surprise.</p>
+      <p>PRICED IN teaches you to make that comparison before you explain a market move. It follows the same method from inflation headlines to policy rates, bond prices and long-term yields.</p>
     </div>
   </section>
 
