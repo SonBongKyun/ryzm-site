@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "us-close-december-16-2026",
   "korea-close-december-16-2026",
   "how-the-yield-curve-shapes-global-risk-appetite",
   "korea-close-december-14-2026",
@@ -76,6 +77,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "us-close-december-16-2026",
+   "path": "/articles/us-close-december-16-2026/",
+   "title": "US Close | December 16, 2026",
+   "date": "2026-12-17T07:00:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-december-16-2026",
    "path": "/articles/korea-close-december-16-2026/",
