@@ -1,60 +1,60 @@
 {
-  "run_id": "20261214T2237",
+  "run_id": "20261216T1532",
   "verdicts": [
     {
-      "claim_id": "47e30d4d1f76",
+      "claim_id": "13f057129df7",
       "verdict": "keep",
-      "reason": "Re-fetched en.yna.co.kr: figures match; published 2026-12-14, within 7 days."
+      "reason": "Re-fetched en.yna.co.kr: figures match (5,039.69; 29.65; close); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "f772a169a3e6",
+      "claim_id": "1cdb7e8c1bd8",
       "verdict": "keep",
-      "reason": "Re-fetched en.yna.co.kr: figures match; published 2026-12-14, within 7 days."
+      "reason": "Re-fetched en.yna.co.kr: figures match (1,350.0; 1,344.4; 3:30 p.m.); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "a501b8e25dd3",
+      "claim_id": "1bf95f7b84c7",
       "verdict": "keep",
-      "reason": "Re-fetched en.yna.co.kr: figures match; published 2026-12-14, within 7 days."
+      "reason": "Re-fetched en.infomaxai.com: figures match (2.94%; 1,189,000; 13:19; 866.5 billion; 2026.12.16); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "899b56410f89",
+      "claim_id": "204eb6b69997",
       "verdict": "keep",
-      "reason": "Re-fetched api.bitget.com: figures match; published 2026-12-14, within 7 days."
+      "reason": "Re-fetched api.bitget.com: figures match (\"fundingRate\":\"0.000052\",\"fundingTime\":\"1797379200000\"; \"fundingRate\":\"-0.000018\",\"fundingTime\":\"1797350400000\"); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "ead9ac1b2fe6",
+      "claim_id": "48b5b3526f4c",
       "verdict": "keep",
-      "reason": "Re-fetched api.bitget.com: figures match; published 2026-12-14, within 7 days."
+      "reason": "Re-fetched api.bitget.com: figures match (\"fundingRate\":\"-0.000045\",\"fundingTime\":\"1797379200000\"; \"fundingRate\":\"-0.000096\",\"fundingTime\":\"1797350400000\"); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "0480540655d4",
+      "claim_id": "a8d3caf59a94",
       "verdict": "keep",
-      "reason": "Re-fetched api.bitget.com: figures match; published 2026-12-14, within 7 days."
+      "reason": "Re-fetched api.bitget.com: figures match (openInterestList; OI now 37177 (within 3%)); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "e99045be3947",
+      "claim_id": "d4fbafafff8c",
       "verdict": "keep",
-      "reason": "Re-fetched fred.stlouisfed.org: figures match; published 2026-12-10, within 7 days."
+      "reason": "Re-fetched fred.stlouisfed.org: figures match (2026-12-14,3.85; 2026-12-11,3.80; 2026-12-10,3.76); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "486f36604690",
+      "claim_id": "4747efb4036d",
       "verdict": "keep",
-      "reason": "Re-fetched fred.stlouisfed.org: figures match; published 2026-12-10, within 7 days."
+      "reason": "Re-fetched fred.stlouisfed.org: figures match (2026-12-14,1.01; 2026-12-11,0.99); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "a1ebea524e69",
+      "claim_id": "8da51639795a",
       "verdict": "keep",
-      "reason": "Re-fetched markets.newyorkfed.org: figures match; published 2026-12-12, within 7 days."
+      "reason": "Re-fetched home.treasury.gov: figures match (12/15/2026,4.30,4.34,4.39,4.39,4.49,4.58,4.67,4.67,4.66,4.66,4.73,4.84; 12/14/2026,4.29,4.34,4.39,4.39,4.50,4.58,4.69,4.72,4.70,4.70,4.76,4.86); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "042985dc1948",
+      "claim_id": "63c18c92ee16",
       "verdict": "keep",
-      "reason": "Re-fetched home.treasury.gov: figures match; published 2026-12-11, within 7 days."
+      "reason": "Re-fetched markets.newyorkfed.org: figures match (\"effectiveDate\": \"2026-12-14\", \"type\": \"SOFR\" ,\"percentRate\": 4.14; \"volumeInBillions\": 3270; \"effectiveDate\": \"2026-12-11\", \"type\": \"SOFR\" ,\"percentRate\": 4.13); published 2026-12-14 to 2026-12-16, within 7 days."
     },
     {
-      "claim_id": "093c81434eaa",
+      "claim_id": "808b5504cf81",
       "verdict": "keep",
-      "reason": "Re-fetched markets.newyorkfed.org: figures match; published 2026-12-11, within 7 days."
+      "reason": "Re-fetched markets.newyorkfed.org: figures match (\"effectiveDate\": \"2026-12-14\", \"type\": \"EFFR\" ,\"percentRate\": 4.14; \"effectiveDate\": \"2026-12-11\", \"type\": \"EFFR\" ,\"percentRate\": 4.14; \"targetRateFrom\": 4.00 ,); published 2026-12-14 to 2026-12-16, within 7 days."
     }
   ]
 }
