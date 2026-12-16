@@ -1,42 +1,42 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-14T22:40+09:00",
+  "generated_at": "2026-12-16T15:40+09:00",
   "items": [
     {
       "node_id": "rates_funding",
-      "asset_or_theme": "SOFR funding rate",
-      "metric_value": 4.13,
-      "delta": "-2 bp d/d",
-      "priced_in_score": 70,
-      "momentum_score": 10,
-      "tension_score": 50,
-      "claim": "The Secured Overnight Financing Rate was 4.13% on December 11, 2026, down from 4.15% on December 10, on $3,222 billion of volume.",
-      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-      "published_at": "2026-12-12"
-    },
-    {
-      "node_id": "rates_funding",
-      "asset_or_theme": "US 10Y Treasury",
-      "metric_value": 4.88,
+      "asset_or_theme": "US 2Y Treasury",
+      "metric_value": 4.67,
       "delta": "-5 bp d/d",
       "priced_in_score": 65,
       "momentum_score": -10,
       "tension_score": 45,
-      "claim": "The 10-year Treasury par yield fell to 4.88% on December 11, 2026 from 4.93% on December 10, while the 2-year yield declined to 4.74% from 4.78%.",
+      "claim": "The 2-year Treasury par yield fell to 4.67% on December 15, 2026 from 4.72% on December 14, while the 10-year yield eased to 4.84% from 4.86%.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv",
-      "published_at": "2026-12-11"
+      "published_at": "2026-12-15"
+    },
+    {
+      "node_id": "rates_funding",
+      "asset_or_theme": "SOFR funding rate",
+      "metric_value": 4.14,
+      "delta": "+1 bp d/d",
+      "priced_in_score": 70,
+      "momentum_score": 5,
+      "tension_score": 45,
+      "claim": "The Secured Overnight Financing Rate was 4.14% on December 14, 2026, up from 4.13% on December 11, on $3,270 billion of volume.",
+      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
+      "published_at": "2026-12-15"
     },
     {
       "node_id": "rates_funding",
       "asset_or_theme": "Fed policy rate",
       "metric_value": 4.14,
-      "delta": "+25 bp vs Dec 9",
+      "delta": "unchanged d/d",
       "priced_in_score": 80,
-      "momentum_score": 10,
-      "tension_score": 55,
-      "claim": "The effective federal funds rate was 4.14% on December 10, 2026, within the new 4.00% to 4.25% target range, up from 3.89% on December 9.",
+      "momentum_score": 0,
+      "tension_score": 50,
+      "claim": "The effective federal funds rate was 4.14% on December 14, 2026, unchanged from December 11 and within the 4.00% to 4.25% target range.",
       "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json",
-      "published_at": "2026-12-11"
+      "published_at": "2026-12-15"
     }
   ]
 }
