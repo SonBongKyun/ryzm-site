@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-14-2026/",
+  "korea_close": "/articles/korea-close-december-16-2026/",
   "us_close": "/articles/us-close-december-11-2026/",
-  "as_of": "Dec 14, 2026, 17:00 KST (Korea Close publication)"
+  "as_of": "Dec 16, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 14, 2026",
+  "date": "Dec 16, 2026",
   "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 14 15:30 KST · data delayed"
+  "asof": "Seoul close, Dec 16 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI rose 1.32% to 5,131.24, winning back part of a 5.36% drop, and the KOSDAQ jumped 3.71% to 734.17. It opened 1.95% higher at 5,163.16. Foreigners net sold 961.6 billion won for a seventh straight session, and other corporations net bought 938.2 billion won.",
+   "text": "The KOSPI rose 0.59% to 5,039.69 after opening 2.53% lower at 4,883.31, and the KOSDAQ fell 1.08% to 732.52. Foreigners net sold 941.3 billion won for a ninth straight session, and other corporations net bought 923.8 billion won.",
    "sources": [
-    "/articles/korea-close-december-14-2026/"
+    "/articles/korea-close-december-16-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Buybacks and institutions took the foreign supply",
-    "text": "Foreigners net sold 961.6 billion won and individuals 392.2 billion won. Other corporations net bought 938.2 billion won and institutions 418.3 billion won. SK hynix has bought 14.80 million of the 14.92 million shares in its announced program, including 750,000 in this session.",
+    "head": "Buybacks took the foreign supply again, and the biggest program is done",
+    "text": "Foreigners net sold 941.3 billion won and individuals 198.0 billion won. Other corporations net bought 923.8 billion won and institutions 215.6 billion won. SK hynix bought 761,851 shares in the session, lifting purchases since October 29 above 20 trillion won and effectively finishing its plan.",
     "sources": [
-     "/articles/korea-close-december-14-2026/"
+     "/articles/korea-close-december-16-2026/"
     ]
    },
    {
-    "head": "The bounce was broad, and it skipped Samsung",
-    "text": "On the KOSPI, 640 stocks rose and 231 fell. Samsung Electronics slipped 0.23 percent to 175,500 won, while SK hynix rose 2.23 percent to 1,191,000 won. Samsung Biologics gained 5.04 percent and the KOSDAQ rose 3.71 percent to 734.17.",
+    "head": "Two chip stocks carried the index while most stocks fell",
+    "text": "On the KOSPI, 299 stocks rose and 562 fell. Samsung Electronics rose 1.34 percent to 174,000 won and SK hynix 1.82 percent to 1,176,000 won; together they made up 44.62 percent of KOSPI market value.",
     "sources": [
-     "/articles/korea-close-december-14-2026/"
+     "/articles/korea-close-december-16-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5100.5,
       4968.48,
       5067.44,
       5137.89,
@@ -71,10 +70,10 @@
       5260.88,
       5351.09,
       5064.32,
-      5131.24
+      5131.24,
+      5039.69
      ],
      "dates": [
-      "2026-11-16",
       "2026-11-17",
       "2026-11-18",
       "2026-11-19",
@@ -94,32 +93,33 @@
       "2026-12-09",
       "2026-12-10",
       "2026-12-11",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-16"
      ],
-     "source_note": "20 sessions to Dec 11 from data/pipeline/history_full.json; Dec 14 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 14 from data/pipeline/history_full.json; Dec 16 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Bonds did not treat it as a turn",
-    "text": "The KTB 3-year rose 0.3 basis point to 3.558 percent and the 10-year fell 1.9 basis points to 3.623 percent. The 3-year to 10-year spread narrowed to 6.5 basis points from 8.7.",
+    "tag": "Bonds kept rallying after stocks turned",
+    "text": "The KTB 3-year fell 5.6 basis points to 3.475 percent, below 3.50 percent for the first time since April 27, and the 10-year fell 1.5 basis points to 3.573 percent. The 3-year to 10-year spread widened to 9.8 basis points from 5.7.",
     "sources": [
-     "/articles/korea-close-december-14-2026/"
+     "/articles/korea-close-december-16-2026/"
     ]
    },
    {
-    "tag": "The won firmed without foreign equity buying",
-    "text": "USD/KRW opened at 1,328.5, touched 1,318.5 at about 10:20 a.m. and closed at 1,322.3 at 15:30, down 5.4 won.",
+    "tag": "The won weakened even as stocks turned green",
+    "text": "USD/KRW opened at 1,339.9, hit 1,356.7 at 11:37 a.m. and closed at 1,350.0 at 15:30, up 5.6 won and 27.7 won in two days.",
     "sources": [
-     "/articles/korea-close-december-14-2026/"
+     "/articles/korea-close-december-16-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 14",
-    "href": "/articles/korea-close-december-14-2026/"
+    "label": "Korea Close, Dec 16",
+    "href": "/articles/korea-close-december-16-2026/"
    },
    {
     "label": "US Close, Dec 11",
@@ -131,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 14 · U.S. time",
+    "when": "Dec 16 · U.S. time",
+    "kind": "US data",
+    "head": "U.S. retail sales and industrial production for November",
+    "if": "If November retail sales run hot → they would add to the Fed tightening worries that sent the KOSPI 2.53 percent lower at the open; if they weaken → they would meet a KTB 3-year already down 5.6 basis points to 3.475 percent.",
+    "sources": [
+     "/articles/korea-close-december-16-2026/"
+    ]
+   },
+   {
+    "when": "Dec 17 · after U.S. close",
     "kind": "AI earnings",
-    "head": "Oracle earnings",
-    "if": "If Oracle's results ease worries about AI infrastructure spending → they would speak to a bounce that lifted the KOSPI 1.32 percent to 5,131.24 after a 5.36 percent drop; if they sharpen those worries → they would meet foreign selling of 961.6 billion won that other corporations offset with 938.2 billion won of buying.",
+    "head": "Micron earnings",
+    "if": "If Micron's results support memory demand → they would speak to a session in which Samsung Electronics rose 1.34 percent and SK hynix 1.82 percent; if they disappoint → they would land on a market where 562 KOSPI stocks fell and the largest buyback is effectively finished.",
     "sources": [
-     "/articles/korea-close-december-14-2026/"
+     "/articles/korea-close-december-16-2026/"
     ]
    },
    {
-    "when": "Dec 15",
-    "kind": "US data",
-    "head": "U.S. producer price index for November",
-    "if": "If November PPI runs hot → it would test a session in which the KTB 10-year fell 1.9 basis points to 3.623 percent while the 3-year rose 0.3 basis point to 3.558 percent; if it cools → it would fit the lower U.S. Treasury yields that lifted risk appetite.",
+    "when": "Dec 18",
+    "kind": "Flows",
+    "head": "EWY distribution of $16.08 per share",
+    "if": "If dollar conversion for the EWY payout keeps building → it would meet a won that closed at 1,350.0, up 27.7 won in two days; if it fades after the payout → USD/KRW would lose one of the flows dealers cited.",
     "sources": [
-     "/articles/korea-close-december-14-2026/"
-    ]
-   },
-   {
-    "when": "Dec 16",
-    "kind": "US data",
-    "head": "U.S. retail sales for November",
-    "if": "If November retail sales hold up → they would meet a KOSDAQ that rose 3.71 percent to 734.17 and a KOSPI on which 640 stocks rose; if they weaken → they would add to a rally whose main buyer, other corporations, net bought 938.2 billion won against foreign sales of 961.6 billion won.",
-    "sources": [
-     "/articles/korea-close-december-14-2026/"
+     "/articles/korea-close-december-16-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 14. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 16. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
