@@ -1396,6 +1396,51 @@
     "text": "The KOSPI rose 66.92 points, or 1.32%, to close at 5,131.24 on December 14 after falling 5.36% on Friday, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261214006552320"
    }
+  },
+  {
+   "date": "2026-12-16",
+   "snapshot_stamp": "Dec 16 15:32 KST",
+   "recorded_at": "2026-12-16T15:35+09:00",
+   "regime": "Safe-Haven Bond Crowding",
+   "quadrant": "safe_haven",
+   "x": -30.7,
+   "y": -18.4,
+   "stale": false,
+   "drivers": [
+    "DXY +2.4% in 20 sessions: tighter dollar liquidity.",
+    "US 10Y −28 bp in 20 sessions: less rate pressure.",
+    "US 2Y −16 bp in 20 sessions: less rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "Korean won (USD/KRW)",
+     "short": "KRW",
+     "tension": 69,
+     "priced_in": 85,
+     "flow": -11,
+     "delta": "+1.2% (20 sessions)"
+    },
+    {
+     "label": "US 2Y Treasury",
+     "short": "US 2Y",
+     "tension": 65,
+     "priced_in": 16,
+     "flow": 19,
+     "delta": "-16 bp (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 47,
+     "priced_in": 20,
+     "flow": 2,
+     "delta": "+1.5% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The dollar was quoted at 1,350.0 won as of 3:30 p.m. on December 16, up from 1,344.4 won, meaning the won weakened against the dollar, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261216007600320"
+   }
   }
  ]
 }
