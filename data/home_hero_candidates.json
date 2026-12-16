@@ -3,22 +3,21 @@
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
   "kind": "korea-close",
-  "slug": "korea-close-december-14-2026",
-  "href": "/articles/korea-close-december-14-2026/",
-  "title": "Korea Close | December 14, 2026",
-  "session": "2026-12-14",
-  "published": "2026-12-14T17:00:00+09:00",
-  "label": "Korea Close, Dec 14"
+  "slug": "korea-close-december-16-2026",
+  "href": "/articles/korea-close-december-16-2026/",
+  "title": "Korea Close | December 16, 2026",
+  "session": "2026-12-16",
+  "published": "2026-12-16T17:00:00+09:00",
+  "label": "Korea Close, Dec 16"
  },
  "pulse": {
-  "date": "Dec 14, 2026",
+  "date": "Dec 16, 2026",
   "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 14 15:30 KST · data delayed"
+  "asof": "Seoul close, Dec 16 15:30 KST · data delayed"
  },
  "spark": {
   "label": "KOSPI, last 21 sessions",
   "values": [
-   5100.5,
    4968.48,
    5067.44,
    5137.89,
@@ -38,10 +37,10 @@
    5260.88,
    5351.09,
    5064.32,
-   5131.24
+   5131.24,
+   5039.69
   ],
   "dates": [
-   "2026-11-16",
    "2026-11-17",
    "2026-11-18",
    "2026-11-19",
@@ -61,63 +60,64 @@
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-16"
   ],
-  "official_close": 5131.24,
-  "source_note": "20 sessions to Dec 11 from data/pipeline/history_full.json; Dec 14 is the final close from the Korea Close."
+  "official_close": 5039.69,
+  "source_note": "20 sessions to Dec 14 from data/pipeline/history_full.json; Dec 16 is the final close from the Korea Close."
  },
  "numbers": [
   {
    "label": "KTB 3-year",
-   "value": "3.558",
-   "context": "KTB 3-year 3.558 percent, up 0.3 basis point. KTB 10-year 3.623 percent, down 1.9 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 30-year fell 1.9 basis points to 3.782 percent.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "value": "3.475",
+   "context": "KTB 3-year 3.475 percent, down 5.6 basis points. KTB 10-year 3.573 percent, down 1.5 basis points. Both are Yonhap closing table values based on KOFIA final quote yields and match Bank of Korea ECOS daily data. The 30-year rose 2.1 basis points to 3.799 percent.",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
    "label": "KTB 10-year",
-   "value": "3.623",
-   "context": "KTB 10-year 3.623 percent, down 1.9 basis points. Both are Yonhap closing table values based on Yonhap Infomax data. The 30-year fell 1.9 basis points to 3.782 percent.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "value": "3.573",
+   "context": "KTB 10-year 3.573 percent, down 1.5 basis points. Both are Yonhap closing table values based on KOFIA final quote yields and match Bank of Korea ECOS daily data. The 30-year rose 2.1 basis points to 3.799 percent.",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
    "label": "USD/KRW",
-   "value": "1,322.3",
-   "context": "USD/KRW 1,322.3 at the 15:30 Seoul close, down 5.4 won, per Yonhap.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "value": "1,350.0",
+   "context": "USD/KRW 1,350.0 at the 15:30 Seoul close, up 5.6 won, per Yonhap and Bank of Korea ECOS.",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
    "label": "KOSPI",
-   "value": "5,131.24",
-   "context": "KOSPI 5,131.24, up 66.92 points, or 1.32 percent.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "value": "5,039.69",
+   "context": "KOSPI 5,039.69, up 29.65 points, or 0.59 percent.",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
    "label": "KOSDAQ",
-   "value": "734.17",
-   "context": "KOSDAQ 734.17, up 26.29 points, or 3.71 percent.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "value": "732.52",
+   "context": "KOSDAQ 732.52, down 8.00 points, or 1.08 percent.",
+   "source": "/articles/korea-close-december-16-2026/"
   }
  ],
  "next": [
   {
-   "text": "December 14, U.S. time: Oracle earnings, per Yonhap.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "text": "December 16, U.S. time: U.S. November retail sales (Census Bureau) and industrial production (Fed G.17).",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
-   "text": "December 15: U.S. November PPI, per Chosun Biz.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "text": "December 17: ECB policy decision (ECB), Bank of England rate decision (BOE) and Micron earnings after the U.S. close (Yonhap).",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
-   "text": "December 16: U.S. November retail sales, per Chosun Biz.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "text": "December 17 and 18: Bank of Japan Monetary Policy Meeting, decision December 18 (BOJ).",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
-   "text": "December 17, U.S. time: Micron earnings, per Yonhap.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "text": "December 18: EWY distribution of $16.08 per share (Yonhap Infomax) and U.S. Q3 international transactions (BEA).",
+   "source": "/articles/korea-close-december-16-2026/"
   },
   {
-   "text": "December 17 and 18: Bank of Japan policy meeting, per the Bank of Japan release schedule.",
-   "source": "/articles/korea-close-december-14-2026/"
+   "text": "December 23, U.S. time: U.S. Q3 GDP third estimate and November Personal Income and Outlays (BEA).",
+   "source": "/articles/korea-close-december-16-2026/"
   }
  ]
 }

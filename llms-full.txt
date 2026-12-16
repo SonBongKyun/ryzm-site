@@ -49,13 +49,13 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 14 22:37 KST (data through 2026-12-14)
+Snapshot: Dec 16 15:32 KST (data through 2026-12-16)
 
-Safe-Haven Bond Crowding: Rate pressure stands at -13.0 and liquidity flow stands at -30.0 on a -50 to +50 scale (1W ago: rates +20.7, liquidity -30.2).
+Safe-Haven Bond Crowding: Rate pressure stands at -18.4 and liquidity flow stands at -30.7 on a -50 to +50 scale (1W ago: rates +19.8, liquidity -23.5).
 
-Primary 20-session drivers: DXY +2.3% in 20 sessions: tighter dollar liquidity. US 10Y −22 bp in 20 sessions: less rate pressure. US 2Y −12 bp in 20 sessions: less rate pressure.
+Primary 20-session drivers: DXY +2.4% in 20 sessions: tighter dollar liquidity. US 10Y −28 bp in 20 sessions: less rate pressure. US 2Y −16 bp in 20 sessions: less rate pressure.
 
-Yields ease while dollar liquidity tightens, so money crowds into bonds. The KOSPI rose 66.92 points, or 1.32%, to close at 5,131.24 on December 14 after falling 5.36% on Friday, Yonhap reported.
+Yields ease while dollar liquidity tightens, so money crowds into bonds. The dollar was quoted at 1,350.0 won as of 3:30 p.m. on December 16, up from 1,344.4 won, meaning the won weakened against the dollar, Yonhap reported.
 
 ### What the Regime Dial reads
 
@@ -113,17 +113,17 @@ No. Inflation Re-acceleration Shock, Yen Carry Unwind / Liquidity Crunch, and Ra
 
 URL: https://ryzm.app/priced-in-map/
 Type: Tool
-Updated: 2026-12-14
+Updated: 2026-12-16
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 14 22:37 KST (data through 2026-12-14) · Backdrop: Safe-Haven Bond Crowding
+Snapshot: Dec 16 15:32 KST (data through 2026-12-16) · Backdrop: Safe-Haven Bond Crowding
 
-Highest tension signals: US 2Y (tension 51, priced-in 12%, flow +15), HY Credit (tension 48, priced-in 1%, flow -42), DXY (tension 38, priced-in 100%, flow +32).
+Highest tension signals: KRW (tension 69, priced-in 85%, flow -11), US 2Y (tension 65, priced-in 16%, flow +19), KOSPI (tension 47, priced-in 20%, flow +2).
 
-Signals in the 75+ Crowded Zone: DXY (100%), KRW (95%).
+Signals in the 75+ Crowded Zone: KRW (85%), BTC Lev (100%), DXY (100%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Safe-Haven Bond Crowding (rates -13.0, liquidity -30.0).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Safe-Haven Bond Crowding (rates -18.4, liquidity -30.7).
 
 ### What the Priced-In Bubble Map reads
 
