@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "how-the-yield-curve-shapes-global-risk-appetite",
   "korea-close-december-14-2026",
   "wells-fargo-2027-outlook-sp500-8200-hyperscalers-health-care",
   "us-close-december-11-2026",
@@ -74,6 +75,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "how-the-yield-curve-shapes-global-risk-appetite",
+   "path": "/articles/how-the-yield-curve-shapes-global-risk-appetite/",
+   "title": "How the Yield Curve Shapes Global Risk Appetite",
+   "date": "2026-12-16T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Rates"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-december-14-2026",
    "path": "/articles/korea-close-december-14-2026/",
