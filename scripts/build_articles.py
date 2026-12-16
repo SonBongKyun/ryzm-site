@@ -286,6 +286,17 @@ def related_for(a, arts, n=3):
     if idx is not None and len(pool) >= 2:
         add(pool[(idx + 1) % len(pool)])
         add(pool[(idx - 1) % len(pool)])
+    # A leaf alone in its category takes its neighbors from the full list, so link
+    # back from those neighbors; otherwise a newer post can leave it with no inbound link.
+    cat_count = {}
+    for b in arts:
+        cat_count[b["category"]] = cat_count.get(b["category"], 0) + 1
+    i_all = next((i for i, b in enumerate(all_sorted) if b["slug"] == a["slug"]), None)
+    if i_all is not None and len(all_sorted) >= 2:
+        for j in (i_all + 1, i_all - 1):
+            b = all_sorted[j % len(all_sorted)]
+            if cat_count.get(b["category"]) == 1 and len(picks) < n:
+                add(b)
     for b in same_cat:
         if len(picks) >= n:
             break
