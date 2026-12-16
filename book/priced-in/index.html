@@ -695,6 +695,39 @@
   }
   .book-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .book-cta-secondary { background: transparent; box-shadow: none; }
+  .book-cta:focus-visible, .preview-download:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  #free-preview { scroll-margin-top: 9rem; }
+  .preview-card {
+    color-scheme: light;
+    color: #18273a;
+    background: #faf4e7;
+    border: 1px solid #c9b590;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .preview-art { display: block; width: 100%; height: auto; max-height: 242px; object-fit: cover; object-position: center 63%; }
+  @media (min-width: 820px) {
+    .preview-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; }
+    .preview-art { height: 100%; max-height: none; min-height: 0; object-position: 45% center; }
+  }
+  .preview-body { padding: clamp(18px, 4vw, 40px); }
+  .preview-eyebrow { color: #68532f; font: 700 0.74rem/1.5 var(--mono); letter-spacing: .07em; margin: 0 0 12px; text-transform: uppercase; }
+  #preview-title { border: 0; padding: 0; font: 700 clamp(1.65rem, 4.7vw, 2.95rem)/1.1 Georgia, serif; letter-spacing: -.025em; margin: 0 0 12px; }
+  .preview-lead { max-width: 58ch; margin: 0 0 22px; font-size: 1rem; line-height: 1.6; }
+  .preview-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 12px; }
+  .preview-case { border: 1px solid #c9b590; border-radius: 9px; padding: 14px 16px; background: #fffaf1; }
+  .preview-case h3 { margin: 0 0 8px; font: 700 .84rem/1.4 var(--mono); }
+  .preview-case p { margin: 0; line-height: 1.45; }
+  .preview-case strong { display: block; font: 700 clamp(1.55rem, 4vw, 2.1rem)/1.2 Georgia, serif; }
+  .preview-case-above strong { color: #8e3b26; }
+  .preview-case-below strong { color: #215f58; }
+  .preview-takeaway { margin: 20px 0 16px; line-height: 1.55; max-width: 64ch; }
+  .preview-download { display: inline-block; color: #18273a; text-decoration: underline; text-underline-offset: .24em; padding: 8px 0; font-weight: 750; }
+  .book-purchase { border-top: var(--bd); padding-top: 24px; }
+  .book-purchase .book-prose { margin-bottom: 16px; }
   .book-cta:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
   .book-cta:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
   .book-note {
@@ -827,18 +860,38 @@
       </div>
       <p class="book-tagline">Inflation fell. Was it good news?</p>
       <div class="book-actions">
-        <a class="book-cta" href="/assets/book/priced-in-free-preview.pdf">Read the free preview</a>
+        <a class="book-cta" href="#free-preview">Read the free preview</a>
         <a class="book-cta book-cta-secondary" href="https://play.google.com/store/books/details?id=WT0XEgAAQBAJ" target="_blank" rel="noopener">Buy on Google Play · US$3.99</a>
       </div>
       <p class="book-note">Available on the U.S. Google Play Books store.</p>
     </div>
   </section>
 
+  <section id="free-preview" class="book-section preview-card" tabindex="-1" aria-labelledby="preview-title">
+    <img class="preview-art" src="/assets/book/priced-in-preview-art.webp" width="1050" height="700" alt="" loading="lazy" decoding="async">
+    <div class="preview-body">
+      <p class="preview-eyebrow">Chapter 01 · Free preview · Fictional numbers</p>
+      <h2 id="preview-title">Inflation fell. Was it good news?</h2>
+      <p class="preview-lead">Inflation fell from 3.4% to 3.2%. That tells you what changed. The forecast tells you whether the release surprised the market.</p>
+      <div class="preview-cases">
+        <div class="preview-case preview-case-above">
+          <h3>Forecast: 3.0%</h3>
+          <p><strong>+0.2 pp</strong> above forecast</p>
+        </div>
+        <div class="preview-case preview-case-below">
+          <h3>Forecast: 3.4%</h3>
+          <p><strong>−0.2 pp</strong> below forecast</p>
+        </div>
+      </div>
+      <p class="preview-takeaway"><strong>Same 3.2% release, opposite surprises.</strong> Compare actual minus forecast in percentage points (pp) before you explain the price move.</p>
+      <a class="preview-download" href="/assets/book/priced-in-free-preview.pdf">Open the full 3-page preview (PDF)</a>
+    </div>
+  </section>
+
   <section class="book-section" aria-labelledby="book-about">
     <h2 id="book-about">About this book</h2>
     <div class="book-prose">
-      <p>The last reading was 3.4%. The new one is 3.2%. If the forecast was 3.0%, inflation came in 0.2 percentage points higher than expected. If the forecast was 3.4%, it came in 0.2 points lower. Same headline, different surprise.</p>
-      <p>PRICED IN teaches you to make that comparison before you explain a market move. It follows the same method from inflation headlines to policy rates, bond prices and long-term yields.</p>
+      <p>For readers who follow market headlines but want to understand what moved and why. Four illustrated chapters take you from inflation surprises to the differences between policy rates, bond prices and long-term yields.</p>
     </div>
   </section>
 
@@ -874,6 +927,11 @@
       <p>This first edition contains Chapters 1-4. It is a self-contained introduction to interest rates and market reactions. It does not provide trading signals, price targets or a complete survey of finance. All conversations and unlabeled illustrative calculations are fictional educational examples; the September 2024 case is explicitly marked as historical data.</p>
       <p>Written in English for readers new to interest rates and market news. For education only. This book is not personalized investment, legal or tax advice.</p>
     </div>
+  </section>
+  <section class="book-section book-purchase" aria-labelledby="book-continue">
+    <h2 id="book-continue">Continue with PRICED IN</h2>
+    <p class="book-prose">Read the 101-page English first edition on Google Play Books. Available in the U.S. store.</p>
+    <a class="book-cta" href="https://play.google.com/store/books/details?id=WT0XEgAAQBAJ" target="_blank" rel="noopener">Buy on Google Play · US$3.99</a>
   </section>
 </main>
 
