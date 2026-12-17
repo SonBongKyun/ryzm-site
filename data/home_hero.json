@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-16-2026/",
+  "korea_close": "/articles/korea-close-december-17-2026/",
   "us_close": "/articles/us-close-december-16-2026/",
-  "as_of": "Dec 16, 2026, 07:00 KST (US Close publication)"
+  "as_of": "Dec 17, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 16, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 16 16:00 ET · data delayed"
+  "date": "Dec 17, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 17 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,30 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Chip stocks led a rebound: the PHLX Semiconductor Index jumped 5.99%, the S&P 500 rose 1.17% to 6,974.08 and the Nasdaq 1.48%. Bonds did not follow: the Treasury 10-year yield rose 6 basis points to 4.90%, and Brent settled at $86.18, up 3.62%.",
+   "text": "The KOSPI rose 2.26% to 5,153.66 after opening at the day's high of 5,192.30, and the won firmed to 1,344.8 per dollar. Institutions net bought 837.5 billion won, while foreigners net sold 483.6 billion won in a tenth straight session of selling.",
    "sources": [
-    "/articles/us-close-december-16-2026/"
+    "/articles/korea-close-december-17-2026/"
    ]
   },
   "signal": [
    {
-    "head": "A memory deal and China export talk lifted chips",
-    "text": "Apple announced an $8.5 billion deal with Micron, and Micron rose 7.87 percent. AMD gained about 9 percent and Qualcomm more than 7 percent. Nvidia rose 3.41 percent but is still down about 34 percent in 2026.",
+    "head": "Institutions were the main buyer on the first day without the SK hynix buyback",
+    "text": "SK hynix did not repurchase shares on Thursday after 35 straight sessions and about 20 trillion won. Net buying by other corporations dropped to 21.6 billion won from 923.8 billion won. Among institutions, securities firms net bought 594.0 billion won and pension funds 95.6 billion won.",
     "sources": [
-     "/articles/us-close-december-16-2026/"
+     "/articles/korea-close-december-17-2026/"
     ]
    },
    {
-    "head": "Seoul closed before the chip rally reached New York",
-    "text": "The KOSPI rose 0.59 percent to 5,039.69 on December 16, with Samsung Electronics up 1.34 percent and SK hynix up 1.82 percent. The PHLX Semiconductor Index then rose 5.99 percent and Micron 7.87 percent in New York.",
+    "head": "More stocks joined the rebound",
+    "text": "On the KOSPI, 575 stocks rose and 287 fell, against 299 gainers and 562 decliners a day earlier. Samsung Electronics rose 2.87 percent to 179,000 won and SK hynix 4.08 percent to 1,224,000 won. The insurance index gained 7.07 percent.",
     "sources": [
-     "/articles/us-close-december-16-2026/",
-     "/articles/korea-close-december-16-2026/"
+     "/articles/korea-close-december-17-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      4968.48,
       5067.44,
       5137.89,
       4869.96,
@@ -72,10 +70,10 @@
       5351.09,
       5064.32,
       5131.24,
-      5039.69
+      5042.67,
+      5153.66
      ],
      "dates": [
-      "2026-11-17",
       "2026-11-18",
       "2026-11-19",
       "2026-11-20",
@@ -95,36 +93,37 @@
       "2026-12-10",
       "2026-12-11",
       "2026-12-14",
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-17"
      ],
-     "source_note": "20 sessions to Dec 14 from data/pipeline/history_full.json; Dec 16 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 16 from data/pipeline/history_full.json; Dec 17 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Bonds did not join the stock bounce",
-    "text": "The 10-year yield rose 6 basis points to 4.90 percent and the 2-year 4 basis points to 4.71 percent. Fed funds futures implied an 82.7 percent chance of a quarter-point hike in January.",
+    "tag": "Bonds sold off while stocks rallied",
+    "text": "The KTB 10-year yield rose 7.2 basis points to 3.645 percent and the 3-year 3.5 basis points to 3.510 percent. The spread between them widened to 13.5 basis points from 9.8.",
     "sources": [
-     "/articles/us-close-december-16-2026/"
+     "/articles/korea-close-december-17-2026/"
     ]
    },
    {
-    "tag": "Oil and the dollar rose with stocks",
-    "text": "Brent settled at $86.18, up 3.62 percent, its largest one-day gain since November 5. The dollar index rose to its highest since March 2025, and the won's 1,350.0 close came before that move.",
+    "tag": "The won firmed against a strong dollar",
+    "text": "USD/KRW opened at 1,357.0, the day's high, and closed at 1,344.8, its first decline in three sessions. Yonhap cited dollar sales by exporters, after the dollar index reached a 21-month high in New York.",
     "sources": [
-     "/articles/us-close-december-16-2026/"
+     "/articles/korea-close-december-17-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 16",
-    "href": "/articles/us-close-december-16-2026/"
+    "label": "Korea Close, Dec 17",
+    "href": "/articles/korea-close-december-17-2026/"
    },
    {
-    "label": "Korea Close, Dec 16",
-    "href": "/articles/korea-close-december-16-2026/"
+    "label": "US Close, Dec 16",
+    "href": "/articles/us-close-december-16-2026/"
    }
   ]
  },
@@ -132,25 +131,35 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 17",
+    "when": "Dec 17 to 18",
     "kind": "Central banks",
-    "head": "ECB and Bank of England rate decisions",
-    "if": "If either bank leans hawkish → it would meet a dollar at its highest since March 2025 and a won that closed at 1,350.0; if both sound softer → the euro, near $1.069 after a 0.6 percent drop, would face less pressure from rate gaps.",
+    "head": "Bank of England and ECB decisions on December 17, Bank of Japan on December 18",
+    "if": "If the decisions lean hawkish → they would meet a KTB 10-year yield already up 7.2 basis points to 3.645 percent; if they sound softer → the outside pressure on Seoul bonds would come mainly from U.S. yields, with the 10-year at 4.90 percent.",
     "sources": [
-     "/articles/us-close-december-16-2026/"
+     "/articles/korea-close-december-17-2026/"
     ]
    },
    {
-    "when": "Dec 17 · after U.S. close",
+    "when": "Dec 18 · early KST",
     "kind": "AI earnings",
     "head": "Micron earnings",
-    "if": "If Micron's results support memory demand → they would follow a 7.87 percent gain in the stock and an $8.5 billion Apple deal; if they disappoint → they would land on a chip index that just rose 5.99 percent and on SK hynix, up 1.82 percent in Seoul.",
+    "if": "If Micron's results support memory demand → they would back a session in which SK hynix rose 4.08 percent and Samsung Electronics 2.87 percent; if they disappoint → they would reach Seoul without the SK hynix buyback that ran for 35 straight sessions.",
     "sources": [
-     "/articles/us-close-december-16-2026/"
+     "/articles/korea-close-december-17-2026/"
+    ]
+   },
+   {
+    "when": "Dec 18",
+    "kind": "Flows",
+    "head": "EWY distribution of $16.08 per share",
+    "if": "If dollar demand tied to the payout picks up again → it would meet a USD/KRW rate that closed at 1,344.8, down 5.2 won; if it fades → the exporter dollar sales Yonhap cited would face one less flow on the other side.",
+    "sources": [
+     "/articles/korea-close-december-17-2026/",
+     "/articles/korea-close-december-16-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 16. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 17. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
