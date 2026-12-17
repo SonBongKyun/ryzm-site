@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-17T18:36+09:00",
- "run_id": "20261217T1836",
- "as_of": "Dec 17 15:40 KST",
+ "generated_at": "2026-12-17T22:53+09:00",
+ "run_id": "20261217T2250",
+ "as_of": "Dec 17 22:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -34.1,
-  "y": -8.4,
-  "rate_pressure": -8.4,
-  "liquidity_flow": -34.1,
-  "angle": -166.1,
-  "magnitude": 35.1,
+  "x": -31.6,
+  "y": -8.7,
+  "rate_pressure": -8.7,
+  "liquidity_flow": -31.6,
+  "angle": -164.5,
+  "magnitude": 32.7,
   "quadrant": "safe_haven",
   "quadrant_label": "Safe-Haven Bond Crowding",
   "as_of_data": "2026-12-17",
@@ -94,12 +94,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 27.0,
+    "change": 26.0,
     "unit": "bp",
-    "end": 4.2,
-    "end_date": "2026-12-15",
-    "base": 3.93,
-    "base_date": "2026-11-16",
+    "end": 4.18,
+    "end_date": "2026-12-16",
+    "base": 3.92,
+    "base_date": "2026-11-17",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.523,
+    "change": 2.224,
     "unit": "pct",
-    "end": 106.48,
+    "end": 106.17,
     "end_date": "2026-12-17",
     "base": 103.86,
     "base_date": "2026-11-18",
@@ -124,11 +124,11 @@
   "contributions": {
    "US2Y": -0.15,
    "US10Y": -0.2,
-   "SOFR": 0.18,
-   "DXY": -0.7569,
+   "SOFR": 0.1733,
+   "DXY": -0.6672,
    "ONRRP": -0.0762
   },
-  "snapshot_stamp": "Dec 17 15:40 KST",
+  "snapshot_stamp": "Dec 17 22:40 KST",
   "prev_needle": {
    "x": -29.4,
    "y": -12.1,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.523,
+    "change": 2.224,
     "unit": "pct",
     "from_date": "2026-11-18",
     "to_date": "2026-12-17",
-    "text": "DXY +2.5% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US10Y",
@@ -175,11 +175,11 @@
    {
     "key": "SOFR",
     "axis": "rate pressure",
-    "change": 27.0,
+    "change": 26.0,
     "unit": "bp",
-    "from_date": "2026-11-16",
-    "to_date": "2026-12-15",
-    "text": "SOFR +27 bp in 20 sessions: more rate pressure."
+    "from_date": "2026-11-17",
+    "to_date": "2026-12-16",
+    "text": "SOFR +26 bp in 20 sessions: more rate pressure."
    }
   ],
   "note": {
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,344.70",
-    "delta": "+1.1% (20 sessions)",
+    "metric_value": "1,346.00",
+    "delta": "+1.2% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 86.4,
-    "flow": -9.6,
-    "tension": 67.2,
-    "priced_in_score": 86.4,
-    "momentum_score": -9.6,
-    "tension_score": 67.2,
-    "concentration": 67.2,
-    "disagreement": 67.2,
-    "claim": "USD/KRW at 1,344.70 on Dec 17; +1.1% over 20 sessions; 14% of its 1-year range.",
+    "priced_in": 85.9,
+    "flow": -10.4,
+    "tension": 67.8,
+    "priced_in_score": 85.9,
+    "momentum_score": -10.4,
+    "tension_score": 67.8,
+    "concentration": 67.8,
+    "disagreement": 67.8,
+    "claim": "USD/KRW at 1,346.00 on Dec 17; +1.2% over 20 sessions; 14% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [
      {
@@ -248,23 +248,23 @@
     "short": "KOSPI",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "5,150.17",
-    "delta": "+0.2% (20 sessions)",
+    "metric_value": "5,153.66",
+    "delta": "+0.3% (20 sessions)",
     "range_label": "1-year",
     "priced_in": 22.6,
-    "flow": 0.4,
-    "tension": 39.2,
+    "flow": 0.5,
+    "tension": 38.9,
     "priced_in_score": 22.6,
-    "momentum_score": 0.4,
-    "tension_score": 39.2,
-    "concentration": 39.2,
-    "disagreement": 39.2,
-    "claim": "KOSPI at 5,150.17 on Dec 17; +0.2% over 20 sessions; 23% of its 1-year range.",
+    "momentum_score": 0.5,
+    "tension_score": 38.9,
+    "concentration": 38.9,
+    "disagreement": 38.9,
+    "claim": "KOSPI at 5,153.66 on Dec 17; +0.3% over 20 sessions; 23% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
-      "claim": "The KOSPI closed at 5,153.66 on December 17, 2026, up 113.97 points or 2.26%, led by gains in chipmakers, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261217006700320",
+      "claim": "The KOSPI closed up 2.26% at 5,153.66 on December 17, 2026, with institutions buying a net 837.4 billion won of shares while foreign and retail investors sold a combined net 859 billion won, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261217006752320",
       "published_at": "2026-12-17"
      }
     ],
@@ -427,7 +427,7 @@
     "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
     "notes": [
      {
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0014% per eight hours at 00:00 UTC on December 17, 2026, down from 0.0031% at 16:00 UTC on December 16.",
+      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0064% per eight hours at 08:00 UTC on December 17, 2026, up from 0.0014% at 00:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-17"
      }
@@ -453,18 +453,18 @@
     "short": "DXY",
     "group": "FX",
     "node_id": "rates_funding",
-    "metric_value": "106.48",
-    "delta": "+2.5% (20 sessions)",
+    "metric_value": "106.17",
+    "delta": "+2.2% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 98.7,
-    "flow": 33.7,
-    "tension": 39.8,
-    "priced_in_score": 98.7,
-    "momentum_score": 33.7,
-    "tension_score": 39.8,
-    "concentration": 39.8,
-    "disagreement": 39.8,
-    "claim": "DXY at 106.48 on Dec 17; +2.5% over 20 sessions; 99% of its 1-year range.",
+    "priced_in": 95.7,
+    "flow": 30.9,
+    "tension": 37.1,
+    "priced_in_score": 95.7,
+    "momentum_score": 30.9,
+    "tension_score": 37.1,
+    "concentration": 37.1,
+    "disagreement": 37.1,
+    "claim": "DXY at 106.17 on Dec 17; +2.2% over 20 sessions; 96% of its 1-year range.",
     "read": "A firm dollar tightens global funding and reaches Korea through the won.",
     "notes": [],
     "source": "Yahoo Finance (DX-Y.NYB)",
@@ -489,16 +489,16 @@
   "us2y",
   "ig",
   "btc_lev",
-  "usd",
   "kospi",
+  "usd",
   "memory"
  ],
  "editorial_items": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate rose to 4.20% on December 15, 2026 from 4.14% on December 14, on $3,336 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate slipped to 4.18% on December 16, 2026 from 4.20% on December 15, on $3,297 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-16",
+   "published_at": "2026-12-17",
    "score_method": "llm"
   },
   {
@@ -509,9 +509,16 @@
    "score_method": "llm"
   },
   {
-   "asset_or_theme": "BTC open interest (Bitget)",
-   "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,835 BTC at 06:51 UTC on December 17, 2026.",
-   "source_url": "https://api.bitget.com/api/v2/mix/market/open-interest?symbol=BTCUSDT&productType=usdt-futures",
+   "asset_or_theme": "US jobless claims",
+   "claim": "US initial jobless claims fell by 14,000 to a seasonally adjusted 181,000 in the week ending December 12, 2026, and the four-week average was 187,000, the Labor Department reported on December 17.",
+   "source_url": "https://oui.doleta.gov/press/2026/121726.pdf",
+   "published_at": "2026-12-17",
+   "score_method": "llm"
+  },
+  {
+   "asset_or_theme": "US spot bitcoin ETF flows",
+   "claim": "US spot bitcoin exchange-traded funds recorded $281.6 million in net outflows on December 16, 2026, a fifth straight trading day of outflows, TokenPost reported.",
+   "source_url": "https://www.tokenpost.com/news/investing/77280",
    "published_at": "2026-12-17",
    "score_method": "llm"
   }
@@ -520,8 +527,8 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -34.1,
-   "y": -8.4,
+   "x": -31.6,
+   "y": -8.7,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
   },
@@ -556,30 +563,30 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-17T18:36+09:00",
+    "generated_at": "2026-12-17T22:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-17T18:36+09:00",
+    "generated_at": "2026-12-17T22:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-17T18:36+09:00",
+    "generated_at": "2026-12-17T22:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-17T18:36+09:00",
+    "generated_at": "2026-12-17T22:50+09:00",
     "items": 2
    }
   },
   "warnings": [],
-  "claims_kept": 11,
+  "claims_kept": 12,
   "claims_dropped": 0,
   "claims_rejected": 0,
   "stale_series": []

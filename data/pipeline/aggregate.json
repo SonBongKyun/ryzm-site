@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-17T18:36+09:00",
- "snapshot_stamp": "Dec 17 15:40 KST",
+ "generated_at": "2026-12-17T22:53+09:00",
+ "snapshot_stamp": "Dec 17 22:40 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-17T18:36+09:00",
+   "generated_at": "2026-12-17T22:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-17T18:36+09:00",
+   "generated_at": "2026-12-17T22:50+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-17T18:36+09:00",
+   "generated_at": "2026-12-17T22:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-17T18:36+09:00",
+   "generated_at": "2026-12-17T22:50+09:00",
    "items": 2
   }
  },
  "warnings": [],
  "compass": {
-  "x": -34.1,
-  "y": -8.4,
-  "rate_pressure": -8.4,
-  "liquidity_flow": -34.1,
-  "angle": -166.1,
-  "magnitude": 35.1,
+  "x": -31.6,
+  "y": -8.7,
+  "rate_pressure": -8.7,
+  "liquidity_flow": -31.6,
+  "angle": -164.5,
+  "magnitude": 32.7,
   "quadrant": "safe_haven",
   "quadrant_label": "Safe-Haven Bond Crowding",
   "as_of_data": "2026-12-17",
@@ -59,12 +59,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 27.0,
+    "change": 26.0,
     "unit": "bp",
-    "end": 4.2,
-    "end_date": "2026-12-15",
-    "base": 3.93,
-    "base_date": "2026-11-16",
+    "end": 4.18,
+    "end_date": "2026-12-16",
+    "base": 3.92,
+    "base_date": "2026-11-17",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -77,9 +77,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.523,
+    "change": 2.224,
     "unit": "pct",
-    "end": 106.48,
+    "end": 106.17,
     "end_date": "2026-12-17",
     "base": 103.86,
     "base_date": "2026-11-18",
@@ -89,8 +89,8 @@
   "contributions": {
    "US2Y": -0.15,
    "US10Y": -0.2,
-   "SOFR": 0.18,
-   "DXY": -0.7569,
+   "SOFR": 0.1733,
+   "DXY": -0.6672,
    "ONRRP": -0.0762
   }
  },
@@ -105,11 +105,11 @@
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 2.523,
+   "change": 2.224,
    "unit": "pct",
    "from_date": "2026-11-18",
    "to_date": "2026-12-17",
-   "text": "DXY +2.5% in 20 sessions: tighter dollar liquidity."
+   "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
   },
   {
    "key": "US10Y",
@@ -123,23 +123,23 @@
   {
    "key": "SOFR",
    "axis": "rate pressure",
-   "change": 27.0,
+   "change": 26.0,
    "unit": "bp",
-   "from_date": "2026-11-16",
-   "to_date": "2026-12-15",
-   "text": "SOFR +27 bp in 20 sessions: more rate pressure."
+   "from_date": "2026-11-17",
+   "to_date": "2026-12-16",
+   "text": "SOFR +26 bp in 20 sessions: more rate pressure."
   }
  ],
  "bubbles": [
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,344.70",
-   "delta": "+1.1% (20 sessions)",
-   "priced_in_score": 86.4,
-   "momentum_score": -9.6,
-   "tension_score": 67.2,
-   "claim": "USD/KRW at 1,344.70 on Dec 17; +1.1% over 20 sessions; 14% of its 1-year range.",
+   "metric_value": "1,346.00",
+   "delta": "+1.2% (20 sessions)",
+   "priced_in_score": 85.9,
+   "momentum_score": -10.4,
+   "tension_score": 67.8,
+   "claim": "USD/KRW at 1,346.00 on Dec 17; +1.2% over 20 sessions; 14% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "published_at": "2026-12-17",
    "id": "krw",
@@ -149,9 +149,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": 0.39,
-   "z5": 1.51,
-   "delta_value": 1.075,
+   "z20": 0.42,
+   "z5": 1.58,
+   "delta_value": 1.173,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -174,12 +174,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,150.17",
-   "delta": "+0.2% (20 sessions)",
+   "metric_value": "5,153.66",
+   "delta": "+0.3% (20 sessions)",
    "priced_in_score": 22.6,
-   "momentum_score": 0.4,
-   "tension_score": 39.2,
-   "claim": "KOSPI at 5,150.17 on Dec 17; +0.2% over 20 sessions; 23% of its 1-year range.",
+   "momentum_score": 0.5,
+   "tension_score": 38.9,
+   "claim": "KOSPI at 5,153.66 on Dec 17; +0.3% over 20 sessions; 23% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "published_at": "2026-12-17",
    "id": "kospi",
@@ -190,8 +190,8 @@
    "stale": false,
    "source": "Yahoo Finance (^KS11)",
    "z20": 0.02,
-   "z5": -0.51,
-   "delta_value": 0.239,
+   "z5": -0.5,
+   "delta_value": 0.307,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.35,
@@ -205,8 +205,8 @@
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "The KOSPI closed at 5,153.66 on December 17, 2026, up 113.97 points or 2.26%, led by gains in chipmakers, Yonhap reported.",
-     "source_url": "https://en.yna.co.kr/view/AEN20261217006700320",
+     "claim": "The KOSPI closed up 2.26% at 5,153.66 on December 17, 2026, with institutions buying a net 837.4 billion won of shares while foreign and retail investors sold a combined net 859 billion won, Yonhap reported.",
+     "source_url": "https://en.yna.co.kr/view/AEN20261217006752320",
      "published_at": "2026-12-17"
     }
    ]
@@ -365,7 +365,7 @@
    "range_label": "166-day",
    "notes": [
     {
-     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0014% per eight hours at 00:00 UTC on December 17, 2026, down from 0.0031% at 16:00 UTC on December 16.",
+     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0064% per eight hours at 08:00 UTC on December 17, 2026, up from 0.0014% at 00:00 UTC.",
      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
      "published_at": "2026-12-17"
     }
@@ -374,12 +374,12 @@
   {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "106.48",
-   "delta": "+2.5% (20 sessions)",
-   "priced_in_score": 98.7,
-   "momentum_score": 33.7,
-   "tension_score": 39.8,
-   "claim": "DXY at 106.48 on Dec 17; +2.5% over 20 sessions; 99% of its 1-year range.",
+   "metric_value": "106.17",
+   "delta": "+2.2% (20 sessions)",
+   "priced_in_score": 95.7,
+   "momentum_score": 30.9,
+   "tension_score": 37.1,
+   "claim": "DXY at 106.17 on Dec 17; +2.2% over 20 sessions; 96% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "published_at": "2026-12-17",
    "id": "usd",
@@ -389,9 +389,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (DX-Y.NYB)",
-   "z20": 1.64,
-   "z5": 0.97,
-   "delta_value": 2.523,
+   "z20": 1.44,
+   "z5": 0.6,
+   "delta_value": 2.224,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": -0.25,
@@ -401,7 +401,7 @@
    },
    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
    "short": "DXY",
-   "range_pct": 99,
+   "range_pct": 96,
    "range_label": "1-year",
    "notes": []
   }
@@ -409,9 +409,9 @@
  "editorial": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate rose to 4.20% on December 15, 2026 from 4.14% on December 14, on $3,336 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate slipped to 4.18% on December 16, 2026 from 4.20% on December 15, on $3,297 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-16",
+   "published_at": "2026-12-17",
    "score_method": "llm"
   },
   {
@@ -422,14 +422,21 @@
    "score_method": "llm"
   },
   {
-   "asset_or_theme": "BTC open interest (Bitget)",
-   "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,835 BTC at 06:51 UTC on December 17, 2026.",
-   "source_url": "https://api.bitget.com/api/v2/mix/market/open-interest?symbol=BTCUSDT&productType=usdt-futures",
+   "asset_or_theme": "US jobless claims",
+   "claim": "US initial jobless claims fell by 14,000 to a seasonally adjusted 181,000 in the week ending December 12, 2026, and the four-week average was 187,000, the Labor Department reported on December 17.",
+   "source_url": "https://oui.doleta.gov/press/2026/121726.pdf",
+   "published_at": "2026-12-17",
+   "score_method": "llm"
+  },
+  {
+   "asset_or_theme": "US spot bitcoin ETF flows",
+   "claim": "US spot bitcoin exchange-traded funds recorded $281.6 million in net outflows on December 16, 2026, a fifth straight trading day of outflows, TokenPost reported.",
+   "source_url": "https://www.tokenpost.com/news/investing/77280",
    "published_at": "2026-12-17",
    "score_method": "llm"
   }
  ],
- "claims_kept": 11,
+ "claims_kept": 12,
  "claims_dropped": [],
  "claims_rejected": [],
  "stale_series": [],

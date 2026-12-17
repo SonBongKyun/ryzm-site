@@ -1,41 +1,41 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2026-12-17T15:53+09:00",
+  "generated_at": "2026-12-17T22:55+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.0014%/8h",
-      "delta": "-0.0017 pp vs prior",
+      "metric_value": "0.0064%/8h",
+      "delta": "+0.0050 pp vs prior",
       "priced_in_score": 50,
-      "momentum_score": -2,
+      "momentum_score": 3,
       "tension_score": 30,
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0014% per eight hours at 00:00 UTC on December 17, 2026, down from 0.0031% at 16:00 UTC on December 16.",
+      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0064% per eight hours at 08:00 UTC on December 17, 2026, up from 0.0014% at 00:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-17"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
-      "metric_value": "-0.0006%/8h",
-      "delta": "-0.0017 pp vs prior",
-      "priced_in_score": 45,
-      "momentum_score": -4,
+      "metric_value": "0.0100%/8h",
+      "delta": "+0.0106 pp vs prior",
+      "priced_in_score": 50,
+      "momentum_score": 5,
       "tension_score": 35,
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at -0.0006% per eight hours at 00:00 UTC on December 17, 2026, down from 0.0011% at 16:00 UTC on December 16.",
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0100% per eight hours at 08:00 UTC on December 17, 2026, up from -0.0006% at 00:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-17"
     },
     {
       "node_id": "crypto_leverage",
-      "asset_or_theme": "BTC open interest (Bitget)",
-      "metric_value": "36,835 BTC",
-      "delta": "-0.7% vs Dec 16",
+      "asset_or_theme": "US spot bitcoin ETF flows",
+      "metric_value": "-$281.6M",
+      "delta": "fifth straight day of outflows",
       "priced_in_score": 50,
-      "momentum_score": 0,
-      "tension_score": 35,
-      "claim": "Open interest in Bitget's BTCUSDT perpetual contract was about 36,835 BTC at 06:51 UTC on December 17, 2026.",
-      "source_url": "https://api.bitget.com/api/v2/mix/market/open-interest?symbol=BTCUSDT&productType=usdt-futures",
+      "momentum_score": -15,
+      "tension_score": 45,
+      "claim": "US spot bitcoin exchange-traded funds recorded $281.6 million in net outflows on December 16, 2026, a fifth straight trading day of outflows, TokenPost reported.",
+      "source_url": "https://www.tokenpost.com/news/investing/77280",
       "published_at": "2026-12-17"
     }
   ]
