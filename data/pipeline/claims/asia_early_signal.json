@@ -1,42 +1,42 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-16T15:45+09:00",
+  "generated_at": "2026-12-17T15:53+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "KOSPI",
-      "metric_value": 5039.69,
-      "delta": "+29.65 pts d/d",
+      "metric_value": 5153.66,
+      "delta": "+2.26% d/d",
       "priced_in_score": 50,
-      "momentum_score": 5,
+      "momentum_score": 15,
       "tension_score": 55,
-      "claim": "The KOSPI closed at 5,039.69 on December 16, up 29.65 points from the previous session, holding above the 5,000 level, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261216007700320",
-      "published_at": "2026-12-16"
+      "claim": "The KOSPI closed at 5,153.66 on December 17, 2026, up 113.97 points or 2.26%, led by gains in chipmakers, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261217006700320",
+      "published_at": "2026-12-17"
     },
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Korean won (USD/KRW)",
-      "metric_value": 1350.0,
-      "delta": "won -5.6 vs prior close",
+      "metric_value": 1344.8,
+      "delta": "won +5.2 vs prior close",
       "priced_in_score": 55,
-      "momentum_score": -10,
-      "tension_score": 55,
-      "claim": "The dollar was quoted at 1,350.0 won as of 3:30 p.m. on December 16, up from 1,344.4 won, meaning the won weakened against the dollar, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261216007600320",
-      "published_at": "2026-12-16"
+      "momentum_score": 5,
+      "tension_score": 50,
+      "claim": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261217007400320",
+      "published_at": "2026-12-17"
     },
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": "SK hynix 1,189,000 won",
-      "delta": "+2.94% intraday",
+      "metric_value": "about 3 weeks of supplier inventory",
+      "delta": "vs 15-20 weeks in 2023",
       "priced_in_score": 55,
-      "momentum_score": 10,
-      "tension_score": 55,
-      "claim": "SK hynix rose 2.94% to 1,189,000 won as of 13:19 KST on December 16 as the KOSPI rebounded above 5,000, while foreign investors were net sellers of about 866.5 billion won of shares, Yonhap Infomax reported.",
-      "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=153352",
-      "published_at": "2026-12-16"
+      "momentum_score": 5,
+      "tension_score": 50,
+      "claim": "Samsung Securities put inventory at Samsung Electronics, SK hynix and Micron at around three weeks, compared with 15 to 20 weeks in the 2023 downturn, Yonhap Infomax reported on December 17, 2026.",
+      "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=153590",
+      "published_at": "2026-12-17"
     }
   ]
 }

@@ -1,60 +1,60 @@
 {
-  "run_id": "20261216T1532",
+  "run_id": "20261217T1550",
   "verdicts": [
     {
-      "claim_id": "13f057129df7",
+      "claim_id": "672a7dda5aac",
       "verdict": "keep",
-      "reason": "Re-fetched en.yna.co.kr: figures match (5,039.69; 29.65; close); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Yonhap page says the KOSPI closed up 113.97 points, or 2.26 percent, to 5,153.66 on gains in chipmakers; dated Dec 17."
     },
     {
-      "claim_id": "1cdb7e8c1bd8",
+      "claim_id": "95ad35e5dc6b",
       "verdict": "keep",
-      "reason": "Re-fetched en.yna.co.kr: figures match (1,350.0; 1,344.4; 3:30 p.m.); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Yonhap headline reads: Dollar quoted at 1,344.8 won DN from 1,350.0 won, as of 3:30 p.m. (KST); dated Dec 17."
     },
     {
-      "claim_id": "1bf95f7b84c7",
+      "claim_id": "0b52647ec279",
       "verdict": "keep",
-      "reason": "Re-fetched en.infomaxai.com: figures match (2.94%; 1,189,000; 13:19; 866.5 billion; 2026.12.16); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Infomax page dated Dec 17 cites Samsung Securities: around three weeks now vs 15-20 weeks in 2023; underlying report published Dec 10."
     },
     {
-      "claim_id": "204eb6b69997",
+      "claim_id": "463c886bffa7",
       "verdict": "keep",
-      "reason": "Re-fetched api.bitget.com: figures match (\"fundingRate\":\"0.000052\",\"fundingTime\":\"1797379200000\"; \"fundingRate\":\"-0.000018\",\"fundingTime\":\"1797350400000\"); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Bitget API returned 0.000014 at 00:00 UTC Dec 17 and 0.000031 at 16:00 UTC Dec 16."
     },
     {
-      "claim_id": "48b5b3526f4c",
+      "claim_id": "80629e21569a",
       "verdict": "keep",
-      "reason": "Re-fetched api.bitget.com: figures match (\"fundingRate\":\"-0.000045\",\"fundingTime\":\"1797379200000\"; \"fundingRate\":\"-0.000096\",\"fundingTime\":\"1797350400000\"); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Bitget API returned -0.000006 at 00:00 UTC Dec 17 and 0.000011 at 16:00 UTC Dec 16."
     },
     {
-      "claim_id": "a8d3caf59a94",
+      "claim_id": "c1ef2b6c7179",
       "verdict": "keep",
-      "reason": "Re-fetched api.bitget.com: figures match (openInterestList; OI now 37177 (within 3%)); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Live endpoint returned 36,816 BTC at about 06:53 UTC Dec 17, within 0.05% of the claimed figure."
     },
     {
-      "claim_id": "d4fbafafff8c",
+      "claim_id": "644d7d9e4ffa",
       "verdict": "keep",
-      "reason": "Re-fetched fred.stlouisfed.org: figures match (2026-12-14,3.85; 2026-12-11,3.80; 2026-12-10,3.76); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "FRED CSV shows 3.91 on Dec 15, 3.85 on Dec 14 and 3.60 on Dec 8."
     },
     {
-      "claim_id": "4747efb4036d",
+      "claim_id": "593b361bac29",
       "verdict": "keep",
-      "reason": "Re-fetched fred.stlouisfed.org: figures match (2026-12-14,1.01; 2026-12-11,0.99); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "FRED CSV shows 1.03 on Dec 15 and 1.01 on Dec 14."
     },
     {
-      "claim_id": "8da51639795a",
+      "claim_id": "8ff8b213b02a",
       "verdict": "keep",
-      "reason": "Re-fetched home.treasury.gov: figures match (12/15/2026,4.30,4.34,4.39,4.39,4.49,4.58,4.67,4.67,4.66,4.66,4.73,4.84; 12/14/2026,4.29,4.34,4.39,4.39,4.50,4.58,4.69,4.72,4.70,4.70,4.76,4.86); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "Treasury CSV shows 2Y 4.71 and 10Y 4.90 on Dec 16; 4.67 and 4.84 on Dec 15."
     },
     {
-      "claim_id": "63c18c92ee16",
+      "claim_id": "129660a0de2e",
       "verdict": "keep",
-      "reason": "Re-fetched markets.newyorkfed.org: figures match (\"effectiveDate\": \"2026-12-14\", \"type\": \"SOFR\" ,\"percentRate\": 4.14; \"volumeInBillions\": 3270; \"effectiveDate\": \"2026-12-11\", \"type\": \"SOFR\" ,\"percentRate\": 4.13); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "NY Fed API shows SOFR 4.20% for Dec 15 on $3,336 billion and 4.14% for Dec 14."
     },
     {
-      "claim_id": "808b5504cf81",
+      "claim_id": "c33731c9d737",
       "verdict": "keep",
-      "reason": "Re-fetched markets.newyorkfed.org: figures match (\"effectiveDate\": \"2026-12-14\", \"type\": \"EFFR\" ,\"percentRate\": 4.14; \"effectiveDate\": \"2026-12-11\", \"type\": \"EFFR\" ,\"percentRate\": 4.14; \"targetRateFrom\": 4.00 ,); published 2026-12-14 to 2026-12-16, within 7 days."
+      "reason": "NY Fed API shows EFFR 4.14% for Dec 15 and Dec 14, target range 4.00 to 4.25."
     }
   ]
 }
