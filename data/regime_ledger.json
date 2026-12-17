@@ -1531,6 +1531,51 @@
     "text": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261217007400320"
    }
+  },
+  {
+   "date": "2026-12-17",
+   "snapshot_stamp": "Dec 18 08:40 KST",
+   "recorded_at": "2026-12-18T08:54+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -32.8,
+   "y": 5.5,
+   "stale": false,
+   "drivers": [
+    "DXY +2.1% in 20 sessions: tighter dollar liquidity.",
+    "SOFR +26 bp in 20 sessions: more rate pressure.",
+    "ON RRP +$19.67bn in 20 sessions: tighter dollar liquidity."
+   ],
+   "top_tension": [
+    {
+     "label": "Korean won (USD/KRW)",
+     "short": "KRW",
+     "tension": 64,
+     "priced_in": 89,
+     "flow": -6,
+     "delta": "+0.7% (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 54,
+     "priced_in": 41,
+     "flow": 9,
+     "delta": "+5.5% (20 sessions)"
+    },
+    {
+     "label": "US investment-grade credit",
+     "short": "IG Credit",
+     "tension": 49,
+     "priced_in": 0,
+     "flow": -35,
+     "delta": "+10 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261217007400320"
+   }
   }
  ]
 }

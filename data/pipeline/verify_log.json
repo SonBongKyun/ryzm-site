@@ -1,65 +1,65 @@
 {
-  "run_id": "20261217T2250",
+  "run_id": "20261218T0850",
   "verdicts": [
     {
       "claim_id": "01e852caa5c8",
       "verdict": "keep",
-      "reason": "Yonhap page says the KOSPI closed up 113.97 points, or 2.26 percent, to 5,153.66; foreigners and retail sold a combined 859 billion won, institutions bought a net 837.4 billion won; dated Dec 17."
+      "reason": "Matches Yonhap Dec 17 KOSPI close report."
     },
     {
       "claim_id": "95ad35e5dc6b",
       "verdict": "keep",
-      "reason": "Yonhap headline reads: Dollar quoted at 1,344.8 won DN from 1,350.0 won, as of 3:30 p.m. (KST); dated Dec 17."
+      "reason": "Matches Yonhap Dec 17 3:30 p.m. FX quote."
     },
     {
       "claim_id": "0b52647ec279",
       "verdict": "keep",
-      "reason": "Infomax page dated Dec 17 cites Samsung Securities: around three weeks now vs 15-20 weeks in 2023."
+      "reason": "Matches Yonhap Infomax Dec 17 report."
     },
     {
-      "claim_id": "d29380d7bd9d",
+      "claim_id": "e0f3afb34936",
       "verdict": "keep",
-      "reason": "Bitget API returned 0.000064 at 08:00 UTC and 0.000014 at 00:00 UTC Dec 17."
+      "reason": "Bitget API shows 0.0017% at 16:00 UTC Dec 17, 0.0064% at 08:00."
     },
     {
-      "claim_id": "8a5c4eef1f29",
+      "claim_id": "c6e841851c8e",
       "verdict": "keep",
-      "reason": "Bitget API returned 0.0001 at 08:00 UTC and -0.000006 at 00:00 UTC Dec 17."
+      "reason": "Bitget API shows 0.0100% at both settlements."
     },
     {
       "claim_id": "5650affdab2a",
       "verdict": "keep",
-      "reason": "TokenPost article dated Dec 17 reports $281.6 million in net outflows on Dec 16 and a five-trading-day outflow streak."
+      "reason": "Matches TokenPost Dec 17 article."
     },
     {
       "claim_id": "644d7d9e4ffa",
       "verdict": "keep",
-      "reason": "FRED CSV shows 3.91 on Dec 15, 3.85 on Dec 14 and 3.60 on Dec 8."
+      "reason": "FRED shows 3.91 Dec 15, 3.85 Dec 14, 3.60 Dec 8."
     },
     {
       "claim_id": "593b361bac29",
       "verdict": "keep",
-      "reason": "FRED CSV shows 1.03 on Dec 15 and 1.01 on Dec 14."
+      "reason": "FRED shows 1.03 Dec 15, 1.01 Dec 14."
     },
     {
       "claim_id": "63c12a8c5e67",
       "verdict": "keep",
-      "reason": "Labor Department release dated Dec 17: 181,000, a decrease of 14,000; 4-week average 187,000."
+      "reason": "Matches DOL release of Dec 17."
     },
     {
-      "claim_id": "8ff8b213b02a",
+      "claim_id": "1849f129aa2f",
       "verdict": "keep",
-      "reason": "Treasury CSV shows 2Y 4.71 and 10Y 4.90 on Dec 16; 4.67 and 4.84 on Dec 15."
+      "reason": "Treasury CSV rows for Dec 16 and Dec 17 match (second check; first verifier misread an old row)."
     },
     {
       "claim_id": "20c4ab944d81",
       "verdict": "keep",
-      "reason": "NY Fed API shows SOFR 4.18% for Dec 16 on $3,297 billion and 4.20% for Dec 15."
+      "reason": "NY Fed API shows 4.18 Dec 16, 4.20 Dec 15, volume 3297."
     },
     {
-      "claim_id": "c33731c9d737",
+      "claim_id": "cf7a117d2160",
       "verdict": "keep",
-      "reason": "NY Fed API shows EFFR 4.14% for Dec 15 and Dec 14, target range 4.00 to 4.25."
+      "reason": "NY Fed API shows EFFR 4.14 Dec 15 and 16."
     }
   ]
 }
