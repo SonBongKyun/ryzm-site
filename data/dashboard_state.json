@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-18T15:53+09:00",
- "run_id": "20261218T1550",
- "as_of": "Dec 18 15:40 KST",
+ "generated_at": "2026-12-18T22:52+09:00",
+ "run_id": "20261218T2250",
+ "as_of": "Dec 18 22:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -30.9,
-  "y": 5.5,
-  "rate_pressure": 5.5,
-  "liquidity_flow": -30.9,
-  "angle": 170.0,
-  "magnitude": 31.4,
+  "x": -33.4,
+  "y": 5.8,
+  "rate_pressure": 5.8,
+  "liquidity_flow": -33.4,
+  "angle": 170.1,
+  "magnitude": 33.9,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-18",
@@ -94,12 +94,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 26.0,
+    "change": 27.0,
     "unit": "bp",
-    "end": 4.18,
-    "end_date": "2026-12-16",
-    "base": 3.92,
-    "base_date": "2026-11-17",
+    "end": 4.17,
+    "end_date": "2026-12-17",
+    "base": 3.9,
+    "base_date": "2026-11-18",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 1.886,
+    "change": 2.166,
     "unit": "pct",
-    "end": 105.86,
+    "end": 106.15,
     "end_date": "2026-12-18",
     "base": 103.9,
     "base_date": "2026-11-19",
@@ -124,11 +124,11 @@
   "contributions": {
    "US2Y": 0.0167,
    "US10Y": -0.08,
-   "SOFR": 0.1733,
-   "DXY": -0.5658,
+   "SOFR": 0.18,
+   "DXY": -0.6498,
    "ONRRP": -0.1574
   },
-  "snapshot_stamp": "Dec 18 15:40 KST",
+  "snapshot_stamp": "Dec 18 22:40 KST",
   "prev_needle": {
    "x": -29.4,
    "y": -12.1,
@@ -157,20 +157,20 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 1.886,
+    "change": 2.166,
     "unit": "pct",
     "from_date": "2026-11-19",
     "to_date": "2026-12-18",
-    "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "SOFR",
     "axis": "rate pressure",
-    "change": 26.0,
+    "change": 27.0,
     "unit": "bp",
-    "from_date": "2026-11-17",
-    "to_date": "2026-12-16",
-    "text": "SOFR +26 bp in 20 sessions: more rate pressure."
+    "from_date": "2026-11-18",
+    "to_date": "2026-12-17",
+    "text": "SOFR +27 bp in 20 sessions: more rate pressure."
    },
    {
     "key": "ONRRP",
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,341.00",
-    "delta": "+0.5% (20 sessions)",
+    "metric_value": "1,345.00",
+    "delta": "+0.8% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 87.9,
-    "flow": -4.2,
-    "tension": 55.5,
-    "priced_in_score": 87.9,
-    "momentum_score": -4.2,
-    "tension_score": 55.5,
-    "concentration": 55.5,
-    "disagreement": 55.5,
-    "claim": "USD/KRW at 1,341.00 on Dec 18; +0.5% over 20 sessions; 12% of its 1-year range.",
+    "priced_in": 86.3,
+    "flow": -6.8,
+    "tension": 58.8,
+    "priced_in_score": 86.3,
+    "momentum_score": -6.8,
+    "tension_score": 58.8,
+    "concentration": 58.8,
+    "disagreement": 58.8,
+    "claim": "USD/KRW at 1,345.00 on Dec 18; +0.8% over 20 sessions; 14% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [],
     "source": "Yahoo Finance (KRW=X)",
@@ -242,18 +242,18 @@
     "short": "KOSPI",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "5,130.40",
-    "delta": "+5.3% (20 sessions)",
+    "metric_value": "5,150.48",
+    "delta": "+5.8% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 22.2,
-    "flow": 8.5,
-    "tension": 34.5,
-    "priced_in_score": 22.2,
-    "momentum_score": 8.5,
-    "tension_score": 34.5,
-    "concentration": 34.5,
-    "disagreement": 34.5,
-    "claim": "KOSPI at 5,130.40 on Dec 18; +5.3% over 20 sessions; 22% of its 1-year range.",
+    "priced_in": 22.6,
+    "flow": 9.1,
+    "tension": 35.0,
+    "priced_in_score": 22.6,
+    "momentum_score": 9.1,
+    "tension_score": 35.0,
+    "concentration": 35.0,
+    "disagreement": 35.0,
+    "claim": "KOSPI at 5,150.48 on Dec 18; +5.8% over 20 sessions; 23% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
@@ -283,18 +283,18 @@
     "short": "KR Memory",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "192.3 (1y ago = 100)",
-    "delta": "+3.4% (20 sessions)",
+    "metric_value": "193.7 (1y ago = 100)",
+    "delta": "+4.2% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 28.1,
-    "flow": 3.5,
-    "tension": 26.4,
-    "priced_in_score": 28.1,
-    "momentum_score": 3.5,
-    "tension_score": 26.4,
-    "concentration": 26.4,
-    "disagreement": 26.4,
-    "claim": "Samsung + SK hynix at 192.3 (1y ago = 100) on Dec 18; +3.4% over 20 sessions; 28% of its 1-year range.",
+    "priced_in": 28.6,
+    "flow": 4.3,
+    "tension": 28.4,
+    "priced_in_score": 28.6,
+    "momentum_score": 4.3,
+    "tension_score": 28.4,
+    "concentration": 28.4,
+    "disagreement": 28.4,
+    "claim": "Samsung + SK hynix at 193.7 (1y ago = 100) on Dec 18; +4.2% over 20 sessions; 29% of its 1-year range.",
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
     "notes": [
      {
@@ -395,47 +395,6 @@
     "detail_url": null
    },
    {
-    "id": "eth_lev",
-    "label": "ETH leverage (perp funding)",
-    "short": "ETH Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "1.00 bp/8h",
-    "delta": "+0.57 bp/8h (20 sessions)",
-    "range_label": "167-day",
-    "priced_in": 100.0,
-    "flow": 25.9,
-    "tension": 42.6,
-    "priced_in_score": 100.0,
-    "momentum_score": 25.9,
-    "tension_score": 42.6,
-    "concentration": 42.6,
-    "disagreement": 42.6,
-    "claim": "ETH perp funding at 1.00 bp/8h on Dec 18; +0.57 bp/8h over 20 sessions; 100% of its 167-day range.",
-    "read": "The higher-beta read on crypto leverage.",
-    "notes": [
-     {
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0076% per eight hours at 00:00 UTC on December 18, 2026, down from 0.0100% at 16:00 UTC on December 17.",
-      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
-      "published_at": "2026-12-18"
-     }
-    ],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-18",
-    "score_method": "deterministic",
-    "stale": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:eth_lev",
-    "detail_url": null
-   },
-   {
     "id": "us10y",
     "label": "US 10Y Treasury",
     "short": "US 10Y",
@@ -469,6 +428,41 @@
     },
     "slot": "analysis:us10y",
     "detail_url": null
+   },
+   {
+    "id": "usd",
+    "label": "US dollar (DXY)",
+    "short": "DXY",
+    "group": "FX",
+    "node_id": "rates_funding",
+    "metric_value": "106.15",
+    "delta": "+2.2% (20 sessions)",
+    "range_label": "1-year",
+    "priced_in": 95.5,
+    "flow": 30.3,
+    "tension": 36.5,
+    "priced_in_score": 95.5,
+    "momentum_score": 30.3,
+    "tension_score": 36.5,
+    "concentration": 36.5,
+    "disagreement": 36.5,
+    "claim": "DXY at 106.15 on Dec 18; +2.2% over 20 sessions; 96% of its 1-year range.",
+    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
+    "notes": [],
+    "source": "Yahoo Finance (DX-Y.NYB)",
+    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "published_at": "2026-12-18",
+    "score_method": "deterministic",
+    "stale": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": -0.25,
+     "priced_in_y": 0.2,
+     "flow_x": -0.3,
+     "flow_y": 0.2
+    },
+    "slot": "analysis:usd",
+    "detail_url": null
    }
   ]
  },
@@ -476,17 +470,17 @@
   "krw",
   "sox",
   "ig",
-  "eth_lev",
   "us10y",
+  "usd",
   "kospi",
   "memory"
  ],
  "editorial_items": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate slipped to 4.18% on December 16, 2026 from 4.20% on December 15, on $3,297 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate slipped to 4.17% on December 17, 2026 from 4.18% on December 16, on $3,257 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-17",
+   "published_at": "2026-12-18",
    "score_method": "llm"
   },
   {
@@ -515,8 +509,8 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -30.9,
-   "y": 5.5,
+   "x": -33.4,
+   "y": 5.8,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
   },
@@ -551,25 +545,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T15:50+09:00",
+    "generated_at": "2026-12-18T22:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T15:50+09:00",
+    "generated_at": "2026-12-18T22:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T15:50+09:00",
+    "generated_at": "2026-12-18T22:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T15:50+09:00",
+    "generated_at": "2026-12-18T22:50+09:00",
     "items": 2
    }
   },
