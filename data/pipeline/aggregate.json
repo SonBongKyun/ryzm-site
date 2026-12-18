@@ -1,61 +1,61 @@
 {
- "generated_at": "2026-12-18T22:51+09:00",
- "snapshot_stamp": "Dec 18 22:40 KST",
+ "generated_at": "2026-12-19T08:52+09:00",
+ "snapshot_stamp": "Dec 19 08:40 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-18T22:50+09:00",
+   "generated_at": "2026-12-19T08:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-18T22:50+09:00",
+   "generated_at": "2026-12-19T08:50+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-18T22:50+09:00",
+   "generated_at": "2026-12-19T08:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-18T22:50+09:00",
+   "generated_at": "2026-12-19T08:50+09:00",
    "items": 2
   }
  },
  "warnings": [],
  "compass": {
-  "x": -33.4,
-  "y": 5.8,
-  "rate_pressure": 5.8,
-  "liquidity_flow": -33.4,
-  "angle": 170.1,
-  "magnitude": 33.9,
+  "x": -31.3,
+  "y": 10.0,
+  "rate_pressure": 10.0,
+  "liquidity_flow": -31.3,
+  "angle": 162.2,
+  "magnitude": 32.8,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-18",
   "inputs": {
    "US2Y": {
-    "change": 1.0,
+    "change": 5.0,
     "unit": "bp",
     "end": 4.81,
-    "end_date": "2026-12-17",
-    "base": 4.8,
-    "base_date": "2026-11-18",
+    "end_date": "2026-12-18",
+    "base": 4.76,
+    "base_date": "2026-11-19",
     "end_from_snapshot": true
    },
    "US10Y": {
-    "change": -8.0,
+    "change": -6.0,
     "unit": "bp",
-    "end": 4.99,
-    "end_date": "2026-12-17",
-    "base": 5.07,
-    "base_date": "2026-11-18",
+    "end": 4.98,
+    "end_date": "2026-12-18",
+    "base": 5.04,
+    "base_date": "2026-11-19",
     "end_from_snapshot": true
    },
    "SOFR": {
@@ -68,18 +68,18 @@
     "end_from_snapshot": true
    },
    "ONRRP": {
-    "change": 19.669,
+    "change": 0.065,
     "unit": "usd_bn",
-    "end": 20.0,
-    "end_date": "2026-12-17",
-    "base": 0.331,
-    "base_date": "2026-11-18",
+    "end": 0.47,
+    "end_date": "2026-12-18",
+    "base": 0.405,
+    "base_date": "2026-11-19",
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.166,
+    "change": 2.445,
     "unit": "pct",
-    "end": 106.15,
+    "end": 106.44,
     "end_date": "2026-12-18",
     "base": 103.9,
     "base_date": "2026-11-19",
@@ -87,11 +87,11 @@
    }
   },
   "contributions": {
-   "US2Y": 0.0167,
-   "US10Y": -0.08,
+   "US2Y": 0.0833,
+   "US10Y": -0.06,
    "SOFR": 0.18,
-   "DXY": -0.6498,
-   "ONRRP": -0.1574
+   "DXY": -0.7335,
+   "ONRRP": -0.0005
   }
  },
  "compass_stale": false,
@@ -105,11 +105,11 @@
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 2.166,
+   "change": 2.445,
    "unit": "pct",
    "from_date": "2026-11-19",
    "to_date": "2026-12-18",
-   "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
+   "text": "DXY +2.4% in 20 sessions: tighter dollar liquidity."
   },
   {
    "key": "SOFR",
@@ -121,25 +121,25 @@
    "text": "SOFR +27 bp in 20 sessions: more rate pressure."
   },
   {
-   "key": "ONRRP",
-   "axis": "dollar liquidity",
-   "change": 19.669,
-   "unit": "usd_bn",
-   "from_date": "2026-11-18",
-   "to_date": "2026-12-17",
-   "text": "ON RRP +$19.67bn in 20 sessions: tighter dollar liquidity."
+   "key": "US2Y",
+   "axis": "rate pressure",
+   "change": 5.0,
+   "unit": "bp",
+   "from_date": "2026-11-19",
+   "to_date": "2026-12-18",
+   "text": "US 2Y +5 bp in 20 sessions: more rate pressure."
   }
  ],
  "bubbles": [
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,345.00",
-   "delta": "+0.8% (20 sessions)",
-   "priced_in_score": 86.3,
-   "momentum_score": -6.8,
-   "tension_score": 58.8,
-   "claim": "USD/KRW at 1,345.00 on Dec 18; +0.8% over 20 sessions; 14% of its 1-year range.",
+   "metric_value": "1,344.00",
+   "delta": "+0.7% (20 sessions)",
+   "priced_in_score": 86.7,
+   "momentum_score": -6.2,
+   "tension_score": 58.1,
+   "claim": "USD/KRW at 1,344.00 on Dec 18; +0.7% over 20 sessions; 13% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "published_at": "2026-12-18",
    "id": "krw",
@@ -149,9 +149,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": 0.27,
-   "z5": 1.03,
-   "delta_value": 0.765,
+   "z20": 0.25,
+   "z5": 0.98,
+   "delta_value": 0.69,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -161,7 +161,7 @@
    },
    "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
    "short": "KRW",
-   "range_pct": 14,
+   "range_pct": 13,
    "range_label": "1-year",
    "notes": []
   },
@@ -246,16 +246,50 @@
    ]
   },
   {
+   "node_id": "rates_funding",
+   "asset_or_theme": "US 10Y Treasury",
+   "metric_value": "4.98%",
+   "delta": "-6 bp (20 sessions)",
+   "priced_in_score": 24.6,
+   "momentum_score": 7.8,
+   "tension_score": 49.3,
+   "claim": "US10Y at 4.98% on Dec 18; -6 bp over 20 sessions; 75% of its 1-year range.",
+   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+   "published_at": "2026-12-18",
+   "id": "us10y",
+   "series_key": "US10Y",
+   "group": "Rates",
+   "orientation": -1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "US Treasury daily par yield curve",
+   "z20": -0.31,
+   "z5": 0.99,
+   "delta_value": -6.0,
+   "delta_unit": "bp",
+   "sens": {
+    "priced_in_x": -0.1,
+    "priced_in_y": -0.2,
+    "flow_x": -0.2,
+    "flow_y": -0.25
+   },
+   "read": "Long-end yields mix policy, inflation and term premium.",
+   "short": "US 10Y",
+   "range_pct": 75,
+   "range_label": "1-year",
+   "notes": []
+  },
+  {
    "node_id": "asia_early_signal",
    "asset_or_theme": "US semiconductors (SOX)",
-   "metric_value": "10,180.03",
-   "delta": "+5.5% (20 sessions)",
-   "priced_in_score": 41.1,
-   "momentum_score": 9.3,
-   "tension_score": 54.5,
-   "claim": "PHLX Semiconductor at 10,180.03 on Dec 17; +5.5% over 20 sessions; 41% of its 1-year range.",
+   "metric_value": "10,194.41",
+   "delta": "+8.2% (20 sessions)",
+   "priced_in_score": 41.2,
+   "momentum_score": 13.8,
+   "tension_score": 47.2,
+   "claim": "PHLX Semiconductor at 10,194.41 on Dec 18; +8.2% over 20 sessions; 41% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
-   "published_at": "2026-12-17",
+   "published_at": "2026-12-18",
    "id": "sox",
    "series_key": "SOX",
    "group": "Equities",
@@ -263,9 +297,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (^SOX)",
-   "z20": 0.38,
-   "z5": 2.34,
-   "delta_value": 5.462,
+   "z20": 0.57,
+   "z5": 1.66,
+   "delta_value": 8.224,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -280,88 +314,14 @@
    "notes": []
   },
   {
-   "node_id": "global_credit_macro",
-   "asset_or_theme": "US investment-grade credit",
-   "metric_value": "1.03%",
-   "delta": "+10 bp (20 sessions)",
-   "priced_in_score": 0.0,
-   "momentum_score": -35.4,
-   "tension_score": 49.3,
-   "claim": "US investment-grade OAS at 1.03% on Dec 16; +10 bp over 20 sessions; 100% of its 1-year range.",
-   "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-   "published_at": "2026-12-16",
-   "id": "ig",
-   "series_key": "IGOAS",
-   "group": "Credit",
-   "orientation": -1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "FRED (BAMLC0A0CM, ICE BofA)",
-   "z20": 1.77,
-   "z5": 2.58,
-   "delta_value": 10.0,
-   "delta_unit": "bp",
-   "sens": {
-    "priced_in_x": 0.15,
-    "priced_in_y": -0.1,
-    "flow_x": 0.2,
-    "flow_y": -0.1
-   },
-   "read": "Shows how easily large borrowers fund themselves.",
-   "short": "IG Credit",
-   "range_pct": 100,
-   "range_label": "1-year",
-   "notes": [
-    {
-     "claim": "The ICE BofA US Corporate Index option-adjusted spread held at 1.03% on December 16, 2026, unchanged from December 15 and up from 0.99% on December 11.",
-     "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-     "published_at": "2026-12-16"
-    }
-   ]
-  },
-  {
-   "node_id": "rates_funding",
-   "asset_or_theme": "US 10Y Treasury",
-   "metric_value": "4.99%",
-   "delta": "-8 bp (20 sessions)",
-   "priced_in_score": 23.9,
-   "momentum_score": 10.3,
-   "tension_score": 40.6,
-   "claim": "US10Y at 4.99% on Dec 17; -8 bp over 20 sessions; 76% of its 1-year range.",
-   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-   "published_at": "2026-12-17",
-   "id": "us10y",
-   "series_key": "US10Y",
-   "group": "Rates",
-   "orientation": -1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "US Treasury daily par yield curve",
-   "z20": -0.42,
-   "z5": 0.6,
-   "delta_value": -8.0,
-   "delta_unit": "bp",
-   "sens": {
-    "priced_in_x": -0.1,
-    "priced_in_y": -0.2,
-    "flow_x": -0.2,
-    "flow_y": -0.25
-   },
-   "read": "Long-end yields mix policy, inflation and term premium.",
-   "short": "US 10Y",
-   "range_pct": 76,
-   "range_label": "1-year",
-   "notes": []
-  },
-  {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "106.15",
-   "delta": "+2.2% (20 sessions)",
-   "priced_in_score": 95.5,
-   "momentum_score": 30.3,
-   "tension_score": 36.5,
-   "claim": "DXY at 106.15 on Dec 18; +2.2% over 20 sessions; 96% of its 1-year range.",
+   "metric_value": "106.44",
+   "delta": "+2.4% (20 sessions)",
+   "priced_in_score": 98.3,
+   "momentum_score": 33.0,
+   "tension_score": 39.1,
+   "claim": "DXY at 106.44 on Dec 18; +2.4% over 20 sessions; 98% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "published_at": "2026-12-18",
    "id": "usd",
@@ -371,9 +331,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (DX-Y.NYB)",
-   "z20": 1.4,
-   "z5": 0.77,
-   "delta_value": 2.166,
+   "z20": 1.58,
+   "z5": 1.11,
+   "delta_value": 2.445,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": -0.25,
@@ -383,9 +343,49 @@
    },
    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
    "short": "DXY",
-   "range_pct": 96,
+   "range_pct": 98,
    "range_label": "1-year",
    "notes": []
+  },
+  {
+   "node_id": "global_credit_macro",
+   "asset_or_theme": "US investment-grade credit",
+   "metric_value": "0.99%",
+   "delta": "+5 bp (20 sessions)",
+   "priced_in_score": 13.3,
+   "momentum_score": -20.8,
+   "tension_score": 26.7,
+   "claim": "US investment-grade OAS at 0.99% on Dec 17; +5 bp over 20 sessions; 87% of its 1-year range.",
+   "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+   "published_at": "2026-12-17",
+   "id": "ig",
+   "series_key": "IGOAS",
+   "group": "Credit",
+   "orientation": -1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "FRED (BAMLC0A0CM, ICE BofA)",
+   "z20": 0.89,
+   "z5": 0.65,
+   "delta_value": 5.0,
+   "delta_unit": "bp",
+   "sens": {
+    "priced_in_x": 0.15,
+    "priced_in_y": -0.1,
+    "flow_x": 0.2,
+    "flow_y": -0.1
+   },
+   "read": "Shows how easily large borrowers fund themselves.",
+   "short": "IG Credit",
+   "range_pct": 87,
+   "range_label": "1-year",
+   "notes": [
+    {
+     "claim": "The ICE BofA US Corporate Index option-adjusted spread narrowed to 0.99% on December 17, 2026 from 1.03% on December 16.",
+     "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+     "published_at": "2026-12-17"
+    }
+   ]
   }
  ],
  "editorial": [
@@ -398,9 +398,9 @@
   },
   {
    "asset_or_theme": "Fed policy rate",
-   "claim": "The effective federal funds rate was 4.14% on December 16, 2026, unchanged from December 15 and within the 4.00% to 4.25% target range.",
+   "claim": "The effective federal funds rate was 4.14% on December 17, 2026, unchanged from December 16 and within the 4.00% to 4.25% target range.",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json",
-   "published_at": "2026-12-17",
+   "published_at": "2026-12-18",
    "score_method": "llm"
   },
   {
@@ -412,9 +412,9 @@
   },
   {
    "asset_or_theme": "US spot bitcoin ETF flows",
-   "claim": "US spot bitcoin exchange-traded funds recorded $281.6 million in net outflows on December 16, 2026, a fifth straight trading day of outflows, TokenPost reported.",
-   "source_url": "https://www.tokenpost.com/news/investing/77280",
-   "published_at": "2026-12-17",
+   "claim": "US spot bitcoin exchange-traded funds recorded $89.35 million in net outflows on December 17, 2026, a sixth straight trading day of outflows, TokenPost reported.",
+   "source_url": "https://www.tokenpost.com/news/investing/77939",
+   "published_at": "2026-12-18",
    "score_method": "llm"
   }
  ],

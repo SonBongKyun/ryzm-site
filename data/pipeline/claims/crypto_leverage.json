@@ -1,42 +1,42 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2026-12-18T22:55+09:00",
+  "generated_at": "2026-12-19T08:55+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.0061%/8h",
-      "delta": "+0.0033 pp vs prior",
+      "metric_value": "0.0073%/8h",
+      "delta": "+0.0012 pp vs prior",
       "priced_in_score": 50,
       "momentum_score": 5,
       "tension_score": 35,
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0061% per eight hours at 08:00 UTC on December 18, 2026, up from 0.0028% at 00:00 UTC.",
+      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0073% per eight hours at 16:00 UTC on December 18, 2026, up from 0.0061% at 08:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-18"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
-      "metric_value": "0.0033%/8h",
-      "delta": "-0.0043 pp vs prior",
+      "metric_value": "0.0077%/8h",
+      "delta": "+0.0044 pp vs prior",
       "priced_in_score": 50,
-      "momentum_score": -5,
-      "tension_score": 30,
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0033% per eight hours at 08:00 UTC on December 18, 2026, down from 0.0076% at 00:00 UTC.",
+      "momentum_score": 5,
+      "tension_score": 35,
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0077% per eight hours at 16:00 UTC on December 18, 2026, up from 0.0033% at 08:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-18"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "US spot bitcoin ETF flows",
-      "metric_value": "-$281.6M",
-      "delta": "fifth straight day of outflows",
+      "metric_value": "-$89.4M",
+      "delta": "sixth straight day of outflows",
       "priced_in_score": 50,
-      "momentum_score": -15,
-      "tension_score": 45,
-      "claim": "US spot bitcoin exchange-traded funds recorded $281.6 million in net outflows on December 16, 2026, a fifth straight trading day of outflows, TokenPost reported.",
-      "source_url": "https://www.tokenpost.com/news/investing/77280",
-      "published_at": "2026-12-17"
+      "momentum_score": -10,
+      "tension_score": 40,
+      "claim": "US spot bitcoin exchange-traded funds recorded $89.35 million in net outflows on December 17, 2026, a sixth straight trading day of outflows, TokenPost reported.",
+      "source_url": "https://www.tokenpost.com/news/investing/77939",
+      "published_at": "2026-12-18"
     }
   ]
 }

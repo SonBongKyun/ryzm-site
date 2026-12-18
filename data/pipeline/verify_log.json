@@ -1,15 +1,65 @@
-{"run_id": "20261218T2250",
+{
+ "run_id": "20261219T0850",
  "verdicts": [
-  {"claim_id": "c59ab1106824", "verdict": "keep", "reason": "Yonhap Dec 18: KOSPI -3.18 pts to 5,150.48; foreigners -294.87bn, institutions +422.79bn won."},
-  {"claim_id": "8ae7b484221d", "verdict": "keep", "reason": "BOJ Dec 18 statement: 7-2 vote, call rate around 1.5%, basic loan rate 1.75%, effective Dec 21."},
-  {"claim_id": "599c32a0a78d", "verdict": "keep", "reason": "Yonhap Dec 18 citing Counterpoint: Samsung 38%, SK hynix 28% in 2026; 35/34 in 2025."},
-  {"claim_id": "a27a09909ce2", "verdict": "keep", "reason": "Bitget API: 0.000061 at 2026-12-18 08:00 UTC, 0.000028 at 00:00 UTC."},
-  {"claim_id": "7073be91f253", "verdict": "keep", "reason": "Bitget API: 0.000033 at 2026-12-18 08:00 UTC, 0.000076 at 00:00 UTC."},
-  {"claim_id": "5650affdab2a", "verdict": "keep", "reason": "TokenPost Dec 17: $281.6M net outflow on Dec 16, fifth straight day."},
-  {"claim_id": "d4a514d98130", "verdict": "keep", "reason": "FRED CSV: 3.65 on Dec 9, 3.91 on Dec 15, 3.89 on Dec 16."},
-  {"claim_id": "4a0d0d37fe8d", "verdict": "keep", "reason": "FRED CSV: 0.99 on Dec 11, 1.03 on Dec 15 and Dec 16."},
-  {"claim_id": "63c12a8c5e67", "verdict": "keep", "reason": "DOL release Dec 17: claims 181,000, down 14,000; 4-week average 187,000."},
-  {"claim_id": "1849f129aa2f", "verdict": "keep", "reason": "Treasury CSV: 2Y 4.81 (4.71 prior), 10Y 4.99 (4.90 prior) on 12/17/2026."},
-  {"claim_id": "e0a5a07e299a", "verdict": "keep", "reason": "NY Fed API: SOFR 4.17% on Dec 17 from 4.18% on Dec 16, volume $3,257bn."},
-  {"claim_id": "cf7a117d2160", "verdict": "keep", "reason": "NY Fed API: EFFR 4.14% on Dec 16 and Dec 15, target range 4.00-4.25."}
- ]}
+  {
+   "claim_id": "c59ab1106824",
+   "verdict": "keep",
+   "reason": "Yonhap Dec 18: KOSPI -3.18 pts, -0.06%, to 5,150.48; foreigners -294.87bn, institutions +422.79bn won."
+  },
+  {
+   "claim_id": "8ae7b484221d",
+   "verdict": "keep",
+   "reason": "BOJ Dec 18 statement: 7-2 vote, call rate around 1.5%, basic loan rate 1.75%, effective Dec 21."
+  },
+  {
+   "claim_id": "599c32a0a78d",
+   "verdict": "keep",
+   "reason": "Yonhap Dec 18 citing Counterpoint: Samsung 38%, SK hynix 28% in 2026; SK hynix 35%, Samsung 34% in 2025."
+  },
+  {
+   "claim_id": "4c1592858318",
+   "verdict": "keep",
+   "reason": "Bitget API: 0.000073 at 2026-12-18 16:00 UTC, 0.000061 at 08:00 UTC."
+  },
+  {
+   "claim_id": "2faae08c8333",
+   "verdict": "keep",
+   "reason": "Bitget API: 0.000077 at 2026-12-18 16:00 UTC, 0.000033 at 08:00 UTC."
+  },
+  {
+   "claim_id": "ebb0b55d1fdd",
+   "verdict": "keep",
+   "reason": "TokenPost Dec 18: $89.352M net outflow on Dec 17, six consecutive days."
+  },
+  {
+   "claim_id": "47bd29ea09fd",
+   "verdict": "keep",
+   "reason": "FRED CSV: 3.91 on Dec 15, 3.89 on Dec 16, 3.71 on Dec 17."
+  },
+  {
+   "claim_id": "08bf79e4877c",
+   "verdict": "keep",
+   "reason": "FRED: 1.03 on Dec 16, 0.99 on Dec 17."
+  },
+  {
+   "claim_id": "63c12a8c5e67",
+   "verdict": "keep",
+   "reason": "DOL release Dec 17: claims 181,000, down 14,000; 4-week average 187,000."
+  },
+  {
+   "claim_id": "0ee76b887e53",
+   "verdict": "keep",
+   "reason": "Treasury CSV: 2Y 4.81 on 12/17 and 12/18; 10Y 4.99 then 4.98."
+  },
+  {
+   "claim_id": "e0a5a07e299a",
+   "verdict": "keep",
+   "reason": "NY Fed API: SOFR 4.17% on Dec 17 from 4.18% on Dec 16, volume $3,257bn."
+  },
+  {
+   "claim_id": "b7cd53c1e087",
+   "verdict": "keep",
+   "reason": "NY Fed API: EFFR 4.14% on Dec 17 and Dec 16, target range 4.00-4.25."
+  }
+ ]
+}

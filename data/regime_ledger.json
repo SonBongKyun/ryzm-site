@@ -1666,6 +1666,51 @@
     "text": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261218008351320"
    }
+  },
+  {
+   "date": "2026-12-18",
+   "snapshot_stamp": "Dec 19 08:40 KST",
+   "recorded_at": "2026-12-19T08:52+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -31.3,
+   "y": 10.0,
+   "stale": false,
+   "drivers": [
+    "DXY +2.4% in 20 sessions: tighter dollar liquidity.",
+    "SOFR +27 bp in 20 sessions: more rate pressure.",
+    "US 2Y +5 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "Korean won (USD/KRW)",
+     "short": "KRW",
+     "tension": 58,
+     "priced_in": 87,
+     "flow": -6,
+     "delta": "+0.7% (20 sessions)"
+    },
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 49,
+     "priced_in": 25,
+     "flow": 8,
+     "delta": "-6 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 47,
+     "priced_in": 41,
+     "flow": 14,
+     "delta": "+8.2% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261218008351320"
+   }
   }
  ]
 }

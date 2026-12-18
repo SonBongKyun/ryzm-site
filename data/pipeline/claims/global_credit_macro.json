@@ -1,30 +1,30 @@
 {
   "node_id": "global_credit_macro",
-  "generated_at": "2026-12-18T22:55+09:00",
+  "generated_at": "2026-12-19T08:55+09:00",
   "items": [
     {
       "node_id": "global_credit_macro",
       "asset_or_theme": "US high-yield credit",
-      "metric_value": 3.89,
-      "delta": "-2 bp d/d",
+      "metric_value": 3.71,
+      "delta": "-18 bp d/d",
       "priced_in_score": 55,
-      "momentum_score": -15,
-      "tension_score": 60,
-      "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.89% on December 16, 2026 from 3.91% on December 15, after widening from 3.65% on December 9.",
+      "momentum_score": -5,
+      "tension_score": 55,
+      "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.71% on December 17, 2026 from 3.89% on December 16 and 3.91% on December 15.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "published_at": "2026-12-16"
+      "published_at": "2026-12-17"
     },
     {
       "node_id": "global_credit_macro",
       "asset_or_theme": "US investment-grade credit",
-      "metric_value": 1.03,
-      "delta": "unchanged d/d",
+      "metric_value": 0.99,
+      "delta": "-4 bp d/d",
       "priced_in_score": 60,
-      "momentum_score": -5,
-      "tension_score": 45,
-      "claim": "The ICE BofA US Corporate Index option-adjusted spread held at 1.03% on December 16, 2026, unchanged from December 15 and up from 0.99% on December 11.",
+      "momentum_score": 0,
+      "tension_score": 40,
+      "claim": "The ICE BofA US Corporate Index option-adjusted spread narrowed to 0.99% on December 17, 2026 from 1.03% on December 16.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-      "published_at": "2026-12-16"
+      "published_at": "2026-12-17"
     },
     {
       "node_id": "global_credit_macro",
