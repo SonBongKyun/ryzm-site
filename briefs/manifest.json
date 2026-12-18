@@ -1,5 +1,6 @@
 {
  "slugs": [
+  "us-korea-yield-gap-ktb-flattening-won-2026-12-18",
   "safe-haven-crowding-korea-chip-shield-2026-12-14",
   "fed-hike-portfolio-drain-won-shield-2026-12-11",
   "won-chip-shield-faces-fomc-supply-test-2026-12-07",
@@ -8,6 +9,23 @@
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "us-korea-yield-gap-ktb-flattening-won-2026-12-18",
+   "path": "/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/",
+   "title": "US-Korea 10-year gap widens to 134.5 bp as the KTB curve flattens and the won stays firm",
+   "date": "2026-12-18T09:00:00+09:00",
+   "modified": "2026-12-18T09:00:00+09:00",
+   "desc": "From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long yields fell after the Bank of Korea hike, while USD/KRW stayed near the strong end of its 1-year range.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "KTB",
+    "USD/KRW",
+    "Bank of Korea",
+    "US Treasuries"
+   ],
+   "og": "/assets/og/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18.png"
+  },
   {
    "slug": "safe-haven-crowding-korea-chip-shield-2026-12-14",
    "path": "/briefs/safe-haven-crowding-korea-chip-shield-2026-12-14/",
