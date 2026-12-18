@@ -107,6 +107,7 @@ Full text on ryzm.app. Index: https://ryzm.app/articles/
 
 Korea Bridge briefs on ryzm.app. Index: https://ryzm.app/briefs/
 
+- [US-Korea 10-year gap widens to 134.5 bp as the KTB curve flattens and the won stays firm](https://ryzm.app/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/) (Dec 18, 2026): From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long yields fell after the Bank of Korea hike, while USD/KRW stayed near the strong end of its 1-year range.
 - [Safe-Haven Bond Crowding hits Korea as chip dollars hold the won near 1,325](https://ryzm.app/briefs/safe-haven-crowding-korea-chip-shield-2026-12-14/) (Dec 14, 2026): Falling US yields did not lift the KOSPI as credit stress and a firm dollar hit Korean chips, while record early-December exports held USD/KRW near 1,325.
 - [Fed rate hike and $34.29 billion portfolio drain crack Korea's won shield](https://ryzm.app/briefs/fed-hike-portfolio-drain-won-shield-2026-12-11/) (Dec 11, 2026): The Fed raised rates to 4.00-4.25 percent as October portfolio outflows absorbed 68.1 percent of Korea's surplus, lifting USD/KRW NDF above 1,331.
 - [Korea's chip-dollar won shield faces a $119 billion US supply and FOMC week](https://ryzm.app/briefs/won-chip-shield-faces-fomc-supply-test-2026-12-07/) (Dec 7, 2026): Even with KOSPI down 5.01% and DXY at 99% of its 1-year range, USD/KRW held near 1,318.80. US auctions, FOMC, and CPI now test that shield.
