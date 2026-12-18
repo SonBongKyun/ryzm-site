@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "korea-close-december-18-2026",
   "us-close-december-17-2026",
   "korea-close-december-17-2026",
   "us-close-december-16-2026",
@@ -79,6 +80,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "korea-close-december-18-2026",
+   "path": "/articles/korea-close-december-18-2026/",
+   "title": "Korea Close | December 18, 2026",
+   "date": "2026-12-18T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-17-2026",
    "path": "/articles/us-close-december-17-2026/",

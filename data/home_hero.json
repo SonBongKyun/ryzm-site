@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-17-2026/",
+  "korea_close": "/articles/korea-close-december-18-2026/",
   "us_close": "/articles/us-close-december-17-2026/",
-  "as_of": "Dec 17, 2026, 07:00 KST (US Close publication)"
+  "as_of": "Dec 18, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 17, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 17 16:00 ET · data delayed"
+  "date": "Dec 18, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 18 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Chips led a second day of gains, as the S&P 500 rose 3.19% to 7,196.60 and the Nasdaq Composite 4.14% to 24,420.18, while the Treasury 10-year yield rose 9 basis points to 4.99% and Brent settled at $89.66.",
+   "text": "The KOSPI slipped 0.06% to 5,150.48 as Micron's results cooled an overnight chip rally, while the KOSDAQ rose 0.47% to 746.92, USD/KRW fell to 1,338.1 and the KTB 10-year yield rose 3.2 basis points to 3.677%.",
    "sources": [
-    "/articles/us-close-december-17-2026/"
+    "/articles/korea-close-december-18-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Chip stocks carried the rally",
-    "text": "The PHLX Semiconductor Index gained 8.65 percent to 10,180.03. Nvidia rose 11.75 percent and AMD 11.60 percent. All 11 S&P 500 sectors rose, with technology up 5.50 percent.",
+    "head": "Shipbuilders and Hyundai Motor Group led",
+    "text": "HD Hyundai Heavy Industries rose 6.18 percent and Hanwha Ocean 2.71 percent after a Peru submarine agreement. Hyundai Mobis gained 5.64 percent and Hyundai Motor 2.83 percent.",
     "sources": [
-     "/articles/us-close-december-17-2026/"
+     "/articles/korea-close-december-18-2026/"
     ]
    },
    {
-    "head": "Seoul moved first, New York added more",
-    "text": "The KOSPI rose 2.26 percent to 5,153.66 on December 17, before the U.S. session. In New York, SK hynix ADRs then gained 6.60 percent and TSMC ADRs 7.10 percent.",
+    "head": "Seoul did not follow the U.S. chip rally",
+    "text": "The Philadelphia Semiconductor Index rose 8.65 percent overnight, but Samsung Electronics fell 0.50 percent to 178,100 won and SK hynix edged up 0.08 percent. The KOSPI snapped a two-day winning streak.",
     "sources": [
-     "/articles/us-close-december-17-2026/"
+     "/articles/korea-close-december-18-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5137.89,
       4869.96,
       4708.54,
       5006.03,
@@ -71,10 +70,10 @@
       5131.24,
       5010.04,
       5039.69,
-      5153.66
+      5153.66,
+      5150.48
      ],
      "dates": [
-      "2026-11-19",
       "2026-11-20",
       "2026-11-23",
       "2026-11-24",
@@ -94,36 +93,37 @@
       "2026-12-14",
       "2026-12-15",
       "2026-12-16",
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-18"
      ],
-     "source_note": "20 sessions to Dec 16 from data/pipeline/history_full.json; Dec 17 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 17 from data/pipeline/history_full.json; Dec 18 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "Bonds sold off with stocks",
-    "text": "The Treasury 2-year yield rose 10 basis points to 4.81 percent, its highest close since December 8. Late in the session, fed funds futures implied an 85 percent chance of a January Fed hike, per CME FedWatch cited by Newspim.",
+    "tag": "Foreigners sold for an 11th session",
+    "text": "Foreigners net sold 292.1 billion won of KOSPI shares, less than Thursday's 483.6 billion won. Securities firms trading on their own books net bought 534.7 billion won.",
     "sources": [
-     "/articles/us-close-december-17-2026/"
+     "/articles/korea-close-december-18-2026/"
     ]
    },
    {
-    "tag": "Micron fell after beating estimates",
-    "text": "Micron reported fiscal first-quarter revenue of $63.61 billion against $62.12 billion expected and forecast about $68 billion for the fiscal second quarter. The stock fell in extended trading.",
+    "tag": "Bond yields rose as the won firmed",
+    "text": "The KTB 3-year yield rose 3.3 basis points to 3.543 percent on the day the Bank of Japan raised its policy rate to 1.5 percent. The won firmed 6.7 won to 1,338.1 per dollar.",
     "sources": [
-     "/articles/us-close-december-17-2026/"
+     "/articles/korea-close-december-18-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 17",
-    "href": "/articles/us-close-december-17-2026/"
+    "label": "Korea Close, Dec 18",
+    "href": "/articles/korea-close-december-18-2026/"
    },
    {
-    "label": "Korea Close, Dec 17",
-    "href": "/articles/korea-close-december-17-2026/"
+    "label": "US Close, Dec 17",
+    "href": "/articles/us-close-december-17-2026/"
    }
   ]
  },
@@ -131,16 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 18",
-    "kind": "Central banks",
-    "head": "Bank of Japan rate decision",
-    "if": "If the BoJ raises rates → it would follow the ECB hike of December 17 and meet a Treasury 10-year yield already at 4.99 percent; if it holds → the outside pressure on Seoul bonds would come mainly from U.S. yields, with the KTB 10-year at 3.645 percent.",
+    "when": "Dec 19",
+    "kind": "Policy",
+    "head": "Korea-U.S. summit",
+    "if": "If the summit covers shipbuilding cooperation → shipbuilders that rose as much as 6.18 percent on December 18 face a direct test; if it does not → attention returns to foreign flows after 11 straight sessions of KOSPI net selling.",
     "sources": [
-     "/articles/us-close-december-17-2026/"
+     "/articles/korea-close-december-18-2026/"
+    ]
+   },
+   {
+    "when": "Dec 18",
+    "kind": "Derivatives",
+    "head": "U.S. quarterly futures and options expiry",
+    "if": "If expiry trading adds to swings after an 8.65 percent chip index gain → the gap with Samsung Electronics, down 0.50 percent, stays in focus; if trading is calm → Micron's after-hours drop of more than 7 percent remains the main chip read.",
+    "sources": [
+     "/articles/korea-close-december-18-2026/"
+    ]
+   },
+   {
+    "when": "Dec 23",
+    "kind": "Data",
+    "head": "U.S. Q3 GDP third estimate and November income",
+    "if": "If the data come in strong → they would meet a Treasury 10-year yield already at 4.99 percent; if they come in soft → U.S. pressure on Seoul bonds, with the KTB 10-year at 3.677 percent, would ease.",
+    "sources": [
+     "/articles/korea-close-december-18-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 17. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 18. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
