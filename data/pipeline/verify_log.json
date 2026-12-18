@@ -1,65 +1,65 @@
 {
-  "run_id": "20261218T0850",
+  "run_id": "20261218T1550",
   "verdicts": [
     {
-      "claim_id": "01e852caa5c8",
+      "claim_id": "c59ab1106824",
       "verdict": "keep",
-      "reason": "Matches Yonhap Dec 17 KOSPI close report."
+      "reason": "Matches Yonhap LEAD article of Dec 18 (KOSPI 5,150.48, -3.18 pts; foreigners -294.87bn, institutions +422.79bn won)."
     },
     {
-      "claim_id": "95ad35e5dc6b",
+      "claim_id": "8ae7b484221d",
       "verdict": "keep",
-      "reason": "Matches Yonhap Dec 17 3:30 p.m. FX quote."
+      "reason": "Matches BOJ statement of Dec 18: 7-2 vote, call rate around 1.5% effective Dec 21, basic loan rate 1.75%."
     },
     {
-      "claim_id": "0b52647ec279",
+      "claim_id": "599c32a0a78d",
       "verdict": "keep",
-      "reason": "Matches Yonhap Infomax Dec 17 report."
+      "reason": "Matches Yonhap Dec 18 report citing Counterpoint DRAM shares 38/28 (2026) and 35/34 (2025)."
     },
     {
-      "claim_id": "e0f3afb34936",
+      "claim_id": "7d502ddca943",
       "verdict": "keep",
-      "reason": "Bitget API shows 0.0017% at 16:00 UTC Dec 17, 0.0064% at 08:00."
+      "reason": "Bitget API shows 0.000028 at 2026-12-18 00:00 UTC and 0.000017 at 2026-12-17 16:00 UTC."
     },
     {
-      "claim_id": "c6e841851c8e",
+      "claim_id": "944e6c4158c5",
       "verdict": "keep",
-      "reason": "Bitget API shows 0.0100% at both settlements."
+      "reason": "Bitget API shows 0.000076 at 2026-12-18 00:00 UTC and 0.0001 at 2026-12-17 16:00 UTC."
     },
     {
       "claim_id": "5650affdab2a",
       "verdict": "keep",
-      "reason": "Matches TokenPost Dec 17 article."
+      "reason": "TokenPost Dec 17 article reports $281.6M net outflow on Dec 16, fifth straight day."
     },
     {
-      "claim_id": "644d7d9e4ffa",
+      "claim_id": "d4a514d98130",
       "verdict": "keep",
-      "reason": "FRED shows 3.91 Dec 15, 3.85 Dec 14, 3.60 Dec 8."
+      "reason": "FRED CSV: 3.65 on Dec 9, 3.91 on Dec 15, 3.89 on Dec 16."
     },
     {
-      "claim_id": "593b361bac29",
+      "claim_id": "4a0d0d37fe8d",
       "verdict": "keep",
-      "reason": "FRED shows 1.03 Dec 15, 1.01 Dec 14."
+      "reason": "FRED CSV: 0.99 on Dec 11, 1.03 on Dec 15 and Dec 16."
     },
     {
       "claim_id": "63c12a8c5e67",
       "verdict": "keep",
-      "reason": "Matches DOL release of Dec 17."
+      "reason": "DOL release of Dec 17: claims 181,000, down 14,000; 4-week average 187,000."
     },
     {
       "claim_id": "1849f129aa2f",
       "verdict": "keep",
-      "reason": "Treasury CSV rows for Dec 16 and Dec 17 match (second check; first verifier misread an old row)."
+      "reason": "Treasury CSV: 2Y 4.81 (4.71 prior), 10Y 4.99 (4.90 prior) on 12/17/2026."
     },
     {
       "claim_id": "20c4ab944d81",
       "verdict": "keep",
-      "reason": "NY Fed API shows 4.18 Dec 16, 4.20 Dec 15, volume 3297."
+      "reason": "NY Fed API: SOFR 4.18% on Dec 16 from 4.20% on Dec 15, volume $3,297bn."
     },
     {
       "claim_id": "cf7a117d2160",
       "verdict": "keep",
-      "reason": "NY Fed API shows EFFR 4.14 Dec 15 and 16."
+      "reason": "NY Fed API: EFFR 4.14% on Dec 15 and Dec 16, target range 4.00-4.25%."
     }
   ]
 }

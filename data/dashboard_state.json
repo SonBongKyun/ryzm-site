@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-18T08:54+09:00",
- "run_id": "20261218T0850",
- "as_of": "Dec 18 08:40 KST",
+ "generated_at": "2026-12-18T15:53+09:00",
+ "run_id": "20261218T1550",
+ "as_of": "Dec 18 15:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,15 +65,15 @@
   }
  ],
  "compass": {
-  "x": -32.8,
+  "x": -30.9,
   "y": 5.5,
   "rate_pressure": 5.5,
-  "liquidity_flow": -32.8,
-  "angle": 170.5,
-  "magnitude": 33.2,
+  "liquidity_flow": -30.9,
+  "angle": 170.0,
+  "magnitude": 31.4,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
-  "as_of_data": "2026-12-17",
+  "as_of_data": "2026-12-18",
   "inputs": {
    "US2Y": {
     "change": 1.0,
@@ -112,12 +112,12 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.089,
+    "change": 1.886,
     "unit": "pct",
-    "end": 106.03,
-    "end_date": "2026-12-17",
-    "base": 103.86,
-    "base_date": "2026-11-18",
+    "end": 105.86,
+    "end_date": "2026-12-18",
+    "base": 103.9,
+    "base_date": "2026-11-19",
     "end_from_snapshot": true
    }
   },
@@ -125,10 +125,10 @@
    "US2Y": 0.0167,
    "US10Y": -0.08,
    "SOFR": 0.1733,
-   "DXY": -0.6267,
+   "DXY": -0.5658,
    "ONRRP": -0.1574
   },
-  "snapshot_stamp": "Dec 18 08:40 KST",
+  "snapshot_stamp": "Dec 18 15:40 KST",
   "prev_needle": {
    "x": -29.4,
    "y": -12.1,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.089,
+    "change": 1.886,
     "unit": "pct",
-    "from_date": "2026-11-18",
-    "to_date": "2026-12-17",
-    "text": "DXY +2.1% in 20 sessions: tighter dollar liquidity."
+    "from_date": "2026-11-19",
+    "to_date": "2026-12-18",
+    "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "SOFR",
@@ -183,8 +183,8 @@
    }
   ],
   "note": {
-   "text": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
-   "source_url": "https://en.yna.co.kr/view/AEN20261217007400320",
+   "text": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
+   "source_url": "https://en.yna.co.kr/view/AEN20261218008351320",
    "kind": "verified_claim"
   }
  },
@@ -207,29 +207,23 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,339.50",
-    "delta": "+0.7% (20 sessions)",
+    "metric_value": "1,341.00",
+    "delta": "+0.5% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 88.6,
-    "flow": -6.1,
-    "tension": 64.4,
-    "priced_in_score": 88.6,
-    "momentum_score": -6.1,
-    "tension_score": 64.4,
-    "concentration": 64.4,
-    "disagreement": 64.4,
-    "claim": "USD/KRW at 1,339.50 on Dec 17; +0.7% over 20 sessions; 11% of its 1-year range.",
+    "priced_in": 87.9,
+    "flow": -4.2,
+    "tension": 55.5,
+    "priced_in_score": 87.9,
+    "momentum_score": -4.2,
+    "tension_score": 55.5,
+    "concentration": 55.5,
+    "disagreement": 55.5,
+    "claim": "USD/KRW at 1,341.00 on Dec 18; +0.5% over 20 sessions; 12% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
-    "notes": [
-     {
-      "claim": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261217007400320",
-      "published_at": "2026-12-17"
-     }
-    ],
+    "notes": [],
     "source": "Yahoo Finance (KRW=X)",
     "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-    "published_at": "2026-12-17",
+    "published_at": "2026-12-18",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -248,29 +242,29 @@
     "short": "KOSPI",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "5,153.66",
-    "delta": "+0.3% (20 sessions)",
+    "metric_value": "5,130.40",
+    "delta": "+5.3% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 22.6,
-    "flow": 0.5,
-    "tension": 38.9,
-    "priced_in_score": 22.6,
-    "momentum_score": 0.5,
-    "tension_score": 38.9,
-    "concentration": 38.9,
-    "disagreement": 38.9,
-    "claim": "KOSPI at 5,153.66 on Dec 17; +0.3% over 20 sessions; 23% of its 1-year range.",
+    "priced_in": 22.2,
+    "flow": 8.5,
+    "tension": 34.5,
+    "priced_in_score": 22.2,
+    "momentum_score": 8.5,
+    "tension_score": 34.5,
+    "concentration": 34.5,
+    "disagreement": 34.5,
+    "claim": "KOSPI at 5,130.40 on Dec 18; +5.3% over 20 sessions; 22% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
-      "claim": "The KOSPI closed up 2.26% at 5,153.66 on December 17, 2026, with institutions buying a net 837.4 billion won of shares while foreign and retail investors sold a combined net 859 billion won, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261217006752320",
-      "published_at": "2026-12-17"
+      "claim": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261218008351320",
+      "published_at": "2026-12-18"
      }
     ],
     "source": "Yahoo Finance (^KS11)",
     "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
-    "published_at": "2026-12-17",
+    "published_at": "2026-12-18",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -289,29 +283,29 @@
     "short": "KR Memory",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "194.0 (1y ago = 100)",
-    "delta": "-2.3% (20 sessions)",
+    "metric_value": "192.3 (1y ago = 100)",
+    "delta": "+3.4% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 28.7,
-    "flow": -2.3,
-    "tension": 12.2,
-    "priced_in_score": 28.7,
-    "momentum_score": -2.3,
-    "tension_score": 12.2,
-    "concentration": 12.2,
-    "disagreement": 12.2,
-    "claim": "Samsung + SK hynix at 194.0 (1y ago = 100) on Dec 17; -2.3% over 20 sessions; 29% of its 1-year range.",
+    "priced_in": 28.1,
+    "flow": 3.5,
+    "tension": 26.4,
+    "priced_in_score": 28.1,
+    "momentum_score": 3.5,
+    "tension_score": 26.4,
+    "concentration": 26.4,
+    "disagreement": 26.4,
+    "claim": "Samsung + SK hynix at 192.3 (1y ago = 100) on Dec 18; +3.4% over 20 sessions; 28% of its 1-year range.",
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
     "notes": [
      {
-      "claim": "Samsung Securities put inventory at Samsung Electronics, SK hynix and Micron at around three weeks, compared with 15 to 20 weeks in the 2023 downturn, Yonhap Infomax reported on December 17, 2026.",
-      "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=153590",
-      "published_at": "2026-12-17"
+      "claim": "Counterpoint Research expects Samsung Electronics to hold 38% of global DRAM revenue in 2026, ahead of SK hynix at 28%, after SK hynix led in 2025 with 35% against Samsung's 34%, Yonhap reported on December 18, 2026.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261218008500320",
+      "published_at": "2026-12-18"
      }
     ],
     "source": "Yahoo Finance (005930.KS, 000660.KS)",
     "source_url": "https://finance.yahoo.com/quote/000660.KS/",
-    "published_at": "2026-12-17",
+    "published_at": "2026-12-18",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -380,9 +374,9 @@
     "read": "Shows how easily large borrowers fund themselves.",
     "notes": [
      {
-      "claim": "The ICE BofA US Corporate Index option-adjusted spread widened to 1.03% on December 15, 2026 from 1.01% on December 14.",
+      "claim": "The ICE BofA US Corporate Index option-adjusted spread held at 1.03% on December 16, 2026, unchanged from December 15 and up from 0.99% on December 11.",
       "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-      "published_at": "2026-12-15"
+      "published_at": "2026-12-16"
      }
     ],
     "source": "FRED (BAMLC0A0CM, ICE BofA)",
@@ -401,34 +395,34 @@
     "detail_url": null
    },
    {
-    "id": "btc_lev",
-    "label": "BTC leverage (perp funding)",
-    "short": "BTC Lev",
+    "id": "eth_lev",
+    "label": "ETH leverage (perp funding)",
+    "short": "ETH Lev",
     "group": "Crypto",
     "node_id": "crypto_leverage",
-    "metric_value": "0.63 bp/8h",
-    "delta": "+0.10 bp/8h (20 sessions)",
-    "range_label": "166-day",
-    "priced_in": 73.8,
-    "flow": 6.1,
-    "tension": 41.9,
-    "priced_in_score": 73.8,
-    "momentum_score": 6.1,
-    "tension_score": 41.9,
-    "concentration": 41.9,
-    "disagreement": 41.9,
-    "claim": "BTC perp funding at 0.63 bp/8h on Dec 17; +0.10 bp/8h over 20 sessions; 74% of its 166-day range.",
-    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "metric_value": "1.00 bp/8h",
+    "delta": "+0.57 bp/8h (20 sessions)",
+    "range_label": "167-day",
+    "priced_in": 100.0,
+    "flow": 25.9,
+    "tension": 42.6,
+    "priced_in_score": 100.0,
+    "momentum_score": 25.9,
+    "tension_score": 42.6,
+    "concentration": 42.6,
+    "disagreement": 42.6,
+    "claim": "ETH perp funding at 1.00 bp/8h on Dec 18; +0.57 bp/8h over 20 sessions; 100% of its 167-day range.",
+    "read": "The higher-beta read on crypto leverage.",
     "notes": [
      {
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0017% per eight hours at 16:00 UTC on December 17, 2026, down from 0.0064% at 08:00 UTC.",
-      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
-      "published_at": "2026-12-17"
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0076% per eight hours at 00:00 UTC on December 18, 2026, down from 0.0100% at 16:00 UTC on December 17.",
+      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
+      "published_at": "2026-12-18"
      }
     ],
     "source": "Binance USD-M futures funding history",
     "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-17",
+    "published_at": "2026-12-18",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -438,7 +432,7 @@
      "flow_x": 0.4,
      "flow_y": -0.1
     },
-    "slot": "analysis:btc_lev",
+    "slot": "analysis:eth_lev",
     "detail_url": null
    },
    {
@@ -482,7 +476,7 @@
   "krw",
   "sox",
   "ig",
-  "btc_lev",
+  "eth_lev",
   "us10y",
   "kospi",
   "memory"
@@ -521,7 +515,7 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -32.8,
+   "x": -30.9,
    "y": 5.5,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -557,25 +551,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T08:50+09:00",
+    "generated_at": "2026-12-18T15:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T08:50+09:00",
+    "generated_at": "2026-12-18T15:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T08:50+09:00",
+    "generated_at": "2026-12-18T15:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-18T08:50+09:00",
+    "generated_at": "2026-12-18T15:50+09:00",
     "items": 2
    }
   },

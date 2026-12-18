@@ -1576,6 +1576,51 @@
     "text": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261217007400320"
    }
+  },
+  {
+   "date": "2026-12-18",
+   "snapshot_stamp": "Dec 18 15:40 KST",
+   "recorded_at": "2026-12-18T15:53+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -30.9,
+   "y": 5.5,
+   "stale": false,
+   "drivers": [
+    "DXY +1.9% in 20 sessions: tighter dollar liquidity.",
+    "SOFR +26 bp in 20 sessions: more rate pressure.",
+    "ON RRP +$19.67bn in 20 sessions: tighter dollar liquidity."
+   ],
+   "top_tension": [
+    {
+     "label": "Korean won (USD/KRW)",
+     "short": "KRW",
+     "tension": 56,
+     "priced_in": 88,
+     "flow": -4,
+     "delta": "+0.5% (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 54,
+     "priced_in": 41,
+     "flow": 9,
+     "delta": "+5.5% (20 sessions)"
+    },
+    {
+     "label": "US investment-grade credit",
+     "short": "IG Credit",
+     "tension": 49,
+     "priced_in": 0,
+     "flow": -35,
+     "delta": "+10 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261218008351320"
+   }
   }
  ]
 }

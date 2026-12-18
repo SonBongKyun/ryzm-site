@@ -1,42 +1,42 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-18T08:58+09:00",
+  "generated_at": "2026-12-18T15:58+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "KOSPI",
-      "metric_value": 5153.66,
-      "delta": "+2.26% d/d",
+      "metric_value": 5150.48,
+      "delta": "-0.06% d/d",
       "priced_in_score": 50,
-      "momentum_score": 15,
-      "tension_score": 55,
-      "claim": "The KOSPI closed up 2.26% at 5,153.66 on December 17, 2026, with institutions buying a net 837.4 billion won of shares while foreign and retail investors sold a combined net 859 billion won, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261217006752320",
-      "published_at": "2026-12-17"
+      "momentum_score": 0,
+      "tension_score": 50,
+      "claim": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261218008351320",
+      "published_at": "2026-12-18"
     },
     {
       "node_id": "asia_early_signal",
-      "asset_or_theme": "Korean won (USD/KRW)",
-      "metric_value": 1344.8,
-      "delta": "won +5.2 vs prior close",
-      "priced_in_score": 55,
-      "momentum_score": 5,
-      "tension_score": 50,
-      "claim": "The dollar was quoted at 1,344.8 won as of 3:30 p.m. KST on December 17, 2026, down from 1,350.0 won, meaning the won strengthened against the dollar, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261217007400320",
-      "published_at": "2026-12-17"
+      "asset_or_theme": "Yen carry (USD/JPY)",
+      "metric_value": 1.5,
+      "delta": "+25 bp policy rate",
+      "priced_in_score": 70,
+      "momentum_score": 10,
+      "tension_score": 55,
+      "claim": "The Bank of Japan voted 7-2 on December 18, 2026 to set its guideline for the uncollateralized overnight call rate at around 1.5%, effective December 21, and raised the basic loan rate to 1.75%.",
+      "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "published_at": "2026-12-18"
     },
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": "about 3 weeks of supplier inventory",
-      "delta": "vs 15-20 weeks in 2023",
+      "metric_value": 38,
+      "delta": "+4 pp vs 2025 (Samsung DRAM share)",
       "priced_in_score": 55,
       "momentum_score": 5,
-      "tension_score": 50,
-      "claim": "Samsung Securities put inventory at Samsung Electronics, SK hynix and Micron at around three weeks, compared with 15 to 20 weeks in the 2023 downturn, Yonhap Infomax reported on December 17, 2026.",
-      "source_url": "https://en.infomaxai.com/news/articleView.html?idxno=153590",
-      "published_at": "2026-12-17"
+      "tension_score": 45,
+      "claim": "Counterpoint Research expects Samsung Electronics to hold 38% of global DRAM revenue in 2026, ahead of SK hynix at 28%, after SK hynix led in 2025 with 35% against Samsung's 34%, Yonhap reported on December 18, 2026.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261218008500320",
+      "published_at": "2026-12-18"
     }
   ]
 }
