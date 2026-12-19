@@ -1,7 +1,7 @@
 ---
 title: US-Korea 10-year gap widens to 134.5 bp as the KTB curve flattens and the won stays firm
 date: 2026-12-18
-description: From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long yields fell after the Bank of Korea hike, while USD/KRW stayed near the strong end of its 1-year range.
+description: From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long yields fell more than US yields, while USD/KRW stayed near the strong end of its 1-year range.
 category: Korea Bridge
 tags: Korea Bridge, KTB, USD/KRW, Bank of Korea, US Treasuries
 og: /assets/og/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18.png
@@ -62,7 +62,7 @@ Interpretation: A wider 10-year gap raises the yield pickup on unhedged US bonds
 
 Three data limits apply. First, the snapshot predates the Dec 18 Bank of Japan decision, the first full US session after Micron's earnings, and the Dec 18 KRX regular session and Seoul FX day session. Second, the dashboard's USD/KRW of 1,339.50 is a Yahoo Finance quote with a 20-session base near Nov 19, while ECOS figures are Seoul 15:30 closes from Nov 18. Third, the FedWatch probability comes from a press report.
 
-Two checks would show the gap moving into other markets. If KTB long yields rise more than US 10-year yields, the gap narrows from the Korean side; on Dec 17 both rose and the gap widened 1.8 bp from 132.7 bp. If exporter dollar sales slow into year-end while foreign equity selling continues, the gap's effect on USD/KRW would become easier to observe. A Bank of Japan decision that changes yen funding conditions could also affect regional FX ([why USD/KRW matters for global investors](/articles/why-does-usd-krw-matter-for-global-investors/)). Track updates in [RYZM Briefs](/briefs/) and the [macro regime guide](/regime/).
+Two checks would show the gap moving into other markets. If KTB long yields rise more than US 10-year yields, the gap narrows from the Korean side; on Dec 17 both rose and the gap widened 1.8 bp from 132.7 bp. If exporter dollar sales slow into year-end while foreign equity selling continues, that would show how USD/KRW trades with less of that dollar supply. A Bank of Japan decision that changes yen funding conditions could also affect regional FX ([why USD/KRW matters for global investors](/articles/why-does-usd-krw-matter-for-global-investors/)). Track updates in [RYZM Briefs](/briefs/) and the [macro regime guide](/regime/).
 
 ## Sources
 

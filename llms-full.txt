@@ -49,13 +49,13 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 18 22:40 KST (data through 2026-12-18)
+Snapshot: Dec 19 15:40 KST (data through 2026-12-18)
 
-Stagflation Defense: Rate pressure stands at +5.8 and liquidity flow stands at -33.4 on a -50 to +50 scale (1W ago: rates -12.1, liquidity -29.4).
+Stagflation Defense: Rate pressure stands at +10.0 and liquidity flow stands at -31.3 on a -50 to +50 scale (1W ago: rates -12.1, liquidity -29.4).
 
-Primary 20-session drivers: DXY +2.2% in 20 sessions: tighter dollar liquidity. SOFR +27 bp in 20 sessions: more rate pressure. ON RRP +$19.67bn in 20 sessions: tighter dollar liquidity.
+Primary 20-session drivers: DXY +2.4% in 20 sessions: tighter dollar liquidity. SOFR +27 bp in 20 sessions: more rate pressure. US 2Y +5 bp in 20 sessions: more rate pressure.
 
-Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.
+Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. SK hynix held 35% of the global DRAM market by revenue in 2025, narrowly ahead of Samsung Electronics at 34%, according to Counterpoint Research data reported by Yonhap on December 18, 2026.
 
 ### What the Regime Dial reads
 
@@ -113,17 +113,17 @@ No. Inflation Re-acceleration Shock, Yen Carry Unwind / Liquidity Crunch, and Ra
 
 URL: https://ryzm.app/priced-in-map/
 Type: Tool
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 18 22:40 KST (data through 2026-12-18) · Backdrop: Stagflation Defense
+Snapshot: Dec 19 15:40 KST (data through 2026-12-18) · Backdrop: Stagflation Defense
 
-Highest tension signals: KRW (tension 59, priced-in 86%, flow -7), US Semis (tension 54, priced-in 41%, flow +9), IG Credit (tension 49, priced-in 0%, flow -35).
+Highest tension signals: KRW (tension 63, priced-in 86%, flow -2), US 10Y (tension 49, priced-in 25%, flow +8), BTC Lev (tension 48, priced-in 95%, flow +21).
 
-Signals in the 75+ Crowded Zone: KRW (86%), DXY (96%).
+Signals in the 75+ Crowded Zone: KRW (86%), BTC Lev (95%), DXY (98%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +5.8, liquidity -33.4).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +10.0, liquidity -31.3).
 
 ### What the Priced-In Bubble Map reads
 
@@ -181,7 +181,7 @@ URL: https://ryzm.app/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/
 Type: Korea Bridge brief
 Published: 2026-12-18
 
-From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long yields fell after the Bank of Korea hike, while USD/KRW stayed near the strong end of its 1-year range.
+From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long yields fell more than US yields, while USD/KRW stayed near the strong end of its 1-year range.
 
 
 ### Rate pressure returns while Korean long yields stay low
@@ -238,7 +238,7 @@ Interpretation: A wider 10-year gap raises the yield pickup on unhedged US bonds
 
 Three data limits apply. First, the snapshot predates the Dec 18 Bank of Japan decision, the first full US session after Micron's earnings, and the Dec 18 KRX regular session and Seoul FX day session. Second, the dashboard's USD/KRW of 1,339.50 is a Yahoo Finance quote with a 20-session base near Nov 19, while ECOS figures are Seoul 15:30 closes from Nov 18. Third, the FedWatch probability comes from a press report.
 
-Two checks would show the gap moving into other markets. If KTB long yields rise more than US 10-year yields, the gap narrows from the Korean side; on Dec 17 both rose and the gap widened 1.8 bp from 132.7 bp. If exporter dollar sales slow into year-end while foreign equity selling continues, the gap's effect on USD/KRW would become easier to observe. A Bank of Japan decision that changes yen funding conditions could also affect regional FX ([why USD/KRW matters for global investors](https://ryzm.app/articles/why-does-usd-krw-matter-for-global-investors/)). Track updates in [RYZM Briefs](https://ryzm.app/briefs/) and the [macro regime guide](https://ryzm.app/regime/).
+Two checks would show the gap moving into other markets. If KTB long yields rise more than US 10-year yields, the gap narrows from the Korean side; on Dec 17 both rose and the gap widened 1.8 bp from 132.7 bp. If exporter dollar sales slow into year-end while foreign equity selling continues, that would show how USD/KRW trades with less of that dollar supply. A Bank of Japan decision that changes yen funding conditions could also affect regional FX ([why USD/KRW matters for global investors](https://ryzm.app/articles/why-does-usd-krw-matter-for-global-investors/)). Track updates in [RYZM Briefs](https://ryzm.app/briefs/) and the [macro regime guide](https://ryzm.app/regime/).
 
 ### Sources
 
