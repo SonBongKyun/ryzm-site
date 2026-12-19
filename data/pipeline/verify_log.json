@@ -1,10 +1,10 @@
 {
- "run_id": "20261219T0850",
+ "run_id": "20261219T1550",
  "verdicts": [
   {
    "claim_id": "c59ab1106824",
-   "verdict": "keep",
-   "reason": "Yonhap Dec 18: KOSPI -3.18 pts, -0.06%, to 5,150.48; foreigners -294.87bn, institutions +422.79bn won."
+   "verdict": "drop",
+   "reason": "Figures match Yonhap Dec 18, but the verifier did not vouch for other market figures in the same article."
   },
   {
    "claim_id": "8ae7b484221d",
@@ -12,24 +12,24 @@
    "reason": "BOJ Dec 18 statement: 7-2 vote, call rate around 1.5%, basic loan rate 1.75%, effective Dec 21."
   },
   {
-   "claim_id": "599c32a0a78d",
+   "claim_id": "89716860b437",
    "verdict": "keep",
-   "reason": "Yonhap Dec 18 citing Counterpoint: Samsung 38%, SK hynix 28% in 2026; SK hynix 35%, Samsung 34% in 2025."
+   "reason": "Yonhap Dec 18 citing Counterpoint: 2025 DRAM revenue share SK hynix 35%, Samsung 34%."
   },
   {
-   "claim_id": "4c1592858318",
+   "claim_id": "6452675bf353",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000073 at 2026-12-18 16:00 UTC, 0.000061 at 08:00 UTC."
+   "reason": "Bitget API: 0.000021 at 2026-12-19 00:00 UTC, 0.000073 at 2026-12-18 16:00 UTC."
   },
   {
-   "claim_id": "2faae08c8333",
+   "claim_id": "dc0a34b0cfcf",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000077 at 2026-12-18 16:00 UTC, 0.000033 at 08:00 UTC."
+   "reason": "Bitget API: 0.0001 at 2026-12-19 00:00 UTC, 0.000077 at 2026-12-18 16:00 UTC."
   },
   {
-   "claim_id": "ebb0b55d1fdd",
+   "claim_id": "534f136f5471",
    "verdict": "keep",
-   "reason": "TokenPost Dec 18: $89.352M net outflow on Dec 17, six consecutive days."
+   "reason": "TokenPost Dec 19: $12.55M net inflow on Dec 18, ending six consecutive outflow days."
   },
   {
    "claim_id": "47bd29ea09fd",
@@ -42,9 +42,9 @@
    "reason": "FRED: 1.03 on Dec 16, 0.99 on Dec 17."
   },
   {
-   "claim_id": "63c12a8c5e67",
+   "claim_id": "8622b75abcb8",
    "verdict": "keep",
-   "reason": "DOL release Dec 17: claims 181,000, down 14,000; 4-week average 187,000."
+   "reason": "FRED ICSA: 181,000 seasonally adjusted for week ending Dec 12, updated Dec 17."
   },
   {
    "claim_id": "0ee76b887e53",

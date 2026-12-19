@@ -1,34 +1,37 @@
 {
- "generated_at": "2026-12-19T08:52+09:00",
- "snapshot_stamp": "Dec 19 08:40 KST",
- "returned_nodes": 4,
+ "generated_at": "2026-12-19T15:56+09:00",
+ "snapshot_stamp": "Dec 19 15:40 KST",
+ "returned_nodes": 3,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-19T08:50+09:00",
+   "generated_at": "2026-12-19T15:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
-   "status": "ok",
-   "source": "current",
+   "status": "fallback",
+   "source": "lastgood",
    "generated_at": "2026-12-19T08:50+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-19T08:50+09:00",
+   "generated_at": "2026-12-19T15:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-19T08:50+09:00",
+   "generated_at": "2026-12-19T15:50+09:00",
    "items": 2
   }
  },
- "warnings": [],
+ "warnings": [
+  "WARNING node global_credit_macro not returned (stale); using last valid cache",
+  "WARNING returned_nodes=3 (expected 4)"
+ ],
  "compass": {
   "x": -31.3,
   "y": 10.0,
@@ -134,14 +137,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,344.00",
-   "delta": "+0.7% (20 sessions)",
-   "priced_in_score": 86.7,
-   "momentum_score": -6.2,
-   "tension_score": 58.1,
-   "claim": "USD/KRW at 1,344.00 on Dec 18; +0.7% over 20 sessions; 13% of its 1-year range.",
+   "metric_value": "1,347.00",
+   "delta": "+0.2% (20 sessions)",
+   "priced_in_score": 85.5,
+   "momentum_score": -1.8,
+   "tension_score": 62.8,
+   "claim": "USD/KRW at 1,347.00 on Dec 19; +0.2% over 20 sessions; 14% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-   "published_at": "2026-12-18",
+   "published_at": "2026-12-19",
    "id": "krw",
    "series_key": "USDKRW",
    "group": "Korea",
@@ -149,9 +152,9 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "Yahoo Finance (KRW=X)",
-   "z20": 0.25,
-   "z5": 0.98,
-   "delta_value": 0.69,
+   "z20": 0.07,
+   "z5": 1.28,
+   "delta_value": 0.2,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -161,7 +164,7 @@
    },
    "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
    "short": "KRW",
-   "range_pct": 13,
+   "range_pct": 14,
    "range_label": "1-year",
    "notes": []
   },
@@ -197,13 +200,7 @@
    "short": "KOSPI",
    "range_pct": 23,
    "range_label": "1-year",
-   "notes": [
-    {
-     "claim": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
-     "source_url": "https://en.yna.co.kr/view/AEN20261218008351320",
-     "published_at": "2026-12-18"
-    }
-   ]
+   "notes": []
   },
   {
    "node_id": "asia_early_signal",
@@ -239,7 +236,7 @@
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "Counterpoint Research expects Samsung Electronics to hold 38% of global DRAM revenue in 2026, ahead of SK hynix at 28%, after SK hynix led in 2025 with 35% against Samsung's 34%, Yonhap reported on December 18, 2026.",
+     "claim": "SK hynix held 35% of the global DRAM market by revenue in 2025, narrowly ahead of Samsung Electronics at 34%, according to Counterpoint Research data reported by Yonhap on December 18, 2026.",
      "source_url": "https://en.yna.co.kr/view/AEN20261218008500320",
      "published_at": "2026-12-18"
     }
@@ -278,6 +275,46 @@
    "range_pct": 75,
    "range_label": "1-year",
    "notes": []
+  },
+  {
+   "node_id": "crypto_leverage",
+   "asset_or_theme": "BTC leverage (perp funding)",
+   "metric_value": "0.93 bp/8h",
+   "delta": "+0.36 bp/8h (20 sessions)",
+   "priced_in_score": 94.7,
+   "momentum_score": 20.6,
+   "tension_score": 47.7,
+   "claim": "BTC perp funding at 0.93 bp/8h on Dec 19; +0.36 bp/8h over 20 sessions; 95% of its 167-day range.",
+   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+   "published_at": "2026-12-19",
+   "id": "btc_lev",
+   "series_key": "BTCFUND",
+   "group": "Crypto",
+   "orientation": 1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "Binance USD-M futures funding history",
+   "z20": 0.88,
+   "z5": 2.37,
+   "delta_value": 0.356,
+   "delta_unit": "level",
+   "sens": {
+    "priced_in_x": 0.35,
+    "priced_in_y": -0.1,
+    "flow_x": 0.4,
+    "flow_y": -0.1
+   },
+   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+   "short": "BTC Lev",
+   "range_pct": 95,
+   "range_label": "167-day",
+   "notes": [
+    {
+     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0021% per eight hours at 00:00 UTC on December 19, 2026, down from 0.0073% at 16:00 UTC on December 18.",
+     "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
+     "published_at": "2026-12-19"
+    }
+   ]
   },
   {
    "node_id": "asia_early_signal",
@@ -346,46 +383,6 @@
    "range_pct": 98,
    "range_label": "1-year",
    "notes": []
-  },
-  {
-   "node_id": "global_credit_macro",
-   "asset_or_theme": "US investment-grade credit",
-   "metric_value": "0.99%",
-   "delta": "+5 bp (20 sessions)",
-   "priced_in_score": 13.3,
-   "momentum_score": -20.8,
-   "tension_score": 26.7,
-   "claim": "US investment-grade OAS at 0.99% on Dec 17; +5 bp over 20 sessions; 87% of its 1-year range.",
-   "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-   "published_at": "2026-12-17",
-   "id": "ig",
-   "series_key": "IGOAS",
-   "group": "Credit",
-   "orientation": -1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "FRED (BAMLC0A0CM, ICE BofA)",
-   "z20": 0.89,
-   "z5": 0.65,
-   "delta_value": 5.0,
-   "delta_unit": "bp",
-   "sens": {
-    "priced_in_x": 0.15,
-    "priced_in_y": -0.1,
-    "flow_x": 0.2,
-    "flow_y": -0.1
-   },
-   "read": "Shows how easily large borrowers fund themselves.",
-   "short": "IG Credit",
-   "range_pct": 87,
-   "range_label": "1-year",
-   "notes": [
-    {
-     "claim": "The ICE BofA US Corporate Index option-adjusted spread narrowed to 0.99% on December 17, 2026 from 1.03% on December 16.",
-     "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-     "published_at": "2026-12-17"
-    }
-   ]
   }
  ],
  "editorial": [
@@ -405,22 +402,32 @@
   },
   {
    "asset_or_theme": "US jobless claims",
-   "claim": "US initial jobless claims fell by 14,000 to a seasonally adjusted 181,000 in the week ending December 12, 2026, and the four-week average was 187,000, the Labor Department reported on December 17.",
-   "source_url": "https://oui.doleta.gov/press/2026/121726.pdf",
+   "claim": "US initial jobless claims were a seasonally adjusted 181,000 in the week ending December 12, 2026, according to Labor Department data published by FRED on December 17.",
+   "source_url": "https://fred.stlouisfed.org/series/ICSA",
    "published_at": "2026-12-17",
    "score_method": "llm"
   },
   {
    "asset_or_theme": "US spot bitcoin ETF flows",
-   "claim": "US spot bitcoin exchange-traded funds recorded $89.35 million in net outflows on December 17, 2026, a sixth straight trading day of outflows, TokenPost reported.",
-   "source_url": "https://www.tokenpost.com/news/investing/77939",
-   "published_at": "2026-12-18",
+   "claim": "US spot bitcoin exchange-traded funds took in a net $12.55 million on December 18, 2026, ending six consecutive trading days of outflows, TokenPost reported, citing SoSoValue.",
+   "source_url": "https://www.tokenpost.com/news/investing/78732",
+   "published_at": "2026-12-19",
    "score_method": "llm"
   }
  ],
- "claims_kept": 12,
- "claims_dropped": [],
+ "claims_kept": 11,
+ "claims_dropped": [
+  {
+   "claim_id": "c59ab1106824",
+   "node_id": "asia_early_signal",
+   "reason": "Figures match Yonhap Dec 18, but the verifier did not vouch for other market figures in the same article."
+  }
+ ],
  "claims_rejected": [],
- "stale_series": [],
- "source_errors": []
+ "stale_series": [
+  "HYOAS"
+ ],
+ "source_errors": [
+  "HYOAS: HTTP Error 403: Forbidden"
+ ]
 }

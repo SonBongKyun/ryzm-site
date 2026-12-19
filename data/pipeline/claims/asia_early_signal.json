@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-19T08:55+09:00",
+  "generated_at": "2026-12-19T15:55+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -29,12 +29,12 @@
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": 38,
-      "delta": "+4 pp vs 2025 (Samsung DRAM share)",
+      "metric_value": 35,
+      "delta": "1 pp ahead of Samsung (2025 DRAM share)",
       "priced_in_score": 55,
-      "momentum_score": 5,
+      "momentum_score": 0,
       "tension_score": 45,
-      "claim": "Counterpoint Research expects Samsung Electronics to hold 38% of global DRAM revenue in 2026, ahead of SK hynix at 28%, after SK hynix led in 2025 with 35% against Samsung's 34%, Yonhap reported on December 18, 2026.",
+      "claim": "SK hynix held 35% of the global DRAM market by revenue in 2025, narrowly ahead of Samsung Electronics at 34%, according to Counterpoint Research data reported by Yonhap on December 18, 2026.",
       "source_url": "https://en.yna.co.kr/view/AEN20261218008500320",
       "published_at": "2026-12-18"
     }

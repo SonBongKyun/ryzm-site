@@ -1,6 +1,6 @@
 {
   "node_id": "global_credit_macro",
-  "generated_at": "2026-12-19T08:55+09:00",
+  "generated_at": "2026-12-19T15:55+09:00",
   "items": [
     {
       "node_id": "global_credit_macro",
@@ -30,12 +30,12 @@
       "node_id": "global_credit_macro",
       "asset_or_theme": "US jobless claims",
       "metric_value": "181,000",
-      "delta": "-14,000 w/w",
+      "delta": "week ending Dec 12",
       "priced_in_score": 55,
       "momentum_score": 5,
       "tension_score": 40,
-      "claim": "US initial jobless claims fell by 14,000 to a seasonally adjusted 181,000 in the week ending December 12, 2026, and the four-week average was 187,000, the Labor Department reported on December 17.",
-      "source_url": "https://oui.doleta.gov/press/2026/121726.pdf",
+      "claim": "US initial jobless claims were a seasonally adjusted 181,000 in the week ending December 12, 2026, according to Labor Department data published by FRED on December 17.",
+      "source_url": "https://fred.stlouisfed.org/series/ICSA",
       "published_at": "2026-12-17"
     }
   ]
