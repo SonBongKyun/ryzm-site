@@ -1370,8 +1370,9 @@ body > footer a:hover { color: var(--gold-2) !important; }
 .prose hr { border-color: var(--line) !important; }
 code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
 
-/* The standalone dial loads dashboard.css last. Outrank its paper defaults. */
+/* Both standalone tools load dashboard.css last. Outrank its paper defaults. */
 .ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"],
+.ryzm-dash.tool-map[data-theme="paper"],
 .ryzm-dash.tool-dial[data-theme="paper"] {
   --rd-bg: #131518; --rd-surface: #131518; --rd-surface-2: #1a1d21;
   --rd-border: rgba(236,229,214,.10); --rd-border-strong: rgba(236,229,214,.22);
@@ -1380,6 +1381,15 @@ code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
   --rd-accent: #d6b36a; --rd-accent-ink: #e6c987; --rd-terra: #d6b36a; --rd-terra-ink: #e6c987;
   color: var(--text);
 }
+/* Bubble outlines, active labels and tooltip headings share the group inks. */
+.ryzm-dash.tool-map[data-theme="paper"] {
+  --ink-teal-d: #83c6d5; --ink-plum-d: var(--purple);
+  --ink-terra-d: var(--coral); --ink-ochre-d: var(--amber);
+}
+.ryzm-dash.tool-map .bm-layer.has-hover .bm-b:not(.is-hover) { opacity: .8; }
+.ryzm-dash.tool-map .tt-list li.is-sel button { background-color: var(--surface-3); }
+.ryzm-dash.tool-map .tt-list li.is-sel .tt-name { color: var(--rd-accent-ink); }
+.ryzm-dash.tool-map .sc-pill[aria-pressed="true"]:hover { color: #141210 !important; }
 .ryzm-dash.tool-dial .cmp-ql { fill: var(--rd-text-2) !important; }
 .ryzm-dash.tool-dial .cmp-ql.on { fill: var(--rd-accent-ink) !important; }
 body:has(> section.market-read) > .ryzm-dash { --rd-hair: rgba(236,229,214,.10); }
