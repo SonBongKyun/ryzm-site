@@ -2505,6 +2505,13 @@ def write_v2_pages(arts, briefs):
             "date_label": fmt_date(a["date"]), "summary": a.get("desc") or "",
             "tags": a.get("tags") or [], "categories": a.get("categories") or [],
         })
+    # Use the edition date from the book page, not the market rebuild date.
+    items.append({
+        "kind": "Book", "title": "PRICED IN: A Visual Guide to Interest Rates and Market Reactions",
+        "url": "/book/priced-in/", "date": "2026-10-08", "date_label": "Oct 2026",
+        "summary": "A four-chapter guide to interest rates and market reactions, with a free illustrated preview.",
+        "tags": [], "categories": [],
+    })
     items.sort(key=lambda d: d["date"], reverse=True)
     with open(os.path.join(ROOT, "search-index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"version": 1, "site": SITE, "count": len(items), "items": items}, f,
