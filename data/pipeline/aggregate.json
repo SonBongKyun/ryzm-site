@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-19T15:56+09:00",
- "snapshot_stamp": "Dec 19 15:40 KST",
+ "generated_at": "2026-12-19T22:53+09:00",
+ "snapshot_stamp": "Dec 19 22:40 KST",
  "returned_nodes": 3,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-19T15:50+09:00",
+   "generated_at": "2026-12-19T22:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
@@ -18,13 +18,13 @@
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-19T15:50+09:00",
+   "generated_at": "2026-12-19T22:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-19T15:50+09:00",
+   "generated_at": "2026-12-19T22:50+09:00",
    "items": 2
   }
  },
@@ -200,7 +200,13 @@
    "short": "KOSPI",
    "range_pct": 23,
    "range_label": "1-year",
-   "notes": []
+   "notes": [
+    {
+     "claim": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
+     "source_url": "https://en.yna.co.kr/view/AEN20261218008351320",
+     "published_at": "2026-12-18"
+    }
+   ]
   },
   {
    "node_id": "asia_early_signal",
@@ -277,46 +283,6 @@
    "notes": []
   },
   {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.93 bp/8h",
-   "delta": "+0.36 bp/8h (20 sessions)",
-   "priced_in_score": 94.7,
-   "momentum_score": 20.6,
-   "tension_score": 47.7,
-   "claim": "BTC perp funding at 0.93 bp/8h on Dec 19; +0.36 bp/8h over 20 sessions; 95% of its 167-day range.",
-   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-   "published_at": "2026-12-19",
-   "id": "btc_lev",
-   "series_key": "BTCFUND",
-   "group": "Crypto",
-   "orientation": 1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "Binance USD-M futures funding history",
-   "z20": 0.88,
-   "z5": 2.37,
-   "delta_value": 0.356,
-   "delta_unit": "level",
-   "sens": {
-    "priced_in_x": 0.35,
-    "priced_in_y": -0.1,
-    "flow_x": 0.4,
-    "flow_y": -0.1
-   },
-   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-   "short": "BTC Lev",
-   "range_pct": 95,
-   "range_label": "167-day",
-   "notes": [
-    {
-     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0021% per eight hours at 00:00 UTC on December 19, 2026, down from 0.0073% at 16:00 UTC on December 18.",
-     "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
-     "published_at": "2026-12-19"
-    }
-   ]
-  },
-  {
    "node_id": "asia_early_signal",
    "asset_or_theme": "US semiconductors (SOX)",
    "metric_value": "10,194.41",
@@ -349,6 +315,46 @@
    "range_pct": 41,
    "range_label": "1-year",
    "notes": []
+  },
+  {
+   "node_id": "crypto_leverage",
+   "asset_or_theme": "BTC leverage (perp funding)",
+   "metric_value": "0.79 bp/8h",
+   "delta": "+0.22 bp/8h (20 sessions)",
+   "priced_in_score": 84.7,
+   "momentum_score": 13.1,
+   "tension_score": 43.9,
+   "claim": "BTC perp funding at 0.79 bp/8h on Dec 19; +0.22 bp/8h over 20 sessions; 85% of its 166-day range.",
+   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+   "published_at": "2026-12-19",
+   "id": "btc_lev",
+   "series_key": "BTCFUND",
+   "group": "Crypto",
+   "orientation": 1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "Binance USD-M futures funding history",
+   "z20": 0.54,
+   "z5": 1.98,
+   "delta_value": 0.217,
+   "delta_unit": "level",
+   "sens": {
+    "priced_in_x": 0.35,
+    "priced_in_y": -0.1,
+    "flow_x": 0.4,
+    "flow_y": -0.1
+   },
+   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+   "short": "BTC Lev",
+   "range_pct": 85,
+   "range_label": "166-day",
+   "notes": [
+    {
+     "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0024% per eight hours at 08:00 UTC on December 19, 2026, compared with 0.0021% at 00:00 UTC.",
+     "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
+     "published_at": "2026-12-19"
+    }
+   ]
   },
   {
    "node_id": "rates_funding",
@@ -415,19 +421,26 @@
    "score_method": "llm"
   }
  ],
- "claims_kept": 11,
+ "claims_kept": 10,
  "claims_dropped": [
   {
-   "claim_id": "c59ab1106824",
-   "node_id": "asia_early_signal",
-   "reason": "Figures match Yonhap Dec 18, but the verifier did not vouch for other market figures in the same article."
+   "claim_id": "47bd29ea09fd",
+   "node_id": "global_credit_macro",
+   "reason": "FRED refused access during this check, so the figures could not be confirmed."
+  },
+  {
+   "claim_id": "08bf79e4877c",
+   "node_id": "global_credit_macro",
+   "reason": "FRED refused access during this check, so the figures could not be confirmed."
   }
  ],
  "claims_rejected": [],
  "stale_series": [
-  "HYOAS"
+  "HYOAS",
+  "IGOAS"
  ],
  "source_errors": [
-  "HYOAS: HTTP Error 403: Forbidden"
+  "HYOAS: HTTP Error 403: Forbidden",
+  "IGOAS: HTTP Error 403: Forbidden"
  ]
 }

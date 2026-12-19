@@ -1,10 +1,10 @@
 {
- "run_id": "20261219T1550",
+ "run_id": "20261219T2250",
  "verdicts": [
   {
    "claim_id": "c59ab1106824",
-   "verdict": "drop",
-   "reason": "Figures match Yonhap Dec 18, but the verifier did not vouch for other market figures in the same article."
+   "verdict": "keep",
+   "reason": "Yonhap Dec 18: KOSPI lost 3.18 points, 0.06%, to 5,150.48; foreigners net sold 294.87bn won, institutions net bought 422.79bn won."
   },
   {
    "claim_id": "8ae7b484221d",
@@ -14,37 +14,37 @@
   {
    "claim_id": "89716860b437",
    "verdict": "keep",
-   "reason": "Yonhap Dec 18 citing Counterpoint: 2025 DRAM revenue share SK hynix 35%, Samsung 34%."
+   "reason": "Yonhap Dec 18 citing Counterpoint: 2025 DRAM share SK hynix 35%, Samsung 34%."
   },
   {
-   "claim_id": "6452675bf353",
+   "claim_id": "935420e0bdbb",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000021 at 2026-12-19 00:00 UTC, 0.000073 at 2026-12-18 16:00 UTC."
+   "reason": "Bitget API: 0.000024 at 2026-12-19 08:00 UTC, 0.000021 at 00:00 UTC."
   },
   {
-   "claim_id": "dc0a34b0cfcf",
+   "claim_id": "ed5dadd4e53a",
    "verdict": "keep",
-   "reason": "Bitget API: 0.0001 at 2026-12-19 00:00 UTC, 0.000077 at 2026-12-18 16:00 UTC."
+   "reason": "Bitget API: 0.000084 at 2026-12-19 08:00 UTC, 0.0001 at 00:00 UTC."
   },
   {
    "claim_id": "534f136f5471",
    "verdict": "keep",
-   "reason": "TokenPost Dec 19: $12.55M net inflow on Dec 18, ending six consecutive outflow days."
+   "reason": "TokenPost Dec 19 citing SoSoValue: $12.55M inflow on Dec 18, ending six trading days of outflows."
   },
   {
    "claim_id": "47bd29ea09fd",
-   "verdict": "keep",
-   "reason": "FRED CSV: 3.91 on Dec 15, 3.89 on Dec 16, 3.71 on Dec 17."
+   "verdict": "drop",
+   "reason": "FRED refused access during this check, so the figures could not be confirmed."
   },
   {
    "claim_id": "08bf79e4877c",
-   "verdict": "keep",
-   "reason": "FRED: 1.03 on Dec 16, 0.99 on Dec 17."
+   "verdict": "drop",
+   "reason": "FRED refused access during this check, so the figures could not be confirmed."
   },
   {
    "claim_id": "8622b75abcb8",
    "verdict": "keep",
-   "reason": "FRED ICSA: 181,000 seasonally adjusted for week ending Dec 12, updated Dec 17."
+   "reason": "FRED ICSA page: 181,000 seasonally adjusted for week ending Dec 12, updated Dec 17."
   },
   {
    "claim_id": "0ee76b887e53",
@@ -54,7 +54,7 @@
   {
    "claim_id": "e0a5a07e299a",
    "verdict": "keep",
-   "reason": "NY Fed API: SOFR 4.17% on Dec 17 from 4.18% on Dec 16, volume $3,257bn."
+   "reason": "NY Fed API: SOFR 4.17% on Dec 17, 4.18% on Dec 16, volume $3,257bn."
   },
   {
    "claim_id": "b7cd53c1e087",

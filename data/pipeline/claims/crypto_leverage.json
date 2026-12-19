@@ -1,28 +1,28 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2026-12-19T15:55+09:00",
+  "generated_at": "2026-12-19T22:55+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.0021%/8h",
-      "delta": "-0.0052 pp vs prior",
+      "metric_value": "0.0024%/8h",
+      "delta": "+0.0003 pp vs prior",
       "priced_in_score": 50,
-      "momentum_score": -5,
+      "momentum_score": 0,
       "tension_score": 30,
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0021% per eight hours at 00:00 UTC on December 19, 2026, down from 0.0073% at 16:00 UTC on December 18.",
+      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0024% per eight hours at 08:00 UTC on December 19, 2026, compared with 0.0021% at 00:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-19"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
-      "metric_value": "0.0100%/8h",
-      "delta": "+0.0023 pp vs prior",
+      "metric_value": "0.0084%/8h",
+      "delta": "-0.0016 pp vs prior",
       "priced_in_score": 50,
-      "momentum_score": 10,
-      "tension_score": 40,
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0100% per eight hours at 00:00 UTC on December 19, 2026, up from 0.0077% at 16:00 UTC on December 18.",
+      "momentum_score": 0,
+      "tension_score": 35,
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0084% per eight hours at 08:00 UTC on December 19, 2026, down from 0.0100% at 00:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-19"
     },
