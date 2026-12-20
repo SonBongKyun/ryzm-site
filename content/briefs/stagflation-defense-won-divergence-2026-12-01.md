@@ -11,7 +11,7 @@ card: DXY 104.43 (+2.5% in 20 sessions); US 2-year 4.74% (+13 bp); USD/KRW 1,325
 
 ## From Safe-Haven Bond Crowding to Stagflation Defense
 
-At the RYZM dashboard snapshot generated at 2026-12-01T08:35+09:00 (inputs as of Dec 1 07:53 KST), the [Regime Dial](/regime-dial/) moved into Stagflation Defense. Global liquidity stands at -31.8 and rate pressure stands at +9.5. Five sessions earlier, on Nov 20, the ghost needle sat at x = -26.5 and y = -2.7 in Safe-Haven Bond Crowding, and the [Nov 28 brief](/briefs/dollar-liquidity-and-the-won-2026-11-28/) recorded x = -26.2 and y = -3.8.
+In the RYZM dashboard snapshot of Dec 1 07:53 KST, the [Regime Dial](/regime-dial/) moved into Stagflation Defense. Global liquidity stands at -31.8 and rate pressure stands at +9.5. Five sessions earlier, on Nov 20, the ghost needle sat at x = -26.5 and y = -2.7 in Safe-Haven Bond Crowding, and the [Nov 28 brief](/briefs/dollar-liquidity-and-the-won-2026-11-28/) recorded x = -26.2 and y = -3.8.
 
 {{regime-dial}}
 
@@ -23,7 +23,7 @@ Interpretation: Rising front-end Treasury yields paired with a one-year high in 
 
 ## Where the dollar-to-won bridge diverged
 
-The [Priced-In Bubble Map](/priced-in-map/) from the same 2026-12-01T08:35+09:00 snapshot shows that currency transmission stalled while equities took the 20-session drawdown.
+The [Priced-In Bubble Map](/priced-in-map/) from the same Dec 1 07:53 KST snapshot shows that currency transmission stalled while equities took the 20-session drawdown.
 
 {{priced-in-map}}
 

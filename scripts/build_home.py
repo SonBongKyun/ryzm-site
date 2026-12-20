@@ -8,6 +8,7 @@ The Tools page (/tools/) is written here too, from the home calendar and the
 published dashboard state, so both stay current with every deploy. close_ending.py
 then puts the next read and the email form at the end of each Close.
 """
+from datetime import datetime
 import html
 import json
 from pathlib import Path
@@ -106,7 +107,56 @@ BASIS = {"close": "Daily close", "Seoul close": "Seoul 15:30 KST mark", "delayed
 ZONE = {"US2Y": "US", "US10Y": "US", "SOFR": "US", "ON RRP": "US", "DXY": "US", "KOSPI": "Seoul", "USD/KRW": "London"}
 
 
-def sources_table(home, root):
+def won_prices(ticker, read, state, root):
+    try:
+        return won_table(ticker, read, state or {}, root)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return ""  # the table never stops a news deploy
+
+
+def won_table(ticker, read, state, root):
+    """Every USD/KRW price on the site with its source, its time and how far it is from the last Seoul close, or ""."""
+    number = lambda text: float(text.replace(",", ""))  # noqa: E731
+    rows, seoul = [], None
+    closes = []
+    for path in root.glob("articles/korea-close-*/index.html"):
+        try:
+            closes.append((datetime.strptime(path.parent.name[len("korea-close-"):], "%B-%d-%Y"), path))
+        except ValueError:
+            continue
+    for day, path in sorted(closes, reverse=True)[:3]:
+        page = path.read_text(encoding="utf-8")
+        head = page_guides.CLOSE_HEAD.search(page)
+        lines = re.findall(r"<p>.*?</p>", page[head.end():page.find("<h2", head.end())], re.S) if head else []
+        found = [r for p in lines for r in page_guides.close_rows(p) if r[0] == "USD/KRW"]
+        if found:
+            seoul = number(found[0][1])
+            rows.append(('<a href="/articles/%s/">Korea Close</a>' % path.parent.name, found[0][1], "%s %d, 15:30 in Seoul" % (day.strftime("%b"), day.day), "Seoul closing mark, sources in the Close"))
+            break
+    for label, value, day, basis in update_ticker.ITEM_RE.findall(ticker):
+        if label == "USD/KRW":
+            when = {"weekend": "%s, last price available on Friday afternoon in New York", "Seoul close": "%s, 15:30 in Seoul"}.get(basis, "%s, delayed quote")
+            rows.append(("Ticker and the table above", value, when % day, "Yahoo Finance"))
+    for b in (state.get("bubble_map") or {}).get("bubbles") or []:
+        if b.get("id") == "krw" and b.get("metric_value") and not b.get("stale"):
+            rows.append(('<a href="/priced-in-map/#readings">Priced-In Map</a>', html.escape(b["metric_value"]),
+                         html.escape(reading_aids.reading_day(b)) + (", in the map reading of %s" % html.escape(state["as_of"]) if state.get("as_of") else ""), "Yahoo Finance"))
+    if len(rows) < 2:
+        return ""
+    gap = lambda value: "" if seoul is None else "same" if abs(number(value) - seoul) < 0.05 else "%+.1f won" % (number(value) - seoul)  # noqa: E731
+    return """<h3 id="usd-krw">Why USD/KRW differs from page to page</h3>
+<p class="tbl-note">On weekdays the won trades nearly around the clock, so each price belongs to its own moment. These are the USD/KRW prices RYZM shows now.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Where</th><th scope="col">Price</th><th scope="col">Against the Seoul close</th><th scope="col">Moment</th><th scope="col">Source</th></tr></thead>
+<tbody>
+%s
+</tbody></table></div>
+<p class="tbl-note">The price chart below uses TradingView's own feed, which updates at other times. A brief keeps the price of its own date.</p>
+""" % "\n".join('<tr><th scope="row">%s</th><td data-label="Price">%s</td><td data-label="Against the Seoul close">%s</td><td data-label="Moment">%s</td><td data-label="Source">%s</td></tr>' % (
+        w, v, "this is the Seoul close" if "Korea Close" in w else gap(v), m, src) for w, v, m, src in rows)
+
+
+def sources_table(home, root, state=None):
     """Every ticker number with its date, timing and source. The values come from the ticker block itself."""
     try:
         known = json.loads((root / "data/snapshot.json").read_text(encoding="utf-8"))["items"].values()
@@ -130,9 +180,8 @@ def sources_table(home, root):
 <tbody>
 %s
 </tbody></table></div>
-<p class="tbl-note"><strong>Why USD/KRW can show two prices.</strong> The ticker uses a delayed Yahoo Finance quote, and Friday's last price over a weekend. The price chart below uses TradingView's own feed, which updates at other times. Korea Closes use the 15:30 KST mark in Seoul. Compare prices only when source and time match.</p>
-</section>
-""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown.</p>\n' % read if read else "", "\n".join(rows))
+%s</section>
+""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown.</p>\n' % read if read else "", "\n".join(rows), won_prices(ticker, read, state, root))
 
 
 def tools_main(home, state, root):
@@ -147,7 +196,7 @@ def tools_main(home, state, root):
     bubbles = [b for b in (state.get("bubble_map") or {}).get("bubbles") or []
                if not b.get("stale") and isinstance(b.get("tension"), (int, float))]
     bubbles.sort(key=lambda b: -b["tension"])
-    top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], round(b["tension"]))) for b in bubbles[:3])
+    top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], reading_aids.whole(b["tension"]))) for b in bubbles[:3])
     stamp = html.escape(dial.get("snapshot_stamp") or state.get("as_of") or "")
     dial_text = "The reading is unavailable right now."
     if dial:
@@ -177,7 +226,7 @@ def tools_main(home, state, root):
 <h2>Macro calendar</h2>
 {calendar}
 </section>
-{sources_table(home, root)}<section id="markets"></section>
+{sources_table(home, root, state)}<section id="markets"></section>
 </div>
 <script>
 (function () {{

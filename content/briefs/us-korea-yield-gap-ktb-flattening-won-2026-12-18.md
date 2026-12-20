@@ -10,7 +10,7 @@ card: US 10Y 4.99% on Dec 17 (-8 bp in 20 sessions); USD/KRW 1,339.50 on Dec 17 
 
 ## Rate pressure returns while Korean long yields stay low
 
-At the RYZM dashboard snapshot generated at 2026-12-18T08:54+09:00 (inputs as of Dec 18 08:40 KST), the [Regime Dial](/regime-dial/) moved back into Stagflation Defense at -32.8 on global liquidity and +5.5 on rate pressure. In the Dec 12 morning snapshot, with data through Dec 11, the needle sat at -29.4 and -12.1 in Safe-Haven Bond Crowding, so the rate pressure reading rose 17.6 points while liquidity stayed in contraction.
+In the RYZM dashboard snapshot of Dec 18 08:40 KST, the [Regime Dial](/regime-dial/) moved back into Stagflation Defense at -32.8 on global liquidity and +5.5 on rate pressure. In the Dec 12 morning snapshot, with data through Dec 11, the needle sat at -29.4 and -12.1 in Safe-Haven Bond Crowding, so the rate pressure reading rose 17.6 points while liquidity stayed in contraction.
 
 {{regime-dial}}
 
@@ -48,7 +48,7 @@ Interpretation: The 2-year yield sits above the Board's median dot, which is con
 
 ## How the wider gap met the won
 
-The [Priced-In Bubble Map](/priced-in-map/) from the same snapshot shows where USD/KRW sits in its 1-year range. It scores price history and does not measure how much of a rate gap a currency reflects.
+The [Priced-In Bubble Map](/priced-in-map/) from the same Dec 18 08:40 KST snapshot shows where USD/KRW sits in its 1-year range. It scores price history and does not measure how much of a rate gap a currency reflects.
 
 {{priced-in-map}}
 

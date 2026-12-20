@@ -27,6 +27,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 from pipeline import common as c  # noqa: E402
 from pipeline import tools_pages  # noqa: E402
+import brief_snapshots  # noqa: E402
+import reading_aids  # noqa: E402
 import site_chrome  # noqa: E402
 
 CONTENT_DIR = os.path.join(ROOT, "content", "briefs")
@@ -103,7 +105,12 @@ BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
   .be-regime { font-family: var(--serif); font-size: 20px; color: var(--text); margin-bottom: 6px; }
   .be-nums { font-family: var(--mono); font-size: 13px; color: var(--text); margin-bottom: 10px; }
   .be-drivers { margin: 0 0 8px 16px; font-size: 13.5px; color: var(--text-2); }
-  .be-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+  .be-map-svg + .be-nums { margin-top: 14px; }
+  .be-basis { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+  .be-narrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%%); }
+  .be-now { margin: 14px 0 0 !important; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); font-size: 15px !important; line-height: 1.6 !important; color: var(--text-2); }
+  .be-now a { white-space: nowrap; }
+  .be-foot { margin: 12px 0 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: var(--text-muted); }
   .brief-list { list-style: none; margin: 24px 0 40px; padding: 0; border-top: 1px solid var(--border); }
   .brief-card { padding: 22px 0; border-bottom: 1px solid var(--border); }
   .brief-card-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -182,77 +189,100 @@ def _inline_md(text):
     return out
 
 
-def _render_embed(kind, state, idx):
-    cp = state.get("compass") or {}
-    rg = state.get("regime") or {}
-    stamp = cp.get("snapshot_stamp") or state.get("as_of") or ""
+def _stamp(state):
+    return (state.get("compass") or {}).get("snapshot_stamp") or state.get("as_of") or ""
+
+
+def _fresh(state):
+    """The bubbles with a current value. The pipeline keeps an old one, marked stale, when a source fails."""
+    return [b for b in (state.get("bubble_map") or {}).get("bubbles") or [] if not b.get("stale")]
+
+
+def _top_tension(state, name=tools_pages._short):
+    bubbles = sorted(_fresh(state), key=lambda b: -float(b.get("tension", 0)))
+    return ", ".join("%s (%d)" % (name(b), reading_aids.whole(b.get("tension"))) for b in bubbles[:3])
+
+
+def _won(state):
+    """'USD/KRW 1,339.50 (Dec 17)' from a map reading, or ''."""
+    for b in _fresh(state):
+        if b.get("id") == "krw" and b.get("metric_value"):
+            return "USD/KRW %s (%s)" % (b["metric_value"], reading_aids.reading_day(b).replace(" (weekend quote)", ", weekend quote"))
+    return ""
+
+
+def _live_now(kind, live):
+    """The line under a kept picture that follows the dashboard. assets/js/brief-embeds.js writes the same words."""
+    cp, rg = live.get("compass") or {}, live.get("regime") or {}
     if kind == "regime-dial":
-        svg = tools_pages.render_compass_svg(state, svg_id="embed-compass-%d" % idx)
-        drivers = "".join("<li>%s</li>" % html.escape(d.get("text", "")) for d in (rg.get("drivers") or [])[:3])
-        return """<figure class="brief-embed ryzm-dash is-ready" data-theme="paper" data-embed="regime-dial">
-  <div class="be-head">
-    <div>
-      <div class="be-kicker">Live RYZM Tool Embed</div>
-      <div class="be-title">RYZM Regime Dial</div>
-    </div>
-    <div class="be-links">
-      <a href="/regime-dial/">Open full tool</a>
-      <a href="/regime/">Regime Ledger</a>
-    </div>
-  </div>
-  <div class="be-grid">
+        text = "%s, rate pressure %s, liquidity flow %s." % (rg.get("label") or "", tools_pages._sgn(cp.get("y", 0)), tools_pages._sgn(cp.get("x", 0))) if rg.get("label") else ""
+        if text and cp.get("stale"):
+            text = "waiting for new data. Last complete reading: " + text
+        link = '<a href="/regime-dial/">Open the live dial</a>'
+    else:
+        top, won = _top_tension(live, lambda b: b.get("short") or b.get("label") or ""), _won(live)
+        text = "%sHighest tension: %s." % (won + ". " if won else "", top) if top else ""
+        link = '<a href="/priced-in-map/">Open the live map</a>'
+    text = text or "waiting for new data."
+    if not _stamp(live):
+        return '<p class="be-now">%s</p>' % link
+    return '<p class="be-now"><strong>Live now, <span data-be-now="stamp">%s</span></strong> <span data-be-now="%s">%s</span> %s</p>' % (
+        html.escape(_stamp(live)), kind, html.escape(text), link)
+
+
+def _render_embed(kind, state, idx, kept=None):
+    """The dial or the map. With the reading the brief was written from, the picture is that reading and stays so."""
+    if kept and kind == "priced-in-map" and not kept["bubble_map"]["bubbles"]:
+        kept = None  # the reading had a dial and no map
+    shown = kept or state
+    cp, rg, stamp = shown.get("compass") or {}, shown.get("regime") or {}, html.escape(_stamp(shown))
+    if kind not in ("regime-dial", "priced-in-map"):
+        raise ValueError("Unknown brief embed shortcode: %s" % kind)
+    dial = kind == "regime-dial"
+    kicker = "Reading used in this brief" if kept else "Live RYZM tool"
+    basis = "%s. This picture stays as it was." % stamp if kept else "%s. Changes with each dashboard update." % stamp
+    if dial and not kept and cp.get("stale"):
+        basis = "%s. Waiting for new data, this is the last complete reading." % stamp
+    if not dial:  # an old value kept after a failed source is not drawn
+        shown = dict(shown, bubble_map=dict(shown.get("bubble_map") or {}, bubbles=_fresh(shown)))
+    if dial:
+        body = """<div class="be-grid">
     <div>%s</div>
     <div class="be-stats">
-      <div class="be-regime" data-be-field="regime">%s</div>
-      <div class="be-nums" data-be-field="nums">Rate pressure %s &middot; Liquidity flow %s</div>
-      <ul class="be-drivers" data-be-field="drivers">%s</ul>
+      <div class="be-regime">%s</div>
+      <div class="be-nums">Rate pressure %s &middot; Liquidity flow %s</div>
+      <ul class="be-drivers">%s</ul>
     </div>
-  </div>
-  <div class="be-foot">
-    <span data-be-field="stamp">Snapshot: %s</span>
-    <span>Sourced public data &middot; not a forecast</span>
-  </div>
-</figure>""" % (
-            svg,
-            html.escape(rg.get("label") or ""),
-            tools_pages._sgn(cp.get("y", 0)),
-            tools_pages._sgn(cp.get("x", 0)),
-            drivers,
-            html.escape(stamp),
-        )
-
-    if kind == "priced-in-map":
-        svg = tools_pages.render_bubble_svg(state, svg_id="embed-bubble-%d" % idx, width=520, height=280)
-        bubbles = sorted(
-            (state.get("bubble_map") or {}).get("bubbles") or [],
-            key=lambda b: -float(b.get("tension", 0)),
-        )
-        top = ", ".join(
-            "%s (%d)" % (tools_pages._short(b), round(float(b.get("tension", 0))))
-            for b in bubbles[:3]
-        )
-        return """<figure class="brief-embed ryzm-dash is-ready" data-theme="paper" data-embed="priced-in-map">
+  </div>""" % (tools_pages.render_compass_svg(shown, svg_id="embed-compass-%d" % idx), html.escape(rg.get("label") or ""),
+               tools_pages._sgn(cp.get("y", 0)), tools_pages._sgn(cp.get("x", 0)),
+               "".join("<li>%s</li>" % html.escape(d.get("text", "")) for d in (rg.get("drivers") or [])[:3]))
+    else:
+        still = lambda svg: svg.replace('role="group"', 'role="img"', 1).replace(" Select a bubble for details.", "", 1)  # noqa: E731
+        rows = reading_aids.map_rows((shown.get("bubble_map") or {}).get("bubbles") or [])
+        body = """<div class="be-map-svg">%s</div>
+  <div class="be-map-svg be-narrow" aria-hidden="true">%s</div>
+  <p class="be-nums">%s%s</p>%s""" % (
+            still(tools_pages.render_bubble_svg(shown, svg_id="embed-bubble-%d" % idx, width=520, height=300)),
+            still(tools_pages.render_bubble_svg(shown, svg_id="embed-bubble-%d-narrow" % idx, width=330, height=330)),
+            html.escape(_won(shown)) + " &middot; " if _won(shown) else "", html.escape("Highest tension: " + _top_tension(shown) if _top_tension(shown) else "No current readings."),
+            '\n  <details class="map-table"><summary>View this map as a table</summary>\n%s</details>' % rows if rows else "")
+    return """<figure class="brief-embed ryzm-dash is-ready" data-theme="paper" data-embed="%s">
   <div class="be-head">
     <div>
-      <div class="be-kicker">Live RYZM Tool Embed</div>
-      <div class="be-title">RYZM Priced-In Bubble Map</div>
+      <div class="be-kicker">%s</div>
+      <div class="be-title">%s</div>
     </div>
-    <div class="be-links">
-      <a href="/priced-in-map/">Open interactive map</a>
-      <a href="/regime-dial/">Regime Dial</a>
-    </div>
+    <p class="be-basis">%s</p>
   </div>
-  <div class="be-map-svg">%s</div>
-  <div class="be-foot">
-    <span data-be-field="top-tension">Highest tension: %s</span>
-    <span data-be-field="stamp">Snapshot: %s</span>
-  </div>
-</figure>""" % (svg, html.escape(top), html.escape(stamp))
-
-    raise ValueError("Unknown brief embed shortcode: %s" % kind)
+  %s
+  %s
+  <p class="be-foot"><span>Sourced public data &middot; not a forecast</span></p>
+</figure>""" % (kind, kicker, "RYZM Regime Dial" if dial else "RYZM Priced-In Bubble Map", basis, body,
+                _live_now(kind, state) if kept else _live_now(kind, {}))
 
 
-def render_markdown(md_text, state):
+
+def render_markdown(md_text, state, kept=None):
     lines = md_text.splitlines()
     out = []
     i = 0
@@ -269,7 +299,7 @@ def render_markdown(md_text, state):
         em = re.fullmatch(r"\{\{\s*(regime-dial|priced-in-map)\s*\}\}", stripped)
         if em:
             embed_idx += 1
-            out.append(_render_embed(em.group(1), state, embed_idx))
+            out.append(_render_embed(em.group(1), state, embed_idx, kept))
             i += 1
             continue
 
@@ -723,6 +753,8 @@ def build_all(state=None, embeds_only=False):
         _require_og_asset(b["og"])
     os.makedirs(OUT_DIR, exist_ok=True)
     if not embeds_only:
+        for slug in brief_snapshots.keep(briefs):
+            print("WARNING no saved dashboard reading for %s: its tools show the live one" % slug)
         patch_chrome()
         update_home_latest(briefs)
 
@@ -735,13 +767,14 @@ def build_all(state=None, embeds_only=False):
                 if os.path.isdir(d):
                     shutil.rmtree(d)
 
+    readings = brief_snapshots.load()
     for b in briefs:
         url = SITE + b["path"]
         title = "%s · RYZM Briefs" % b["title"]
         head, tail = _prepare_shell(
             url, title, b["description"], b["og"], og_type="article", published=_iso_dt(b["date"]),
         )
-        body_html, has_embeds = render_markdown(b["body"], state)
+        body_html, has_embeds = render_markdown(b["body"], state, readings.get(b["slug"]))
         og_full = b["og"] if b["og"].startswith("http") else (SITE + (b["og"] if b["og"].startswith("/") else "/" + b["og"]))
         ld = {
             "@context": "https://schema.org",

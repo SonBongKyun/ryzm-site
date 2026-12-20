@@ -1217,6 +1217,7 @@ code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
 /* Both standalone tools load dashboard.css last. Outrank its paper defaults. */
 .ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"],
 .ryzm-dash.tool-map[data-theme="paper"],
+.ryzm-dash.brief-embed[data-theme="paper"],
 .ryzm-dash.tool-dial[data-theme="paper"] {
   --rd-bg: #131518; --rd-surface: #131518; --rd-surface-2: #1a1d21;
   --rd-border: rgba(236,229,214,.10); --rd-border-strong: rgba(236,229,214,.22);
@@ -1226,7 +1227,7 @@ code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
   color: var(--text);
 }
 /* Bubble outlines, active labels and tooltip headings share the group inks. */
-.ryzm-dash.tool-map[data-theme="paper"] {
+.ryzm-dash.tool-map[data-theme="paper"], .ryzm-dash.brief-embed[data-theme="paper"] {
   --ink-teal-d: #83c6d5; --ink-plum-d: var(--purple);
   --ink-terra-d: var(--coral); --ink-ochre-d: var(--amber);
 }
@@ -1234,8 +1235,8 @@ code, pre { background: #0e1012 !important; color: var(--gold-2) !important; }
 .ryzm-dash.tool-map .tt-list li.is-sel button { background-color: var(--surface-3); }
 .ryzm-dash.tool-map .tt-list li.is-sel .tt-name { color: var(--rd-accent-ink); }
 .ryzm-dash.tool-map .sc-pill[aria-pressed="true"]:hover { color: #141210 !important; }
-.ryzm-dash.tool-dial .cmp-ql { fill: var(--rd-text-2) !important; }
-.ryzm-dash.tool-dial .cmp-ql.on { fill: var(--rd-accent-ink) !important; }
+.ryzm-dash:is(.tool-dial, .brief-embed) .cmp-ql { fill: var(--rd-text-2) !important; }
+.ryzm-dash:is(.tool-dial, .brief-embed) .cmp-ql.on { fill: var(--rd-accent-ink) !important; }
 body:has(> section.market-read) > .ryzm-dash { --rd-hair: rgba(236,229,214,.10); }
 .ryzm-dash .asset-panel { background: var(--surface-3) !important; }
 .ryzm-dash .asset-panel #ap-group { background: color-mix(in srgb, var(--nc, var(--gold)) 22%, transparent) !important; color: var(--text) !important; border-color: color-mix(in srgb, var(--nc, var(--gold)) 55%, transparent) !important; }
@@ -2045,7 +2046,11 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
 .map-help ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; margin: 0 0 14px; padding: 0; list-style: none; color: var(--text-2); font: 400 14.5px/1.55 var(--sans); }
 .map-help strong { color: var(--text); }
 .map-help > p { margin: 0 0 12px; color: var(--text-2); font: 400 14.5px/1.55 var(--sans); }
-.map-table > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-2); font: 600 15px/1.4 var(--sans); cursor: pointer; }
+.map-table { margin: 12px 0; scroll-margin-top: 110px; }
+.map-table > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(214,179,106,.5); border-radius: 10px; background: rgba(214,179,106,.08); color: var(--gold-2); font: 600 15px/1.4 var(--sans); cursor: pointer; list-style: none; }
+.map-table > summary::-webkit-details-marker { display: none; }
+.map-table > summary::before { content: ""; width: 14px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; background: linear-gradient(currentColor, currentColor) 0 3px / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 4px 0 / 1.5px 100% no-repeat; }
+.map-table > summary:hover { background: rgba(214,179,106,.16); }
 .map-table > .tbl { margin: 6px 0 14px; }
 @media (max-width: 720px) {
   .map-help ul { grid-template-columns: minmax(0, 1fr); }
@@ -2115,4 +2120,16 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
   .prose .close-table td:nth-child(3) { grid-column: 2; }
   .prose .close-table td:nth-child(4) { grid-column: 3; padding-left: 10px !important; }
   .prose .close-table td::before { content: none; }
+}
+
+/* USD/KRW prices side by side, the kept picture inside a brief, names on the map */
+.tbl a.fx-why, .prose .close-table a.fx-why { display: block; width: max-content; max-width: 100%; color: var(--text-muted) !important; font: 400 13px/1.5 var(--sans) !important; }
+#usd-krw { margin: 30px 0 8px; color: var(--text); font: 700 18px/1.4 var(--sans); scroll-margin-top: 96px; }
+.ryzm-dash .bm-lead { stroke: var(--rd-text-2); stroke-width: 1; opacity: .7; pointer-events: none; }
+.ryzm-dash.brief-embed .bm-label { fill: var(--text) !important; font-weight: 600; }
+@media (max-width: 720px) {
+  .tbl td:has(> .fx-why) { flex-wrap: wrap; }
+  .tbl td > .fx-why { flex: 0 0 100%; padding-left: 108px; }
+  .be-map-svg:not(.be-narrow) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .be-map-svg.be-narrow { position: static; width: auto; height: auto; clip-path: none; }
 }

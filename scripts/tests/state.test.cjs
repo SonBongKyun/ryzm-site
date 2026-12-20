@@ -199,32 +199,47 @@ function embeds() {
   const boxes = ['regime-dial','priced-in-map'].map(kind => {
     const box = new Element();
     box.setAttribute('data-embed',kind);
-    for (const field of ['stamp','regime','nums','drivers','top-tension']) {
+    for (const field of ['stamp',kind]) {
       const node = box.appendChild(new Element());
       node.textContent = 'build';
-      box.selectors['[data-be-field="'+field+'"]'] = [node];
+      box.selectors['[data-be-now="'+field+'"]'] = [node];
     }
+    box.appendChild(new Element()).textContent = 'kept picture';
     return box;
   });
   p.doc.selectors['.brief-embed[data-embed]'] = boxes;
   p.run('assets/js/brief-embeds.js');
   return {boxes, req:p.requests[0]};
 }
-test('briefs retain entire built reading on invalid live fields, HTTP or network failure', async () => {
+test('briefs keep the built live line on invalid live fields, HTTP or network failure', async () => {
   for (const fail of [r => r.reject(), r => r.reply({},false), r => r.reply({as_of:'new'}),
-    r => r.reply({as_of:'new', compass:point, regime:{label:'New',drivers:[null]},
+    r => r.reply({as_of:'new', compass:point, regime:{label:''},
       bubble_map:{bubbles:[{label:'A',tension:'bad'}]}})]) {
     const {boxes,req} = embeds(), before = boxes.map(b => b.textContent);
     fail(req); await flush(); assert.deepEqual(boxes.map(b => b.textContent),before);
   }
 });
-test('briefs refresh complete dial and ranked map', async () => {
+test('only the live line of a brief follows the dashboard', async () => {
   const {boxes,req} = embeds();
-  req.reply({as_of:'new', compass:point, regime:{label:'New',drivers:[{text:'D'}]},
-    bubble_map:{bubbles:[{label:'A',tension:1},{label:'B',tension:9}]}});
+  req.reply({as_of:'new', compass:point, regime:{label:'New',drivers:[]},
+    bubble_map:{bubbles:[{id:'krw',label:'A',tension:1,metric_value:'1,347.00',published_at:'2026-12-19',source_url:'https://finance.yahoo.com/quote/KRW%3DX/'},{label:'B',tension:9}]}});
   await flush();
-  assert.match(boxes[0].textContent,/new.*New.*\+7\.0.*D/);
-  assert.match(boxes[1].textContent,/new.*B \(9\), A \(1\)/);
+  assert.match(boxes[0].textContent,/new.*New, rate pressure \+7\.0.*kept picture/);
+  assert.match(boxes[1].textContent,/new.*USD\/KRW 1,347\.00 \(Dec 19, weekend quote\)\. Highest tension: B \(9\), A \(1\)\..*kept picture/);
+});
+
+test('a brief never calls a kept old value live', async () => {
+  const {boxes,req} = embeds();
+  req.reply({as_of:'new', compass:Object.assign({},point,{stale:true}), regime:{label:'New',drivers:[]},
+    bubble_map:{bubbles:[{id:'krw',label:'A',tension:90,stale:true,metric_value:'1,347.00',published_at:'2026-12-19'},{label:'B',tension:54.5}]}});
+  await flush();
+  assert.match(boxes[0].textContent,/waiting for new data\. Last complete reading: New/);
+  assert.match(boxes[1].textContent,/new.*Highest tension: B \(55\)\./);
+  assert.doesNotMatch(boxes[1].textContent,/1,347/);
+  const all = embeds();
+  all.req.reply({as_of:'new', compass:point, regime:{label:'New'}, bubble_map:{bubbles:[{label:'B',tension:5,stale:true}]}});
+  await flush();
+  assert.match(all.boxes[1].textContent,/waiting for new data\./);
 });
 
 const item = {kind:'Brief', title:'Market brief', date:'2026-01-01', date_label:'Jan 1', url:'/briefs/a/'};

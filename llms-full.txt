@@ -186,7 +186,7 @@ From Nov 18 to Dec 17 the US-Korea 10-year yield gap widened 25 bp as KTB long y
 
 ### Rate pressure returns while Korean long yields stay low
 
-At the RYZM dashboard snapshot generated at 2026-12-18T08:54+09:00 (inputs as of Dec 18 08:40 KST), the [Regime Dial](https://ryzm.app/regime-dial/) moved back into Stagflation Defense at -32.8 on global liquidity and +5.5 on rate pressure. In the Dec 12 morning snapshot, with data through Dec 11, the needle sat at -29.4 and -12.1 in Safe-Haven Bond Crowding, so the rate pressure reading rose 17.6 points while liquidity stayed in contraction.
+In the RYZM dashboard snapshot of Dec 18 08:40 KST, the [Regime Dial](https://ryzm.app/regime-dial/) moved back into Stagflation Defense at -32.8 on global liquidity and +5.5 on rate pressure. In the Dec 12 morning snapshot, with data through Dec 11, the needle sat at -29.4 and -12.1 in Safe-Haven Bond Crowding, so the rate pressure reading rose 17.6 points while liquidity stayed in contraction.
 
 (Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
 
@@ -224,7 +224,7 @@ Interpretation: The 2-year yield sits above the Board's median dot, which is con
 
 ### How the wider gap met the won
 
-The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same snapshot shows where USD/KRW sits in its 1-year range. It scores price history and does not measure how much of a rate gap a currency reflects.
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same Dec 18 08:40 KST snapshot shows where USD/KRW sits in its 1-year range. It scores price history and does not measure how much of a rate gap a currency reflects.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
@@ -268,7 +268,7 @@ Falling US yields did not lift the KOSPI as credit stress and a firm dollar hit 
 
 ### Lower US yields arrived through credit stress and a firm dollar
 
-At the RYZM dashboard snapshot generated at 2026-12-14T08:39+09:00 (inputs as of Dec 14 08:38 KST), the [Regime Dial](https://ryzm.app/regime-dial/) moved into Safe-Haven Bond Crowding at -27.1 on global liquidity and -12.1 on rate pressure, down 32.8 points in rate pressure from Stagflation Defense (-30.2, +20.7) on Dec 7 while liquidity remained in contraction.
+In the RYZM dashboard snapshot of Dec 14 08:38 KST, the [Regime Dial](https://ryzm.app/regime-dial/) moved into Safe-Haven Bond Crowding at -27.1 on global liquidity and -12.1 on rate pressure, down 32.8 points in rate pressure from Stagflation Defense (-30.2, +20.7) on Dec 7 while liquidity remained in contraction.
 
 (Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
 
@@ -280,7 +280,7 @@ Interpretation: Treasury yields fell alongside wider high-yield spreads, higher 
 
 ### Three Korean markets split along the funding and trade divide
 
-The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the 2026-12-14T08:39+09:00 snapshot captures how Safe-Haven Bond Crowding divided Korean equities, bonds, and foreign exchange.
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same Dec 14 08:38 KST snapshot captures how Safe-Haven Bond Crowding divided Korean equities, bonds, and foreign exchange.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
@@ -308,7 +308,7 @@ Interpretation: Repo markets cleared the Dec 10 hike cleanly, so this week's Des
 
 ### Limits and what could break the split
 
-Two data limits apply. First, the RYZM snapshot (2026-12-14T08:39+09:00) reflects Dec 10-11 closes and Dec 13 FX quotes, preceding Dec 14 Seoul trading, bill auctions, and the BOJ decision. Second, Dec 1-10 customs data are provisional and sensitive to shipment timing, while November portfolio outflows lag daily KRX flows.
+Two data limits apply. First, the RYZM snapshot (Dec 14 08:38 KST) reflects Dec 10-11 closes and Dec 13 FX quotes, preceding Dec 14 Seoul trading, bill auctions, and the BOJ decision. Second, Dec 1-10 customs data are provisional and sensitive to shipment timing, while November portfolio outflows lag daily KRX flows.
 
 The split could break either way. If US high-yield spreads widen past 3.76 percent and foreign equity selling outpaces late-December exporter dollar sales, USD/KRW could lose support near 1,325. Conversely, if credit stress calms under NY Fed bill purchases and repo pricing near 4.15 percent, compressed KOSPI and memory valuations (21-27 percent of 1-year ranges) could close their gap with KTB and FX pricing. Track updates in [RYZM Briefs](https://ryzm.app/briefs/) and the [macro regime guide](https://ryzm.app/regime/).
 
@@ -339,7 +339,7 @@ The Fed raised rates to 4.00-4.25 percent as October portfolio outflows absorbed
 
 ### The Fed raised the dollar floor inside Stagflation Defense
 
-At the RYZM dashboard snapshot generated at 2026-12-10T15:41+09:00 (inputs as of Dec 10 15:39 KST), the [Regime Dial](https://ryzm.app/regime-dial/) stayed in Stagflation Defense, with global liquidity at -23.5 and rate pressure at +19.8. Liquidity pressure eased from -38.2 on Dec 5, yet firm US yields and the dollar kept the dial in tighter-rates, tighter-liquidity territory. Over the 20 sessions through Dec 9-10, US 2-year yields rose 22 bp to 4.78 percent, US 10-year yields rose 4 bp to 4.92 percent, and DXY gained 1.7 percent to 104.66.
+In the RYZM dashboard snapshot of Dec 10 15:39 KST, the [Regime Dial](https://ryzm.app/regime-dial/) stayed in Stagflation Defense, with global liquidity at -23.5 and rate pressure at +19.8. Liquidity pressure eased from -38.2 on Dec 5, yet firm US yields and the dollar kept the dial in tighter-rates, tighter-liquidity territory. Over the 20 sessions through Dec 9-10, US 2-year yields rose 22 bp to 4.78 percent, US 10-year yields rose 4 bp to 4.92 percent, and DXY gained 1.7 percent to 104.66.
 
 (Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
 
@@ -351,7 +351,7 @@ Interpretation: Repo markets adjusted smoothly, so pressure on Korea came throug
 
 ### Two Korea Bridge pipes tightened before spot broke
 
-The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the 2026-12-10T15:41+09:00 snapshot captures the divergence that held through Thursday's Seoul close.
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same Dec 10 15:39 KST snapshot captures the divergence that held through Thursday's Seoul close.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
@@ -377,7 +377,7 @@ Interpretation: Once US chip stocks fell 4.69 percent alongside a 21-month DXY h
 
 ### Limits and what could reverse the move
 
-Two caveats bound this reading. First, the dashboard snapshot (2026-12-10T15:41+09:00) reflects Dec 10 Seoul close inputs and predates US CPI and the Dec 11 NDF move above 1,331. Second, October balance-of-payments data lag by over a month, and cumulative January-October net FX supply still totals $125.5 billion (32.1 percent of the $391.02 billion current account surplus, versus $9.89 billion or 8.0 percent in 2025).
+Two caveats bound this reading. First, the dashboard snapshot (Dec 10 15:39 KST) reflects Dec 10 Seoul close inputs and predates US CPI and the Dec 11 NDF move above 1,331. Second, October balance-of-payments data lag by over a month, and cumulative January-October net FX supply still totals $125.5 billion (32.1 percent of the $391.02 billion current account surplus, versus $9.89 billion or 8.0 percent in 2025).
 
 The move could stabilize if exporters increase dollar sales above 1,330, if foreign equity selling pauses after five straight outflow sessions ([understanding Korea's foreign investor flows](https://ryzm.app/articles/understanding-koreas-foreign-investor-flows/)), or if the Bank of Korea acts on Deputy Governor Kwon Min-soo's Dec 10 pledge to watch closely how US tightening affects Korea's financial and FX markets. Conversely, sustained chip outflows under a 4.6 percent Fed dot path would keep testing whether trade dollars outpace capital flight ([how dollar liquidity drives Asian markets](https://ryzm.app/articles/how-dollar-liquidity-drives-asian-markets/)).
 
@@ -406,7 +406,7 @@ Even with KOSPI down 5.01% and DXY at 99% of its 1-year range, USD/KRW held near
 
 ### Stagflation Defense eases slightly, but the Korea Bridge split widened
 
-At the RYZM dashboard snapshot generated at 2026-12-07T08:36+09:00 (inputs as of Dec 7 08:33 KST), the [Regime Dial](https://ryzm.app/regime-dial/) stays in Stagflation Defense. Global liquidity sits at -32.9 and rate pressure at +20.4, softer than -39.1 and +25.9 in the [Dec 4 brief](https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/), yet tighter on rates than -31.8 and +9.5 in the [Dec 1 brief](https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/).
+In the RYZM dashboard snapshot of Dec 7 08:33 KST, the [Regime Dial](https://ryzm.app/regime-dial/) stays in Stagflation Defense. Global liquidity sits at -32.9 and rate pressure at +20.4, softer than -39.1 and +25.9 in the [Dec 4 brief](https://ryzm.app/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/), yet tighter on rates than -31.8 and +9.5 in the [Dec 1 brief](https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/).
 
 (Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
 
@@ -418,7 +418,7 @@ Interpretation: Repo stress cleared and soft payrolls trimmed yield highs, yet S
 
 ### Equity stress stayed onshore while the won held near 1-year highs
 
-The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the 2026-12-07T08:36+09:00 snapshot captures a three-way split across the Korea Bridge.
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same Dec 7 08:33 KST snapshot captures a three-way split across the Korea Bridge.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
@@ -487,7 +487,7 @@ US 10Y hit 5.08% and DXY reached 105.05, pushing 30Y KTBs past 4% on sticky 2.9%
 
 ### The US rate push deepened into Stagflation Defense
 
-At the RYZM dashboard snapshot generated at 2026-12-04T08:41+09:00 (inputs as of Dec 4 08:40 KST), the [Regime Dial](https://ryzm.app/regime-dial/) moved deeper into Stagflation Defense. Global liquidity sits at -39.1 and rate pressure at +25.9, versus -26.2 and -3.8 on Nov 27 and -31.8 and +9.5 in the [Dec 1 brief](https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/).
+In the RYZM dashboard snapshot of Dec 4 08:40 KST, the [Regime Dial](https://ryzm.app/regime-dial/) moved deeper into Stagflation Defense. Global liquidity sits at -39.1 and rate pressure at +25.9, versus -26.2 and -3.8 on Nov 27 and -31.8 and +9.5 in the [Dec 1 brief](https://ryzm.app/briefs/stagflation-defense-won-divergence-2026-12-01/).
 
 (Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
 
@@ -499,7 +499,7 @@ Interpretation: US policy pricing and dollar liquidity tightened ahead of the De
 
 ### One US shock, two Asian outcomes: KTBs sold off while the won strengthened
 
-The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same 2026-12-04T08:41+09:00 snapshot shows an unusual split across the US-to-Korea bridge.
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same Dec 4 08:40 KST snapshot shows an unusual split across the US-to-Korea bridge.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
@@ -561,7 +561,7 @@ DXY hit 100% of its 1-year range and US 2Y reached 4.74%, putting RYZM in Stagfl
 
 ### From Safe-Haven Bond Crowding to Stagflation Defense
 
-At the RYZM dashboard snapshot generated at 2026-12-01T08:35+09:00 (inputs as of Dec 1 07:53 KST), the [Regime Dial](https://ryzm.app/regime-dial/) moved into Stagflation Defense. Global liquidity stands at -31.8 and rate pressure stands at +9.5. Five sessions earlier, on Nov 20, the ghost needle sat at x = -26.5 and y = -2.7 in Safe-Haven Bond Crowding, and the [Nov 28 brief](https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/) recorded x = -26.2 and y = -3.8.
+In the RYZM dashboard snapshot of Dec 1 07:53 KST, the [Regime Dial](https://ryzm.app/regime-dial/) moved into Stagflation Defense. Global liquidity stands at -31.8 and rate pressure stands at +9.5. Five sessions earlier, on Nov 20, the ghost needle sat at x = -26.5 and y = -2.7 in Safe-Haven Bond Crowding, and the [Nov 28 brief](https://ryzm.app/briefs/dollar-liquidity-and-the-won-2026-11-28/) recorded x = -26.2 and y = -3.8.
 
 (Live chart: RYZM Regime Dial, https://ryzm.app/regime-dial/)
 
@@ -573,7 +573,7 @@ Interpretation: Rising front-end Treasury yields paired with a one-year high in 
 
 ### Where the dollar-to-won bridge diverged
 
-The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same 2026-12-01T08:35+09:00 snapshot shows that currency transmission stalled while equities took the 20-session drawdown.
+The [Priced-In Bubble Map](https://ryzm.app/priced-in-map/) from the same Dec 1 07:53 KST snapshot shows that currency transmission stalled while equities took the 20-session drawdown.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 
@@ -640,7 +640,7 @@ A second window is stored on the same dashboard, and it does not match the 20-se
 
 ### Where Korea sits on the same map
 
-The Priced-In Bubble Map scores seven markets from the same snapshot. Tension is a model score built from public prices. It is not a count of positions. The three highest tension scores are the Korean won at 54, the US 10-year at 48, and US high-yield credit at 46.
+The Priced-In Bubble Map scores seven markets from the same Nov 28, 15:30 KST snapshot. Tension is a model score built from public prices. It is not a count of positions. The three highest tension scores are the Korean won at 54, the US 10-year at 48, and US high-yield credit at 46.
 
 (Live chart: RYZM Priced-In Bubble Map, https://ryzm.app/priced-in-map/)
 

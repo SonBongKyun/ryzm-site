@@ -11,7 +11,7 @@ card: US 10Y 5.08% and US 2Y 4.86% (96% of 1-year range); DXY 105.05 (100% of 1-
 
 ## The US rate push deepened into Stagflation Defense
 
-At the RYZM dashboard snapshot generated at 2026-12-04T08:41+09:00 (inputs as of Dec 4 08:40 KST), the [Regime Dial](/regime-dial/) moved deeper into Stagflation Defense. Global liquidity sits at -39.1 and rate pressure at +25.9, versus -26.2 and -3.8 on Nov 27 and -31.8 and +9.5 in the [Dec 1 brief](/briefs/stagflation-defense-won-divergence-2026-12-01/).
+In the RYZM dashboard snapshot of Dec 4 08:40 KST, the [Regime Dial](/regime-dial/) moved deeper into Stagflation Defense. Global liquidity sits at -39.1 and rate pressure at +25.9, versus -26.2 and -3.8 on Nov 27 and -31.8 and +9.5 in the [Dec 1 brief](/briefs/stagflation-defense-won-divergence-2026-12-01/).
 
 {{regime-dial}}
 
@@ -23,7 +23,7 @@ Interpretation: US policy pricing and dollar liquidity tightened ahead of the De
 
 ## One US shock, two Asian outcomes: KTBs sold off while the won strengthened
 
-The [Priced-In Bubble Map](/priced-in-map/) from the same 2026-12-04T08:41+09:00 snapshot shows an unusual split across the US-to-Korea bridge.
+The [Priced-In Bubble Map](/priced-in-map/) from the same Dec 4 08:40 KST snapshot shows an unusual split across the US-to-Korea bridge.
 
 {{priced-in-map}}
 
