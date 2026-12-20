@@ -50,13 +50,17 @@ class KeyNews(unittest.TestCase):
                 self.assertEqual(news_home.load_picks(root), [], text)
 
     def test_every_topic_has_its_own_readable_card_color(self):
-        css = (Path(__file__).resolve().parents[2] / "assets/css/news.css").read_text(encoding="utf-8")
+        css = (Path(__file__).resolve().parents[2] / "assets/css/palette.css").read_text(encoding="utf-8")
         colors = {"Policy": ("#3d4450", "#fff8ea")}  # the default of .key
         self.assertIn("--fill: #3d4450; --ink: #fff8ea;", css)
         for name, fill, ink in re.findall(r'\.key\[data-cat="(\w+)"\] \{ --fill: (#\w{6});(?: --ink: (#\w{6});)? \}', css):
             colors[name] = (fill, ink or "#fff8ea")
         self.assertEqual(set(colors), set(news_home.CATEGORIES))
         self.assertEqual(len({fill for fill, _ in colors.values()}), len(colors))
+
+        for name, fill, ink in re.findall(r'\.key\[data-fill="([\w-]+)"\] \{ --fill: (#\w{6});(?: --ink: (#\w{6});)? \}', css):
+            colors[name] = (fill, ink or "#fff8ea")
+        self.assertEqual(len(colors), len(news_home.CATEGORIES) + 6)
 
         def light(color, shade=1.0):
             parts = [int(color[i:i + 2], 16) / 255 * shade for i in (1, 3, 5)]

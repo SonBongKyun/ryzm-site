@@ -3,6 +3,7 @@ import html
 import json
 from pathlib import Path
 import re
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -132,6 +133,8 @@ class HomeBuild(unittest.TestCase):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             (self.root / path).write_text((ROOT / path).read_text(encoding="utf-8"), encoding="utf-8")
         (self.root / "data/home_hero.json").write_text((ROOT / "data/home_hero.json").read_text(encoding="utf-8"), encoding="utf-8")
+        for source in json.loads((ROOT / "data/home_hero.json").read_text(encoding="utf-8"))["recap"]["sources"]:
+            shutil.copytree(ROOT / source["href"].strip("/"), self.root / source["href"].strip("/"))
         hero = json.loads((ROOT / "data/home_hero.json").read_text(encoding="utf-8"))
         build(self.root)
         read = lambda p: html.unescape((self.root / p).read_text(encoding="utf-8"))  # noqa: E731
@@ -139,6 +142,10 @@ class HomeBuild(unittest.TestCase):
         for text in [hero["recap"]["take"]["text"]] + [x["if"] for x in hero["watch"]["items"]] + \
                 [x["text"] for x in hero["recap"]["signal"] + hero["recap"]["noise"]]:
             self.assertEqual(briefs.count(text), 1, text[:40])
+        for text in ("US Close", "Korea Close"):  # the closes behind the recap, and the newest brief
+            self.assertIn('<span class="n-tag">%s</span>' % text, briefs)
+        self.assertEqual(briefs.count('class="key"'), 3)
+        self.assertLess(briefs.index('class="keys'), briefs.index("Market recap"))
         self.assertIn("Credit leads equities", read("articles/frameworks/index.html"))
         self.assertIn("Korea transmission", read("tools/index.html"))
 

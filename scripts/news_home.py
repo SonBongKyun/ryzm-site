@@ -16,6 +16,8 @@ import html
 import json
 import re
 
+import color_cards
+
 ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
 FIRST = 20          # rows shown before "Show more headlines"
 KEY_HOURS = 30      # a pick older than this, against the newest row, is dropped
@@ -113,11 +115,7 @@ def tag(name):
 
 def key_card(row, newest):
     stamp = row["clock"] if row["day"] == newest["day"] else row["day"]
-    return """<a class="key" data-cat="%s" href="#%s">
-<span class="key-top">%s<time>%s</time></span>
-<strong>%s</strong>
-<span class="n-src">%s</span>
-</a>""" % (row["tag"], row["key"], tag(row["tag"]), stamp, row["head"], row["source"])
+    return color_cards.card("#" + row["key"], row["tag"], row["head"], cat=row["tag"], stamp=stamp, note=row["source"])
 
 
 def list_row(i, row):
@@ -245,6 +243,23 @@ def recap(root):
         return ""
 
 
+def front_cards(root):
+    """Three color cards at the top of Briefs: the latest US and Korea Close, and the newest brief."""
+    try:
+        hero = json.loads((root / "data/home_hero.json").read_text(encoding="utf-8"))
+        cards = color_cards.close_cards(root, hero["recap"]["sources"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        cards = []
+    path = root / "briefs/index.html"
+    newest = one(r'<li class="brief-card">(.*?)</li>', path.read_text(encoding="utf-8")) if path.is_file() else ""
+    link = re.search(r'<h2><a href="([^"]+)">(.*?)</a></h2>', newest, re.S)
+    if link:
+        meta = re.findall(r"<span>([^<]+)</span>", newest)
+        stamp = meta[0].split(",")[0] if meta else ""
+        cards.append(color_cards.card(link[1], "Korea Bridge", link[2], fill="brief", stamp=stamp, note=meta[1] if len(meta) > 1 else ""))
+    return '<div class="keys page-keys">\n%s\n</div>\n' % "\n".join(cards) if cards else ""
+
+
 def framework_notes(home):
     grid = one(r'(<div class="frameworks-grid">.*</div>)\s*</div>\s*</main>', home)
     items = [(h.strip(), t.strip(), "") for h, t in re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", grid, re.S)]
@@ -261,5 +276,5 @@ def market_read(home, dial):
 
 
 def place_moved_sections(root, home):
-    return [insert(root / "briefs/index.html", '<ul class="brief-list">', recap(root)),
+    return [insert(root / "briefs/index.html", '<ul class="brief-list">', front_cards(root) + recap(root)),
             insert(root / "articles/frameworks/index.html", '<div class="lib-tools" id="lib-tools"', framework_notes(home))]
