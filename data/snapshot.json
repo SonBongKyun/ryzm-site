@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-19T22:50+09:00",
- "snapshot_stamp": "Dec 19 22:40 KST",
+ "generated_at": "2026-12-20T20:17+09:00",
+ "snapshot_stamp": "Dec 20 20:17 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -46,11 +46,11 @@
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,347.0",
-   "value": 1347.0,
+   "display": "1,343.0",
+   "value": 1343.0,
    "unit": "index",
-   "date_label": "Dec 19",
-   "date": "2026-12-19",
+   "date_label": "Dec 18",
+   "date": "2026-12-18",
    "source": "Yahoo Finance (KRW=X)",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/"
   },
