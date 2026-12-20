@@ -14,7 +14,7 @@
   gap: clamp(20px, 3vw, 42px);
 }
 .dispatch-head { padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-.dispatch-kicker { color: var(--gold-2); font: 600 11px/1.4 var(--mono); letter-spacing: .1em; }
+.dispatch-kicker { color: var(--gold-2); font: 600 12px/1.4 var(--mono); letter-spacing: .1em; }
 .dispatch-head h1 { margin: 12px 0 16px; font-size: clamp(38px, 4vw, 54px) !important; color: var(--ink); }
 .dispatch-lead { max-width: 58ch; }
 .dispatch h2, .dispatch-cards h3 {

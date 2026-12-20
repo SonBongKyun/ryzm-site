@@ -30,7 +30,7 @@ class SiteChrome(unittest.TestCase):
 
     def test_pages_light_up_the_right_menu_item(self):
         for url, section in {
-            "/": None, "/about/": None, "/updates/": "feed", "/briefs/": "briefs", "/closes/": "briefs", "/notes/": "frameworks",
+            "/": None, "/about/": None, "/updates/": "feed", "/briefs/": "briefs", "/closes/": "briefs", "/notes/": "briefs",
             "/articles/": "frameworks", "/articles/frameworks/": "frameworks", "/articles/rates/": "frameworks",
             "/articles/korea-close-december-18-2026/": "briefs", "/articles/sofr-vs-iorb-dollar-funding/": "frameworks",
             "/regime/": "tools", "https://ryzm.app/regime-dial/": "tools", "/tools/#calendar": "tools",

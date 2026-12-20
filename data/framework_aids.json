@@ -1,0 +1,104 @@
+{
+ "note": "Short summary and path for each framework. scripts/reading_aids.py puts them above the text at deploy time. Every number must also be in the article.",
+ "items": {
+  "how-the-yield-curve-shapes-global-risk-appetite": {
+   "points": [
+    "Watch which end of the curve moves, and in which direction. The same slope can come from four different moves.",
+    "Bear flattening means short yields rise faster than long ones. It squeezes bank lending, lifts hedging costs and tightens credit for smaller borrowers.",
+    "Around the December 9 Fed hike, long yields fell and stocks fell too. The S&P 500 lost 5.7% from December 3 to December 14."
+   ],
+   "label": "How it travels",
+   "path": ["Curve slope", "Bank lending and term premium", "Credit and chip valuations", "Asian FX and the KOSPI"]
+  },
+  "how-dollar-liquidity-drives-asian-markets": {
+   "points": [
+    "The Fed's reverse repo facility is close to empty. When the US Treasury builds up cash, the money now comes straight out of bank reserves.",
+    "Asia does not react as one market. Hong Kong adjusts through stocks, Taiwan through flows and reserves, Japan through the yen.",
+    "Korea stood apart from November 9 to December 7, 2026. The won strengthened while DXY rose 2.9%."
+   ],
+   "label": "How it travels",
+   "path": ["Treasury cash and Fed reserves", "Repo and FX swap costs", "Offshore dollar credit", "Local stocks, FX and reserves"]
+  },
+  "how-us-treasury-yields-affect-korean-equities": {
+   "points": [
+    "A higher Treasury yield has no fixed effect on the KOSPI. First ask whether the real yield or expected inflation moved it. The term premium is a separate way to split the same yield.",
+    "Falling yields did not help in mid-November 2026. The 10-year fell 30 bp while the KOSPI lost 11.2% and credit spreads widened.",
+    "From November 25 to November 30 the KOSPI rebounded 11.1% even as Treasury yields rose."
+   ],
+   "label": "What to check",
+   "path": ["Real yield or inflation", "Chip stock valuations", "Dollar funding and hedging", "Foreign flows into the KOSPI"]
+  },
+  "understanding-koreas-foreign-investor-flows": {
+   "points": [
+    "Foreign investors held 34.0% of Korean stock market value at end-October 2026, with a heavy tilt to Samsung Electronics and SK hynix.",
+    "Read stocks and bonds separately. In October they sold a net 25.98 trillion won of stocks and put a net 7.38 trillion won into bonds.",
+    "A KOSPI sidecar pauses program orders for five minutes. Regular trading continues."
+   ],
+   "label": "How it travels",
+   "path": ["US tech or funding shock", "KOSPI 200 futures", "Program trading", "Chip shares and USD/KRW"]
+  },
+  "why-does-usd-krw-matter-for-global-investors": {
+   "points": [
+    "In the BIS survey for April 2025, 96.8% of won trading was against the US dollar and 51.0% went through outright forwards.",
+    "Four forces pull on the won: US rates and funding, trade dollars, foreign stock flows and policy buffers.",
+    "A record current account surplus does not settle the direction. Overseas investing by Korean residents and foreign selling can take the dollars back out."
+   ],
+   "label": "How it travels",
+   "path": ["US rates and risk appetite", "Won forwards offshore", "USD/KRW in Seoul", "Asian FX and chip portfolios"]
+  },
+  "how-to-read-a-bank-of-korea-decision-rates-financial-stability-won": {
+   "points": [
+    "The rate is only the first line. Read the vote split, the three-month outlook, the forecast changes and the stability wording.",
+    "Household credit was a record 2,030.5 trillion won at the end of Q3 2026, so financial stability weighs on each decision.",
+    "Then read three markets together: the 3-year Korean government bond, the gap between 3-year and 10-year yields, and USD/KRW."
+   ],
+   "label": "How to read it",
+   "path": ["Statement and vote split", "Three-month rate outlook", "Korean government bonds", "USD/KRW"]
+  },
+  "how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw": {
+   "points": [
+    "The Fed's reverse repo facility used to absorb cash swings. It is nearly empty, so they now reach bank reserves and repo rates.",
+    "Korean institutions meet that pressure first in FX swaps and forwards. It reaches the spot won later, if at all.",
+    "Chip export dollars pull the other way. Over the year to November 2026 the won followed trade more than US funding stress, though the data do not prove the cause."
+   ],
+   "label": "How it travels",
+   "path": ["Treasury cash and bills", "Bank reserves and SOFR", "FX swap costs in Korea", "USD/KRW"]
+  },
+  "ryzm-framework-note-how-us-rates-and-dollar-funding-reach-korea-november-20-2026": {
+   "points": [
+    "Rates, funding, the won and Korean assets move each other. Find where a move started before you explain it.",
+    "The policy-rate gap changes what hedged returns look like. On its own it does not decide which way money flows.",
+    "Foreign stock and bond flows can split. On November 20, 2026 foreigners sold KOSPI shares and bought 3-year bond futures."
+   ],
+   "label": "How it travels",
+   "path": ["US policy rates", "Dollar funding", "USD/KRW", "Korean stocks and bonds"]
+  },
+  "fx-hedging-costs-korea": {
+   "points": [
+    "In the worked example, a 5% dollar yield becomes a 2.90% won return after the hedge.",
+    "The cross-currency basis can persist without a crisis, because using a dealer's balance sheet costs money.",
+    "A three-month hedge fixes three months. Rolling it on a ten-year bond leaves future hedge prices unknown."
+   ],
+   "label": "How to read it",
+   "path": ["Dollar cash flows", "Forward exchange rate", "Cross-currency basis", "Return in won"]
+  },
+  "sofr-vs-iorb-dollar-funding": {
+   "points": [
+    "SOFR is a market rate for overnight cash against Treasuries. IORB is the rate the Fed pays banks on reserves.",
+    "Compare the two for the same effective date. Policy changes and holidays can create a false gap.",
+    "One high reading proves little. Look for pressure that lasts, shows in nearby markets and shows in volumes."
+   ],
+   "label": "How to read it",
+   "path": ["SOFR minus IORB", "Same effective date", "Days it lasts", "Volumes and nearby rates"]
+  },
+  "treasury-term-premium-explained": {
+   "points": [
+    "A long yield has two parts: the expected average short rate and the term premium.",
+    "In the worked example the yield rises 25 bp while the expected rate falls 10 bp, because the premium rises 35 bp.",
+    "The split comes from a model. It narrows the question and leaves the cause open."
+   ],
+   "label": "How to read it",
+   "path": ["10-year yield", "Expected short rates", "Term premium", "Check against a second model"]
+  }
+ }
+}
