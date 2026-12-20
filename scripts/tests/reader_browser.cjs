@@ -85,9 +85,17 @@ async function check(browser, width, height) {
   for (const [year, shown] of [[2020, true], [2040, false]]) {
     const later = await browser.newPage({ baseURL, viewport: {width, height} });
     await later.clock.setFixedTime(new Date(Date.UTC(year, 0, 1)));
+    // One fixed event, so the check still bites in a week without releases.
+    await later.route(url => ['/', '/tools/'].includes(url.pathname), async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace('<div class="calendar-card">',
+        '$&<div class="calendar-item" data-ts="2030-01-01T22:30:00+09:00"><div class="cal-time">Test</div></div>');
+      await route.fulfill({ response, body });
+    });
     for (const path of ['/#calendar', '/tools/#calendar']) {
       await later.goto(path, {waitUntil: 'domcontentloaded'});
       const items = later.locator('#calendar .calendar-item[data-ts]');
+      assert(await items.count() > 0, path);
       for (let i = 0; i < await items.count(); i++) assert.equal(await items.nth(i).isVisible(), shown, path);
     }
     await later.close();

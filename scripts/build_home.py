@@ -98,7 +98,8 @@ def tools_main(home, state):
         else '<p class="cal-note">No releases are scheduled right now.</p>'
     # The pipeline may publish no bubbles, no dial, or a kept dial marked stale.
     dial = state.get("compass") or {}
-    bubbles = sorted((state.get("bubble_map") or {}).get("bubbles") or [], key=lambda b: -b["tension"])
+    bubbles = [b for b in (state.get("bubble_map") or {}).get("bubbles") or [] if not b.get("stale")]
+    bubbles.sort(key=lambda b: -b["tension"])
     top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], round(b["tension"]))) for b in bubbles[:3])
     stamp = html.escape(dial.get("snapshot_stamp") or state.get("as_of") or "")
     dial_text = "The reading is unavailable right now."
@@ -117,7 +118,7 @@ def tools_main(home, state):
         card("/regime-dial/", "Regime Dial", html.escape(state["regime"]["label"]) if dial else "No reading", dial_text,
              "Last valid reading, data to %s" % html.escape(dial.get("as_of_data") or "an earlier date") if dial.get("stale") else stamp),
         card("/priced-in-map/", "Priced-In Map", html.escape(bubbles[0]["label"]) if bubbles else "No scores",
-             "Highest tension now. Top three scores: %s." % top if bubbles else "Scores are unavailable right now.", stamp),
+             "Highest tension now. Top scores: %s." % top if bubbles else "Scores are unavailable right now.", stamp),
         card("/regime/", "Ledger", "Every past reading",
              "Each published dial reading, kept in order. A record, not a forecast.", "Public archive"),
     ))

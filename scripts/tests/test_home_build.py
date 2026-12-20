@@ -138,6 +138,11 @@ class HomeBuild(unittest.TestCase):
         page = self.tools_with(lambda s: s["bubble_map"].update(bubbles=[]))
         self.assertIn("Scores are unavailable right now.", page)
 
+    def test_cached_scores_are_not_called_current(self):
+        page = self.tools_with(lambda s: [b.update(stale=True) for b in s["bubble_map"]["bubbles"]])
+        self.assertIn("Scores are unavailable right now.", page)
+        self.assertNotIn("Highest tension now", page)
+
     def test_a_missing_dial_never_blocks_the_news_deploy(self):
         page = self.tools_with(lambda s: s.update(compass=None))
         self.assertIn("The reading is unavailable right now.", page)
