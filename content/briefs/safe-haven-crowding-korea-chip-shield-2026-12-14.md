@@ -10,7 +10,7 @@ card: US 10Y 4.88% (-22 bp in 20 sessions); HY OAS 3.76% (99% of 1-year range); 
 
 ## Lower US yields arrived through credit stress and a firm dollar
 
-At the RYZM dashboard snapshot generated at 2026-12-14T08:39+09:00 (inputs as of Dec 14 08:38 KST), the [Regime Dial](/regime-dial/) moved into Safe-Haven Bond Crowding at -27.1 on global liquidity and -12.1 on rate pressure, down 32.8 points in rate pressure from Stagflation Defense (-30.2, +20.7) on Dec 7 while liquidity remained in contraction.
+In the RYZM dashboard snapshot of Dec 14 08:38 KST, the [Regime Dial](/regime-dial/) moved into Safe-Haven Bond Crowding at -27.1 on global liquidity and -12.1 on rate pressure, down 32.8 points in rate pressure from Stagflation Defense (-30.2, +20.7) on Dec 7 while liquidity remained in contraction.
 
 {{regime-dial}}
 
@@ -22,7 +22,7 @@ Interpretation: Treasury yields fell alongside wider high-yield spreads, higher 
 
 ## Three Korean markets split along the funding and trade divide
 
-The [Priced-In Bubble Map](/priced-in-map/) from the 2026-12-14T08:39+09:00 snapshot captures how Safe-Haven Bond Crowding divided Korean equities, bonds, and foreign exchange.
+The [Priced-In Bubble Map](/priced-in-map/) from the same Dec 14 08:38 KST snapshot captures how Safe-Haven Bond Crowding divided Korean equities, bonds, and foreign exchange.
 
 {{priced-in-map}}
 
@@ -50,7 +50,7 @@ Interpretation: Repo markets cleared the Dec 10 hike cleanly, so this week's Des
 
 ## Limits and what could break the split
 
-Two data limits apply. First, the RYZM snapshot (2026-12-14T08:39+09:00) reflects Dec 10-11 closes and Dec 13 FX quotes, preceding Dec 14 Seoul trading, bill auctions, and the BOJ decision. Second, Dec 1-10 customs data are provisional and sensitive to shipment timing, while November portfolio outflows lag daily KRX flows.
+Two data limits apply. First, the RYZM snapshot (Dec 14 08:38 KST) reflects Dec 10-11 closes and Dec 13 FX quotes, preceding Dec 14 Seoul trading, bill auctions, and the BOJ decision. Second, Dec 1-10 customs data are provisional and sensitive to shipment timing, while November portfolio outflows lag daily KRX flows.
 
 The split could break either way. If US high-yield spreads widen past 3.76 percent and foreign equity selling outpaces late-December exporter dollar sales, USD/KRW could lose support near 1,325. Conversely, if credit stress calms under NY Fed bill purchases and repo pricing near 4.15 percent, compressed KOSPI and memory valuations (21-27 percent of 1-year ranges) could close their gap with KTB and FX pricing. Track updates in [RYZM Briefs](/briefs/) and the [macro regime guide](/regime/).
 

@@ -11,7 +11,7 @@ card: DXY 104.98 (99% of 1-year range); USD/KRW 1,318.80 (1% of 1-year range); K
 
 ## Stagflation Defense eases slightly, but the Korea Bridge split widened
 
-At the RYZM dashboard snapshot generated at 2026-12-07T08:36+09:00 (inputs as of Dec 7 08:33 KST), the [Regime Dial](/regime-dial/) stays in Stagflation Defense. Global liquidity sits at -32.9 and rate pressure at +20.4, softer than -39.1 and +25.9 in the [Dec 4 brief](/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/), yet tighter on rates than -31.8 and +9.5 in the [Dec 1 brief](/briefs/stagflation-defense-won-divergence-2026-12-01/).
+In the RYZM dashboard snapshot of Dec 7 08:33 KST, the [Regime Dial](/regime-dial/) stays in Stagflation Defense. Global liquidity sits at -32.9 and rate pressure at +20.4, softer than -39.1 and +25.9 in the [Dec 4 brief](/briefs/us-five-percent-yields-ktb-won-split-2026-12-04/), yet tighter on rates than -31.8 and +9.5 in the [Dec 1 brief](/briefs/stagflation-defense-won-divergence-2026-12-01/).
 
 {{regime-dial}}
 
@@ -23,7 +23,7 @@ Interpretation: Repo stress cleared and soft payrolls trimmed yield highs, yet S
 
 ## Equity stress stayed onshore while the won held near 1-year highs
 
-The [Priced-In Bubble Map](/priced-in-map/) from the 2026-12-07T08:36+09:00 snapshot captures a three-way split across the Korea Bridge.
+The [Priced-In Bubble Map](/priced-in-map/) from the same Dec 7 08:33 KST snapshot captures a three-way split across the Korea Bridge.
 
 {{priced-in-map}}
 

@@ -47,7 +47,7 @@ class Closes(unittest.TestCase):
 
     def test_a_note_covers_only_its_own_paragraph(self):
         made = g.close_table(CLOSE)
-        self.assertIn('<th scope="row">USD/KRW <small>Seoul 15:30</small></th>', made)
+        self.assertIn('<th scope="row">USD/KRW <small>Seoul 15:30</small> <a class="fx-why" href="/tools/#usd-krw">', made)
         self.assertIn('<th scope="row">Treasury 10-year</th>', made)
 
     def test_other_formats_stay_as_they_are(self):

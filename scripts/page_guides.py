@@ -139,7 +139,7 @@ def close_table(page):
         return None
     e = lambda v: html.escape(v, quote=False)
     body = "\n".join('<tr><th scope="row">%s%s</th><td data-label="Level">%s</td><td data-label="Change">%s</td><td data-label="Percent">%s</td></tr>' % (
-        e(n), " <small>%s</small>" % w if w else "", e(v), e(c), e(q)) for n, v, c, q, w in rows)
+        e(n), (" <small>%s</small>" % w if w else "") + (' <a class="fx-why" href="/tools/#usd-krw">Other USD/KRW prices</a>' if n == "USD/KRW" else ""), e(v), e(c), e(q)) for n, v, c, q, w in rows)
     table = """
 <div class="tbl close-table"><table>
 <thead><tr><th scope="col">Market</th><th scope="col">Level</th><th scope="col">Change</th><th scope="col">Percent</th></tr></thead>

@@ -23,7 +23,7 @@ A second window is stored on the same dashboard, and it does not match the 20-se
 
 ## Where Korea sits on the same map
 
-The Priced-In Bubble Map scores seven markets from the same snapshot. Tension is a model score built from public prices. It is not a count of positions. The three highest tension scores are the Korean won at 54, the US 10-year at 48, and US high-yield credit at 46.
+The Priced-In Bubble Map scores seven markets from the same Nov 28, 15:30 KST snapshot. Tension is a model score built from public prices. It is not a count of positions. The three highest tension scores are the Korean won at 54, the US 10-year at 48, and US high-yield credit at 46.
 
 {{priced-in-map}}
 

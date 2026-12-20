@@ -127,7 +127,7 @@ class NumbersWithSources(unittest.TestCase):
     def test_table_matches_the_ticker(self):
         table = build_home.sources_table(self.HOME, ROOT)
         items = update_ticker.ITEM_RE.findall(news_home.between(self.HOME, "<!-- ticker -->", "<!-- /ticker -->"))
-        self.assertEqual(table.count('<th scope="row">'), len(items))
+        self.assertEqual(table.split('<h3')[0].count('<th scope="row">'), len(items))
         for label, value, day, _ in items:
             self.assertIn('<th scope="row">%s</th><td data-label="Latest">%s</td><td data-label="As of">%s (%s)</td>' % (label, value, day, build_home.ZONE[label]), table)
 

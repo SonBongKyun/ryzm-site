@@ -11,7 +11,7 @@ card: DXY 104.66 (96% of 1-year range); USD/KRW 1,320.90 (4% of 1-year range); U
 
 ## The Fed raised the dollar floor inside Stagflation Defense
 
-At the RYZM dashboard snapshot generated at 2026-12-10T15:41+09:00 (inputs as of Dec 10 15:39 KST), the [Regime Dial](/regime-dial/) stayed in Stagflation Defense, with global liquidity at -23.5 and rate pressure at +19.8. Liquidity pressure eased from -38.2 on Dec 5, yet firm US yields and the dollar kept the dial in tighter-rates, tighter-liquidity territory. Over the 20 sessions through Dec 9-10, US 2-year yields rose 22 bp to 4.78 percent, US 10-year yields rose 4 bp to 4.92 percent, and DXY gained 1.7 percent to 104.66.
+In the RYZM dashboard snapshot of Dec 10 15:39 KST, the [Regime Dial](/regime-dial/) stayed in Stagflation Defense, with global liquidity at -23.5 and rate pressure at +19.8. Liquidity pressure eased from -38.2 on Dec 5, yet firm US yields and the dollar kept the dial in tighter-rates, tighter-liquidity territory. Over the 20 sessions through Dec 9-10, US 2-year yields rose 22 bp to 4.78 percent, US 10-year yields rose 4 bp to 4.92 percent, and DXY gained 1.7 percent to 104.66.
 
 {{regime-dial}}
 
@@ -23,7 +23,7 @@ Interpretation: Repo markets adjusted smoothly, so pressure on Korea came throug
 
 ## Two Korea Bridge pipes tightened before spot broke
 
-The [Priced-In Bubble Map](/priced-in-map/) from the 2026-12-10T15:41+09:00 snapshot captures the divergence that held through Thursday's Seoul close.
+The [Priced-In Bubble Map](/priced-in-map/) from the same Dec 10 15:39 KST snapshot captures the divergence that held through Thursday's Seoul close.
 
 {{priced-in-map}}
 
@@ -49,7 +49,7 @@ Interpretation: Once US chip stocks fell 4.69 percent alongside a 21-month DXY h
 
 ## Limits and what could reverse the move
 
-Two caveats bound this reading. First, the dashboard snapshot (2026-12-10T15:41+09:00) reflects Dec 10 Seoul close inputs and predates US CPI and the Dec 11 NDF move above 1,331. Second, October balance-of-payments data lag by over a month, and cumulative January-October net FX supply still totals $125.5 billion (32.1 percent of the $391.02 billion current account surplus, versus $9.89 billion or 8.0 percent in 2025).
+Two caveats bound this reading. First, the dashboard snapshot (Dec 10 15:39 KST) reflects Dec 10 Seoul close inputs and predates US CPI and the Dec 11 NDF move above 1,331. Second, October balance-of-payments data lag by over a month, and cumulative January-October net FX supply still totals $125.5 billion (32.1 percent of the $391.02 billion current account surplus, versus $9.89 billion or 8.0 percent in 2025).
 
 The move could stabilize if exporters increase dollar sales above 1,330, if foreign equity selling pauses after five straight outflow sessions ([understanding Korea's foreign investor flows](/articles/understanding-koreas-foreign-investor-flows/)), or if the Bank of Korea acts on Deputy Governor Kwon Min-soo's Dec 10 pledge to watch closely how US tightening affects Korea's financial and FX markets. Conversely, sustained chip outflows under a 4.6 percent Fed dot path would keep testing whether trade dollars outpace capital flight ([how dollar liquidity drives Asian markets](/articles/how-dollar-liquidity-drives-asian-markets/)).
 

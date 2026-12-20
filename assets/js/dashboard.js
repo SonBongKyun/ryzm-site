@@ -343,8 +343,9 @@
     bm.nodes = bubbles.map(function (b, i) {
       var node = el('g', { class: 'bm-b', tabindex: '0', role: 'button', 'data-id': b.id, 'aria-label': b.label + (b.example ? ' (example data)' : '') + ': show details' }, bm.layer);
       var ring2 = el('circle', { r: 10, class: 'bm-ring bm-ring2' }, node), ring = el('circle', { r: 10, class: 'bm-ring' }, node), sel = el('circle', { r: 10, class: 'bm-sel' }, node), c = el('circle', { r: 10, class: 'bm-c' }, node);
+      var lead = el('line', { class: 'bm-lead' }, node);
       var t = el('text', { class: 'bm-label', 'text-anchor': 'middle' }, node); t.textContent = shortOf(b);
-      var nd = { b: b, g: node, c: c, ring: ring, ring2: ring2, sel: sel, t: t, hover: false, cls: '' };
+      var nd = { b: b, g: node, c: c, ring: ring, ring2: ring2, sel: sel, t: t, lead: lead, hover: false, cls: '' };
       /* stagger the pulse so rings do not beat in unison */
       var ph = ((i * 0.83) % 2.6).toFixed(2); node.style.setProperty('--pd', '-' + ph + 's');
       var hov = function (on, sticky) { if (on) showTip(nd, sticky); else hideTip(nd); };
@@ -390,7 +391,8 @@
     var win = declutter(T);
     bm.nodes.forEach(function (n, i) {
       var b = win[i], w = T[i].tw || 0;
-      n.lab = { x: b[0], y: b[1], an: b[2], cx: b[0] + (b[2] === 'start' ? w / 2 : b[2] === 'end' ? -w / 2 : 0) };
+      var me = T[i], crowd = T.some(function (o) { return o !== me && Math.hypot(o.x - me.x, o.y - me.y) < o.r + me.r + 14; });
+      n.lab = { x: b[0], y: b[1], an: b[2], w: w, r: me.r, crowd: crowd, cx: b[0] + (b[2] === 'start' ? w / 2 : b[2] === 'end' ? -w / 2 : 0) };
       if (snap || !n.lc) n.lc = { x: n.lab.cx, y: n.lab.y };
     });
     labelsDirty = false; lastLayout = performance.now();
@@ -405,7 +407,17 @@
       if (settled) { n.lc.x = n.lab.cx; n.lc.y = n.lab.y; n.t.setAttribute('x', n.lab.x.toFixed(1)); n.t.setAttribute('y', n.lab.y.toFixed(1)); n.t.setAttribute('text-anchor', n.lab.an); }
       else { n.t.setAttribute('x', n.lc.x.toFixed(1)); n.t.setAttribute('y', n.lc.y.toFixed(1)); n.t.setAttribute('text-anchor', 'middle'); }
       n.t.style.opacity = '';
+      drawLead(n, settled);
     });
+  }
+  /* A thin line joins a name to its bubble when the name stands away from it or among several bubbles. */
+  function drawLead(n, settled) {
+    var l = n.lab, x = clamp(0, l.cx - l.w / 2 - 2, l.cx + l.w / 2 + 2), y = clamp(0, l.y - 13, l.y + 4), d = Math.sqrt(x * x + y * y);
+    var show = settled && d > l.r && (d - l.r > 12 || (l.crowd && d - l.r > 6));
+    n.lead.style.display = show ? '' : 'none';
+    if (!show) return;
+    n.lead.setAttribute('x1', (x * l.r / d).toFixed(1)); n.lead.setAttribute('y1', (y * l.r / d).toFixed(1));
+    n.lead.setAttribute('x2', (x * (d - 2) / d).toFixed(1)); n.lead.setAttribute('y2', (y * (d - 2) / d).toFixed(1));
   }
   /* Labels: short names, always shown. Try 64 spots around each bubble (16 directions x 4 distances), measured
      with the real text size, and keep the lowest-cost one: no label/label contact, no caption cover, no bubble
@@ -476,6 +488,10 @@
     });
     return win;
   }
+
+  /* a link to #readings opens the table under the map */
+  function openReadings() { var t = location.hash === '#readings' && document.getElementById('readings'); if (t) { t.open = true; t.scrollIntoView(); } }
+  window.addEventListener('hashchange', openReadings); openReadings();
 
   /* ---------------- tooltip (hover, keyboard focus, tap) ---------------- */
   function makeTip() {
@@ -580,6 +596,7 @@
         src.appendChild(document.createTextNode(nb(n.b.metric_value) + (n.b.delta ? ' \u00b7 ' + nb(n.b.delta) : '') + (n.b.published_at ? ' \u00b7 ' + nb(md(n.b.published_at)) : '') +
           (n.b.range_label && n.b.range_label !== '1-year' ? ' \u00b7 ' + nb(n.b.range_label + ' range') : '') + '\u00a0\u00b7 '));
         if (n.b.source_url) { var a = document.createElement('a'); a.href = n.b.source_url; a.rel = 'noopener'; a.target = '_blank'; a.textContent = n.b.stale ? 'source (cached)' : 'source'; src.appendChild(a); }
+        if (n.b.id === 'krw') { var o = document.createElement('a'); o.href = '/tools/#usd-krw'; o.textContent = 'other USD/KRW prices'; src.appendChild(document.createTextNode(' \u00b7 ')); src.appendChild(o); }
       }
     }
     put($('ap-read'), n.b.read || n.b.note || '');

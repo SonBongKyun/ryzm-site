@@ -10,6 +10,7 @@
 from datetime import date
 import html
 import json
+import math
 import re
 from urllib.parse import urlsplit
 
@@ -185,6 +186,9 @@ def summary(aid):
        "\n".join("<li>%s</li>" % e(p) for p in aid["path"]))
 
 
+COMPARE = ' <a class="fx-why" href="/tools/#usd-krw">Other USD/KRW prices</a>'
+
+
 def day(iso):
     """'Dec 19' from 2026-12-19."""
     m = re.match(r"\d{4}-(\d\d)-(\d\d)", iso)
@@ -198,37 +202,52 @@ def reading_day(bubble):
     return day(iso) + (" (weekend quote)" if closed else "")
 
 
-def map_table(state):
-    """The bubbles as a table, most tension first, and what each axis means."""
-    e = lambda v: html.escape(str(v))
+def whole(value):
+    """The score as a whole number. A half goes away from zero as in the browser scripts (54.5 is 55, -41.5 is -42)."""
+    value = float(value or 0)
+    return int(math.copysign(math.floor(abs(value) + 0.5), value))
+
+
+def map_rows(bubbles, compare=False, caption=""):
+    """The bubbles as a table, most tension first, or "". compare adds the way to the other USD/KRW prices."""
+    e = lambda v: html.escape(str(v))  # noqa: E731
     rows = []
-    for b in sorted((state.get("bubble_map") or {}).get("bubbles") or [], key=lambda b: -float(b.get("tension") or 0)):
+    for b in sorted(bubbles, key=lambda b: -float(b.get("tension") or 0)):
         if b.get("stale") or b.get("example"):
             continue
-        flow = float(b["flow"])
+        flow = whole(b["flow"])
         rows.append("<tr><th scope=\"row\">%s</th><td data-label=\"Priced in\">%d%%</td><td data-label=\"Flow\">%+d, %s</td><td data-label=\"Tension\">%d</td>"
-                    "<td data-label=\"Latest\">%s</td><td data-label=\"As of, range\">%s</td><td data-label=\"Source\">%s</td></tr>" % (
-            e(b["label"]), round(float(b["priced_in"])), round(flow), "inflow" if flow > 12 else "outflow" if flow < -12 else "neutral",
-            round(float(b["tension"])), e(b.get("metric_value") or ""), e("%s, %s" % (reading_day(b), (b.get("range_label") or "1-year") + " range")),
+                    "<td data-label=\"Latest\">%s%s</td><td data-label=\"As of, range\">%s</td><td data-label=\"Source\">%s</td></tr>" % (
+            e(b["label"]), whole(b["priced_in"]), flow, "inflow" if b["flow"] > 12 else "outflow" if b["flow"] < -12 else "neutral",
+            whole(b["tension"]), e(b.get("metric_value") or ""), COMPARE if compare and b.get("id") == "krw" else "",
+            e("%s, %s" % (reading_day(b), (b.get("range_label") or "1-year") + " range")),
             '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(b["source_url"]), e(b["source"])) if b.get("source_url") else e(b.get("source") or "")))
     if not rows:
         return ""
-    return """<div class="map-help">
+    return """<div class="tbl"><table>
+%s<thead><tr><th scope="col">Market</th><th scope="col">Priced in</th><th scope="col">Flow</th><th scope="col">Tension</th><th scope="col">Latest</th><th scope="col">As of, range</th><th scope="col">Source</th></tr></thead>
+<tbody>
+%s
+</tbody></table></div>
+""" % ("<caption>%s</caption>\n" % caption if caption else "", "\n".join(rows))
+
+
+MAP_HELP = """<div class="map-help">
 <ul>
 <li><strong>Priced in (left to right):</strong> how close a market is to the top of its past range. Further right means more is already in the price.</li>
 <li><strong>Flow (down to up):</strong> the direction and speed of the 20-session price move. It does not measure actual fund flows.</li>
 <li><strong>Tension (size):</strong> a bigger circle means a faster move, or a stretched level that has started to turn.</li>
 </ul>
 <p><strong>Turned around:</strong> for Treasury yields, credit spreads and USD/KRW both scales are reversed. Further right means low yields, tight spreads or a firm won, and higher means they are moving that way.</p>
-<details class="map-table"><summary>View the current readings as a table</summary>
-<div class="tbl"><table>
-<caption>%sScenario buttons and sliders change the map, not this table.</caption>
-<thead><tr><th scope="col">Market</th><th scope="col">Priced in</th><th scope="col">Flow</th><th scope="col">Tension</th><th scope="col">Latest</th><th scope="col">As of, range</th><th scope="col">Source</th></tr></thead>
-<tbody>
-%s
-</tbody></table></div></details>
 </div>
-""" % ("Map readings as of %s. The date in each row is the day of that price at its source. " % e(state["as_of"]) if state.get("as_of") else "", "\n".join(rows))
+"""
+
+
+def map_table(state):
+    """The current readings as a table that opens right under the map, or ""."""
+    when = "Map readings as of %s. The date in each row is the day of that price at its source. " % html.escape(state["as_of"]) if state.get("as_of") else ""
+    rows = map_rows((state.get("bubble_map") or {}).get("bubbles") or [], compare=True, caption=when + "Scenario buttons and sliders change the map, not this table.")
+    return '<details class="map-table" id="readings"><summary>View readings as a table</summary>\n%s</details>\n' % rows if rows else ""
 
 
 def apply(root, state):
@@ -259,12 +278,12 @@ def apply(root, state):
             continue
         if data:
             path.write_bytes(data)
-    path, mark = root / "priced-in-map/index.html", '<div class="ck-fine">'
+    path, mark, under = root / "priced-in-map/index.html", '<div class="ck-fine">', '<div class="tt-wrap">'
     try:
         page, block = path.read_text(encoding="utf-8"), map_table(state)
     except (OSError, ValueError, KeyError, TypeError):
         return done
-    if block and page.count(mark) == 1 and 'class="map-help"' not in page:
-        path.write_text(page.replace(mark, block + mark), encoding="utf-8", newline="\n")
+    if block and page.count(mark) == 1 and page.count(under) == 1 and 'class="map-help"' not in page:
+        path.write_text(page.replace(mark, MAP_HELP + mark).replace(under, block + under), encoding="utf-8", newline="\n")
         done[2] = 1
     return done

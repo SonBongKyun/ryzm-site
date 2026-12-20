@@ -1,0 +1,1825 @@
+{
+ "version": 1,
+ "items": {
+  "dollar-liquidity-and-the-won-2026-11-28": {
+   "generated_at": "2026-11-28T15:31+09:00",
+   "as_of": "Nov 28 15:30 KST",
+   "compass": {
+    "x": -26.2,
+    "y": -3.8,
+    "rate_pressure": -3.8,
+    "liquidity_flow": -26.2,
+    "angle": -171.7,
+    "magnitude": 26.4,
+    "quadrant": "safe_haven",
+    "quadrant_label": "Safe-Haven Bond Crowding",
+    "as_of_data": "2026-11-27",
+    "inputs": {
+     "US2Y": {
+      "change": 2.0,
+      "unit": "bp",
+      "end": 4.69,
+      "end_date": "2026-11-27",
+      "base": 4.67,
+      "base_date": "2026-10-28",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": -11.0,
+      "unit": "bp",
+      "end": 4.94,
+      "end_date": "2026-11-27",
+      "base": 5.05,
+      "base_date": "2026-10-28",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": 0.0,
+      "unit": "bp",
+      "end": 3.95,
+      "end_date": "2026-11-25",
+      "base": 3.95,
+      "base_date": "2026-10-27",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": 0.174,
+      "unit": "usd_bn",
+      "end": 0.35,
+      "end_date": "2026-11-27",
+      "base": 0.176,
+      "base_date": "2026-10-28",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 1.931,
+      "unit": "pct",
+      "end": 104.01,
+      "end_date": "2026-11-27",
+      "base": 102.04,
+      "base_date": "2026-10-28",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": 0.0333,
+     "US10Y": -0.11,
+     "SOFR": 0.0,
+     "DXY": -0.5793,
+     "ONRRP": -0.0014
+    },
+    "snapshot_stamp": "Nov 28 15:30 KST",
+    "prev_needle": {
+     "x": -29.5,
+     "y": -7.9,
+     "as_of": "2026-11-19",
+     "source": "recomputed_5_sessions_back"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Safe-Haven Bond Crowding",
+    "drivers": [
+     {
+      "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "US 10Y −11 bp in 20 sessions: less rate pressure."
+     },
+     {
+      "text": "US 2Y +2 bp in 20 sessions: more rate pressure."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,333.90",
+      "delta": "+0.6% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 94.8,
+      "flow": -5.7,
+      "tension": 54.3,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-11-28",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "4,915.68",
+      "delta": "-14.2% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 19.2,
+      "flow": -21.1,
+      "tension": 27.1,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-11-27",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "188.5 (1y ago = 100)",
+      "delta": "-21.1% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 26.5,
+      "flow": -19.9,
+      "tension": 25.8,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-11-27",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us10y",
+      "label": "US 10Y Treasury",
+      "short": "US 10Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.94%",
+      "delta": "-11 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 27.6,
+      "flow": 14.4,
+      "tension": 47.9,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-11-27",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "hy",
+      "label": "US high-yield credit",
+      "short": "HY Credit",
+      "group": "Credit",
+      "node_id": "global_credit_macro",
+      "metric_value": "3.77%",
+      "delta": "+51 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 0.0,
+      "flow": -39.5,
+      "tension": 45.6,
+      "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "published_at": "2026-11-26",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "eth_lev",
+      "label": "ETH leverage (perp funding)",
+      "short": "ETH Lev",
+      "group": "Crypto",
+      "node_id": "crypto_leverage",
+      "metric_value": "0.75 bp/8h",
+      "delta": "+0.06 bp/8h (20 sessions)",
+      "range_label": "167-day",
+      "priced_in": 87.1,
+      "flow": 3.2,
+      "tension": 42.3,
+      "source": "Binance USD-M futures funding history",
+      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+      "published_at": "2026-11-28",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "sox",
+      "label": "US semiconductors (SOX)",
+      "short": "US Semis",
+      "group": "Equities",
+      "node_id": "asia_early_signal",
+      "metric_value": "9,186.71",
+      "delta": "-20.2% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 31.4,
+      "flow": -30.4,
+      "tension": 36.6,
+      "source": "Yahoo Finance (^SOX)",
+      "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
+      "published_at": "2026-11-27",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  },
+  "fed-hike-portfolio-drain-won-shield-2026-12-11": {
+   "generated_at": "2026-12-10T15:41+09:00",
+   "as_of": "Dec 10 15:39 KST",
+   "compass": {
+    "x": -23.5,
+    "y": 19.8,
+    "rate_pressure": 19.8,
+    "liquidity_flow": -23.5,
+    "angle": 139.8,
+    "magnitude": 30.8,
+    "quadrant": "stagflation_defense",
+    "quadrant_label": "Stagflation Defense",
+    "as_of_data": "2026-12-10",
+    "inputs": {
+     "US2Y": {
+      "change": 22.0,
+      "unit": "bp",
+      "end": 4.78,
+      "end_date": "2026-12-09",
+      "base": 4.56,
+      "base_date": "2026-11-09",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": 4.0,
+      "unit": "bp",
+      "end": 4.92,
+      "end_date": "2026-12-09",
+      "base": 4.88,
+      "base_date": "2026-11-09",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": 2.0,
+      "unit": "bp",
+      "end": 3.91,
+      "end_date": "2026-12-08",
+      "base": 3.89,
+      "base_date": "2026-11-06",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": 0.028,
+      "unit": "usd_bn",
+      "end": 0.28,
+      "end_date": "2026-12-09",
+      "base": 0.252,
+      "base_date": "2026-11-09",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 1.701,
+      "unit": "pct",
+      "end": 104.66,
+      "end_date": "2026-12-10",
+      "base": 102.91,
+      "base_date": "2026-11-11",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": 0.3667,
+     "US10Y": 0.04,
+     "SOFR": 0.0133,
+     "DXY": -0.5103,
+     "ONRRP": -0.0002
+    },
+    "snapshot_stamp": "Dec 10 15:39 KST",
+    "prev_needle": {
+     "x": -38.2,
+     "y": 20.4,
+     "as_of": "2026-12-04",
+     "source": "compass_history"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Stagflation Defense",
+    "drivers": [
+     {
+      "text": "DXY +1.7% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "US 2Y +22 bp in 20 sessions: more rate pressure."
+     },
+     {
+      "text": "US 10Y +4 bp in 20 sessions: more rate pressure."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,320.90",
+      "delta": "-1.1% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 96.2,
+      "flow": 10.2,
+      "tension": 14.5,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-12-10",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "5,366.01",
+      "delta": "+0.4% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 26.8,
+      "flow": 0.7,
+      "tension": 31.9,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-12-10",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "195.3 (1y ago = 100)",
+      "delta": "-3.8% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 31.9,
+      "flow": -3.8,
+      "tension": 17.3,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-12-10",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us10y",
+      "label": "US 10Y Treasury",
+      "short": "US 10Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.92%",
+      "delta": "+4 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 29.1,
+      "flow": -5.3,
+      "tension": 38.3,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-12-09",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "eth_lev",
+      "label": "ETH leverage (perp funding)",
+      "short": "ETH Lev",
+      "group": "Crypto",
+      "node_id": "crypto_leverage",
+      "metric_value": "-0.40 bp/8h",
+      "delta": "-0.73 bp/8h (20 sessions)",
+      "range_label": "167-day",
+      "priced_in": 27.1,
+      "flow": -30.8,
+      "tension": 37.0,
+      "source": "Binance USD-M futures funding history",
+      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+      "published_at": "2026-12-10",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "hy",
+      "label": "US high-yield credit",
+      "short": "HY Credit",
+      "group": "Credit",
+      "node_id": "global_credit_macro",
+      "metric_value": "3.60%",
+      "delta": "+30 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 14.5,
+      "flow": -28.3,
+      "tension": 34.5,
+      "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "published_at": "2026-12-08",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "usd",
+      "label": "US dollar (DXY)",
+      "short": "DXY",
+      "group": "FX",
+      "node_id": "rates_funding",
+      "metric_value": "104.66",
+      "delta": "+1.7% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 95.7,
+      "flow": 25.5,
+      "tension": 31.7,
+      "source": "Yahoo Finance (DX-Y.NYB)",
+      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+      "published_at": "2026-12-10",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  },
+  "safe-haven-crowding-korea-chip-shield-2026-12-14": {
+   "generated_at": "2026-12-14T08:39+09:00",
+   "as_of": "Dec 14 08:38 KST",
+   "compass": {
+    "x": -27.1,
+    "y": -12.1,
+    "rate_pressure": -12.1,
+    "liquidity_flow": -27.1,
+    "angle": -156.0,
+    "magnitude": 29.7,
+    "quadrant": "safe_haven",
+    "quadrant_label": "Safe-Haven Bond Crowding",
+    "as_of_data": "2026-12-13",
+    "inputs": {
+     "US2Y": {
+      "change": -12.0,
+      "unit": "bp",
+      "end": 4.74,
+      "end_date": "2026-12-11",
+      "base": 4.86,
+      "base_date": "2026-11-12",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": -22.0,
+      "unit": "bp",
+      "end": 4.88,
+      "end_date": "2026-12-11",
+      "base": 5.1,
+      "base_date": "2026-11-12",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": 26.0,
+      "unit": "bp",
+      "end": 4.15,
+      "end_date": "2026-12-10",
+      "base": 3.89,
+      "base_date": "2026-11-10",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": 0.13,
+      "unit": "usd_bn",
+      "end": 0.38,
+      "end_date": "2026-12-11",
+      "base": 0.25,
+      "base_date": "2026-11-12",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 2.021,
+      "unit": "pct",
+      "end": 105.5,
+      "end_date": "2026-12-13",
+      "base": 103.41,
+      "base_date": "2026-11-13",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": -0.2,
+     "US10Y": -0.22,
+     "SOFR": 0.1733,
+     "DXY": -0.6063,
+     "ONRRP": -0.001
+    },
+    "snapshot_stamp": "Dec 14 08:38 KST",
+    "prev_needle": {
+     "x": -30.2,
+     "y": 20.7,
+     "as_of": "2026-12-07",
+     "source": "compass_history"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Safe-Haven Bond Crowding",
+    "drivers": [
+     {
+      "text": "DXY +2.0% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "US 10Y −22 bp in 20 sessions: less rate pressure."
+     },
+     {
+      "text": "US 2Y −12 bp in 20 sessions: less rate pressure."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,325.10",
+      "delta": "-0.6% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 94.5,
+      "flow": 5.5,
+      "tension": 17.2,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-12-13",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "5,064.32",
+      "delta": "-4.3% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 20.9,
+      "flow": -6.7,
+      "tension": 15.9,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-12-11",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "185.1 (1y ago = 100)",
+      "delta": "-9.1% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 27.3,
+      "flow": -9.0,
+      "tension": 20.5,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-12-11",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us2y",
+      "label": "US 2Y Treasury",
+      "short": "US 2Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.74%",
+      "delta": "-12 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 11.7,
+      "flow": 15.0,
+      "tension": 50.9,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-12-11",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "hy",
+      "label": "US high-yield credit",
+      "short": "HY Credit",
+      "group": "Credit",
+      "node_id": "global_credit_macro",
+      "metric_value": "3.76%",
+      "delta": "+56 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 0.9,
+      "flow": -41.5,
+      "tension": 47.7,
+      "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "published_at": "2026-12-10",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "usd",
+      "label": "US dollar (DXY)",
+      "short": "DXY",
+      "group": "FX",
+      "node_id": "rates_funding",
+      "metric_value": "105.50",
+      "delta": "+2.0% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 98.2,
+      "flow": 29.0,
+      "tension": 35.2,
+      "source": "Yahoo Finance (DX-Y.NYB)",
+      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+      "published_at": "2026-12-13",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "sox",
+      "label": "US semiconductors (SOX)",
+      "short": "US Semis",
+      "group": "Equities",
+      "node_id": "asia_early_signal",
+      "metric_value": "9,167.84",
+      "delta": "-12.7% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 31.1,
+      "flow": -20.6,
+      "tension": 26.6,
+      "source": "Yahoo Finance (^SOX)",
+      "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
+      "published_at": "2026-12-11",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  },
+  "stagflation-defense-won-divergence-2026-12-01": {
+   "generated_at": "2026-12-01T08:35+09:00",
+   "as_of": "Dec 1 07:53 KST",
+   "compass": {
+    "x": -31.8,
+    "y": 9.5,
+    "rate_pressure": 9.5,
+    "liquidity_flow": -31.8,
+    "angle": 163.3,
+    "magnitude": 33.2,
+    "quadrant": "stagflation_defense",
+    "quadrant_label": "Stagflation Defense",
+    "as_of_data": "2026-11-30",
+    "inputs": {
+     "US2Y": {
+      "change": 13.0,
+      "unit": "bp",
+      "end": 4.74,
+      "end_date": "2026-11-30",
+      "base": 4.61,
+      "base_date": "2026-10-29",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": -5.0,
+      "unit": "bp",
+      "end": 4.93,
+      "end_date": "2026-11-30",
+      "base": 4.98,
+      "base_date": "2026-10-29",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": 4.0,
+      "unit": "bp",
+      "end": 3.98,
+      "end_date": "2026-11-27",
+      "base": 3.94,
+      "base_date": "2026-10-28",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": -0.113,
+      "unit": "usd_bn",
+      "end": 0.24,
+      "end_date": "2026-11-30",
+      "base": 0.353,
+      "base_date": "2026-10-29",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 2.503,
+      "unit": "pct",
+      "end": 104.43,
+      "end_date": "2026-11-30",
+      "base": 101.88,
+      "base_date": "2026-10-29",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": 0.2167,
+     "US10Y": -0.05,
+     "SOFR": 0.0267,
+     "DXY": -0.7509,
+     "ONRRP": 0.0009
+    },
+    "snapshot_stamp": "Dec 1 07:53 KST",
+    "prev_needle": {
+     "x": -26.5,
+     "y": -2.7,
+     "as_of": "2026-11-20",
+     "source": "recomputed_5_sessions_back"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Stagflation Defense",
+    "drivers": [
+     {
+      "text": "DXY +2.5% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "US 2Y +13 bp in 20 sessions: more rate pressure."
+     },
+     {
+      "text": "US 10Y −5 bp in 20 sessions: less rate pressure."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,325.30",
+      "delta": "-1.5% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 98.5,
+      "flow": 12.8,
+      "tension": 25.6,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-12-01",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "5,221.17",
+      "delta": "-10.9% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 25.0,
+      "flow": -16.6,
+      "tension": 38.0,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-11-30",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "210.1 (1y ago = 100)",
+      "delta": "-16.1% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 31.5,
+      "flow": -15.5,
+      "tension": 29.8,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-11-30",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "sox",
+      "label": "US semiconductors (SOX)",
+      "short": "US Semis",
+      "group": "Equities",
+      "node_id": "asia_early_signal",
+      "metric_value": "9,438.71",
+      "delta": "-11.7% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 34.6,
+      "flow": -19.3,
+      "tension": 42.6,
+      "source": "Yahoo Finance (^SOX)",
+      "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
+      "published_at": "2026-11-30",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "usd",
+      "label": "US dollar (DXY)",
+      "short": "DXY",
+      "group": "FX",
+      "node_id": "rates_funding",
+      "metric_value": "104.43",
+      "delta": "+2.5% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 100.0,
+      "flow": 34.8,
+      "tension": 40.9,
+      "source": "Yahoo Finance (DX-Y.NYB)",
+      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+      "published_at": "2026-11-30",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "btc_lev",
+      "label": "BTC leverage (perp funding)",
+      "short": "BTC Lev",
+      "group": "Crypto",
+      "node_id": "crypto_leverage",
+      "metric_value": "0.51 bp/8h",
+      "delta": "-0.35 bp/8h (20 sessions)",
+      "range_label": "166-day",
+      "priced_in": 66.8,
+      "flow": -19.5,
+      "tension": 38.8,
+      "source": "Binance USD-M futures funding history",
+      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+      "published_at": "2026-11-30",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us2y",
+      "label": "US 2Y Treasury",
+      "short": "US 2Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.74%",
+      "delta": "+13 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 11.7,
+      "flow": -16.2,
+      "tension": 30.7,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-11-30",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  },
+  "us-five-percent-yields-ktb-won-split-2026-12-04": {
+   "generated_at": "2026-12-04T08:41+09:00",
+   "as_of": "Dec 4 08:40 KST",
+   "compass": {
+    "x": -39.1,
+    "y": 25.9,
+    "rate_pressure": 25.9,
+    "liquidity_flow": -39.1,
+    "angle": 146.5,
+    "magnitude": 46.9,
+    "quadrant": "stagflation_defense",
+    "quadrant_label": "Stagflation Defense",
+    "as_of_data": "2026-12-03",
+    "inputs": {
+     "US2Y": {
+      "change": 25.0,
+      "unit": "bp",
+      "end": 4.86,
+      "end_date": "2026-12-03",
+      "base": 4.61,
+      "base_date": "2026-11-03",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": 13.0,
+      "unit": "bp",
+      "end": 5.08,
+      "end_date": "2026-12-03",
+      "base": 4.95,
+      "base_date": "2026-11-03",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": 4.0,
+      "unit": "bp",
+      "end": 3.99,
+      "end_date": "2026-12-02",
+      "base": 3.95,
+      "base_date": "2026-11-02",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": 0.513,
+      "unit": "usd_bn",
+      "end": 0.94,
+      "end_date": "2026-12-03",
+      "base": 0.427,
+      "base_date": "2026-11-03",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 3.487,
+      "unit": "pct",
+      "end": 105.05,
+      "end_date": "2026-12-03",
+      "base": 101.51,
+      "base_date": "2026-11-04",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": 0.4167,
+     "US10Y": 0.13,
+     "SOFR": 0.0267,
+     "DXY": -1.0461,
+     "ONRRP": -0.0041
+    },
+    "snapshot_stamp": "Dec 4 08:40 KST",
+    "prev_needle": {
+     "x": -26.2,
+     "y": -3.8,
+     "as_of": "2026-11-27",
+     "source": "compass_history"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Stagflation Defense",
+    "drivers": [
+     {
+      "text": "DXY +3.5% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "US 2Y +25 bp in 20 sessions: more rate pressure."
+     },
+     {
+      "text": "US 10Y +13 bp in 20 sessions: more rate pressure."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,319.20",
+      "delta": "-1.6% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 100.0,
+      "flow": 13.7,
+      "tension": 34.1,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "5,518.27",
+      "delta": "+2.5% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 29.8,
+      "flow": 3.9,
+      "tension": 63.5,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "217.3 (1y ago = 100)",
+      "delta": "+3.0% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 35.5,
+      "flow": 3.0,
+      "tension": 56.2,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us2y",
+      "label": "US 2Y Treasury",
+      "short": "US 2Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.86%",
+      "delta": "+25 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 3.9,
+      "flow": -28.4,
+      "tension": 47.8,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "usd",
+      "label": "US dollar (DXY)",
+      "short": "DXY",
+      "group": "FX",
+      "node_id": "rates_funding",
+      "metric_value": "105.05",
+      "delta": "+3.5% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 100.0,
+      "flow": 41.3,
+      "tension": 47.5,
+      "source": "Yahoo Finance (DX-Y.NYB)",
+      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "hy",
+      "label": "US high-yield credit",
+      "short": "HY Credit",
+      "group": "Credit",
+      "node_id": "global_credit_macro",
+      "metric_value": "3.48%",
+      "delta": "+16 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 24.8,
+      "flow": -16.4,
+      "tension": 47.2,
+      "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "published_at": "2026-12-02",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "sox",
+      "label": "US semiconductors (SOX)",
+      "short": "US Semis",
+      "group": "Equities",
+      "node_id": "asia_early_signal",
+      "metric_value": "10,002.29",
+      "delta": "-2.6% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 41.7,
+      "flow": -4.5,
+      "tension": 45.2,
+      "source": "Yahoo Finance (^SOX)",
+      "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  },
+  "us-korea-yield-gap-ktb-flattening-won-2026-12-18": {
+   "generated_at": "2026-12-18T08:54+09:00",
+   "as_of": "Dec 18 08:40 KST",
+   "compass": {
+    "x": -32.8,
+    "y": 5.5,
+    "rate_pressure": 5.5,
+    "liquidity_flow": -32.8,
+    "angle": 170.5,
+    "magnitude": 33.2,
+    "quadrant": "stagflation_defense",
+    "quadrant_label": "Stagflation Defense",
+    "as_of_data": "2026-12-17",
+    "inputs": {
+     "US2Y": {
+      "change": 1.0,
+      "unit": "bp",
+      "end": 4.81,
+      "end_date": "2026-12-17",
+      "base": 4.8,
+      "base_date": "2026-11-18",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": -8.0,
+      "unit": "bp",
+      "end": 4.99,
+      "end_date": "2026-12-17",
+      "base": 5.07,
+      "base_date": "2026-11-18",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": 26.0,
+      "unit": "bp",
+      "end": 4.18,
+      "end_date": "2026-12-16",
+      "base": 3.92,
+      "base_date": "2026-11-17",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": 19.669,
+      "unit": "usd_bn",
+      "end": 20.0,
+      "end_date": "2026-12-17",
+      "base": 0.331,
+      "base_date": "2026-11-18",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 2.089,
+      "unit": "pct",
+      "end": 106.03,
+      "end_date": "2026-12-17",
+      "base": 103.86,
+      "base_date": "2026-11-18",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": 0.0167,
+     "US10Y": -0.08,
+     "SOFR": 0.1733,
+     "DXY": -0.6267,
+     "ONRRP": -0.1574
+    },
+    "snapshot_stamp": "Dec 18 08:40 KST",
+    "prev_needle": {
+     "x": -29.4,
+     "y": -12.1,
+     "as_of": "2026-12-11",
+     "source": "compass_history"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Stagflation Defense",
+    "drivers": [
+     {
+      "text": "DXY +2.1% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "SOFR +26 bp in 20 sessions: more rate pressure."
+     },
+     {
+      "text": "ON RRP +$19.67bn in 20 sessions: tighter dollar liquidity."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,339.50",
+      "delta": "+0.7% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 88.6,
+      "flow": -6.1,
+      "tension": 64.4,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-12-17",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "5,153.66",
+      "delta": "+0.3% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 22.6,
+      "flow": 0.5,
+      "tension": 38.9,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-12-17",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "194.0 (1y ago = 100)",
+      "delta": "-2.3% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 28.7,
+      "flow": -2.3,
+      "tension": 12.2,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-12-17",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "sox",
+      "label": "US semiconductors (SOX)",
+      "short": "US Semis",
+      "group": "Equities",
+      "node_id": "asia_early_signal",
+      "metric_value": "10,180.03",
+      "delta": "+5.5% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 41.1,
+      "flow": 9.3,
+      "tension": 54.5,
+      "source": "Yahoo Finance (^SOX)",
+      "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
+      "published_at": "2026-12-17",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "ig",
+      "label": "US investment-grade credit",
+      "short": "IG Credit",
+      "group": "Credit",
+      "node_id": "global_credit_macro",
+      "metric_value": "1.03%",
+      "delta": "+10 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 0.0,
+      "flow": -35.4,
+      "tension": 49.3,
+      "source": "FRED (BAMLC0A0CM, ICE BofA)",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+      "published_at": "2026-12-16",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "btc_lev",
+      "label": "BTC leverage (perp funding)",
+      "short": "BTC Lev",
+      "group": "Crypto",
+      "node_id": "crypto_leverage",
+      "metric_value": "0.63 bp/8h",
+      "delta": "+0.10 bp/8h (20 sessions)",
+      "range_label": "166-day",
+      "priced_in": 73.8,
+      "flow": 6.1,
+      "tension": 41.9,
+      "source": "Binance USD-M futures funding history",
+      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+      "published_at": "2026-12-17",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us10y",
+      "label": "US 10Y Treasury",
+      "short": "US 10Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.99%",
+      "delta": "-8 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 23.9,
+      "flow": 10.3,
+      "tension": 40.6,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-12-17",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  },
+  "won-chip-shield-faces-fomc-supply-test-2026-12-07": {
+   "generated_at": "2026-12-07T08:36+09:00",
+   "as_of": "Dec 7 08:33 KST",
+   "compass": {
+    "x": -32.9,
+    "y": 20.4,
+    "rate_pressure": 20.4,
+    "liquidity_flow": -32.9,
+    "angle": 148.2,
+    "magnitude": 38.7,
+    "quadrant": "stagflation_defense",
+    "quadrant_label": "Stagflation Defense",
+    "as_of_data": "2026-12-06",
+    "inputs": {
+     "US2Y": {
+      "change": 21.0,
+      "unit": "bp",
+      "end": 4.79,
+      "end_date": "2026-12-04",
+      "base": 4.58,
+      "base_date": "2026-11-04",
+      "end_from_snapshot": true
+     },
+     "US10Y": {
+      "change": 11.0,
+      "unit": "bp",
+      "end": 5.01,
+      "end_date": "2026-12-04",
+      "base": 4.9,
+      "base_date": "2026-11-04",
+      "end_from_snapshot": true
+     },
+     "SOFR": {
+      "change": -4.0,
+      "unit": "bp",
+      "end": 3.93,
+      "end_date": "2026-12-03",
+      "base": 3.97,
+      "base_date": "2026-11-03",
+      "end_from_snapshot": true
+     },
+     "ONRRP": {
+      "change": 0.275,
+      "unit": "usd_bn",
+      "end": 0.5,
+      "end_date": "2026-12-04",
+      "base": 0.225,
+      "base_date": "2026-11-04",
+      "end_from_snapshot": true
+     },
+     "DXY": {
+      "change": 2.62,
+      "unit": "pct",
+      "end": 104.98,
+      "end_date": "2026-12-06",
+      "base": 102.3,
+      "base_date": "2026-11-06",
+      "end_from_snapshot": true
+     }
+    },
+    "contributions": {
+     "US2Y": 0.35,
+     "US10Y": 0.11,
+     "SOFR": -0.0267,
+     "DXY": -0.786,
+     "ONRRP": -0.0022
+    },
+    "snapshot_stamp": "Dec 7 08:33 KST",
+    "prev_needle": {
+     "x": -31.8,
+     "y": 9.5,
+     "as_of": "2026-11-30",
+     "source": "compass_history"
+    },
+    "stale": false
+   },
+   "prev_needle": null,
+   "quadrants": [
+    {
+     "id": "liquidity_rally",
+     "label": "Liquidity Rally",
+     "x": 1,
+     "y": -1,
+     "read": [
+      "Easier rates and ample dollar liquidity lift risk appetite, and foreign money reaches Korea."
+     ]
+    },
+    {
+     "id": "selective_growth",
+     "label": "Selective Growth",
+     "x": 1,
+     "y": 1,
+     "read": [
+      "Risk appetite holds as rates rise, and flows narrow to themes with earnings, like memory chips."
+     ]
+    },
+    {
+     "id": "stagflation_defense",
+     "label": "Stagflation Defense",
+     "x": -1,
+     "y": 1,
+     "read": [
+      "Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW."
+     ]
+    },
+    {
+     "id": "safe_haven",
+     "label": "Safe-Haven Bond Crowding",
+     "x": -1,
+     "y": -1,
+     "read": [
+      "Yields ease while dollar liquidity tightens, so money crowds into bonds."
+     ]
+    }
+   ],
+   "regime": {
+    "label": "Stagflation Defense",
+    "drivers": [
+     {
+      "text": "DXY +2.6% in 20 sessions: tighter dollar liquidity."
+     },
+     {
+      "text": "US 2Y +21 bp in 20 sessions: more rate pressure."
+     },
+     {
+      "text": "US 10Y +11 bp in 20 sessions: more rate pressure."
+     }
+    ]
+   },
+   "bubble_map": {
+    "bubbles": [
+     {
+      "id": "krw",
+      "label": "Korean won (USD/KRW)",
+      "short": "KRW",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "1,318.80",
+      "delta": "-3.2% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 99.0,
+      "flow": 26.2,
+      "tension": 32.3,
+      "source": "Yahoo Finance (KRW=X)",
+      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
+      "published_at": "2026-12-06",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "kospi",
+      "label": "KOSPI",
+      "short": "KOSPI",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "5,241.55",
+      "delta": "+3.6% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 24.4,
+      "flow": 5.7,
+      "tension": 47.6,
+      "source": "Yahoo Finance (^KS11)",
+      "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
+      "published_at": "2026-12-04",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "memory",
+      "label": "Memory chips (Samsung, SK hynix)",
+      "short": "KR Memory",
+      "group": "Korea",
+      "node_id": "asia_early_signal",
+      "metric_value": "205.4 (1y ago = 100)",
+      "delta": "+5.8% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 31.5,
+      "flow": 5.7,
+      "tension": 41.0,
+      "source": "Yahoo Finance (005930.KS, 000660.KS)",
+      "source_url": "https://finance.yahoo.com/quote/000660.KS/",
+      "published_at": "2026-12-04",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "btc_lev",
+      "label": "BTC leverage (perp funding)",
+      "short": "BTC Lev",
+      "group": "Crypto",
+      "node_id": "crypto_leverage",
+      "metric_value": "0.22 bp/8h",
+      "delta": "+0.03 bp/8h (20 sessions)",
+      "range_label": "166-day",
+      "priced_in": 29.3,
+      "flow": 1.8,
+      "tension": 61.3,
+      "source": "Binance USD-M futures funding history",
+      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+      "published_at": "2026-12-06",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "hy",
+      "label": "US high-yield credit",
+      "short": "HY Credit",
+      "group": "Credit",
+      "node_id": "global_credit_macro",
+      "metric_value": "3.48%",
+      "delta": "0 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 24.8,
+      "flow": -0.0,
+      "tension": 46.9,
+      "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "published_at": "2026-12-03",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "usd",
+      "label": "US dollar (DXY)",
+      "short": "DXY",
+      "group": "FX",
+      "node_id": "rates_funding",
+      "metric_value": "104.98",
+      "delta": "+2.6% (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 99.3,
+      "flow": 35.2,
+      "tension": 41.3,
+      "source": "Yahoo Finance (DX-Y.NYB)",
+      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+      "published_at": "2026-12-06",
+      "stale": false,
+      "example": false
+     },
+     {
+      "id": "us2y",
+      "label": "US 2Y Treasury",
+      "short": "US 2Y",
+      "group": "Rates",
+      "node_id": "rates_funding",
+      "metric_value": "4.79%",
+      "delta": "+21 bp (20 sessions)",
+      "range_label": "1-year",
+      "priced_in": 8.4,
+      "flow": -24.7,
+      "tension": 30.9,
+      "source": "US Treasury daily par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "published_at": "2026-12-04",
+      "stale": false,
+      "example": false
+     }
+    ]
+   }
+  }
+ }
+}

@@ -54,8 +54,14 @@ SHORT_MAP = {
 }
 
 
+def _whole(value):
+    """Half away from zero, as the browser scripts and reading_aids.whole round (54.5 is 55, -41.5 is -42)."""
+    value = float(value or 0)
+    return int(math.copysign(math.floor(abs(value) + 0.5), value))
+
+
 def _sgn(v, digits=1):
-    val = round(float(v), digits)
+    val = round(float(v), digits) if digits else _whole(v)
     if val > 0:
         return ("+%." + str(digits) + "f") % val
     if val < 0:
@@ -201,6 +207,8 @@ def render_compass_svg(state, svg_id="compass-svg"):
         # Match drawGhost in dashboard.js. Reserve 60 units for "1W AGO".
         if (anchor == "end" and lx < 66) or (anchor == "start" and lx > 234):
             lx, ly, anchor = gx, gy + (-10 if dy > 40 else 18), "middle"
+        if abs(abs(lx - cx) - 64) < 90 and abs(abs(ly - 4 - cy) - 64) < 24:  # a zone label is there: other side of the dot
+            lx, ly, anchor = gx, gy + (-10 if dy > 0 else 18), "middle"
         lx = _clamp(lx, 36.0, 264.0)
         ly = _clamp(ly, 17.0, 290.0)
         trail_op = "" if math.hypot(px - gx, py - gy) > 7.0 else ' style="opacity:0"'
@@ -265,6 +273,61 @@ def render_compass_svg(state, svg_id="compass-svg"):
     )
 
 
+def place_labels(spots, area, captions, char=7.4, high=17.0):
+    """A place for each bubble name: no name touches another name, a caption or a bubble it does not belong to.
+
+    spots are (x, y, radius, name). Returns (x, y, anchor, line) per bubble, relative to its centre. The line
+    joins a name to its bubble when the name had to move away or stands among several bubbles."""
+    left, top, right, bottom = area
+    hit = lambda p, q, gap: (max(0.0, min(p[2], q[2]) - max(p[0], q[0]) + gap) * max(0.0, min(p[3], q[3]) - max(p[1], q[1]) + gap))  # noqa: E731
+    choices = []
+    for x, y, r, name in spots:
+        w, mine = len(name) * char + 4, []
+        for far in (4, 10, 18, 28, 40):
+            for step in range(16):
+                dx, dy = math.cos(step * math.pi / 8), math.sin(step * math.pi / 8)
+                anchor = "start" if dx > 0.38 else "end" if dx < -0.38 else "middle"
+                x0 = x + dx * (r + far) - (0 if anchor == "start" else w if anchor == "end" else w / 2)
+                y0 = y + dy * (r + far) - (0 if dy > 0.38 else high if dy < -0.38 else high / 2)
+                x0 = min(max(x0, left + 2), right - w)
+                mine.append((x0, y0, x0 + w, y0 + high))
+        choices.append(mine)
+
+    def gap_to(box, spot):
+        near = (min(max(spot[0], box[0]), box[2]), min(max(spot[1], box[1]), box[3]))
+        return math.hypot(near[0] - spot[0], near[1] - spot[1]) - spot[2], near
+
+    def cost(box, k, boxes):
+        own = gap_to(box, spots[k])[0]
+        total = own + (600 - 40 * own if own < 2 else 0) + 200 * (max(0.0, top - box[1]) + max(0.0, box[3] - bottom)) + sum(3000 for c in captions if hit(box, c, 1))
+        for i, spot in enumerate(spots):
+            if i != k:
+                total += 5000 if boxes[i] and hit(box, boxes[i], 3) else 0
+                away = gap_to(box, spot)[0]
+                total += 2000 - 40 * away if away < 1 else 15 if away < own else 0
+        return total
+    best, best_total = None, float("inf")
+    for key in (lambda k: spots[k][0], lambda k: -spots[k][0], lambda k: spots[k][1], lambda k: spots[k][2]):
+        order, boxes = sorted(range(len(spots)), key=key), [None] * len(spots)
+        for _ in range(4):
+            for k in order:
+                boxes[k] = min(choices[k], key=lambda box: cost(box, k, boxes))
+        total = sum(cost(boxes[k], k, boxes) for k in order)
+        if total < best_total:
+            best, best_total = boxes, total
+    out = []
+    for k, (x, y, r, _name) in enumerate(spots):
+        box = best[k]
+        away, near = gap_to(box, spots[k])
+        crowd = any(math.hypot(o[0] - x, o[1] - y) < r + o[2] + 14 for i, o in enumerate(spots) if i != k)
+        line = None
+        if away > 12 or (crowd and away > 4.5):
+            d = away + r
+            line = ((near[0] - x) * r / d, (near[1] - y) * r / d, (near[0] - x) * (d - 2) / d, (near[1] - y) * (d - 2) / d)
+        out.append(((box[0] + box[2]) / 2 - x, box[3] - 4.5 - y, "middle", line))
+    return out
+
+
 def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
     """Pre-render the Priced-In Bubble Map SVG in initial HTML."""
     bubbles = (state.get("bubble_map") or {}).get("bubbles") or []
@@ -313,43 +376,22 @@ def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
         for v in (-30, 0, 30)
     ]
 
-    placed = []
-    nodes_svg = []
+    spots = []
     for b in bubbles:
+        rad = (8.0 + _clamp(float(b.get("tension", 30.0)), 0.0, 100.0) / 100.0 * 20.0) * 0.85
+        spots.append((bx(_clamp(float(b.get("priced_in", 50.0)), 0.0, 100.0), rad), sy(_clamp(float(b.get("flow", 0.0)), -58.0, 58.0)), rad, _short(b)))
+    labels = place_labels(spots, (pad_l, pad_t, width - 2.0, height - pad_b), [
+        (pad_l + 2, pad_t, pad_l + 72, pad_t + 16), (pad_l + 2, height - pad_b - 20, pad_l + 80, height - pad_b),
+        (sx(75), height - pad_b - 20, sx(100), height - pad_b)])
+    nodes_svg = []
+    for b, (cx, cy, rad, short), (lx, ly, lanc, lead) in zip(bubbles, spots, labels):
         heat = _clamp(float(b.get("priced_in", 50.0)), 0.0, 100.0)
-        flow = _clamp(float(b.get("flow", 0.0)), -58.0, 58.0)
+        flow = float(b.get("flow", 0.0))
         tension = _clamp(float(b.get("tension", 30.0)), 0.0, 100.0)
-        rad = (8.0 + tension / 100.0 * 20.0) * 0.85
-        cx = bx(heat, rad)
-        cy = sy(flow)
         nk = _node_key(b)
         tone = "in" if flow > 12 else "out" if flow < -12 else "flat"
         warn = " warn" if (heat >= 80 or tension >= 75) else ""
         sel = " is-sel" if b.get("id") == default_sel else ""
-        short = _short(b)
-
-        # Pick label position above or below bubble avoiding prior labels.
-        lw = len(short) * 6.5 + 6.0
-        best_cand = (0.0, -(rad + 6.0), "middle")
-        for dy_cand in (-(rad + 6.0), rad + 13.0, -(rad + 18.0), rad + 25.0):
-            ty = cy + dy_cand
-            if ty < pad_t + 10 or ty > height - pad_b - 4:
-                continue
-            tx = cx
-            anc = "middle"
-            if tx - lw / 2 < pad_l + 2:
-                tx, anc = cx + rad + 5.0, "start"
-            elif tx + lw / 2 > width - pad_r - 2:
-                tx, anc = cx - rad - 5.0, "end"
-            box = (tx - lw / 2, ty - 11, tx + lw / 2, ty + 2)
-            if not any(
-                min(box[2], p[2]) > max(box[0], p[0]) and min(box[3], p[3]) > max(box[1], p[1])
-                for p in placed
-            ):
-                placed.append(box)
-                best_cand = (tx - cx, dy_cand, anc)
-                break
-        lx, ly, lanc = best_cand
         rr = rad + 3.5
         nodes_svg.append(
             '<g class="bm-b n-%s tone-%s%s%s" data-id="%s" transform="translate(%.1f %.1f)">'
@@ -357,6 +399,7 @@ def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
             '<circle r="%.1f" class="bm-ring"/>'
             '<circle r="%.1f" class="bm-sel"/>'
             '<circle r="%.1f" class="bm-c"/>'
+            "%s"
             '<text x="%.1f" y="%.1f" class="bm-label" text-anchor="%s">%s</text>'
             "</g>"
             % (
@@ -371,6 +414,7 @@ def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
                 rr,
                 rr,
                 rad,
+                '<line class="bm-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % lead if lead else "",
                 lx,
                 ly,
                 lanc,
@@ -386,7 +430,7 @@ def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
         '<g class="bm-grid">%s</g>'
         '<g class="bm-crowd">'
         '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'
-        '<text x="%.1f" y="%.1f" text-anchor="middle">CROWDED ZONE &middot; 75+</text>'
+        '<text x="%.1f" y="%.1f" text-anchor="middle">%s</text>'
         "</g>"
         '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="bm-zero"/>'
         '<g class="bm-axis">'
@@ -414,6 +458,7 @@ def render_bubble_svg(state, svg_id="bubble-svg", width=520, height=300):
             height - pad_t - pad_b,
             sx(87.5),
             height - pad_b - 7,
+            "CROWDED ZONE &middot; 75+" if sx(100) - sx(75) > 150 else "CROWDED" if sx(100) - sx(75) < 100 else "CROWDED 75+",
             pad_l,
             sy(0),
             width - pad_r,
@@ -763,9 +808,9 @@ def build_regime_dial(state):
 <script src="/assets/js/dashboard.js" defer></script>
 </main>""" % (
         _sgn(cp.get("y", 0), 0),
-        round(float(cp.get("y", 0))),
+        _whole(cp.get("y", 0)),
         _sgn(cp.get("x", 0), 0),
-        round(float(cp.get("x", 0))),
+        _whole(cp.get("x", 0)),
         compass_svg,
         ghost_note,
         cp.get("x", 0),
@@ -819,15 +864,16 @@ def build_priced_in_map(state):
     as_of_data = cp.get("as_of_data") or ""
 
     sorted_b = sorted(bubbles, key=lambda b: -float(b.get("tension", 0)))
-    top3 = sorted_b[:3]
+    fresh = [b for b in sorted_b if not b.get("stale")]  # an old value kept after a failed source is not a current reading
+    top3 = fresh[:3]
     top3_str = ", ".join(
         "%s (tension %d, priced-in %d%%, flow %s)"
-        % (_short(b), round(float(b.get("tension", 0))), round(float(b.get("priced_in", 0))), _sgn(b.get("flow", 0), 0))
+        % (_short(b), _whole(b.get("tension", 0)), _whole(b.get("priced_in", 0)), _sgn(b.get("flow", 0), 0))
         for b in top3
     )
-    crowded = [b for b in sorted_b if float(b.get("priced_in", 0)) >= 75]
+    crowded = [b for b in fresh if float(b.get("priced_in", 0)) >= 75]
     crowded_str = (
-        "Signals in the 75+ Crowded Zone: " + ", ".join("%s (%d%%)" % (_short(b), round(float(b["priced_in"]))) for b in crowded) + "."
+        "Signals in the 75+ Crowded Zone: " + ", ".join("%s (%d%%)" % (_short(b), _whole(b["priced_in"])) for b in crowded) + "."
         if crowded
         else "No plotted series currently sits inside the 75+ Crowded Zone."
     )
@@ -838,8 +884,8 @@ def build_priced_in_map(state):
     tt_items = []
     for b in sorted_b:
         nk = _node_key(b)
-        t_val = round(float(b.get("tension", 0)))
-        h_val = round(float(b.get("priced_in", 0)))
+        t_val = _whole(b.get("tension", 0))
+        h_val = _whole(b.get("priced_in", 0))
         fl = float(b.get("flow", 0))
         fw = "inflow" if fl > 12 else "outflow" if fl < -12 else "neutral"
         cls = "n-%s%s%s" % (
@@ -899,9 +945,9 @@ def build_priced_in_map(state):
     }
 
     bubble_svg = render_bubble_svg(state)
-    sel_heat = round(float(sel_b.get("priced_in", 50)))
-    sel_flow = round(float(sel_b.get("flow", 0)))
-    sel_tens = round(float(sel_b.get("tension", 30)))
+    sel_heat = _whole(sel_b.get("priced_in", 50))
+    sel_flow = _whole(sel_b.get("flow", 0))
+    sel_tens = _whole(sel_b.get("tension", 30))
     sel_nk = _node_key(sel_b)
     sel_metric = ""
     if sel_b.get("metric_value") is not None:
@@ -1024,9 +1070,9 @@ def build_priced_in_map(state):
 <script src="/assets/js/dashboard.js" defer></script>
 </main>""" % (
         _sgn(cp.get("y", 0), 0),
-        round(float(cp.get("y", 0))),
+        _whole(cp.get("y", 0)),
         _sgn(cp.get("x", 0), 0),
-        round(float(cp.get("x", 0))),
+        _whole(cp.get("x", 0)),
         bubble_svg,
         "".join(tt_items),
         sel_nk,
@@ -1086,8 +1132,8 @@ def render_og_card_html(state, kind):
     else:
         kicker = "RYZM PRICED-IN BUBBLE MAP"
         heading = "Cross-Market Crowding & Tension"
-        bubbles = sorted((state.get("bubble_map") or {}).get("bubbles") or [], key=lambda b: -float(b.get("tension", 0)))
-        top = ", ".join("%s %d" % (_short(b), round(float(b.get("tension", 0)))) for b in bubbles[:3])
+        bubbles = sorted((b for b in (state.get("bubble_map") or {}).get("bubbles") or [] if not b.get("stale")), key=lambda b: -float(b.get("tension", 0)))
+        top = ", ".join("%s %d" % (_short(b), _whole(b.get("tension", 0))) for b in bubbles[:3])
         sub = "Top tension: %s  |  %s" % (top, stamp)
         visual = '<div style="width:650px;">%s</div>' % render_bubble_svg(state, "og-bubble", width=520, height=300)
         right_extra = '<p class="og-note">1-year priced-in range vs. 20-session flow momentum. Korea transmission pinned alongside global rates, credit, and crypto leverage.</p>'
