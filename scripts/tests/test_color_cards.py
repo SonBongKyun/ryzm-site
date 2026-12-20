@@ -40,7 +40,7 @@ class ColorCards(unittest.TestCase):
             page.write_text('<meta name="description" content="S&amp;P 500 &lt;up&gt; 1.5 percent on December 18, 2026, after a loss on December 17, 2026. More.">', encoding="utf-8")
             card = color_cards.close_cards(root, source)[0]
             self.assertIn("<strong>S&amp;P 500 &lt;up&gt; 1.5 percent, after a loss on December 17, 2026</strong>", card)
-            self.assertIn("<time>Dec 18</time>", card)
+            self.assertIn('<time datetime="12-18">Dec 18</time>', card)
 
 
 if __name__ == "__main__":

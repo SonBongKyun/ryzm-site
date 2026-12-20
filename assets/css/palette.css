@@ -1981,3 +1981,25 @@ html body > header::before {
 .feed-filters .filter-btn:not(.active) { background: var(--glass) !important; color: var(--text-2) !important; opacity: 1 !important; }
 @media (min-width: 1100px) { html body > header nav { background: var(--glass) !important; } }
 body > footer { background: none !important; }
+
+/* ---------- the end of a Close: next read and email form before the sources (scripts/close_ending.py) ---------- */
+.close-next { margin: 44px 0 0; }
+.close-next > h2 { margin: 0 0 14px; color: var(--text); font: 700 22px/1.3 var(--sans); letter-spacing: 0; }
+.close-next .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.close-next .keys .key { min-height: 190px; padding: 20px 22px; gap: 12px; border-radius: 22px; }
+.close-next .keys .key:first-child { grid-column: 1 / -1; min-height: 0; }
+.close-next .keys .key strong { font-size: 21px; line-height: 1.2; }
+.close-next .keys .key:first-child strong { font-size: 27px; }
+.article-wrap article > .subscribe { max-width: none; margin: 14px 0 0 !important; }
+.article-wrap article > .subscribe .subscribe-inner { min-height: 0; padding: 24px !important; }
+.article-wrap article > .subscribe .subscribe-inner::before { content: none; }
+.article-wrap article > .subscribe h2 { font-size: 30px !important; }
+.count-note { position: fixed; left: 50%; bottom: 24px; z-index: 200; max-width: calc(100vw - 32px); margin: 0; padding: 14px 20px; transform: translateX(-50%); border: 1px solid var(--line-2); border-radius: 12px; background: #17191c; color: var(--text); font: 500 15px/1.5 var(--sans); }
+@media (max-width: 720px) {
+  .close-next .keys { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .close-next .keys .key { min-height: 0; padding: 18px 20px; }
+  .close-next .keys .key:first-child strong { font-size: 24px; }
+}
+/* these two lines of the email form were dark text on a dark box */
+html body .subscribe .sub-kicker { color: var(--gold-2) !important; }
+html body .subscribe .sub-status { color: var(--text-muted) !important; opacity: 1; }

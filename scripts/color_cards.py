@@ -17,8 +17,15 @@ def card(href, label, headline, *, cat="", fill="", stamp="", note="", art="", e
     return """<a class="key%s"%s href="%s">
 <span class="key-top"><span class="n-tag">%s</span>%s</span>
 %s<strong>%s</strong>
-%s</a>""" % (extra, kind, href, label, "<time>%s</time>" % stamp if stamp else "", art, headline,
+%s</a>""" % (extra, kind, href, label, clock(stamp), art, headline,
              '<span class="n-src">%s</span>\n' % note if note else "")
+
+
+def clock(stamp):
+    """Dec 18 needs a machine form. 14:05 is one already."""
+    day = re.fullmatch(r"([A-Z][a-z]{2}) (\d{1,2})", stamp)
+    month = "JanFebMarAprMayJunJulAugSepOctNovDec".find(day[1]) // 3 + 1 if day else 0
+    return "<time%s>%s</time>" % (' datetime="%02d-%02d"' % (month, int(day[2])) if month else "", stamp) if stamp else ""
 
 
 def svg(body):

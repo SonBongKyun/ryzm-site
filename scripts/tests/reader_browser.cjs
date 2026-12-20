@@ -75,6 +75,44 @@ async function check(browser, width, height) {
   });
   assert((await page.locator('#calendar h2').boundingBox()).y >= bar, 'calendar heading under the header');
 
+  // A Close: next read, then the email form, then the sources. The counter respects ?count=off.
+  await page.goto('/articles/us-close-december-18-2026/?count=off&a=1#discussion', {waitUntil: 'load'});
+  assert(page.url().endsWith('/?a=1#discussion'), page.url());
+  const shared = await browser.newContext({ baseURL, viewport: {width, height} });
+  const open = await shared.newPage(), other = await shared.newPage();  // an open tab follows a choice made in another
+  const sends = () => open.evaluate(() => [...window.vaq].find(c => c[0] === 'beforeSend')[1]({url: 'x'}) !== null);
+  await open.goto('/about/', {waitUntil: 'load'});
+  assert.equal(await sends(), true);
+  await other.goto('/about/?count=off', {waitUntil: 'load'});
+  assert.equal(await sends(), false);
+  await other.evaluate(() => localStorage.clear());
+  await open.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  await open.goto('/about/?count=off', {waitUntil: 'load'});
+  assert.equal(await sends(), false);
+  assert.match(await open.locator('.count-note').innerText(), /cannot be saved/);
+  await shared.close();
+  assert.equal(await page.locator('.close-next .key').count(), 3);
+  const order = [await box('.close-next'), await box('.subscribe'), await page.locator('h2', {hasText: /^Sources$/}).boundingBox()];
+  assert(order[0].y + order[0].height <= order[1].y && order[1].y + order[1].height <= order[2].y);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  const queue = () => page.evaluate(() => {
+    const calls = (window.vaq || []).map(a => [...a]), gate = calls.find(c => c[0] === 'beforeSend')[1];
+    return { sends: gate({url: 'x'}) !== null, views: calls.filter(c => c[0] === 'pageview').map(c => c[1].path) };
+  });
+  assert.match(await page.locator('.count-note').innerText(), /not counted/);
+  assert.deepEqual(await queue(), {sends: false, views: []});
+  await page.goto('/articles/us-close-december-18-2026/', {waitUntil: 'load'});
+  assert.deepEqual(await queue(), {sends: false, views: []});
+  assert.equal(await page.locator('.count-note').count(), 0);
+  await page.goto('/articles/us-close-december-18-2026/?count=on', {waitUntil: 'load'});
+  await page.evaluate(() => {
+    const form = document.querySelector('form.sub-form');
+    form.addEventListener('submit', e => e.preventDefault());
+    form.querySelector('input').value = 'reader@example.com';
+    form.requestSubmit();
+  });
+  assert.deepEqual(await queue(), {sends: true, views: ['/go/email/articles/us-close-december-18-2026/']});
+
   // Reading pages: no Markets panel and no TradingView request until the reader asks.
   for (const path of ['/articles/sofr-vs-iorb-dollar-funding/', '/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/',
                       '/notes/ryzm-daily-brief-2026-11-27/']) {
