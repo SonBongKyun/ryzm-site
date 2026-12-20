@@ -43,19 +43,27 @@
 .n-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 12px; }
 .n-head p { margin: 0; color: var(--text-muted); font: 400 13px/1.4 var(--sans); }
 
-/* key news */
-.keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.key { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .15s ease; }
-.key:hover { border-color: rgba(214,179,106,.5); }
+/* key news: a full color card per topic, the same color every day */
+.keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.key { --fill: #3d4450; --ink: #fff8ea; display: flex; flex-direction: column; gap: 16px; min-height: 250px; padding: 24px; border-radius: 26px; background: var(--fill); transition: filter .15s ease; }
+.key[data-cat="Korea"] { --fill: #a3200f; }
+.key[data-cat="Equities"] { --fill: #e3bf78; --ink: #17130b; }
+.key[data-cat="Tech"] { --fill: #1f4f49; }
+.key[data-cat="Rates"] { --fill: #234a78; }
+.key[data-cat="Funding"] { --fill: #56641f; }
+.key[data-cat="FX"] { --fill: #55407d; }
+.key[data-cat="Credit"] { --fill: #d9cfbd; --ink: #17130b; }
+.key[data-cat="Commodities"] { --fill: #d08543; --ink: #17130b; }
+.key:hover { filter: brightness(1.07); }
 .key-top { display: flex; align-items: center; gap: 8px; }
-.key-top time { margin-left: auto; white-space: nowrap; }
-.key-badge { padding: 0 8px; border-radius: 5px; background: var(--gold-2); color: #15120c; font: 800 12px/24px var(--sans); white-space: nowrap; }
-.key strong { color: var(--text); font: 700 17.5px/1.45 var(--sans); text-wrap: pretty; overflow-wrap: anywhere; }
-.key .n-src { margin-top: auto; }
+.key .n-tag { height: 28px; padding: 0 12px; background: rgba(0,0,0,.14); color: var(--ink); }
+.key time { margin-left: auto; color: var(--ink); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.key strong { color: var(--ink); font: 400 clamp(25px, 2vw, 29px)/1.14 var(--display); text-wrap: pretty; overflow-wrap: anywhere; }
+.key .n-src { margin-top: auto; color: var(--ink); font-size: 14px; }
 
 /* RYZM's own recap and brief */
 .n-ours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.n-ours a { display: grid; gap: 4px; padding: 13px 18px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 12px; background: var(--surface); transition: border-color .15s ease; }
+.n-ours a { display: grid; gap: 4px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .15s ease; }
 .n-ours a:hover { border-color: rgba(214,179,106,.5); }
 .n-ours span { color: var(--gold-2); font: 600 13px/1.4 var(--sans); }
 .n-ours strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: 500 15.5px/1.4 var(--sans); }
@@ -136,8 +144,8 @@ details[open] > .n-line .n-open::after { content: "Close"; font-size: 13px; }
   .chip { flex: none; }
   .n-head { margin-top: 18px; }
   .keys, .n-ours, .n-side { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .key { padding: 15px 16px; gap: 10px; }
-  .key strong { font-size: 17px; }
+  .key { min-height: 0; padding: 18px 20px; gap: 12px; border-radius: 22px; }
+  .key strong { font-size: 25px; }
   .n-ours, .n-side { margin-top: 10px; }
   .n-ours strong { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .n-day { margin-top: 24px !important; }
