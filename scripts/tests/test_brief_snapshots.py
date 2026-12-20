@@ -1,6 +1,7 @@
 """The kept reading inside a brief, the names on the map and the USD/KRW comparison. Fixed data only."""
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -116,6 +117,14 @@ class MapNames(unittest.TestCase):
                 for other in boxes + caps:
                     self.assertFalse(min(box[2], other[2]) > max(box[0], other[0]) and min(box[3], other[3]) > max(box[1], other[1]), (name, other))
                 boxes.append(box)
+
+
+class PanelWords(unittest.TestCase):
+    def test_the_dashboard_run_writes_the_same_words_as_the_page(self):
+        root = Path(build_home.__file__).resolve().parent
+        words = [re.findall(r'<div class="k" title="[^"]+">[^<]+', (root / f).read_text(encoding="utf-8")) for f in ("build_dashboard.py", "pipeline/tools_pages.py")]
+        self.assertEqual(words[0], words[1])
+        self.assertTrue(any("Priced in" in w for w in words[0]))
 
 
 class WonPrices(unittest.TestCase):

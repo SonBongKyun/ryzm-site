@@ -1015,8 +1015,8 @@ def build_priced_in_map(state):
           <p class="ap-read" id="ap-read">%s</p>
           <div class="ap-bottom">
             <div class="ap-metrics">
-              <div class="ap-m"><div class="k" title="Priced-in: 1-year range position">Heat</div><div class="v" id="ap-heat">%d</div><div class="ap-track"><span class="ap-fill" id="ap-heat-bar" style="transform:scaleX(%.2f)"></span></div></div>
-              <div class="ap-m"><div class="k" title="Flow momentum: 20-session move, scaled">Momentum</div><div class="v" id="ap-flow">%s</div><div class="ap-track ap-flow-track"><span class="ap-fill ap-flow %s" id="ap-flow-bar" style="transform:scaleX(%.2f)"></span></div></div>
+              <div class="ap-m"><div class="k" title="Priced-in: position in past range">Priced in</div><div class="v" id="ap-heat">%d</div><div class="ap-track"><span class="ap-fill" id="ap-heat-bar" style="transform:scaleX(%.2f)"></span></div></div>
+              <div class="ap-m"><div class="k" title="Flow momentum: 20-session move, scaled">Flow</div><div class="v" id="ap-flow">%s</div><div class="ap-track ap-flow-track"><span class="ap-fill ap-flow %s" id="ap-flow-bar" style="transform:scaleX(%.2f)"></span></div></div>
               <div class="ap-m"><div class="k">Tension</div><div class="v" id="ap-tension">%d</div><div class="ap-track"><span class="ap-fill" id="ap-tension-bar" style="transform:scaleX(%.2f)"></span></div></div>
             </div>
           </div>
