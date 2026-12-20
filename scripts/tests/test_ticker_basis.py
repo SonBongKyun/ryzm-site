@@ -1,7 +1,9 @@
 """Ticker basis labels and the two timestamps (no network)."""
+import json
 import re
 import sys
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -40,6 +42,60 @@ class BasisLabels(unittest.TestCase):
         self.assertEqual(ut.yahoo_basis("USD/KRW", ts(12, 0, utc, 19), 0), "weekend")
         self.assertEqual(ut.yahoo_basis("USD/KRW", ts(20, 0, utc, 18), 0), "delayed")   # Friday in New York
         self.assertEqual(ut.yahoo_basis("USD/KRW", ts(0, 30, utc, 21), 0), "delayed")   # Monday in Seoul
+
+    def test_currency_hours_follow_new_york(self):
+        utc = timezone.utc
+        at = lambda *t: int(datetime(*t, tzinfo=utc).timestamp())  # noqa: E731
+        shut = lambda *t: c.fx_shut(at(*t))  # noqa: E731
+        winter, summer = datetime(2026, 12, 18, 22, tzinfo=utc), datetime(2026, 7, 17, 21, tzinfo=utc)
+        for t, want in (((2026, 12, 18, 21, 59), None), ((2026, 12, 18, 22, 0), winter), ((2026, 12, 20, 21, 59), winter), ((2026, 12, 20, 22, 0), None),
+                        ((2026, 7, 17, 20, 59), None), ((2026, 7, 17, 21, 0), summer), ((2026, 7, 19, 20, 59), summer), ((2026, 7, 19, 21, 0), None),
+                        ((2026, 3, 8, 12, 0), datetime(2026, 3, 6, 22, tzinfo=utc)), ((2026, 3, 8, 21, 0), None),       # the clocks change this Sunday
+                        ((2026, 11, 1, 12, 0), datetime(2026, 10, 30, 21, tzinfo=utc)), ((2026, 11, 1, 21, 30), datetime(2026, 10, 30, 21, tzinfo=utc))):
+            self.assertEqual(shut(*t), want, t)
+
+    def test_a_weekend_shows_the_last_trade_of_friday(self):
+        utc = timezone.utc
+        def answer(bars):
+            return json.dumps({"chart": {"result": [{"timestamp": [b[0] for b in bars], "indicators": {"quote": [{"close": [b[1] for b in bars]}]}}]}})
+        bars = [(ts(20, 45, utc, 18), 1341.0), (ts(21, 45, utc, 18), 1342.98), (ts(21, 59, utc, 18), None), (ts(22, 0, utc, 18), 1347.0), (ts(5, 0, utc, 20), 1347.0)]
+        shut = c.fx_shut(ts(12, 0, utc, 19))
+        with mock.patch.object(c, "get", return_value=answer(bars)):
+            self.assertEqual(c.last_trade("KRW%3DX", shut), 1342.98)
+        with mock.patch.object(c, "get", return_value=answer(bars[3:])), self.assertRaises(ValueError):  # the caller keeps the previous value
+            c.last_trade("KRW%3DX", shut)
+
+    def test_a_weekend_quote_belongs_to_friday(self):
+        utc = timezone.utc
+        for day, hour, want in ((18, 20, "2026-12-18"), (19, 12, "2026-12-18"), (20, 21, "2026-12-18"), (20, 22, "2026-12-21"), (21, 1, "2026-12-21")):
+            self.assertEqual(c.fx_day(ts(hour, 0, utc, day), 0), want)
+
+    def test_history_keeps_friday_over_a_weekend_quote(self):
+        utc = timezone.utc
+        def history(friday, last, price, found=True):
+            days = [(ts(0, 0, utc, 17), 1344.0)] + ([(ts(0, 0, utc, 18), 1343.0)] if friday else []) + [(last, price)]
+            data = json.dumps({"chart": {"result": [{"meta": {"gmtoffset": 0}, "timestamp": [d[0] for d in days], "indicators": {"quote": [{"close": [d[1] for d in days]}]}}]}})
+            with mock.patch.object(c, "get", return_value=data), mock.patch.object(c, "last_trade", side_effect=[1342.98] if found else ValueError):
+                return c.yahoo("KRW%3DX")[-1]
+        self.assertEqual(history(True, ts(6, 0, utc, 20), 1347.0), ("2026-12-18", 1342.98))
+        self.assertEqual(history(True, ts(6, 0, utc, 20), 1347.0, found=False), ("2026-12-18", 1343.0))
+        self.assertEqual(history(True, ts(22, 30, utc, 18), 1347.0), ("2026-12-18", 1342.98))
+        with self.assertRaises(ValueError):  # a history without its last day is no history: the saved one stays
+            history(False, ts(22, 30, utc, 18), 1347.0, found=False)
+        with self.assertRaises(ValueError):
+            history(False, ts(6, 0, utc, 20), None, found=False)
+        self.assertEqual(history(False, ts(6, 0, utc, 20), None), ("2026-12-18", 1342.98))
+        self.assertEqual(history(False, ts(22, 30, utc, 18), 1347.0), ("2026-12-18", 1342.98))
+        self.assertEqual(history(True, ts(22, 0, utc, 20), 1350.0), ("2026-12-21", 1350.0))
+
+    def test_the_dashboard_ignores_a_quote_from_a_closed_market(self):
+        from pipeline import prepare
+        days = [datetime(2026, 12, 18) - timedelta(days=n) for n in range(60, -1, -1)]
+        full = {"series": [{"key": "USDKRW", "node_id": "asia_early_signal", "label": "USD/KRW", "unit": "pct", "source": "Y", "source_url": "https://example.com",
+                            "history": [{"date": d.strftime("%Y-%m-%d"), "value": 1300.0 + n % 7} for n, d in enumerate(days) if d.weekday() < 5]}]}
+        made = lambda day: json.dumps(prepare.code_items(full, {"items": {"USDKRW": {"date": day, "value": 1347.0}}}))  # noqa: E731
+        self.assertNotIn("1,347", made("2026-12-20"))
+        self.assertIn("1,347", made("2026-12-21"))
 
     def test_dxy_is_always_delayed(self):
         self.assertEqual(ut.yahoo_basis("DXY", ts(15, 32), -18000), "delayed")

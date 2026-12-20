@@ -2069,3 +2069,50 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
 /* slider words under the track, not squeezed beside it */
 .ryzm-dash .ck-slider { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "lab out" "range range" "scale scale" !important; row-gap: 2px; }
 .ryzm-dash .ck-slider .sl-lab { white-space: normal; }
+
+/* original reports, the search on All updates, contents of a brief, the numbers of a Close */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.n-orig { margin: 0 0 12px; font: 600 15px/1.5 var(--sans) !important; }
+.n-orig a, .n-src a { color: var(--gold-2) !important; text-decoration: underline; text-underline-offset: 3px; }
+#feed .card .n-orig { margin: 10px 0 0; }
+.tbl-note:has(+ .tbl) { margin: 0 0 12px; }
+.feed-lead { max-width: 70ch; margin: 0 0 18px; color: var(--text-2); font: 400 16px/1.6 var(--sans); }
+.feed-search { display: flex; align-items: center; gap: 10px; width: min(420px, 100%); height: 46px; margin: 0 0 14px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text-muted); }
+.feed-search:focus-within { border-color: rgba(214,179,106,.6); }
+.feed-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0 !important; outline: 0 !important; background: none !important; color: var(--text) !important; font: 400 16px/1 var(--sans); }
+.feed-search input::placeholder { color: var(--text-muted) !important; }
+.feed-count { margin: 0 0 14px; color: var(--text-2); font: 600 15px/1.5 var(--sans); overflow-wrap: anywhere; }
+.feed-count[hidden] { display: none; }
+.toc { margin: 0 0 34px; padding: 18px 24px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.toc p { margin: 0 0 8px; color: var(--text); font: 700 17px/1.4 var(--sans); }
+.toc ol { margin: 0; padding: 0 0 0 22px; color: var(--gold-2); font: 400 16px/1.5 var(--sans); }
+.toc li { padding: 5px 0; }
+.toc a { color: var(--text-2); text-decoration: none; }
+.toc a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.brief-body h2[id] { scroll-margin-top: 96px; }
+.prose .close-table { margin: 0 0 10px; }
+.prose .close-table table { display: table; width: 100%; margin: 0; border: 0; font: 400 16px/1.45 var(--sans); }
+.prose .close-table :is(th, td) { padding: 10px 16px !important; border: 0; border-bottom: 1px solid var(--line) !important; background: none; font-family: var(--sans) !important; font-size: 16px !important; letter-spacing: 0; text-transform: none; }
+.prose .close-table thead th { color: var(--text-muted) !important; font-size: 14px !important; }
+.prose .close-table tbody th { color: var(--text); font-weight: 600; white-space: normal; }
+.prose .close-table tbody tr:last-child > * { border-bottom: 0 !important; }
+.prose .close-table :is(td, thead th:not(:first-child)) { text-align: right; white-space: nowrap !important; font-variant-numeric: tabular-nums; }
+.prose .close-table small { display: block; color: var(--text-muted); font: 400 13px/1.4 var(--sans); }
+.close-notes { margin: 0 0 24px; }
+.close-notes > summary { min-height: 44px; display: inline-flex; align-items: center; color: var(--gold-2); font: 600 15px/1.4 var(--sans); cursor: pointer; }
+@media (max-width: 720px) {
+  .toc { padding: 16px 18px 18px; }
+  .toc li { padding: 8px 0; }
+  .tbl td:empty { display: none; }
+  .prose .close-table :is(table, tbody) { display: block; }
+  .prose .close-table tbody tr { display: grid; grid-template-columns: 1fr auto auto; column-gap: 0; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .prose .close-table tbody tr:last-child { border-bottom: 0; }
+  .prose .close-table tbody :is(th, td) { display: block; padding: 0 !important; border: 0 !important; background: none !important; }
+  .prose .close-table tbody td:empty { display: none; }
+  .prose .close-table tbody th { grid-row: 1 / 3; padding-right: 12px !important; }
+  .prose .close-table td:nth-child(2) { grid-area: 1 / 2 / 2 / 4; color: var(--text); }
+  .prose .close-table td:nth-child(n+3) { grid-row: 2; font-size: 14px !important; }
+  .prose .close-table td:nth-child(3) { grid-column: 2; }
+  .prose .close-table td:nth-child(4) { grid-column: 3; padding-left: 10px !important; }
+  .prose .close-table td::before { content: none; }
+}

@@ -11,7 +11,7 @@ import os
 import re
 import tempfile
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
@@ -272,6 +272,49 @@ def rrp():
     return sorted(out.items())
 
 
+def is_weekend(iso):
+    return bool(iso) and datetime.strptime(iso[:10], "%Y-%m-%d").weekday() > 4
+
+
+def fx_close_hour(day):
+    """17:00 in New York as a UTC hour: 21 in US summer time (second Sunday of March to first Sunday of November)."""
+    first = lambda month: date(day.year, month, 7) - timedelta(days=(date(day.year, month, 7).weekday() + 1) % 7)  # noqa: E731
+    return 21 if first(3) + timedelta(days=7) <= day < first(11) else 22
+
+
+def fx_shut(ts):
+    """When currency markets closed on Friday, if this time falls in that weekend. None while they are open."""
+    utc = datetime.fromtimestamp(int(ts), timezone.utc)
+    turn = fx_close_hour(utc.date())
+    if utc.weekday() == 5 or (utc.weekday() == 4 and utc.hour >= turn) or (utc.weekday() == 6 and utc.hour < turn):
+        friday = utc.date() - timedelta(days=utc.weekday() - 4)
+        return datetime(friday.year, friday.month, friday.day, fx_close_hour(friday), tzinfo=timezone.utc)
+    return None
+
+
+def fx_day(ts, offset=0):
+    """The trading day of a live currency quote (YYYY-MM-DD). Yahoo keeps stamping the current time on a
+    quote while the market is closed, so a weekend belongs to Friday and Sunday evening to Monday."""
+    shut = fx_shut(ts)
+    if shut:
+        return shut.strftime("%Y-%m-%d")
+    utc = datetime.fromtimestamp(int(ts), timezone.utc)
+    if utc.weekday() == 6:
+        return (utc + timedelta(days=1)).strftime("%Y-%m-%d")
+    return datetime.fromtimestamp(int(ts), timezone(timedelta(seconds=int(offset or 0)))).strftime("%Y-%m-%d")
+
+
+def last_trade(symbol, shut):
+    """The last 15-minute price in the two hours before currency markets closed. A weekend quote is not a trade."""
+    data = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=15m" % symbol,
+                          ua={"User-Agent": "Mozilla/5.0 (compatible; ryzm-pipeline/1.0)"}))
+    res, end = data["chart"]["result"][0], shut.timestamp()
+    bars = [(ts, c) for ts, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c is not None and end - 7200 <= ts < end]
+    if not bars:
+        raise ValueError("no Friday price for the weekend")
+    return float(max(bars)[1])
+
+
 def yahoo(symbol):
     data = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1y&interval=1d" % symbol,
                           ua={"User-Agent": "Mozilla/5.0 (compatible; ryzm-pipeline/1.0)"}))
@@ -280,8 +323,18 @@ def yahoo(symbol):
     off = timezone(timedelta(seconds=res["meta"].get("gmtoffset", 0)))
     out = {}
     for ts, c in zip(res["timestamp"], closes):
+        day = datetime.fromtimestamp(int(ts), off).strftime("%Y-%m-%d")
+        if ts == res["timestamp"][-1] and symbol.endswith("%3DX"):  # the live quote
+            day, shut = fx_day(ts, res["meta"].get("gmtoffset")), fx_shut(ts)
+            if shut:  # the price the ticker shows, so the map and the ticker agree over a weekend
+                try:
+                    out[day] = last_trade(symbol, shut)
+                except (OSError, ValueError, KeyError, IndexError, TypeError):
+                    if day not in out:  # the caller keeps the history it has
+                        raise
+                continue
         if c is not None:
-            out[datetime.fromtimestamp(int(ts), off).strftime("%Y-%m-%d")] = float(c)
+            out[day] = float(c)
     return sorted(out.items())
 
 

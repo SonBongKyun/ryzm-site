@@ -32,7 +32,18 @@
     history.replaceState(history.state, "", url);
   }
 
-  window.va("beforeSend", function (event) { return optedOut() ? null : event; });
+  // What a reader types in the search box stays out of the counts.
+  function plain(event) {
+    try {
+      var sent = new URL(event.url);
+      sent.searchParams.delete("q");
+      sent.searchParams.delete("topic");
+      event.url = sent.href;
+    } catch (e) { /* not an address: send it as it is */ }
+    return event;
+  }
+
+  window.va("beforeSend", function (event) { return optedOut() ? null : plain(event); });
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.matches && e.target.matches("form.sub-form")) window.va("pageview", { path: "/go/email" + location.pathname });
   });
