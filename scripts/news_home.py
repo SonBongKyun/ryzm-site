@@ -206,7 +206,7 @@ def quote_basis(ticker):
     ticker = re.sub(r'(<span class="ticker-item"><strong>(?:US\w+|SOFR|ON RRP)</strong>[^<]*<em>[^<]*</em>)(</span>)',
                     r'\1 <small class="tk-basis">official</small>\2', ticker)
     ticker = re.sub(r'<span class="ticker-item"><strong>([^<]+)</strong>',
-                    lambda m: '<span class="ticker-item"><strong><abbr title="%s">%s</abbr></strong>' % (html.escape(glossary.TERM[m[1]]), m[1])
+                    lambda m: '<span class="ticker-item"><strong><span class="tk-term" title="%s">%s</span></strong>' % (html.escape(glossary.TERM[m[1]]), m[1])
                     if m[1] in glossary.TERM else m[0], ticker)
     return (ticker + '<a class="tk-terms" href="/start/#terms">Terms</a>'
             '<a class="tk-sources" href="/tools/#sources">Sources</a>') if ticker else ""
