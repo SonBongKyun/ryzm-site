@@ -1296,7 +1296,7 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
 
 def render_brief(a, related=None):
     return render_article(a, back_href="/notes/", back_short="All daily briefs",
-                          back_long="Back to Daily Briefs", notes=True, related=related)
+                          back_long="Back to the Daily Briefs archive", notes=True, related=related)
 
 
 def brief_related(briefs, a, n=3):
@@ -1328,7 +1328,7 @@ def short_brief_title(title):
 
 def render_notes_index(briefs):
     url = SITE + "/notes/"
-    desc = "RYZM Daily Briefs: dated, sourced morning notes on rates, funding, FX, and Korea."
+    desc = "Archive of RYZM Daily Briefs, Nov 1 to Nov 27, 2026: dated, sourced morning notes on rates, funding, FX, and Korea."
     rows, month = [], None
     for a in briefs:
         m = datetime.fromisoformat(a["date"]).strftime("%B %Y")
@@ -1343,7 +1343,7 @@ def render_notes_index(briefs):
                    title=esc(short_brief_title(a["title"])), desc=esc(a["desc"])))
     ld = jsonld({
         "@context": "https://schema.org", "@type": "CollectionPage", "@id": url, "url": url,
-        "name": "RYZM Daily Briefs", "description": desc, "inLanguage": "en-US",
+        "name": "RYZM Daily Briefs archive", "description": desc, "inLanguage": "en-US",
         "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG,
         "dateModified": max(a["modified"] for a in briefs) if briefs else None,
         "mainEntity": {"@type": "ItemList", "itemListElement": [
@@ -1353,15 +1353,16 @@ def render_notes_index(briefs):
     body = """<main>
   <div class="page-head">
     <div class="section-title">Notes</div>
-    <h1 class="page-title">Daily Briefs</h1>
+    <h1 class="page-title">Daily Briefs archive</h1>
+    <p class="page-lead">Morning notes from Nov 1 to Nov 27, 2026. Newer work is in <a href="/briefs/">Korea Bridge</a> and <a href="/closes/">Market Closes</a>.</p>
     <div class="page-count">%d briefs</div>
   </div>
   <div class="list">
 %s
   </div>
 </main>""" % (len(briefs), "\n".join(rows))
-    bc = breadcrumb_ld([("Home", SITE + "/"), ("Daily Briefs", url)])
-    return page("Daily Briefs · RYZM", desc, url, "website", "", ld, body, breadcrumb=bc)
+    bc = breadcrumb_ld([("Home", SITE + "/"), ("Daily Briefs archive", url)])
+    return page("Daily Briefs archive · RYZM", desc, url, "website", "", ld, body, breadcrumb=bc)
 
 
 def render_about(pg, url_map):

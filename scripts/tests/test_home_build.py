@@ -13,6 +13,7 @@ import html5lib
 
 import build_articles
 import close_ending
+import topics
 import color_cards
 import news_home
 from build_home import build
@@ -67,6 +68,7 @@ class HomeBuild(unittest.TestCase):
         self.assertIn('href="/assets/css/palette.css"', archive)
         articles = tree.findall(".//div[@class='feed']/article")
         self.assertGreater(len(articles), 0)
+        _, cards = validate_document(topics.retag(self.source))  # only the Korea topic may change
         self.assertEqual([(c.attrib, list(c.itertext())) for c in cards],
                          [(c.attrib, list(c.itertext())) for c in articles])
         self.assertNotIn("<style>", home.split("</head>")[0])

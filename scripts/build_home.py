@@ -16,7 +16,10 @@ import re
 import close_ending
 import color_cards
 import news_home
+import reading_aids
 import site_chrome
+import topics
+import update_ticker
 
 
 FEED = '<div class="feed">'
@@ -95,6 +98,38 @@ def shell(meta, styles, header, main, bottom, *, scripts="", body_class=""):
 """
 
 
+TIMING = {"US2Y": "Official daily yield", "US10Y": "Official daily yield", "SOFR": "Official rate, published the next business day",
+          "ON RRP": "Official result of the day's operation"}
+BASIS = {"close": "Daily close", "Seoul close": "Seoul 15:30 KST mark", "delayed": "Delayed quote", "weekend": "Weekend quote, currency markets closed"}
+
+
+def sources_table(home, root):
+    """Every ticker number with its date, timing and source. The values come from the ticker block itself."""
+    try:
+        known = json.loads((root / "data/snapshot.json").read_text(encoding="utf-8"))["items"].values()
+        known = {item["label"]: item for item in known}
+        rows = []
+        for label, value, day, basis in update_ticker.ITEM_RE.findall(news_home.between(home, "<!-- ticker -->", "<!-- /ticker -->")):
+            item = known[label]
+            rows.append('<tr><th scope="row">%s</th><td data-label="Latest">%s</td><td data-label="As of">%s</td><td data-label="Timing">%s</td>'
+                        '<td data-label="Source"><a href="%s" target="_blank" rel="noopener">%s</a></td></tr>' % (
+                label, value, day, BASIS.get(basis) or TIMING.get(label, "Delayed quote"), html.escape(item["source_url"]), html.escape(item["source"])))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return ""  # the table never stops a news deploy
+    if not rows:
+        return ""
+    return """<section id="sources">
+<h2>Where the numbers come from</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Number</th><th scope="col">Latest</th><th scope="col">As of</th><th scope="col">Timing</th><th scope="col">Source</th></tr></thead>
+<tbody>
+%s
+</tbody></table></div>
+<p class="tbl-note"><strong>Why USD/KRW can show two prices.</strong> The ticker uses a delayed Yahoo Finance quote. The price chart below uses TradingView's own feed, which updates at other times. Korea Closes use the 15:30 KST mark in Seoul. Compare prices only when source and time match.</p>
+</section>
+""" % "\n".join(rows)
+
+
 def tools_main(home, state, root):
     """Three live cards, then the calendar exactly as published on the home page."""
     start = home.index('<aside id="calendar"')
@@ -137,7 +172,7 @@ def tools_main(home, state, root):
 <h2>Macro calendar</h2>
 {calendar}
 </section>
-<section id="markets"></section>
+{sources_table(home, root)}<section id="markets"></section>
 </div>
 <script>
 (function () {{
@@ -169,6 +204,7 @@ def build(root):
 
     if home.count(FEED) != 1 or home.count(END) != 1:
         raise ValueError("Expected one Feed list and status")
+    home = topics.retag(home)
     start = home.index(FEED)
     end = home.index(END, start)
     feed = home[start:end].rstrip()
@@ -203,6 +239,7 @@ def build(root):
     sheet.write_text(css, encoding="utf-8", newline="\n")
     archive.write_text(updates, encoding="utf-8", newline="\n")
     close_ending.end_closes(root)
+    reading_aids.apply(root, state)
     close_ending.count_visits(root)
     page.write_text(news.replace(close_ending.COUNTER, close_ending.VISITS + "\n" + close_ending.COUNTER), encoding="utf-8", newline="\n")
 

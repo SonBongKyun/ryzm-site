@@ -230,7 +230,7 @@
     link.href = "https://www.tradingview.com/markets/";
     link.target = "_blank";
     link.rel = "noopener nofollow";
-    credit.append(link, document.createTextNode(" · quotes may be delayed"));
+    credit.append(link, document.createTextNode(" · quotes may be delayed. This feed is separate from the RYZM ticker, so its prices and times can differ."));
     quotes.append(el("summary", "mkr-summary", "Market charts & quotes"), chartSection, credit, funding, listSection);
     rail.append(head, quotes);
     if (onClose) anchor.after(rail);

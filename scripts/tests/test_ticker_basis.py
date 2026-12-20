@@ -34,6 +34,13 @@ class BasisLabels(unittest.TestCase):
         self.assertEqual(ut.yahoo_basis("USD/KRW", ts(16, 51), 0), "delayed")
         self.assertEqual(ut.yahoo_basis("USD/KRW", ts(15, 29), 0), "delayed")
 
+    def test_usdkrw_says_weekend_while_the_market_is_closed(self):
+        utc = timezone.utc
+        self.assertEqual(ut.yahoo_basis("USD/KRW", ts(3, 30, utc, 20), 0), "weekend")   # Sunday noon in Seoul
+        self.assertEqual(ut.yahoo_basis("USD/KRW", ts(12, 0, utc, 19), 0), "weekend")
+        self.assertEqual(ut.yahoo_basis("USD/KRW", ts(20, 0, utc, 18), 0), "delayed")   # Friday in New York
+        self.assertEqual(ut.yahoo_basis("USD/KRW", ts(0, 30, utc, 21), 0), "delayed")   # Monday in Seoul
+
     def test_dxy_is_always_delayed(self):
         self.assertEqual(ut.yahoo_basis("DXY", ts(15, 32), -18000), "delayed")
 
@@ -81,7 +88,7 @@ class HomeTimestamps(unittest.TestCase):
         got = dict(labels)
         for k in ("US2Y", "US10Y", "SOFR", "ON RRP"):
             self.assertEqual(got[k], "", k)
-        self.assertIn(got["USD/KRW"], ("Seoul close", "delayed"))
+        self.assertIn(got["USD/KRW"], ("Seoul close", "delayed", "weekend"))
         self.assertIn(got["KOSPI"], ("close", "delayed"))
         self.assertEqual(got["DXY"], "delayed")
 

@@ -20,7 +20,7 @@ Sources (no API keys):
 
 Each item carries its own as-of date. Market-data items (USD/KRW, KOSPI, DXY) also carry a
 tiny basis label, from the quote time Yahoo returns: "Seoul close" (USD/KRW only when the quote
-is the 15:30 KST mark), "close" (KOSPI once the quote is at or after the 15:30 KST close),
+is the 15:30 KST mark), "weekend" (USD/KRW while currency markets are closed), "close" (KOSPI once the quote is at or after the 15:30 KST close),
 otherwise "delayed". Treasury, SOFR and ON RRP keep just their as-of date. The stamp reads
 "Prices updated <time> KST"; the Market read block states when the dial was computed.
 An item whose source fails keeps its previous value and date from index.html
@@ -92,6 +92,9 @@ def yahoo_basis(label, quote_ts, gmtoffset):
     KOSPI: "close" when the quote is at or after the 15:30 close on the exchange clock, else
     "delayed". USD/KRW: "Seoul close" only when the quote is the 15:30 KST mark (15:30-15:34),
     else "delayed". Everything else (DXY) is "delayed"."""
+    utc = datetime.fromtimestamp(int(quote_ts), timezone.utc)
+    if label == "USD/KRW" and (utc.weekday() == 5 or (utc.weekday() == 4 and utc.hour >= 22) or (utc.weekday() == 6 and utc.hour < 21)):
+        return "weekend"  # Yahoo keeps stamping the last price while currency markets are closed
     local = datetime.fromtimestamp(int(quote_ts), timezone(timedelta(seconds=int(gmtoffset or 0))))
     if label == "KOSPI":
         return "close" if (local.hour, local.minute) >= (15, 30) else "delayed"

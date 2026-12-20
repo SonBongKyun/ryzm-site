@@ -248,6 +248,10 @@
     if ((an === 'end' && lx < 66) || (an === 'start' && lx > 234)) {
       lx = p[0]; ly = p[1] + (dy > 40 ? -10 : 18); an = 'middle';
     }
+    // A zone label is two lines around (C +- 64, C +- 64): move to the other side of the dot.
+    if (Math.abs(Math.abs(lx - C) - 64) < 90 && Math.abs(Math.abs(ly - 4 - C) - 64) < 24) {
+      lx = p[0]; ly = p[1] + (dy > 0 ? -10 : 18); an = 'middle';
+    }
     lx = clamp(lx, 36, 264);
     ly = clamp(ly, 17, 290);
     cmp.gt.setAttribute('x', lx.toFixed(1)); cmp.gt.setAttribute('y', ly.toFixed(1)); cmp.gt.setAttribute('text-anchor', an);
@@ -275,7 +279,10 @@
   }
   var SHORT = { us2y: 'US 2Y', us10y: 'US 10Y', usd: 'DXY', krw: 'KRW', kospi: 'KOSPI', memory: 'KR Memory', yen_carry: 'Yen Carry',
     sox: 'US Semis', hy: 'HY Credit', ig: 'IG Credit', btc_lev: 'BTC Lev', eth_lev: 'ETH Lev' };
-  function shortOf(b) { return b.short && b.short !== b.label ? b.short : SHORT[b.id] || b.label.replace(/\s*\(.*\)\s*$/, ''); }
+  /* full names when the map is wide enough; phones keep the short ones */
+  var FULL = { us2y: 'US 2-year yield', us10y: 'US 10-year yield', usd: 'Dollar index (DXY)', krw: 'Won (USD/KRW)', kospi: 'KOSPI', memory: 'Korean memory chips',
+    yen_carry: 'Yen (USD/JPY)', sox: 'US chip stocks', hy: 'High-yield credit', ig: 'Investment-grade credit', btc_lev: 'Bitcoin leverage', eth_lev: 'Ether leverage' };
+  function shortOf(b) { if (W >= 560 && FULL[b.id]) return FULL[b.id]; return b.short && b.short !== b.label ? b.short : SHORT[b.id] || b.label.replace(/\s*\(.*\)\s*$/, ''); }
   /* signal groups (pipeline nodes): color is a second cue; labels, the inspector chip and the legend text carry the same information */
   var NODE_KEYS = { rates_funding: 'rates', global_credit_macro: 'credit', asia_early_signal: 'asia', crypto_leverage: 'crypto' };
   var NODE_NAMES = { rates: 'Rates & funding', credit: 'Credit & macro', asia: 'Asia early signal', crypto: 'Crypto leverage' };
@@ -327,7 +334,7 @@
     [-30, 0, 30].forEach(function (v) { el('line', { x1: PAD.l - 4, y1: sy(v), x2: PAD.l, y2: sy(v) }, ax); });
     var a1 = el('text', { x: PAD.l + 6, y: PAD.t + 11, class: 'bm-axl' }, svg); a1.textContent = '\u2191 INFLOW';
     var a2 = el('text', { x: PAD.l + 6, y: H - PAD.b - 7, class: 'bm-axl' }, svg); a2.textContent = '\u2193 OUTFLOW';
-    var a3 = el('text', { x: W - PAD.r, y: H - 3, class: 'bm-axl bm-axt', 'text-anchor': 'end' }, svg); a3.textContent = 'PRICED-IN, 1Y RANGE \u2192';
+    var a3 = el('text', { x: W - PAD.r, y: H - 3, class: 'bm-axl bm-axt', 'text-anchor': 'end' }, svg); a3.textContent = 'PRICED IN: POSITION IN PAST RANGE \u2192';
     var my = (PAD.t + H - PAD.b) / 2, a4 = el('text', { x: 11, y: my, class: 'bm-axl bm-axt', 'text-anchor': 'middle', transform: 'rotate(-90 11 ' + my + ')' }, svg);
     a4.textContent = 'FLOW MOMENTUM';
     bm.caps = [a1, a2, czt];

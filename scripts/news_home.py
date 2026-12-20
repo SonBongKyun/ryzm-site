@@ -158,10 +158,17 @@ def ryzm_strip(home):
         '<a href="%s"><span>%s</span><strong>%s</strong></a>' % (href, label, text) for label, href, text in links)
 
 
+def quote_basis(ticker):
+    """Every number says what it is: an official daily figure, a close or a delayed quote. The link opens the source table."""
+    ticker = re.sub(r'(<span class="ticker-item"><strong>(?:US\w+|SOFR|ON RRP)</strong>[^<]*<em>[^<]*</em>)(</span>)',
+                    r'\1 <small class="tk-basis">official</small>\2', ticker)
+    return ticker + '<a class="tk-sources" href="/tools/#sources">Sources</a>' if ticker else ""
+
+
 def render(home, state, picks, total):
     rows = rows_of(home)
     newest = rows[0]
-    ticker = between(home, "<!-- ticker -->", "<!-- /ticker -->")
+    ticker = quote_basis(between(home, "<!-- ticker -->", "<!-- /ticker -->"))
     used = {r["tag"] for r in rows}
     chips = '<button type="button" class="chip" data-cat="All" aria-pressed="true">All</button>' + "".join(
         '<button type="button" class="chip" data-cat="%s" aria-pressed="false">%s</button>' % (c, c)
@@ -260,9 +267,19 @@ def front_cards(root):
     return '<div class="keys page-keys">\n%s\n</div>\n' % "\n".join(cards) if cards else ""
 
 
+# Where each framework card goes on reading. A card without an entry stays a plain card.
+FRAMEWORK_READS = {
+    "Cash is a position": ("/priced-in-map/", "See what is already priced in"),
+    "Liquidity plumbing": ("/articles/how-us-dollar-liquidity-sofr-reverse-repo-moves-usd-krw/", "How US dollar liquidity moves USD/KRW"),
+    "Korea as canary": ("/articles/why-does-usd-krw-matter-for-global-investors/", "Why USD/KRW matters for global investors"),
+    "Credit leads equities": ("/articles/how-the-yield-curve-shapes-global-risk-appetite/", "How the yield curve shapes risk appetite"),
+}
+
+
 def framework_notes(home):
     grid = one(r'(<div class="frameworks-grid">.*</div>)\s*</div>\s*</main>', home)
-    items = [(h.strip(), t.strip(), "") for h, t in re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", grid, re.S)]
+    items = [(h.strip(), t.strip() + ('</p><p class="mv-go"><a href="%s">%s</a>' % FRAMEWORK_READS[h.strip()] if h.strip() in FRAMEWORK_READS else ""), "")
+             for h, t in re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", grid, re.S)]
     return moved("Active frameworks", "", items) if items else ""
 
 

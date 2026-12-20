@@ -4,8 +4,8 @@ Every page shows the same four menu items: Feed, Briefs, Frameworks, Tools.
 Each item groups older pages with a row of tabs, so no old URL changes:
 
     Feed        / (headlines), /updates/ (every update; both built at deploy time)
-    Briefs      /briefs/, /closes/
-    Frameworks  /articles/frameworks/, /articles/ and its topic pages, /notes/
+    Briefs      /briefs/, /closes/, /notes/ (Daily Briefs archive, Nov 1 to Nov 27, 2026)
+    Frameworks  /articles/frameworks/, /articles/ and its topic pages
     Tools       /tools/ (built at deploy time), /regime-dial/, /priced-in-map/, calendar, /regime/
 
 The page builders import this module. To push a menu change to the pages that are
@@ -34,14 +34,15 @@ HOME_VIEWS = {"feed": "feed breaking", "frameworks": "frameworks", "tools": "cal
 
 TABS = {
     "feed": (("Latest", "/"), ("All updates", "/updates/")),
-    "briefs": (("Korea Bridge", "/briefs/"), ("Market Closes", "/closes/")),
-    "frameworks": (("Frameworks", "/articles/frameworks/"), ("Articles", "/articles/"), ("Notes", "/notes/")),
+    "briefs": (("Korea Bridge", "/briefs/"), ("Market Closes", "/closes/"), ("Daily Briefs archive", "/notes/")),
+    "frameworks": (("Frameworks", "/articles/frameworks/"), ("Articles", "/articles/")),
     "tools": (("Overview", "/tools/"), ("Regime Dial", "/regime-dial/"), ("Priced-In Map", "/priced-in-map/"),
               ("Calendar", "/tools/#calendar"), ("Ledger", "/regime/")),
 }
 
 # Words dropped from a tab on phones, so the five Tools tabs fit a 390px screen.
 SHORT = {"Regime Dial": '<span class="st-wide">Regime </span>Dial',
+         "Daily Briefs archive": 'Daily Briefs<span class="st-wide"> archive</span>',
          "Priced-In Map": 'Priced-In<span class="st-wide"> Map</span>'}
 
 ICONS = {
@@ -58,6 +59,7 @@ X_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" a
           'L6.6 3.8H4.8l13 16.3Z"/></svg>')
 
 CLOSE_SLUG = re.compile(r"^(?:korea|us)-(?:market-)?close")
+TABS_RE = re.compile(r'<div class="sec-tabs"[^>]*>.*?</div>', re.S)
 HEADER_RE = re.compile(r"<header>\s*<div class=\"header-top\">.*?</header>", re.S)
 
 
@@ -75,10 +77,8 @@ def section_for(url):
         return None
     if parts[0] == "updates":
         return "feed"
-    if parts[0] in ("briefs", "closes"):
+    if parts[0] in ("briefs", "closes", "notes"):
         return "briefs"
-    if parts[0] == "notes":  # daily brief archive, last entry Nov 27, 2026
-        return "frameworks"
     if parts[0] == "articles":
         return "briefs" if len(parts) > 1 and CLOSE_SLUG.match(parts[1]) else "frameworks"
     if parts[0] in ("tools", "regime-dial", "priced-in-map", "regime"):
@@ -139,9 +139,11 @@ def tabs_for(url):
 
 
 def set_header(page, url):
-    """Put the current header on one page; every other byte stays."""
+    """Put the current header, and the tabs of a list or tool page, on one page; every other byte stays."""
     new = header(section_for(url), home=path_of(url) == "/")
-    return HEADER_RE.sub(lambda _m: new, page, count=1)
+    page = HEADER_RE.sub(lambda _m: new, page, count=1)
+    row = tabs_for(url)
+    return TABS_RE.sub(lambda _m: row, page, count=1) if row else page
 
 
 def pages(root=ROOT):

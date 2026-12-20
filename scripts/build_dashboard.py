@@ -83,8 +83,8 @@ BLOCK = """<!-- ryzm-dash -->
         <p class="ap-read" id="ap-read">Select a bubble to read its structure.</p>
         <div class="ap-bottom">
           <div class="ap-metrics">
-            <div class="ap-m"><div class="k" title="Priced-in: 1-year range position">Heat</div><div class="v" id="ap-heat">&middot;</div><div class="ap-track"><span class="ap-fill" id="ap-heat-bar"></span></div></div>
-            <div class="ap-m"><div class="k" title="Flow momentum: 20-session move, scaled">Momentum</div><div class="v" id="ap-flow">&middot;</div><div class="ap-track ap-flow-track"><span class="ap-fill ap-flow pos" id="ap-flow-bar"></span></div></div>
+            <div class="ap-m"><div class="k" title="Priced-in: position in past range">Priced in</div><div class="v" id="ap-heat">&middot;</div><div class="ap-track"><span class="ap-fill" id="ap-heat-bar"></span></div></div>
+            <div class="ap-m"><div class="k" title="Flow momentum: 20-session move, scaled">Flow</div><div class="v" id="ap-flow">&middot;</div><div class="ap-track ap-flow-track"><span class="ap-fill ap-flow pos" id="ap-flow-bar"></span></div></div>
             <div class="ap-m"><div class="k">Tension</div><div class="v" id="ap-tension">&middot;</div><div class="ap-track"><span class="ap-fill" id="ap-tension-bar"></span></div></div>
           </div>
         </div>

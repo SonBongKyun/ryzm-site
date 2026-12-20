@@ -14,7 +14,7 @@ body { background: var(--bg); }
 .section-title::after { background: var(--text); opacity: 0.85; height: 1px; }
 
 /* ---------- tags: text only, no pills ---------- */
-.tag { background: none !important; padding: 0; border-radius: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; gap: 6px; }
+.tag { background: none !important; padding: 0; border-radius: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; gap: 6px; }
 .tag::before { width: 5px; height: 5px; }
 
 /* ---------- intro: compact, one strong line ---------- */
@@ -37,7 +37,7 @@ body { background: var(--bg); }
 }
 .breaking-list li::before { display: none !important; }
 .breaking-list li:hover { background: none; }
-.breaking-list .b-time { grid-column: 1; grid-row: 1; order: 0; margin: 2px 0 0; font-family: var(--mono); font-size: 11.5px; line-height: 1.4; color: var(--text-muted); }
+.breaking-list .b-time { grid-column: 1; grid-row: 1; order: 0; margin: 2px 0 0; font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--text-muted); }
 .breaking-list .tag { grid-column: 1; grid-row: 2; order: 0; align-self: start; }
 .breaking-list details, .breaking-list .b-head { grid-column: 2; grid-row: 1 / span 3; }
 .breaking-list .b-src { grid-column: 2; padding: 0; border: 0; font-size: 12px; }
@@ -49,7 +49,7 @@ body { background: var(--bg); }
 .breaking-list .b-head { font-family: var(--serif); font-size: 18px; line-height: 1.32; }
 .breaking-list .b-sum { font-size: 14.5px; line-height: 1.6; color: var(--text-2); margin-top: 10px; }
 .breaking-list .b-view { font-size: 14px; line-height: 1.6; color: var(--text-2); margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--accent); }
-.breaking-list .rv-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 2px; }
+.breaking-list .rv-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 2px; }
 .breaking-list .b-fig { margin-top: 12px; }
 .feed-more { min-height: 40px; padding: 8px 18px; font-size: 13px; background: none; border-color: var(--border-strong); }
 
@@ -68,11 +68,11 @@ body { background: var(--bg); }
 .card:hover { border-color: var(--border); }
 .card:first-child { padding-top: 6px; }
 .card-meta { gap: 14px; margin-bottom: 10px; font-size: 12px; }
-.card-meta .time { font-family: var(--mono); font-size: 11.5px; }
+.card-meta .time { font-family: var(--mono); font-size: 12px; }
 .card h3 { font-size: 25px; line-height: 1.22; letter-spacing: -0.01em; margin-bottom: 10px; }
 .card p.summary { font-size: 16px; line-height: 1.65; margin-bottom: 14px; }
 .card .ryzm-view { background: none !important; border: 0 !important; border-left: 2px solid var(--accent) !important; border-radius: 0 !important; padding: 2px 0 2px 14px !important; font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 70ch; }
-.card .rv-label { display: block; background: none !important; padding: 0 !important; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 2px; }
+.card .rv-label { display: block; background: none !important; padding: 0 !important; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 2px; }
 .feed-filters .filter-btn:not(.active) { background: none; }
 .ryzm-dash .sc-row { flex-wrap: wrap; flex: 1 1 480px; justify-content: flex-end; max-width: 100%; }
 
@@ -98,17 +98,17 @@ body { background: var(--bg); }
 /* ---------- dashboard: same content, calmer frame ---------- */
 .ryzm-dash[data-theme="paper"] { --rd-grid: transparent; }
 .ryzm-dash { background-image: none !important; border-color: var(--border-strong); border-radius: 12px; padding: 20px 24px 14px; }
-.ryzm-dash .ck-kicker { font-size: 11px; }
+.ryzm-dash .ck-kicker { font-size: 12px; }
 .ryzm-dash .ck-title { font-size: 22px; }
-.ryzm-dash .ck-tag, .ryzm-dash .sc-note { font-size: 11px; }
+.ryzm-dash .ck-tag, .ryzm-dash .sc-note { font-size: 12px; }
 .ryzm-dash .ck-panel-h h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
 .ryzm-dash .ck-panel-h h3 a:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
 .ryzm-dash .ck-panel-h .cap a, .ryzm-dash .ck-tag a { color: var(--accent-ink); text-decoration: none; }
 .ryzm-dash .ck-panel-h .cap a:hover, .ryzm-dash .ck-tag a:hover { text-decoration: underline; }
 .ryzm-dash .sc-pill { min-height: 30px; font-size: 12px; background: none; }
-.ryzm-dash .sl-scale span, .ryzm-dash .bm-axl, .ryzm-dash .cmp-cap { font-size: 10.5px !important; }
+.ryzm-dash .sl-scale span, .ryzm-dash .bm-axl, .ryzm-dash .cmp-cap { font-size: 12px !important; }
 .ryzm-dash .rg-name { font-size: 26px; }
-.ryzm-dash .ck-fine-txt { font-size: 11.5px; }
+.ryzm-dash .ck-fine-txt { font-size: 12px; }
 
 /* mobile: the dashboard opens as a summary (compass + reading); the full board expands */
 .ck-toggle { display: none; }
@@ -175,7 +175,7 @@ body:not(.tab-mode) #calendar .calendar-item + .calendar-item { border-left: 1px
 .footer-col { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
 .footer-col a { color: var(--ink-band-text); padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
 .footer-col a:hover { color: #fffdf9; }
-.footer-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffdf9; opacity: 0.7; margin-bottom: 6px; }
+.footer-h { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffdf9; opacity: 0.7; margin-bottom: 6px; }
 .footer-fine { max-width: var(--wrap); margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--ink-band-text); }
 @media (max-width: 900px) {
   .footer-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
