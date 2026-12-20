@@ -276,5 +276,13 @@ def market_read(home, dial):
 
 
 def place_moved_sections(root, home):
-    return [insert(root / "briefs/index.html", '<ul class="brief-list">', front_cards(root) + recap(root)),
-            insert(root / "articles/frameworks/index.html", '<div class="lib-tools" id="lib-tools"', framework_notes(home))]
+    """Extra blocks on two list pages. A page that cannot be read keeps its committed form."""
+    done = []
+    for path, anchor, block in (
+            ("briefs/index.html", '<ul class="brief-list">', lambda: front_cards(root) + recap(root)),
+            ("articles/frameworks/index.html", '<div class="lib-tools" id="lib-tools"', lambda: framework_notes(home))):
+        try:
+            done.append(insert(root / path, anchor, block()))
+        except (OSError, ValueError):
+            done.append(False)
+    return done

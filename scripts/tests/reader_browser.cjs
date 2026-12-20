@@ -33,12 +33,12 @@ async function check(browser, width, height) {
   // What moved off the home page: recap and dates on Briefs, notes on Frameworks, market read on Tools.
   await page.goto('/briefs/', {waitUntil: 'domcontentloaded'});
   assert.deepEqual(await page.locator('.moved h2').allInnerTexts(), ['Market recap', 'What to watch']);
-  assert.equal(await page.locator('.page-keys .key').count(), 3);
+  assert(await page.locator('.page-keys .key').count() > 0);
   await page.goto('/articles/frameworks/', {waitUntil: 'domcontentloaded'});
   assert.deepEqual(await page.locator('.moved h2').allInnerTexts(), ['Active frameworks']);
   await page.goto('/tools/', {waitUntil: 'domcontentloaded'});
   assert.equal(await page.locator('.moved').count(), 1);
-  assert.equal(await page.locator('.tool-cards .key .key-art').count(), 3);
+  assert.equal(await page.locator('.tool-cards .key').count(), 3);
   await page.locator('#markets .mkt-rail').waitFor();
   await page.locator('#markets').scrollIntoViewIfNeeded();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);

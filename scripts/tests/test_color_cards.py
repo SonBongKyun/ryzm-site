@@ -37,9 +37,9 @@ class ColorCards(unittest.TestCase):
             page = root / "articles/us-close-december-18-2026/index.html"
             page.write_text("<title>No summary</title>", encoding="utf-8")
             self.assertEqual(color_cards.close_cards(root, source), [])
-            page.write_text('<meta name="description" content="S&amp;P 500 &lt;up&gt; 1.5 percent on December 18, 2026, again. More.">', encoding="utf-8")
+            page.write_text('<meta name="description" content="S&amp;P 500 &lt;up&gt; 1.5 percent on December 18, 2026, after a loss on December 17, 2026. More.">', encoding="utf-8")
             card = color_cards.close_cards(root, source)[0]
-            self.assertIn("<strong>S&amp;P 500 &lt;up&gt; 1.5 percent, again</strong>", card)
+            self.assertIn("<strong>S&amp;P 500 &lt;up&gt; 1.5 percent, after a loss on December 17, 2026</strong>", card)
             self.assertIn("<time>Dec 18</time>", card)
 
 

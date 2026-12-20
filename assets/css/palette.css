@@ -1946,6 +1946,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 .keys .key .n-src { margin-top: auto; color: var(--ink); font-size: 14px; }
 .key-art { display: block; width: 100%; height: auto; margin: 4px 0 2px; color: var(--ink); overflow: visible; }
 .tool-cards .key strong { font-size: 32px; }
+.page-keys .key-top, .tool-cards .key-top { flex-wrap: wrap; }
 .page-keys { margin: 0 0 36px; }
 @media (max-width: 720px) {
   .keys { grid-template-columns: minmax(0, 1fr); gap: 10px; }

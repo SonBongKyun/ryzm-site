@@ -94,7 +94,10 @@ def close_cards(root, sources):
             line = html.unescape(re.search(r'<meta name="description" content="([^"]+)"', page)[1]).strip()
         except (OSError, ValueError, TypeError):
             continue
-        line = re.sub(r" on [A-Z][a-z]+ \d{1,2}, \d{4}(?=[,. ]|$)", "", first_sentence(line))
+        line = first_sentence(line)
+        day = re.search(r"-close-([a-z]+)-(\d{1,2})-(\d{4})$", slug)
+        if day:  # the card already shows the session date
+            line = line.replace(" on %s %s, %s" % (day[1].title(), day[2], day[3]), "", 1)
         stamp = source["label"].split(", ")[-1]
         out.append(card(html.escape(source["href"]), "Korea Close" if kind == "korea" else "US Close", html.escape(line),
                         fill="close-" + kind, stamp=html.escape(stamp), note="Full market recap"))

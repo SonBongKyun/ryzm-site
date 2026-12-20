@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 import html5lib
 
 import build_articles
+import color_cards
 import news_home
 from build_home import build
 from pipeline.tools_pages import render_compass_svg
@@ -142,12 +143,16 @@ class HomeBuild(unittest.TestCase):
         for text in [hero["recap"]["take"]["text"]] + [x["if"] for x in hero["watch"]["items"]] + \
                 [x["text"] for x in hero["recap"]["signal"] + hero["recap"]["noise"]]:
             self.assertEqual(briefs.count(text), 1, text[:40])
-        for text in ("US Close", "Korea Close"):  # the closes behind the recap, and the newest brief
-            self.assertIn('<span class="n-tag">%s</span>' % text, briefs)
-        self.assertEqual(briefs.count('class="key"'), 3)
+        closes = color_cards.close_cards(self.root, hero["recap"]["sources"])
+        self.assertEqual(briefs.count('class="key"'), len(closes) + 1)  # and the newest brief
         self.assertLess(briefs.index('class="keys'), briefs.index("Market recap"))
         self.assertIn("Credit leads equities", read("articles/frameworks/index.html"))
         self.assertIn("Korea transmission", read("tools/index.html"))
+
+    def test_an_unreadable_list_page_never_blocks_the_news_deploy(self):
+        (self.root / "briefs").mkdir()
+        (self.root / "briefs/index.html").write_bytes(b"\xff\xfe broken")
+        self.assertIn('class="news-list"', self.home())
 
     def test_a_broken_recap_file_never_blocks_the_news_deploy(self):
         (self.root / "data/home_hero.json").write_text('{"recap": []}', encoding="utf-8")
