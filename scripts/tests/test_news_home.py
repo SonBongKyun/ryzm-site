@@ -1,8 +1,9 @@
 """The key cards and the headline parser of the news-first home."""
 from datetime import datetime
+from pathlib import Path
+import re
 import tempfile
 import unittest
-from pathlib import Path
 
 import news_home
 
@@ -47,6 +48,24 @@ class KeyNews(unittest.TestCase):
             for text in ("", "[]", '{"ids": null}', '{"ids": [3]}'):
                 (root / "data/key_news.json").write_text(text, encoding="utf-8")
                 self.assertEqual(news_home.load_picks(root), [], text)
+
+    def test_every_topic_has_its_own_readable_card_color(self):
+        css = (Path(__file__).resolve().parents[2] / "assets/css/news.css").read_text(encoding="utf-8")
+        colors = {"Policy": ("#3d4450", "#fff8ea")}  # the default of .key
+        self.assertIn("--fill: #3d4450; --ink: #fff8ea;", css)
+        for name, fill, ink in re.findall(r'\.key\[data-cat="(\w+)"\] \{ --fill: (#\w{6});(?: --ink: (#\w{6});)? \}', css):
+            colors[name] = (fill, ink or "#fff8ea")
+        self.assertEqual(set(colors), set(news_home.CATEGORIES))
+        self.assertEqual(len({fill for fill, _ in colors.values()}), len(colors))
+
+        def light(color, shade=1.0):
+            parts = [int(color[i:i + 2], 16) / 255 * shade for i in (1, 3, 5)]
+            parts = [p / 12.92 if p <= .04045 else ((p + .055) / 1.055) ** 2.4 for p in parts]
+            return .2126 * parts[0] + .7152 * parts[1] + .0722 * parts[2]
+        for name, (fill, ink) in colors.items():
+            for shade in (1, .86):  # the card, and the darker topic label on it
+                high, low = sorted((light(fill, shade), light(ink)), reverse=True)
+                self.assertGreaterEqual((high + .05) / (low + .05), 4.5, name)
 
 
 if __name__ == "__main__":

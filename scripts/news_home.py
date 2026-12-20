@@ -113,11 +113,11 @@ def tag(name):
 
 def key_card(row, newest):
     stamp = row["clock"] if row["day"] == newest["day"] else row["day"]
-    return """<a class="key" href="#%s">
-<span class="key-top"><span class="key-badge">Key news</span>%s<time>%s</time></span>
+    return """<a class="key" data-cat="%s" href="#%s">
+<span class="key-top">%s<time>%s</time></span>
 <strong>%s</strong>
 <span class="n-src">%s</span>
-</a>""" % (row["key"], tag(row["tag"]), stamp, row["head"], row["source"])
+</a>""" % (row["tag"], row["key"], tag(row["tag"]), stamp, row["head"], row["source"])
 
 
 def list_row(i, row):
