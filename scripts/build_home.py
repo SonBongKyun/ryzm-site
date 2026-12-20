@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 
+import color_cards
 import news_home
 import site_chrome
 
@@ -91,7 +92,7 @@ def shell(meta, styles, header, main, bottom, *, scripts="", body_class=""):
 """
 
 
-def tools_main(home, state):
+def tools_main(home, state, root):
     """Three live cards, then the calendar exactly as published on the home page."""
     start = home.index('<aside id="calendar"')
     calendar = home[start:home.index("</aside>", start)]
@@ -109,28 +110,24 @@ def tools_main(home, state):
     if dial:
         dial_text = "Rate pressure %+.1f, liquidity flow %+.1f on a -50 to +50 scale." % (dial["y"], dial["x"])
 
-    def card(href, kicker, value, text, foot):
-        return f"""<a class="tool-card" href="{href}">
-<span class="tc-kicker">{kicker}</span>
-<strong>{value}</strong>
-<span class="tc-text">{text}</span>
-<span class="tc-foot">{foot}</span>
-</a>"""
+    def card(fill, href, kicker, value, text, foot, art):
+        return color_cards.card(href, kicker, value, fill=fill, stamp=foot, note=text, art=art, extra=" tool-card")
 
     cards = "\n".join((
-        card("/regime-dial/", "Regime Dial", html.escape(state["regime"]["label"]) if dial else "No reading", dial_text,
-             "Last valid reading, data to %s" % html.escape(dial.get("as_of_data") or "an earlier date") if dial.get("stale") else stamp),
-        card("/priced-in-map/", "Priced-In Map", html.escape(bubbles[0]["label"]) if bubbles else "No scores",
-             "Highest tension now. Top scores: %s." % top if bubbles else "Scores are unavailable right now.", stamp),
-        card("/regime/", "Ledger", "Every past reading",
-             "Each published dial reading, kept in order. A record, not a forecast.", "Public archive"),
+        card("dial", "/regime-dial/", "Regime Dial", html.escape(state["regime"]["label"]) if dial else "No reading",
+             ("Last valid reading, data to %s. " % html.escape(dial.get("as_of_data") or "an earlier date") if dial.get("stale") else "") + dial_text,
+             "" if dial.get("stale") else stamp, color_cards.dial(dial)),
+        card("map", "/priced-in-map/", "Priced-In Map", html.escape(bubbles[0]["label"]) if bubbles else "No scores",
+             "Highest tension now. Top scores: %s." % top if bubbles else "Scores are unavailable right now.", stamp, color_cards.tension(bubbles)),
+        card("ledger", "/regime/", "Ledger", "Every past reading",
+             "Each published dial reading, kept in order. A record, not a forecast.", "Archive", color_cards.history(root)),
     ))
     read = news_home.market_read(home, dial)
     return f"""<div class="tools-hub">
 {site_chrome.tabs("tools", "Overview")}
 <h1 class="page-title">Tools</h1>
 <p class="page-lead">Where the market sits now, what is already priced in, and what is due next.</p>
-<div class="tool-cards">
+<div class="keys tool-cards">
 {cards}
 </div>
 {read}<section id="calendar">
@@ -192,7 +189,7 @@ def build(root):
         scripts="""<script src="/assets/js/refresh.js" defer></script>
 <noscript><style>.feed-filters { display: none; }</style></noscript>""")
     tools = shell(page_metadata(SITE + TOOLS, TOOLS_TITLE, TOOLS_DESCRIPTION, "Tools"), page_styles,
-                  site_chrome.header("tools"), tools_main(home, state), bottom,
+                  site_chrome.header("tools"), tools_main(home, state, root), bottom,
                   scripts='<script src="/assets/js/rail.js" defer></script>')
     news = landing(before, after, news_home.render(home, state, news_home.load_picks(root),
                                                    feed.count('<article class="card"')), bottom)
