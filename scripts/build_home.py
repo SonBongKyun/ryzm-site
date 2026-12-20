@@ -5,13 +5,15 @@ index.html becomes the news-first home (news_home.py). The Feed cards move to
 page move to /briefs/ and /articles/frameworks/, the market read to /tools/.
 
 The Tools page (/tools/) is written here too, from the home calendar and the
-published dashboard state, so both stay current with every deploy.
+published dashboard state, so both stay current with every deploy. close_ending.py
+then puts the next read and the email form at the end of each Close.
 """
 import html
 import json
 from pathlib import Path
 import re
 
+import close_ending
 import color_cards
 import news_home
 import site_chrome
@@ -79,6 +81,7 @@ def shell(meta, styles, header, main, bottom, *, scripts="", body_class=""):
 {meta}
 <link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
 {styles}
+{close_ending.COUNTER}
 {scripts}
 </head>
 <body{body_class}>
@@ -199,7 +202,9 @@ def build(root):
     hub.write_text(tools, encoding="utf-8", newline="\n")
     sheet.write_text(css, encoding="utf-8", newline="\n")
     archive.write_text(updates, encoding="utf-8", newline="\n")
-    page.write_text(news, encoding="utf-8", newline="\n")
+    close_ending.end_closes(root)
+    close_ending.count_visits(root)
+    page.write_text(news.replace(close_ending.COUNTER, close_ending.VISITS + "\n" + close_ending.COUNTER), encoding="utf-8", newline="\n")
 
 
 def live_graph(m):

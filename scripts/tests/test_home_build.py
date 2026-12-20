@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 import html5lib
 
 import build_articles
+import close_ending
 import color_cards
 import news_home
 from build_home import build
@@ -37,6 +38,13 @@ class HomeBuild(unittest.TestCase):
     def home(self):
         build(self.root)
         return self.page.read_text(encoding="utf-8")
+
+    def test_home_updates_and_tools_are_counted(self):
+        self.home()
+        for name in ("index.html", "updates/index.html", "tools/index.html"):
+            page = (self.root / name).read_text(encoding="utf-8")
+            self.assertEqual(page.count(close_ending.VISITS + "\n" + close_ending.COUNTER), 1, name)
+            self.assertEqual(page.count(close_ending.COUNTER), 1, name)
 
     def test_build_keeps_the_news_and_transfers_every_card_once(self):
         breaking, cards = validate_document(self.source)
