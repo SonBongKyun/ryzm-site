@@ -226,6 +226,12 @@ def landing(before, after, main, bottom):
     head = head.replace('<script defer src="/assets/js/rail.js"></script>\n', "")
     head = re.sub(r'<script>if \("IntersectionObserver" in window\).*?</script>\n', "", head)
     head = re.sub(r'(<script type="application/ld\+json" id="ryzm-jsonld">)(.*?)(</script>)', live_graph, head, flags=re.S)
+    # Restore the first-edition preview in the home footer, not the main menu.
+    search_link = '<a href="/search/">Search</a>'
+    book_link = '<a href="/book/priced-in/#free-preview">PRICED IN · Free preview</a>'
+    if book_link not in bottom and search_link in bottom:
+        bottom = bottom.replace(search_link, book_link + "\n      " + search_link, 1)
+
     return f"""{head.rstrip()}
 <link rel="stylesheet" href="/assets/css/news.css">
 <script src="/assets/js/news.js" defer></script>
