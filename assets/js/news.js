@@ -18,7 +18,9 @@
   var keys = document.querySelector('.n-keys');
   var category = 'All';
   var expanded = false;
-  var text = rows.map(function (row) { return row.textContent.toLowerCase(); });
+  var text = rows.map(function (row) { 
+    return [].map.call(row.querySelectorAll('strong, .n-tag, .n-src'), function (n) { return n.textContent; }).slice(0, 3).join(' ').toLowerCase();
+  });
 
   function apply() {
     var query = box.value.trim().toLowerCase();
@@ -56,8 +58,9 @@
   });
 
   function openRow() {
-    var row = /^#n\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    var row = /^#n-\w+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (!row) return;
+    if (row.hidden) { category = 'All'; box.value = ''; expanded = true; apply(); }
     var details = row.querySelector('details');
     if (details) details.open = true;
     row.scrollIntoView({ block: 'center' });
@@ -65,7 +68,7 @@
   document.querySelectorAll('.key').forEach(function (card) {
     card.addEventListener('click', function () { setTimeout(openRow); });
   });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', function () { route(); openRow(); });
 
   // Headlines are dated in Korea time, so "Today" is the Korean date for every reader.
   function label(offset) {

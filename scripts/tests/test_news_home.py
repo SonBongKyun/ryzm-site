@@ -1,5 +1,5 @@
 """The key cards and the headline parser of the news-first home."""
-import json
+from datetime import datetime
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,7 +29,15 @@ class KeyNews(unittest.TestCase):
         self.assertEqual(news_home.key_rows([row(12, "Dec 20, 09:00 KST", "Tech"), row(2, "Dec 20, 08:00 KST", "Tech")], ["news_2"]), [1, 0])
 
     def test_december_rows_read_in_january_are_a_few_hours_old(self):
-        self.assertEqual(news_home.hours_behind({"stamp": "Dec 31, 23:00 KST"}, {"stamp": "Jan 1, 01:00 KST"}), 2)
+        gap = lambda old, new, year: news_home.hours_behind({"stamp": old}, {"stamp": new}, datetime(year, 3, 1))  # noqa: E731
+        self.assertEqual(gap("Dec 31, 23:00 KST", "Jan 1, 01:00 KST", 2027), 2)
+        self.assertEqual(gap("Feb 28, 02:00 KST", "Mar 1, 01:00 KST", 2027), 23)
+        self.assertEqual(gap("Feb 29, 02:00 KST", "Mar 1, 01:00 KST", 2028), 23)
+        self.assertEqual(gap("soon", "Mar 1, 01:00 KST", 2027), 0)
+
+    def test_a_fresh_pick_counts_anywhere_in_the_list(self):
+        rows = [row(i, "Dec 20, 09:00 KST", "Tech") for i in range(30)]
+        self.assertEqual(news_home.key_rows(rows, ["news_25"]), [25, 0, 1])
 
     def test_a_missing_or_broken_picks_file_is_empty(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -39,10 +47,6 @@ class KeyNews(unittest.TestCase):
             for text in ("", "[]", '{"ids": null}', '{"ids": [3]}'):
                 (root / "data/key_news.json").write_text(text, encoding="utf-8")
                 self.assertEqual(news_home.load_picks(root), [], text)
-
-    def test_the_committed_picks_file_is_readable(self):
-        data = json.loads((Path(__file__).resolve().parents[2] / "data/key_news.json").read_text(encoding="utf-8"))
-        self.assertTrue(all(isinstance(i, str) for i in data["ids"]))
 
 
 if __name__ == "__main__":

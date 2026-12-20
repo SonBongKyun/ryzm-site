@@ -10,7 +10,8 @@ Three "Key news" cards lead the page. data/key_news.json holds the ids picked by
 Breaking publisher ({"ids": ["news_300549"]}); without fresh picks the newest headlines
 in RYZM's own fields come first.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+import hashlib
 import html
 import json
 import re
@@ -36,13 +37,16 @@ def between(text, start, end):
     return text[i + len(start):j].strip() if j >= 0 else ""
 
 
-def when(stamp):
-    """Sort key for 'Dec 20, 03:42 KST'. The year is not published, so only gaps matter."""
+def when(stamp, near):
+    """'Dec 20, 03:42 KST' as a date. The year is not published, so the one closest to `near` is used."""
     m = re.match(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{2}):(\d{2})", stamp)
-    if not m or m.group(1) not in MONTHS:
-        return None
-    month = MONTHS.index(m.group(1)) + 1
-    return datetime(2000, month, int(m.group(2)), int(m.group(3)), int(m.group(4)))  # 2000 has a Feb 29
+    found = []
+    for year in (near.year - 1, near.year, near.year + 1):
+        try:
+            found.append(datetime(year, MONTHS.index(m.group(1)) + 1, *(int(g) for g in m.groups()[1:])))
+        except (AttributeError, ValueError):  # not a stamp, or Feb 29 in a common year
+            continue
+    return min(found, key=lambda day: abs(day - near)) if found else None
 
 
 def rows_of(home):
@@ -65,21 +69,28 @@ def rows_of(home):
         rows.append(row)
     if not rows:
         raise ValueError("The Breaking list is empty")
+    if len(re.findall(r"<li\b", body)) != len(rows):  # an unclosed row would swallow the next story
+        raise ValueError("A Breaking row is not closed")
+    seen = set()
+    for row in rows:
+        # The address of a row stays the same when newer stories push it down.
+        key = "n-" + hashlib.sha1((row["id"] or row["stamp"] + row["head"]).encode("utf-8")).hexdigest()[:10]
+        while key in seen:
+            key += "x"
+        seen.add(key)
+        row["key"] = key
     return rows
 
 
-def hours_behind(row, newest):
-    a, b = when(newest["stamp"]), when(row["stamp"])
-    if a is None or b is None:
-        return 0
-    if b > a + timedelta(days=180):  # December rows seen from January
-        b = b.replace(year=1999) if (b.month, b.day) != (2, 29) else b
-    return (a - b).total_seconds() / 3600
+def hours_behind(row, newest, now=None):
+    a = when(newest["stamp"], now or datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=9))
+    b = when(row["stamp"], a) if a else None
+    return (a - b).total_seconds() / 3600 if b else 0
 
 
 def key_rows(rows, picks, count=3):
     """Indexes of the key headlines: the publisher's fresh picks, then RYZM's own fields, then the newest."""
-    fresh = [i for i, r in enumerate(rows[:FIRST]) if hours_behind(r, rows[0]) <= KEY_HOURS]
+    fresh = [i for i, r in enumerate(rows) if hours_behind(r, rows[0]) <= KEY_HOURS]
     chosen = []
     for pick in picks:
         chosen += [i for i in fresh if pick and (rows[i]["id"] == pick or rows[i]["id"].endswith("#" + pick))]
@@ -100,13 +111,13 @@ def tag(name):
     return '<span class="n-tag">%s</span>' % name
 
 
-def key_card(i, row, newest):
+def key_card(row, newest):
     stamp = row["clock"] if row["day"] == newest["day"] else row["day"]
-    return """<a class="key" href="#n%d">
+    return """<a class="key" href="#%s">
 <span class="key-top"><span class="key-badge">Key news</span>%s<time>%s</time></span>
 <strong>%s</strong>
 <span class="n-src">%s</span>
-</a>""" % (i, tag(row["tag"]), stamp, row["head"], row["source"])
+</a>""" % (row["key"], tag(row["tag"]), stamp, row["head"], row["source"])
 
 
 def list_row(i, row):
@@ -114,10 +125,10 @@ def list_row(i, row):
     line = """<time>%s</time>%s<strong>%s</strong><span class="n-src">%s</span>""" % (
         row["clock"], tag(row["tag"]), row["head"], row["source"])
     if not row["more"]:
-        return '<li%s id="n%d" data-cat="%s"><div class="n-line">%s</div></li>' % (extra, i, row["tag"], line)
+        return '<li%s id="%s" data-cat="%s" tabindex="-1"><div class="n-line">%s</div></li>' % (extra, row["key"], row["tag"], line)
     view = "RYZM view" if 'class="b-view"' in row["more"] else "Details"
-    return """<li%s id="n%d" data-cat="%s"><details><summary class="n-line">%s<span class="n-open">%s</span></summary>
-<div class="n-body">%s</div></details></li>""" % (extra, i, row["tag"], line, view, row["more"])
+    return """<li%s id="%s" data-cat="%s"><details><summary class="n-line">%s<span class="n-open">%s</span></summary>
+<div class="n-body">%s</div></details></li>""" % (extra, row["key"], row["tag"], line, view, row["more"])
 
 
 def day_list(rows):
@@ -157,10 +168,11 @@ def render(home, state, picks, total):
     chips = '<button type="button" class="chip" data-cat="All" aria-pressed="true">All</button>' + "".join(
         '<button type="button" class="chip" data-cat="%s" aria-pressed="false">%s</button>' % (c, c)
         for c in CATEGORIES if c in used)
-    cards = "\n".join(key_card(i, rows[i], newest) for i in key_rows(rows, picks))
-    dial = html.escape((state.get("regime") or {}).get("label") or "") if state.get("compass") else ""
-    dial_card = """<a class="side-dial" href="/regime-dial/"><span>Regime Dial now</span><strong>%s</strong><em>See why</em></a>
-""" % dial if dial else ""
+    cards = "\n".join(key_card(rows[i], newest) for i in key_rows(rows, picks))
+    compass = state.get("compass") or {}
+    dial = html.escape((state.get("regime") or {}).get("label") or "") if compass else ""
+    dial_card = """<a class="side-dial" href="/regime-dial/"><span>%s</span><strong>%s</strong><em>See why</em></a>
+""" % ("Regime Dial, last reading" if compass.get("stale") else "Regime Dial now", dial) if dial else ""
     more = ('<button type="button" class="n-more" id="n-more" hidden>Show more headlines</button>'
             if len(rows) > FIRST else "")
     return """<h1 class="sr-only">%s</h1>
@@ -239,10 +251,13 @@ def framework_notes(home):
     return moved("Active frameworks", "", items) if items else ""
 
 
-def market_read(home):
+def market_read(home, dial):
+    """The read describes the dial, so it goes when there is no reading, and says so when the reading is old."""
+    if not dial:
+        return ""
     block = between(home, "<!-- market-read -->", "<!-- /market-read -->").replace('href="#calendar"', 'href="/tools/#calendar"')
     items = [(dt, dd.strip(), "") for dt, dd in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", block, re.S)]
-    return moved("Today&rsquo;s market read", one(r'<p class="mr-stamp">(.*?)</p>', block), items) if items else ""
+    return moved("Last market read" if dial.get("stale") else "Market read", one(r'<p class="mr-stamp">(.*?)</p>', block), items) if items else ""
 
 
 def place_moved_sections(root, home):

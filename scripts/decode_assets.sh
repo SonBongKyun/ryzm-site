@@ -17,7 +17,8 @@ cp assets/img/ryzm-mark.png apple-touch-icon.png
 # The hourly Breaking routine prepends items to index.html and never trims,
 # so the committed file keeps growing; the build trims its own copy.
 if command -v python3 >/dev/null 2>&1; then
-  python3 scripts/pipeline/home_proof.py
+  # The intro snapshot is only on the source page now; it must not stop a news deploy.
+  python3 scripts/pipeline/home_proof.py || echo "warning: intro snapshot not updated" >&2
   python3 scripts/trim_breaking.py index.html --limit 60
   # Build the news-first home, /updates/ and /tools/ only in this deployment copy.
   python3 scripts/build_home.py

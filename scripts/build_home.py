@@ -100,7 +100,8 @@ def tools_main(home, state):
         else '<p class="cal-note">No releases are scheduled right now.</p>'
     # The pipeline may publish no bubbles, no dial, or a kept dial marked stale.
     dial = state.get("compass") or {}
-    bubbles = [b for b in (state.get("bubble_map") or {}).get("bubbles") or [] if not b.get("stale")]
+    bubbles = [b for b in (state.get("bubble_map") or {}).get("bubbles") or []
+               if not b.get("stale") and isinstance(b.get("tension"), (int, float))]
     bubbles.sort(key=lambda b: -b["tension"])
     top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], round(b["tension"]))) for b in bubbles[:3])
     stamp = html.escape(dial.get("snapshot_stamp") or state.get("as_of") or "")
@@ -124,7 +125,7 @@ def tools_main(home, state):
         card("/regime/", "Ledger", "Every past reading",
              "Each published dial reading, kept in order. A record, not a forecast.", "Public archive"),
     ))
-    read = news_home.market_read(home)
+    read = news_home.market_read(home, dial)
     return f"""<div class="tools-hub">
 {site_chrome.tabs("tools", "Overview")}
 <h1 class="page-title">Tools</h1>
@@ -204,12 +205,25 @@ def build(root):
     page.write_text(news, encoding="utf-8", newline="\n")
 
 
+def live_graph(m):
+    """Search data for the news home: no article list and no fixed date, because neither is on the page."""
+    try:
+        data = json.loads(m.group(2))
+        data["@graph"] = [node for node in data["@graph"] if node.get("@type") != "ItemList"]
+        for node in data["@graph"]:
+            node.pop("dateModified", None)
+        return m.group(1) + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + m.group(3)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return m.group(0)
+
+
 def landing(before, after, main, bottom):
     """The source head (metadata, JSON-LD, icons, analytics) around the news-first body."""
     head = before + CSS + after[:after.index("</head>")]
     head = head.replace('<link rel="stylesheet" href="/assets/css/thumbs.css">\n', "")  # no photos here
     head = head.replace('<script defer src="/assets/js/rail.js"></script>\n', "")
     head = re.sub(r'<script>if \("IntersectionObserver" in window\).*?</script>\n', "", head)
+    head = re.sub(r'(<script type="application/ld\+json" id="ryzm-jsonld">)(.*?)(</script>)', live_graph, head, flags=re.S)
     return f"""{head.rstrip()}
 <link rel="stylesheet" href="/assets/css/news.css">
 <script src="/assets/js/news.js" defer></script>

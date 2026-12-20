@@ -5,6 +5,8 @@
 .news-home :is(h2, strong, time, p, span, em) { letter-spacing: normal; }
 .news-home :is(a, button, summary, input, .n-ticker):focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 
+.news-home input::placeholder { color: var(--text-muted) !important; }
+
 /* search and prices */
 .n-bar { display: flex; gap: 12px; }
 .n-search {
@@ -141,7 +143,7 @@ details[open] > .n-line .n-open::after { content: "Close"; font-size: 13px; }
   .n-day { margin-top: 24px !important; }
   .n-line { grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px 10px; padding: 14px 16px; }
   .n-line strong { grid-column: 1 / -1; grid-row: 2; }
-  .n-line .n-src { display: none; }
+  .n-line .n-src { grid-column: 1 / -1; grid-row: 3; max-width: none; text-align: left; }
   .n-open { line-height: 28px; }
   .n-body { padding: 0 16px 18px; }
   .n-body > .b-view { padding-left: 56px !important; }

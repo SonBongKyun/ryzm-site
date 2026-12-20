@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 import html5lib
 
 import build_articles
+import news_home
 from build_home import build
 from pipeline.tools_pages import render_compass_svg
 from validate_home import validate_document
@@ -43,7 +44,7 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual(len(rows), len(breaking))
         flat = lambda node: " ".join(" ".join(node.itertext()).split())  # noqa: E731
         for row, source in zip(rows, breaking):
-            self.assertEqual(flat(row.find(".//strong")), flat(source.find("details/summary")))
+            self.assertEqual(flat(row.find(".//strong")), flat(source.find("details/summary") if source.find("details") is not None else source.find("span[@class='b-head']")))
             for text in source.findall("details/p"):
                 self.assertIn(flat(text), flat(row))
             stamp = source.findtext("span[@class='b-time']")
@@ -63,7 +64,10 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual((self.root / "assets/css/home.css").read_text(encoding="utf-8"),
                          self.source.split("<style>", 1)[1].split("</style>", 1)[0])
         ld = re.compile(r'<script type="application/ld\+json" id="ryzm-jsonld">(.*?)</script>', re.S)
-        self.assertEqual(json.loads(ld.search(home).group(1)), json.loads(ld.search(self.source).group(1)))
+        graph = json.loads(ld.search(self.source).group(1))["@graph"]
+        live = json.loads(ld.search(home).group(1))["@graph"]
+        self.assertEqual([n["@id"] for n in live], [n["@id"] for n in graph if n["@type"] != "ItemList"])
+        self.assertNotIn("dateModified", ld.search(home).group(1))
         build(self.root)
         self.assertEqual(home, self.page.read_text(encoding="utf-8"))
         self.assertEqual(archive, (self.root / "updates/index.html").read_text(encoding="utf-8"))
@@ -91,6 +95,37 @@ class HomeBuild(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(self.root)
         self.assertEqual(self.page.read_text(encoding="utf-8"), broken)
+
+    def test_an_unclosed_row_stops_the_build(self):
+        head, tail = self.source.split('<ul class="breaking-list">', 1)
+        self.page.write_text(head + '<ul class="breaking-list">' + tail.replace("</li>", "", 1), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "not closed"):
+            build(self.root)
+
+    def test_an_old_or_missing_dial_is_never_called_current(self):
+        source = self.source
+        for change, label, read in ((lambda s: s["compass"].update(stale=True), "Regime Dial, last reading", "Last market read"),
+                                    (lambda s: s.update(compass=None), None, None)):
+            state = json.loads(self.state)
+            change(state)
+            self.page.write_text(source, encoding="utf-8")
+            (self.root / "data/dashboard_state.json").write_text(json.dumps(state), encoding="utf-8")
+            home = self.home()
+            tools = (self.root / "tools/index.html").read_text(encoding="utf-8")
+            self.assertNotIn("Regime Dial now", home)
+            self.assertNotIn("<h2>Market read</h2>", tools)
+            for text, page in ((label, home), (read, tools)):
+                if text:
+                    self.assertIn(text, page)
+                else:
+                    self.assertNotIn('class="side-dial"', home)
+
+    def test_a_row_keeps_its_address_when_news_arrives(self):
+        rows = news_home.rows_of(self.source)
+        first = '<li data-src="https://example.com/new"><span class="b-time">Dec 20, 23:59 KST</span><span class="tag blue">FX</span><span class="b-head">New</span></li>'
+        after = news_home.rows_of(self.source.replace('<ul class="breaking-list">', '<ul class="breaking-list">' + first))
+        self.assertEqual([r["key"] for r in after[1:]], [r["key"] for r in rows])
+        self.assertEqual(len({r["key"] for r in after}), len(after))
 
     def test_moved_sections_land_on_briefs_frameworks_and_tools(self):
         for path in ("briefs/index.html", "articles/frameworks/index.html"):
