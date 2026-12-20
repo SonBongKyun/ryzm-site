@@ -62,7 +62,7 @@
   function readAddress() {
     var params = new URLSearchParams(location.search), topic = params.get('topic');
     // A topic without a recent headline has no chip here, but the search keeps it
-    category = /^(Rates|Funding|FX|Credit|Korea|Equities|Tech|Commodities|Policy)$/.test(topic) ? topic : 'All';
+    category = /^(Rates|Funding|FX|Credit|Korea|Equities|Tech|Crypto|Commodities|Policy)$/.test(topic) ? topic : 'All';
     box.value = params.get('q') || '';
   }
   chips.forEach(function (chip) {

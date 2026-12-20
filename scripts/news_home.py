@@ -23,7 +23,7 @@ ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
 FIRST = 20          # rows shown before "Show more headlines"
 KEY_HOURS = 30      # a pick older than this, against the newest row, is dropped
 FOCUS = ("Rates", "Funding", "FX", "Credit", "Korea", "Policy")
-CATEGORIES = ("Rates", "Funding", "FX", "Credit", "Korea", "Equities", "Tech", "Commodities", "Policy")
+CATEGORIES = ("Rates", "Funding", "FX", "Credit", "Korea", "Equities", "Tech", "Crypto", "Commodities", "Policy")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 TITLE = "Market news on US rates, dollar funding, FX and Korea"
 
@@ -238,7 +238,7 @@ def render(home, state, picks, total):
 </section>
 %s
 <aside class="n-side" aria-label="RYZM">
-%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="464" height="388" alt=""><span><strong>Frameworks for markets, <i>not forecasts.</i></strong><em>What RYZM is</em></span></a>
+%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="464" height="388" alt="RYZM, an illustrated character"><span><strong>Frameworks, not forecasts. <i>Korea as the early signal.</i></strong><em>Meet RYZM</em></span></a>
 </aside>
 <section aria-label="Latest headlines">
 <ul class="news-list">

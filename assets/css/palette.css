@@ -1932,6 +1932,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 .key[data-cat="FX"] { --fill: #55407d; }
 .key[data-cat="Credit"] { --fill: #d9cfbd; --ink: #17130b; }
 .key[data-cat="Commodities"] { --fill: #d08543; --ink: #17130b; }
+.key[data-cat="Crypto"] { --fill: #2b5f73; }
 .key[data-fill="close-us"] { --fill: #234a78; }
 .key[data-fill="close-korea"] { --fill: #a3200f; }
 .key[data-fill="brief"] { --fill: #e3bf78; --ink: #17130b; }

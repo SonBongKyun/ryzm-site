@@ -20,10 +20,11 @@ TOPICS = (
     ("Credit", r"financing|credit line|\bbonds?\b|\bdebt\b|\bloans?\b|lenders?|default"),
     ("Equities", r"\bstocks?\b|\bshares?\b|\bIPO\b|US listing|buyback|\bvalu(?:ed|ation)\b|revenue (?:target|guidance)|investors|short seller|market cap|earnings"),
     ("Commodities", r"\boil\b|\bcrude\b|\bLNG\b|\bgold\b|\bcopper\b|power plants?|rare earth|lithium"),
+    ("Crypto", r"\bcrypto|bitcoin|\bBTC\b|ethereum|\bether\b|stablecoin|Coinbase|Binance|Tether|\bUSDC\b|Upbit|Bithumb"),
 )
 TOPICS = tuple((name, re.compile(words, re.I)) for name, words in TOPICS)
 COLOR = {"Rates": "high", "Funding": "blue", "FX": "blue", "Credit": "mid", "Korea": "green", "Equities": "ink",
-         "Tech": "plum", "Commodities": "mid", "Policy": "ink"}
+         "Tech": "plum", "Crypto": "blue", "Commodities": "mid", "Policy": "ink"}
 CARD = re.compile(r'<article class="card"[^>]*data-cat="Korea".*?</article>', re.S)
 ROW = re.compile(r"<li\b.*?</li>", re.S)
 

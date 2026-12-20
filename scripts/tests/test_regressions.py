@@ -14,7 +14,7 @@ SKIP_DIRS = {".git", "node_modules", "scripts", ".vercel", "sources"}
 HOME = ROOT / "index.html"
 
 # Breaking and Feed tags allowed by the publishing tool (add_breaking.py TAGS).
-TAXONOMY = {"Rates", "Funding", "FX", "Credit", "Korea", "Equities", "Tech", "Commodities", "Policy"}
+TAXONOMY = {"Rates", "Funding", "FX", "Credit", "Korea", "Equities", "Tech", "Crypto", "Commodities", "Policy"}
 INTERNAL_SOURCE_WORDS = ("save pick", "savepick", "세이브픽", "saveticker")
 
 
