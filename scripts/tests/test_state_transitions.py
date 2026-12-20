@@ -60,7 +60,9 @@ class StaticTransitions(unittest.TestCase):
 
     def test_split_rebuild_rejects_empty_artifacts(self):
         (self.root / 'assets/css').mkdir(parents=True)
-        for name in ('assets/css/home.css', 'updates/index.html'):
+        (self.root / 'data').mkdir()
+        (self.root / 'data/dashboard_state.json').write_bytes((ROOT / 'data/dashboard_state.json').read_bytes())
+        for name in ('assets/css/home.css', 'updates/index.html', 'tools/index.html'):
             self.page.write_bytes((ROOT / 'index.html').read_bytes())
             build_home.build(self.root)
             (self.root / name).write_bytes(b'')

@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 from pipeline import common as c  # noqa: E402
 from pipeline import tools_pages  # noqa: E402
+import site_chrome  # noqa: E402
 
 CONTENT_DIR = os.path.join(ROOT, "content", "briefs")
 OUT_DIR = os.path.join(ROOT, "briefs")
@@ -457,16 +458,6 @@ def _require_og_asset(og):
         )
 
 
-def _activate_briefs_nav(page):
-    if 'href="/briefs/" class="active"' in page:
-        return page
-    return page.replace(
-        '<a href="/briefs/">Briefs</a>',
-        '<a href="/briefs/" class="active">Briefs</a>',
-        1,
-    )
-
-
 def patch_chrome(root=None):
     """Add the Briefs link to existing static pages. Idempotent. Does not touch Breaking or Feed."""
     root = root or ROOT
@@ -847,7 +838,7 @@ def build_all(state=None, embeds_only=False):
         d = os.path.join(OUT_DIR, b["slug"])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(_activate_briefs_nav(head + main + tail))
+            f.write(site_chrome.set_header(head + main + tail, url))
 
     if embeds_only:
         return len(briefs)
@@ -951,6 +942,7 @@ def write_index(briefs):
     idx_main = """<main>
 <link rel="stylesheet" href="/assets/css/dispatch.css">
 <div class="briefs-wrap dispatch">
+  %s
   <header class="dispatch-head">
     <div>
       <p class="dispatch-kicker">FLAGSHIP SERIES · KOREA BRIDGE</p>
@@ -963,8 +955,7 @@ def write_index(briefs):
     </section>
   </header>
   <div class="dispatch-links">
-    <a href="/regime-dial/">Regime Dial</a><a href="/priced-in-map/">Priced-In Map</a>
-    <a href="/articles/">Archived Articles</a><a href="/notes/">Archived Daily Notes</a><a href="/rss.xml">RSS</a>
+    <a href="/regime-dial/">Regime Dial</a><a href="/priced-in-map/">Priced-In Map</a><a href="/rss.xml">RSS</a>
   </div>
   %s
   %s
@@ -972,6 +963,7 @@ def write_index(briefs):
 <script type="application/ld+json">%s</script>
 <script type="application/ld+json">%s</script>
 </main>""" % (
+        site_chrome.tabs_for(idx_url),
         subscribe_form("sub-email-briefs-top", placeholder="you@example.com", button="Subscribe free",
                        note="Free via Substack. Unsubscribe anytime."),
         list_html,
@@ -980,7 +972,7 @@ def write_index(briefs):
         json.dumps(idx_bc_ld, ensure_ascii=False).replace("</", "<\\/"),
     )
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(_activate_briefs_nav(head + idx_main + tail))
+        f.write(site_chrome.set_header(head + idx_main + tail, idx_url))
 
 
 if __name__ == "__main__":

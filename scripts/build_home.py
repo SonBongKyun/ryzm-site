@@ -2,10 +2,16 @@
 
 The Feed tab is hidden on the landing page. Serve its contents as a linked,
 crawlable HTML page, also used by the tab. No second feed format or data file.
+
+The Tools page (/tools/) is written here too, from the home calendar and the
+published dashboard state, so both stay current with every deploy.
 """
+import html
 import json
 from pathlib import Path
 import re
+
+import site_chrome
 
 
 FEED = '<div class="feed">'
@@ -16,59 +22,123 @@ SITE = "https://ryzm.app"
 URL = SITE + UPDATES
 TITLE = "Market updates | RYZM"
 DESCRIPTION = "Market headlines, sources and RYZM analysis on rates, funding, FX and Korea."
+TOOLS = "/tools/"
+TOOLS_TITLE = "Tools | RYZM"
+TOOLS_DESCRIPTION = ("RYZM market tools in one place: the Regime Dial, the Priced-In Map, the macro calendar "
+                     "and the public ledger of past readings.")
 
 
-def archive_metadata():
+def page_metadata(url, title, description, crumb):
     collection = {
         "@context": "https://schema.org", "@type": "CollectionPage",
-        "@id": URL, "url": URL, "name": TITLE, "description": DESCRIPTION,
+        "@id": url, "url": url, "name": title, "description": description,
         "inLanguage": "en-US", "isPartOf": {"@id": SITE + "/#website"},
-        "publisher": {"@id": SITE + "/#org"}, "breadcrumb": {"@id": URL + "#breadcrumb"},
+        "publisher": {"@id": SITE + "/#org"}, "breadcrumb": {"@id": url + "#breadcrumb"},
     }
     breadcrumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
-        "@id": URL + "#breadcrumb",
+        "@id": url + "#breadcrumb",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Market updates", "item": URL},
+            {"@type": "ListItem", "position": 2, "name": crumb, "item": url},
         ],
     }
-    return f"""<title>{TITLE}</title>
-<meta name="description" content="{DESCRIPTION}">
+    return f"""<title>{title}</title>
+<meta name="description" content="{description}">
 <meta name="robots" content="index, follow, max-snippet:-1">
-<link rel="canonical" href="{URL}">
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RYZM">
-<meta property="og:title" content="{TITLE}">
-<meta property="og:description" content="{DESCRIPTION}">
-<meta property="og:url" content="{URL}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{TITLE}">
-<meta name="twitter:description" content="{DESCRIPTION}">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{SITE}/og-image.png">
 <script type="application/ld+json">{json.dumps(collection)}</script>
 <script type="application/ld+json">{json.dumps(breadcrumb)}</script>"""
 
 
-def archive_shell(home):
-    # Reuse the published navigation and bottom signup, never the intro form.
-    head = home.index("<header>")
-    header = home[head:home.index("</header>", head) + len("</header>")]
-    header = re.sub(r' data-tab-link="[^"]+"', "", header)
-    header = header.replace('href="#', 'href="/#').replace(
-        ' data-feed-link', ' class="active" aria-current="page"')
+def page_bottom(home):
+    # Reuse the published bottom signup and footer, never the intro form.
     start = home.index('<aside class="subscribe"', home.index("</main>"))
-    return header, home[start:home.index("</footer>", start) + len("</footer>")]
+    return home[start:home.index("</footer>", start) + len("</footer>")]
+
+
+def shell(meta, styles, header, main, bottom, *, scripts="", body_class=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{meta}
+<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
+{styles}
+{scripts}
+</head>
+<body{body_class}>
+{header}
+<main id="main">
+{main}
+</main>
+{bottom}
+</body>
+</html>
+"""
+
+
+def tools_main(home, state):
+    """Three live cards, then the calendar exactly as published on the home page."""
+    start = home.index('<aside id="calendar"')
+    calendar = home[start:home.index("</aside>", start)]
+    # An empty calendar must never stop an hourly news deploy.
+    calendar = calendar[calendar.index('<div class="calendar-card">'):].rstrip() if 'class="calendar-item"' in calendar \
+        else '<p class="cal-note">No releases are scheduled right now.</p>'
+    dial = state["compass"]
+    bubbles = sorted(state["bubble_map"]["bubbles"], key=lambda b: -b["tension"])
+    top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], round(b["tension"]))) for b in bubbles[:3])
+    stamp = html.escape(dial["snapshot_stamp"])
+
+    def card(href, kicker, value, text, foot):
+        return f"""<a class="tool-card" href="{href}">
+<span class="tc-kicker">{kicker}</span>
+<strong>{value}</strong>
+<span class="tc-text">{text}</span>
+<span class="tc-foot">{foot}</span>
+</a>"""
+
+    cards = "\n".join((
+        card("/regime-dial/", "Regime Dial", html.escape(state["regime"]["label"]),
+             "Rate pressure %+.1f, liquidity flow %+.1f on a -50 to +50 scale." % (dial["y"], dial["x"]), stamp),
+        card("/priced-in-map/", "Priced-In Map", html.escape(bubbles[0]["label"]),
+             "Highest tension now. Top three scores: %s." % top, stamp),
+        card("/regime/", "Ledger", "Every past reading",
+             "Each published dial reading, kept in order. A record, not a forecast.", "Public archive"),
+    ))
+    return f"""<div class="tools-hub">
+{site_chrome.tabs("tools", "Overview")}
+<h1 class="page-title">Tools</h1>
+<p class="page-lead">Where the market sits now, what is already priced in, and what is due next.</p>
+<div class="tool-cards">
+{cards}
+</div>
+<section id="calendar">
+<h2>Macro calendar</h2>
+{calendar}
+</section>
+</div>"""
 
 
 def build(root):
     page = root / "index.html"
     archive = root / "updates/index.html"
+    hub = root / "tools/index.html"
     sheet = root / "assets/css/home.css"
     home = page.read_text(encoding="utf-8")
     if CSS in home:
-        if not all(path.is_file() and path.stat().st_size for path in (archive, sheet)):
+        if not all(path.is_file() and path.stat().st_size for path in (archive, hub, sheet)):
             raise ValueError("Incomplete home build. Start from the source index.")
         return
 
@@ -91,31 +161,24 @@ def build(root):
     home = re.sub(r"^ +(?=<)", "", home, flags=re.M)
 
     styles = "\n".join(re.findall(r'<link [^>]*rel="(?:preconnect|stylesheet)"[^>]*>', home))
-    header, bottom = archive_shell(home)
-    updates = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-{archive_metadata()}
-<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
-{styles}
-<script src="/assets/js/refresh.js" defer></script>
-<noscript><style>.feed-filters {{ display: none; }}</style></noscript>
-</head>
-<body class="tab-mode">
-{header}
-<main id="main">
-<div id="feed" class="tab-section tab-active">
+    bottom = page_bottom(home)
+    header = site_chrome.header("feed").replace(
+        'href="/#feed" class="active"', f'href="{UPDATES}" class="active" aria-current="page"')
+    updates = shell(
+        page_metadata(URL, TITLE, DESCRIPTION, "Market updates"), styles, header,
+        f"""<div id="feed" class="tab-section tab-active">
+{site_chrome.tabs("feed", "RYZM View").replace("/#feed", UPDATES)}
 <h1>Market updates</h1>
 {filters}{feed}
-</div>
-</main>
-{bottom}
-</body>
-</html>
-"""
+</div>""", bottom, body_class=' class="tab-mode"',
+        scripts="""<script src="/assets/js/refresh.js" defer></script>
+<noscript><style>.feed-filters { display: none; }</style></noscript>""")
+    state = json.loads((root / "data/dashboard_state.json").read_text(encoding="utf-8"))
+    tools = shell(page_metadata(SITE + TOOLS, TOOLS_TITLE, TOOLS_DESCRIPTION, "Tools"), styles,
+                  site_chrome.header("tools"), tools_main(home, state), bottom)
     archive.parent.mkdir(exist_ok=True)
+    hub.parent.mkdir(exist_ok=True)
+    hub.write_text(tools, encoding="utf-8", newline="\n")
     sheet.write_text(css, encoding="utf-8", newline="\n")
     archive.write_text(updates, encoding="utf-8", newline="\n")
     page.write_text(home, encoding="utf-8", newline="\n")

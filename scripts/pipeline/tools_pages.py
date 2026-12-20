@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import common as c  # noqa: E402
+import site_chrome  # noqa: E402
 
 ROOT = os.path.dirname(c.DATA)
 SHELL = os.path.join(ROOT, "about", "index.html")
@@ -524,6 +525,12 @@ def _prepare_shell(url, title, desc, og_image):
     return head, tail
 
 
+def _finish(page, url):
+    """Menu state and the Tools tabs, above the tool heading."""
+    page = page.replace('<div class="tool-wrap">\n', '<div class="tool-wrap">\n  %s\n' % site_chrome.tabs_for(url), 1)
+    return site_chrome.set_header(page, url)
+
+
 def _faq_html_and_ld(faqs):
     items = []
     ld_entities = []
@@ -653,10 +660,7 @@ def build_regime_dial(state):
     <h1 class="tool-title">RYZM Regime Dial</h1>
     <p class="tool-lead">US rate pressure plotted against global dollar liquidity on a -50 to +50 scale, built to read how US funding transmits into Korean markets.</p>
     <div class="tool-nav">
-      <a href="/priced-in-map/">Priced-In Bubble Map</a>
-      <a href="/regime/">Regime Ledger (archive)</a>
       <a href="/data/dashboard_state.json">Public JSON</a>
-      <a href="/">Home</a>
     </div>
   </header>
 
@@ -793,7 +797,7 @@ def build_regime_dial(state):
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "index.html")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(head + main + tail)
+        f.write(_finish(head + main + tail, url))
     return out_path
 
 
@@ -913,10 +917,7 @@ def build_priced_in_map(state):
     <h1 class="tool-title">RYZM Priced-In Bubble Map</h1>
     <p class="tool-lead">Compare 1-year priced-in range, 20-session flow momentum, and structural tension across US Treasuries, credit spreads, FX, Korean equities, semiconductors, and crypto funding.</p>
     <div class="tool-nav">
-      <a href="/regime-dial/">RYZM Regime Dial</a>
-      <a href="/regime/">Regime Ledger (archive)</a>
       <a href="/data/dashboard_state.json">Public JSON</a>
-      <a href="/">Home</a>
     </div>
   </header>
 
@@ -1059,7 +1060,7 @@ def build_priced_in_map(state):
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "index.html")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(head + main + tail)
+        f.write(_finish(head + main + tail, url))
     return out_path
 
 

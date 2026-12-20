@@ -26,6 +26,9 @@ class HomeBuild(unittest.TestCase):
         self.page = self.root / "index.html"
         self.source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.page.write_text(self.source, encoding="utf-8")
+        (self.root / "data").mkdir()
+        self.state = (ROOT / "data/dashboard_state.json").read_text(encoding="utf-8")
+        (self.root / "data/dashboard_state.json").write_text(self.state, encoding="utf-8")
 
     def test_build_keeps_the_news_and_transfers_every_card_once(self):
         breaking, cards = validate_document(self.source)
@@ -90,7 +93,10 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual(body.find("header//a[@class='logo']").get("href"), "/")
         nav = body.find("header//nav")
         self.assertEqual(nav.find("a[@aria-current='page']").get("href"), "/updates/")
-        self.assertTrue({"/#breaking", "/#calendar"} <= {a.get("href") for a in nav.findall("a")})
+        self.assertEqual([a.get("href") for a in nav.findall("a")],
+                         ["/updates/", "/briefs/", "/articles/frameworks/", "/tools/"])
+        tabs = body.find(".//div[@class='sec-tabs']")
+        self.assertEqual([a.get("href") for a in tabs.findall("a")], ["/updates/", "/#breaking"])
         self.assertNotIn("data-feed-link", page)
         self.assertIsNotNone(body.find("header//a[@href='/subscribe/']"))
         self.assertIsNotNone(body.find("footer"))
@@ -99,6 +105,30 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual(forms[0].get("action"), "https://ryzm6121.substack.com/subscribe")
         ids = [node.get("id") for node in body.iter() if node.get("id")]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_tools_page_carries_the_calendar_and_the_current_reading(self):
+        build(self.root)
+        page = (self.root / "tools/index.html").read_text(encoding="utf-8")
+        tree = html5lib.parse(page, namespaceHTMLElements=False)
+        source = html5lib.parse(self.source, namespaceHTMLElements=False)
+        def events(doc):
+            return [" ".join("".join(n.itertext()).split()) for n in doc.iterfind(".//*[@class='calendar-item']")]
+        self.assertTrue(events(source))
+        self.assertEqual(events(tree), events(source))
+        state = json.loads(self.state)
+        self.assertIn("<strong>%s</strong>" % state["regime"]["label"], page)
+        self.assertEqual(tree.find("head/link[@rel='canonical']").get("href"), "https://ryzm.app/tools/")
+        for href in ("/regime-dial/", "/priced-in-map/", "/regime/", "/tools/#calendar"):
+            self.assertIn('href="%s"' % href, page)
+        ids = [node.get("id") for node in tree.iter() if node.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_an_empty_calendar_never_blocks_the_news_deploy(self):
+        source = re.sub(r'<div class="calendar-item".*?(?=</div>\s*<p class="cal-note">)', "", self.source, flags=re.S)
+        self.assertNotIn('class="calendar-item"', source)
+        self.page.write_text(source, encoding="utf-8")
+        build(self.root)
+        self.assertIn("No releases are scheduled", (self.root / "tools/index.html").read_text(encoding="utf-8"))
 
     def test_feed_growth_does_not_increase_landing_page_size(self):
         build(self.root)

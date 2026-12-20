@@ -59,6 +59,9 @@ from datetime import datetime, timedelta, timezone
 import email.utils
 from html.parser import HTMLParser
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_chrome  # noqa: E402  (the menu and section tabs)
+
 SITE = "https://ryzm.app"
 WP_SITE = "ryzm9.wordpress.com"
 API = "https://public-api.wordpress.com/rest/v1.1/sites/%s/posts/" % WP_SITE
@@ -905,26 +908,11 @@ CSS = """
   }
 """
 
-HEADER = """<header>
-  <div class="header-top">
-    <a class="logo" href="/">RY<span>ZM</span></a>
-    <nav>
-      <a href="/#feed">Feed</a>
-      <a href="/#breaking">Breaking</a>
-      <a href="/articles/"{act_articles}>Articles</a>
-      <a href="/articles/frameworks/">Frameworks</a>
-      <a href="/briefs/"{act_briefs}>Briefs</a>
-      <a href="/notes/"{act_notes}>Notes</a>
-      <a href="/#calendar">Calendar</a>
-    </nav>
-    <a class="header-cta" href="/subscribe/">Subscribe</a>
-  </div>
-</header>"""
-
 # Social and related links shown in every footer. Only verified accounts.
-# X (@Goeun_6121) is intentionally absent: the account is suspended.
+# The old X account (@Goeun_6121) is suspended; @ryzm6121 is the current one.
 # No RYZM YouTube channel URL has been verified yet; add it here when it is.
 SOCIAL_LINKS = [
+    ("X", site_chrome.X_URL),
     ("Bluesky", "https://bsky.app/profile/ryzm.app"),
     ("Substack", "https://ryzm6121.substack.com/"),
     ("Instagram", "https://www.instagram.com/ryzm_6121/"),
@@ -1095,9 +1083,13 @@ def update_home_chrome(path=None):
     return False
 
 
-def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles",
+def page(title, desc, canonical, og_type, extra_meta, ld, body,
          og_image=None, breadcrumb=None):
     meta_desc = clip_desc(desc, 155)
+    tabs = site_chrome.tabs_for(canonical) if og_type == "website" else ""
+    if tabs:
+        body = re.sub(r'<div class="page-head">\n    <div class="section-title">[^<]*</div>',
+                      lambda _m: '<div class="page-head">\n    ' + tabs, body, count=1)
     if og_image:
         og_tags = (
             '<meta property="og:image" content="%s">\n'
@@ -1167,8 +1159,7 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body, active="articles
 </html>
 """.format(title=esc(title), desc=esc(meta_desc), canonical=canonical, og_type=og_type,
            extra_meta=extra_meta, favicons=FAVICON_LINKS, og_tags=og_tags, ld=ld, bc_block=bc_block, css=CSS,
-           header=HEADER.format(**{"act_" + k: (' class="active"' if active == k else "")
-                                   for k in ("articles", "notes", "briefs", "closes", "frameworks", "archive", "search")}),
+           header=site_chrome.header(site_chrome.section_for(canonical)),
            body=body, footer=FOOTER)
 
 
@@ -1220,8 +1211,12 @@ def render_tools_strip():
 
 
 def render_article(a, back_href="/articles/", back_short="All articles", back_long="Back to Articles",
-                   active="articles", related=None):
+                   notes=False, related=None):
     url = SITE + a["path"]
+    if not notes and close_kind(a):
+        back_href, back_short, back_long = "/closes/", "All closes", "Back to Market Closes"
+    elif not notes and "Frameworks" in (a.get("categories") or []):
+        back_href, back_short, back_long = "/articles/frameworks/", "All frameworks", "Back to Frameworks"
     wp_url = a.get("wp_url") or ""
     from_wp = bool(wp_url) and WP_SITE in wp_url
     ld_obj = {
@@ -1252,7 +1247,7 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
         og_image = img if img.startswith("http") else (SITE + img)
     ld_obj["image"] = og_image or (SITE + "/og-image.png")
     ld = jsonld(ld_obj)
-    if active == "notes":
+    if notes:
         bc_items = [("Home", SITE + "/"), ("Daily Briefs", SITE + "/notes/"), (a["title"], url)]
     else:
         bc_items = [("Home", SITE + "/"), ("Articles", SITE + "/articles/")]
@@ -1292,16 +1287,16 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
                   back_long=back_long, origin_span=origin_span,
                   title=esc(a["title"]), content=fix_wp_link_text(a["html"]),
                   cat=('<a class="cat-label" href="%s">%s</a>' % (cat_href(a["category"]), esc(a["category"]))
-                       if a.get("category") else ""),
+                       if a.get("category") and a["category"].rstrip("s") != a["type"] else ""),
                   related=render_related(related), tools=render_tools_strip(), subscribe=SUBSCRIBE,
                   discussion=discussion_block(a.get("slug") or "", a.get("type") or ""))
-    return page("%s · RYZM" % a["title"], a["desc"], url, "article", extra, ld, body, active,
+    return page("%s · RYZM" % a["title"], a["desc"], url, "article", extra, ld, body,
                 og_image=og_image, breadcrumb=bc)
 
 
 def render_brief(a, related=None):
     return render_article(a, back_href="/notes/", back_short="All daily briefs",
-                          back_long="Back to Daily Briefs", active="notes", related=related)
+                          back_long="Back to Daily Briefs", notes=True, related=related)
 
 
 def brief_related(briefs, a, n=3):
@@ -1366,7 +1361,7 @@ def render_notes_index(briefs):
   </div>
 </main>""" % (len(briefs), "\n".join(rows))
     bc = breadcrumb_ld([("Home", SITE + "/"), ("Daily Briefs", url)])
-    return page("Daily Briefs · RYZM", desc, url, "website", "", ld, body, "notes", breadcrumb=bc)
+    return page("Daily Briefs · RYZM", desc, url, "website", "", ld, body, breadcrumb=bc)
 
 
 def render_about(pg, url_map):
@@ -1419,7 +1414,7 @@ def render_about(pg, url_map):
   </details>
 </div>
 </main>""".format(content=content, form=form)
-    return page("%s · RYZM" % title, desc, url, "website", "", ld, body, "")
+    return page("%s · RYZM" % title, desc, url, "website", "", ld, body)
 
 
 # Client-side search + category filter for /articles/. Vanilla JS, no libraries.
@@ -1515,11 +1510,12 @@ def render_index(arts, category=None, all_arts=None):
         search = " ".join([a["title"], a["desc"], a["type"]] + a["categories"]).lower()
         search = re.sub(r"\s+", " ", search.replace("\u2019", "'"))
         rows.append("""    <a class="item" href="{path}" data-cat="{cats}" data-search="{search}">
-      <div class="meta"><time datetime="{iso}">{date}</time><span class="cat-label">{cat}</span><span class="tag">{type}</span></div>
+      <div class="meta"><time datetime="{iso}">{date}</time>{cat}<span class="tag">{type}</span></div>
       <h2>{title}</h2>
       <p>{desc}</p>
     </a>""".format(path=a["path"], iso=a["date"], date=fmt_date(a["date"]), type=esc(a["type"]),
-                   cats=esc(" ".join(a["categories"])), search=esc(search), cat=esc(a["category"]),
+                   cats=esc(" ".join(a["categories"])), search=esc(search),
+                   cat="" if a["category"].rstrip("s") == a["type"] else '<span class="cat-label">%s</span>' % esc(a["category"]),
                    title=esc(a["title"]), desc=esc(a["desc"])))
     items = "\n".join(rows)
     pills = render_pills(all_arts, current=category or "All")
@@ -1750,6 +1746,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
     today = datetime.now().astimezone().strftime("%Y-%m-%d")
     newest = max([a["modified"][:10] for a in arts] + [today])
     urls = [(SITE + "/", today, "daily"), (SITE + "/updates/", today, "daily"),
+            (SITE + "/tools/", today, "daily"),
             (SITE + "/articles/", newest, "daily")]
     for c in CATEGORY_ORDER:
         if any(c in a.get("categories", []) for a in arts):
@@ -1948,7 +1945,7 @@ def write_subscribe():
     out_dir = os.path.join(ROOT, "subscribe")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(page(title, desc, url, "website", "", ld, body, ""))
+        f.write(page(title, desc, url, "website", "", ld, body))
 
 
 def update_home_panels(arts, briefs, path=None):
@@ -2209,7 +2206,7 @@ def render_closes(arts):
 <script>
 %s
 </script>""" % (len(closes), len(closes), nk, nu, _item_rows(closes, kind_attr=True), CLOSES_JS)
-    return page("Market Closes · RYZM", desc, url, "website", "", ld, body, "closes")
+    return page("Market Closes · RYZM", desc, url, "website", "", ld, body)
 
 
 def render_archive(arts, briefs):
@@ -2274,7 +2271,7 @@ def render_archive(arts, briefs):
   <!-- ad-slot: archive-footer. Reserved for a future, clearly labeled sponsor unit below the archive only.
        Not active: no ad code, no tracking. Home, briefs and notes carry no ad slots. -->
 </main>""" % cards
-    return page("Archive · RYZM", desc, url, "website", "", ld, body, "archive")
+    return page("Archive · RYZM", desc, url, "website", "", ld, body)
 
 
 SEARCH_JS = r"""(function(){
@@ -2374,7 +2371,7 @@ def render_search():
 <script>
 %s
 </script>""" % (pills, SEARCH_JS)
-    return page("Search · RYZM", desc, url, "website", "", ld, body, "search")
+    return page("Search · RYZM", desc, url, "website", "", ld, body)
 
 
 # ---------------------------------------------------------------- discussion, guidelines, membership
@@ -2428,7 +2425,7 @@ def _simple_page(sub, title, desc, h1, lead, inner, name):
     d = os.path.join(ROOT, sub)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(page(title, desc, url, "website", "", ld, body, ""))
+        f.write(page(title, desc, url, "website", "", ld, body))
 
 
 def write_community_guidelines():

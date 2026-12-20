@@ -26,3 +26,13 @@ class RailTest(unittest.TestCase):
         self.assertTrue({"INDEX:KSIC", "FOREXCOM:SPXUSD", "FX_IDC:USDKRW"}.issubset(symbols))
         snapshot = json.loads((ROOT / "data/snapshot.json").read_text(encoding="utf-8"))
         self.assertTrue({"US2Y", "US10Y", "SOFR", "ONRRP"}.issubset(snapshot["items"]))
+
+    def test_reading_pages_start_without_the_panel(self):
+        js = (ROOT / "assets/js/rail.js").read_text(encoding="utf-8")
+        pattern = re.search(r"const reading = /(.+?)/\.test\(location\.pathname\)", js).group(1).replace("\\/", "/")
+        for path in ("/articles/sofr-vs-iorb-dollar-funding/", "/briefs/x-2026-12-18/", "/notes/ryzm-daily-brief-2026-11-27/"):
+            self.assertRegex(path, pattern)
+        for path in ("/", "/articles/", "/briefs/", "/notes/", "/closes/", "/regime-dial/", "/about/"):
+            self.assertNotRegex(path, pattern)
+        # Opening is the only way to build the panel there.
+        self.assertIn("if (reading) addToggle(reading);\n  else mount(anchor);", js)

@@ -1,11 +1,16 @@
-"""Photo thumbnails for Breaking items, Feed cards, article and brief links.
+"""Thumbnails: photos for the news, dark typography cards for RYZM originals.
 
-Writes assets/css/thumbs.css: one CSS custom property per item, so no page
-markup changes. Each rule sets --thumb (480px list size) and --photo (960px)
-for an element found by its data-src (Breaking and Feed) or its link (articles,
-briefs). Photos come from data/photos.json: CC0 or public-domain images, chosen
-by keywords in the headline, else by the item's category. The same item always
-gets the same photo (stable hash of its id).
+Writes assets/css/thumbs.css: one rule with CSS custom properties per item, so no
+page markup changes.
+
+News (Breaking items, Feed cards): --thumb (480px) and --photo (960px) from
+data/photos.json, CC0 or public-domain images chosen by keywords in the headline,
+else by the category. The same item always gets the same photo.
+
+Originals (Frameworks, Briefs, Articles, Closes, Daily Briefs): never a stock
+photo. Each one gets a card: --tk is the card text, --ta the line art, --tb the
+background. data/thumbs.json can set the text, the art or an illustration for a
+page. Without an entry the card is made from the title and the type of the page.
 
     python3 scripts/pipeline/thumbs.py          # rewrite assets/css/thumbs.css
     python3 scripts/pipeline/thumbs.py --check  # fail if the file is stale
@@ -51,6 +56,27 @@ CATEGORY = {
 }
 DEFAULT = "news"
 
+CARDS = json.load(open(os.path.join(ROOT, "data", "thumbs.json"), encoding="utf-8"))["items"]
+NEUTRAL = ("rings", "cross", "gap", "curve")  # art for a title without a known topic
+ARTS = ("curve", "flow", "cross", "bridge", "gap", "bars", "dial", "rings", "session", "session-us")
+# One quiet background per kind, so a list reads at a glance.
+TINTS = {"framework": "#221c10", "brief": "#10201b", "close": "#161a20", "daily": "#17181c", "article": "#1f1815", "tool": "#141618"}
+CLOSE_PATH = re.compile(r"^/articles/(korea|us)-(?:market-)?close-(?:[a-z-]+-)?([a-z]+)-(\d{1,2})-\d{4}/$")
+DAILY_PATH = re.compile(r"^/notes/ryzm-(daily|weekend)-brief-(\d{4})-(\d{2})-(\d{2})/$")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+# Card text and art for a long title without an entry in data/thumbs.json. First match wins.
+TERMS = [
+    (r"term premium", "Term Premium", "curve"), (r"yield curve|steepen|flatten", "Yield Curve", "curve"),
+    (r"stagflation", "Stagflation", "dial"), (r"hedg", "FX Hedging", "cross"),
+    (r"usd/krw|\bwon\b", "The Won", "cross"), (r"\bsofr\b|\biorb\b", "SOFR", "flow"),
+    (r"reverse repo|\brrp\b", "Reverse Repo", "flow"), (r"reserves", "Reserves", "flow"),
+    (r"liquidity|funding", "Dollar Funding", "flow"), (r"bank of korea|\bbok\b", "Bank of Korea", "dial"),
+    (r"fomc|federal reserve|\bfed\b", "The Fed", "dial"), (r"inflation|\bcpi\b|\bpce\b", "Inflation", "curve"),
+    (r"payroll|jobs", "Jobs", "bars"), (r"treasur|yields?\b", "Treasuries", "curve"),
+    (r"spreads?|credit|debt|bonds?", "Credit", "gap"), (r"\bhbm\b|\bdram\b|chip|semiconductor", "Chips", "bars"),
+    (r"kospi|korea", "Korea", "bridge"), (r"\bai\b", "AI", "rings"), (r"earnings|stocks?|equit|s&p", "Equities", "bars"),
+]
+
 
 def topic_for(text, category=""):
     t = html.unescape(text or "").lower()
@@ -66,15 +92,85 @@ def photo(topic, key):
     return files[n]["file"]
 
 
-def rule(selector, topic, key, prop=None):
+def rule(selector, topic, key):
     f = photo(topic, key)
-    if prop:  # page hero only: shown just on pages that have a photo
-        return '%s :is(.article-head,.brief-head)::before{display:block;%s:url("/assets/img/photos/%s")}' % (selector, prop, f)
     return '%s{--thumb:url("/assets/img/photos/s/%s");--photo:url("/assets/img/photos/%s")}' % (selector, f, f)
 
 
 def strip(s):
     return re.sub(r"<[^>]+>", " ", s or "")
+
+
+def kind_of(path, category=""):
+    if path.startswith("/notes/"):
+        return "daily"
+    if path.startswith("/briefs/"):
+        return "brief"
+    if CLOSE_PATH.match(path) or "Close" in category:
+        return "close"
+    if not path.startswith("/articles/"):
+        return "tool"
+    return "framework" if category.startswith("Framework") else "article"
+
+
+def short_title(title):
+    """The title without its trailing date; long titles keep the part before a colon or their first words."""
+    t = re.sub(r"\s+", " ", html.unescape(title)).strip()
+    t = re.sub(r"\s*\|\s*[A-Z][a-z]+ \d{1,2}, \d{4}$", "", t)
+    if len(t) <= 34:
+        return t
+    head = re.split(r"[:|]", t)[0].strip()
+    if len(head) <= 34:
+        return head
+    words = re.sub(r"^(?:How|Why|What|When|Does|Do|Is|Are)\s+(?:(?:to|does|do|is|are|the)\s+)*", "", head).split()
+    out = words[:1]
+    for w in words[1:5]:
+        if len(" ".join(out + [w])) > 26:
+            break
+        out.append(w)
+    while len(out) > 1 and out[-1].lower() in ("a", "an", "the", "of", "to", "in", "on", "and", "as", "with", "for", "from", "by", "its"):
+        out.pop()
+    return " ".join(out)
+
+
+def card_for(path, title, category="", used=()):
+    """{'word', 'art', 'tint'} or {'image'}. `used` holds card texts already taken in the list."""
+    kind = kind_of(path, category)
+    entry = CARDS.get(path, {})
+    if entry.get("image"):
+        return {"image": entry["image"]}
+    t = html.unescape(title or "")
+    term = next(((w, a) for pat, w, a in TERMS if re.search(pat, t.lower())), None)
+    close, daily = CLOSE_PATH.match(path), DAILY_PATH.match(path)
+    if close:
+        side, month, day = close.groups()
+        word, art = "%s\n%s %s" % ("Seoul" if side == "korea" else "New York", month[:3].title(), day), "session" if side == "korea" else "session-us"
+    elif daily:
+        word, art = "%s\n%s %d" % (daily[1].title(), MONTHS[int(daily[3]) - 1], int(daily[4])), "rings"
+    else:
+        brief_title = short_title(t)
+        long_title = len(re.sub(r"\s*\|.*$", "", t)) > 34
+        word, art = term if term and long_title else (brief_title, term[1] if term else NEUTRAL[int(hashlib.sha1(path.encode()).hexdigest(), 16) % len(NEUTRAL)])
+        if word in used and brief_title not in used:
+            word = brief_title
+    word = entry.get("word") or word
+    if word in used:  # last resort: two originals never share one card
+        n = 2
+        while "%s\nNo. %d" % (word, n) in used:
+            n += 1
+        word = "%s\nNo. %d" % (word, n)
+    return {"word": word, "art": entry.get("art") or art, "tint": TINTS[kind]}
+
+
+def css_text(s):
+    """A CSS string that is safe for any title: letters that could end it are escaped by code point."""
+    return '"%s"' % re.sub(r'[\\"\n<>{}]', lambda m: "\\%06x" % ord(m.group()), s)
+
+
+def card_rule(selector, card):
+    if "image" in card:
+        return '%s{--tk:"";--thumb:url("%s")}' % (selector, card["image"])
+    return '%s{--tk:%s;--ta:url("/assets/img/cards/%s.svg");--tb:%s}' % (selector, css_text(card["word"]), card["art"], card["tint"])
 
 
 def collect():
@@ -91,18 +187,31 @@ def collect():
         head = re.search(r"<h3>(.*?)</h3>", body, re.S)
         out.setdefault(src, (strip(head.group(1) if head else body), cat))
     links = {}
-    pages = glob.glob(os.path.join(ROOT, "articles", "*", "index.html")) + glob.glob(os.path.join(ROOT, "briefs", "*", "index.html"))
-    for p in pages:
+    for p in (f for d in ("articles", "briefs", "notes") for f in glob.glob(os.path.join(ROOT, d, "*", "index.html"))):
         s = open(p, encoding="utf-8").read()
         canon = re.search(r'<link rel="canonical" href="https://ryzm\.app(/[^"]+)"', s)
         title = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
         if not canon or not title:
             continue
         cat = re.search(r'class="(?:cat-label|brief-card-cat|kicker)"[^>]*>([^<]+)<', s)
-        path = canon.group(1)
-        fallback = "Korea Bridge" if path.startswith("/briefs/") else ""
-        links[path] = (strip(title.group(1)), cat.group(1).strip() if cat else fallback)
+        published = re.search(r'<meta property="article:published_time" content="([^"]+)"', s)
+        if not published:  # a topic list such as /articles/rates/, not a piece
+            continue
+        links[canon.group(1)] = (strip(title.group(1)).strip(), cat.group(1).strip() if cat else "", published.group(1))
     return out, links
+
+
+def cards(links):
+    """One card per original. Oldest first, so a new piece never changes the card of an older one."""
+    out = {"/regime-dial/": None, "/priced-in-map/": None, "/regime/": None}
+    out = {p: card_for(p, "") for p in out}
+    used = {c["word"] for c in CARDS.values() if c.get("word")}
+    for path in sorted(links, key=lambda p: (links[p][2], p)):
+        title, cat, _ = links[path]
+        mine = CARDS.get(path, {}).get("word")
+        out[path] = card_for(path, title, cat, used - {mine})
+        used.add(out[path].get("word"))
+    return out
 
 
 def build():
@@ -111,19 +220,16 @@ def build():
     for src in sorted(items):
         text, cat = items[src]
         rules.append(rule('[data-src="%s"]' % src, topic_for(text, cat), src))
-    for path in sorted(links):
-        text, cat = links[path]
-        topic, sel = topic_for(text, cat), '[href="%s"]' % path
-        rules.append(rule('a:is(.feat-item,.panel-feature,.item,.rel-item)%s,.brief-card:has(a%s)' % (sel, sel), topic, path))
-        canon = 'html:has(link[rel="canonical"][href="https://ryzm.app%s"])' % path
-        rules.append(rule(canon, topic, path, prop="--hero"))
-    # Framework cards and the home recap card: fixed picks
-    fw = ["dollar", "bank", "seoul", "wallst"]
-    for i, t in enumerate(fw, 1):
-        rules.append(rule(".frameworks-grid .fw-card:nth-child(%d)" % i, t, "fw%d" % i))
-    # Home recap card: a fixed market photo, so hero text edits never make this file stale
-    rules.append(rule(".hh-recap", "wallst", "recap"))
-    head = "/* Generated by scripts/pipeline/thumbs.py from data/photos.json. Do not edit by hand. */\n"
+    for path, card in sorted(cards(links).items()):
+        sel = '[href="%s"]' % path
+        rules.append(card_rule('a:is(.feat-item,.panel-feature,.item,.rel-item)%s,.brief-card:has(a%s)' % (sel, sel), card))
+        if "image" in card:
+            rules.append('html:has(link[rel="canonical"][href="https://ryzm.app%s"]) :is(.article-head,.brief-head)::before'
+                         '{display:block;--hero:url("%s")}' % (path, card["image"]))
+    # The four framework cards on the home page
+    for i, (word, art) in enumerate((("Cash", "rings"), ("Plumbing", "flow"), ("Canary", "bridge"), ("Credit first", "gap")), 1):
+        rules.append(card_rule(".frameworks-grid .fw-card:nth-child(%d)" % i, {"word": word, "art": art, "tint": TINTS["framework"]}))
+    head = "/* Generated by scripts/pipeline/thumbs.py from data/photos.json and data/thumbs.json. Do not edit by hand. */\n"
     return head + "\n".join(rules) + "\n"
 
 
@@ -132,7 +238,7 @@ def write():
     css = build()
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(css)
-    return css.count("{--thumb")
+    return css.count("{--")
 
 
 def main():

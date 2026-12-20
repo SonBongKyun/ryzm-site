@@ -53,7 +53,8 @@ class BookLandingPage(unittest.TestCase):
         self.assertNotIn("savepick", lower)
         self.assertNotIn("saveticker", lower)
         # Standalone x.com / twitter.com links, not host substrings.
-        self.assertIsNone(re.search(r'(?<![A-Za-z0-9])x\.com', lower))
+        # The only X link allowed is the RYZM profile in the header and footer.
+        self.assertIsNone(re.search(r'(?<![A-Za-z0-9])x\.com(?!/ryzm6121")', lower))
         self.assertIsNone(re.search(r'(?<![A-Za-z0-9])twitter\.com', lower))
         self.assertNotIn("\u2014", self.text)
 

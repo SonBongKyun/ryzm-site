@@ -897,10 +897,10 @@
   #feed:not(.expanded) .feed > .card:nth-of-type(n+8) { display: none; }
   body.tab-mode #feed .feed > .card:nth-of-type(n+8) { display: block; }
   #breaking:not(.expanded) .breaking-list > li:nth-child(n+7) { display: none; }
-  body.tab-mode #breaking .breaking-list > li:nth-child(n+7) { display: flex; }
+  body.tab-mode #breaking .breaking-list > li:nth-child(n+7) { display: grid; }
   @media (max-width: 900px) {
     #breaking:not(.expanded) .breaking-list > li:nth-child(n+5) { display: none; }
-    body.tab-mode #breaking .breaking-list > li:nth-child(n+5) { display: flex; }
+    body.tab-mode #breaking .breaking-list > li:nth-child(n+5) { display: grid; }
   }
   .feed-more {
     margin-top: 20px; padding: 10px 18px; border: 1px solid var(--border-strong); border-radius: 999px;
@@ -924,15 +924,15 @@
   <div class="header-top">
     <a class="logo" href="/" data-tab-link="home">RY<span>ZM</span></a>
     <nav>
-      <a href="#feed" data-tab-link="feed">Feed</a>
-      <a href="#breaking" data-tab-link="breaking">Breaking</a>
-      <a href="/articles/">Articles</a>
-      <a href="/articles/frameworks/">Frameworks</a>
+      <a href="#feed" data-tab-link="feed" data-views="feed breaking">Feed</a>
       <a href="/briefs/">Briefs</a>
-      <a href="/notes/">Notes</a>
-      <a href="#calendar" data-tab-link="calendar">Calendar</a>
+      <a href="/articles/frameworks/" data-views="frameworks">Frameworks</a>
+      <a href="/tools/" data-views="calendar">Tools</a>
     </nav>
-    <a class="header-cta" href="/subscribe/" style="text-decoration:none;display:inline-block">Subscribe</a>
+    <div class="header-foot">
+      <a class="header-cta" href="/subscribe/">Subscribe</a>
+      <a class="header-x" href="https://x.com/ryzm6121" target="_blank" rel="noopener" aria-label="RYZM on X (opens in a new tab)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L6.6 3.8H4.8l13 16.3Z"/></svg></a>
+    </div>
   </div>
 </header>
   <div class="ticker-bar" aria-label="Market snapshot">
@@ -1177,6 +1177,7 @@
 
 <main id="main">
   <div id="breaking" class="tab-section">
+    <div class="sec-tabs" role="navigation" aria-label="Feed sections"><a href="#feed">RYZM View</a><a href="#breaking" class="active" aria-current="page">Breaking</a></div>
     <div class="section-title">Breaking</div>
     <p class="b-status" id="b-status" hidden></p>
     <ul class="breaking-list">
@@ -1473,6 +1474,7 @@
 
   <div class="layout">
     <div id="feed" class="tab-section">
+      <div class="sec-tabs" role="navigation" aria-label="Feed sections"><a href="#feed" class="active" aria-current="page">RYZM View</a><a href="#breaking">Breaking</a></div>
       <div class="section-title">Feed</div>
       <div class="feed-filters"><button type="button" class="filter-btn active" data-cat="All">All</button><button type="button" class="filter-btn" data-cat="Rates">Rates</button><button type="button" class="filter-btn" data-cat="Funding">Funding</button><button type="button" class="filter-btn" data-cat="FX">FX</button><button type="button" class="filter-btn" data-cat="Credit">Credit</button><button type="button" class="filter-btn" data-cat="Korea">Korea</button><button type="button" class="filter-btn" data-cat="Equities">Equities</button><button type="button" class="filter-btn" data-cat="Tech">Tech</button><button type="button" class="filter-btn" data-cat="Commodities">Commodities</button><button type="button" class="filter-btn" data-cat="Policy">Policy</button></div>
       <div class="feed">
@@ -8215,6 +8217,7 @@
     </div>
 
     <aside id="calendar" class="tab-section">
+      <div class="sec-tabs" role="navigation" aria-label="Tools sections"><a href="/tools/">Overview</a><a href="/regime-dial/"><span class="st-wide">Regime </span>Dial</a><a href="/priced-in-map/">Priced-In<span class="st-wide"> Map</span></a><a href="#calendar" class="active" aria-current="page">Calendar</a><a href="/regime/">Ledger</a></div>
       <div class="section-title">Macro calendar</div>
       <div class="calendar-card">
         <div class="cal-header">Upcoming</div>
@@ -8317,6 +8320,7 @@
     </div>
     <div class="footer-col" role="navigation" aria-label="Follow">
       <div class="footer-h">Follow</div>
+      <a href="https://x.com/ryzm6121" rel="noopener" target="_blank">X</a>
       <a href="https://bsky.app/profile/ryzm.app" rel="noopener" target="_blank">Bluesky</a>
       <a href="https://ryzm6121.substack.com/" rel="noopener" target="_blank">Substack</a>
       <a href="https://www.instagram.com/ryzm_6121/" rel="noopener" target="_blank">Instagram</a>
@@ -8333,7 +8337,7 @@
     var on=tabs.indexOf(h)!==-1;
     document.body.classList.toggle('tab-mode',on);
     document.querySelectorAll('.tab-section').forEach(function(s){s.classList.toggle('tab-active',on&&s.id===h);});
-    document.querySelectorAll('nav a[data-tab-link]').forEach(function(a){a.classList.toggle('active',on&&a.getAttribute('data-tab-link')===h);});
+    document.querySelectorAll('header nav a[data-views]').forEach(function(a){var here=on&&a.getAttribute('data-views').split(' ').indexOf(h)!==-1;a.classList.toggle('active',here);if(here){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}});
     if(on){window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},0);}
   }
   document.querySelectorAll('[data-tab-link]').forEach(function(a){
