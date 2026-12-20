@@ -28,6 +28,10 @@ def validate_document(document):
     check(not parser.errors, f"HTML parsing errors: {parser.errors[:4]}")
     ids = Counter(element.get("id") for element in tree.iter() if "id" in element.attrib)
     check(not any(count > 1 for count in ids.values()), "duplicate HTML ID")
+    live = [node for node in tree.iter("ul") if node.get("class") == "news-list"]
+    if live:  # the deployed news-first home (scripts/news_home.py)
+        check(len(live) == 1 and live[0].find("li[@data-cat]") is not None, "expected one headline list with rows")
+        return live[0], []
     breaking = tree.find(".//*[@id='breaking']")
     check(breaking is not None, "missing Breaking section")
     lists = [node for node in breaking.iter("ul") if node.get("class") == "breaking-list"]

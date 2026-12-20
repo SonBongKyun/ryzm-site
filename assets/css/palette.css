@@ -85,7 +85,7 @@
   --shadow: 0 1px 0 rgba(21,23,26,.03), 0 1px 2px rgba(21,23,26,.05), 0 10px 28px -14px rgba(21,23,26,.20);
   --shadow-lift: 0 1px 0 rgba(21,23,26,.03), 0 2px 4px rgba(21,23,26,.06), 0 18px 40px -18px rgba(21,23,26,.28);
   --bd: 1px solid var(--line-2);
-  --side: 248px;
+  --side: 272px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -101,12 +101,6 @@ h1, h2, h3, h4 { font-family: var(--sans); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 ::selection { background: var(--yellow); color: var(--ink); }
 
-/* ---------- site header: sidebar on desktop, top bar below 1100px ---------- */
-body > header {
-  position: sticky; top: 0; z-index: 200; background: var(--bg) !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  border: 0 !important; border-bottom: var(--bd) !important;
-}
 /* Published pages with the older inline header rule also style nested headers. */
 main header {
   position: static;
@@ -115,7 +109,6 @@ main header {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-body > header .header-top { max-width: none; height: 58px; padding: 0 16px; gap: 12px; }
 .logo, a.logo { font-family: var(--sans); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); }
 .logo span { color: var(--ink) !important; font-weight: 900; }
 .logo::before {
@@ -123,70 +116,6 @@ body > header .header-top { max-width: none; height: 58px; padding: 0 16px; gap:
   background: url("/assets/img/ryzm-mark.png") center / contain no-repeat !important;
 }
 .logo::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin: 9px 0 0 2px; align-self: center; }
-body > header nav {
-  border: 0 !important; border-radius: 0 !important; background: none !important; padding: 0; gap: 0;
-  font-family: var(--sans); font-size: 14.5px; font-weight: 500; color: var(--text-2);
-  -webkit-mask-image: none !important; mask-image: none !important;
-}
-body > header nav a {
-  display: inline-flex; align-items: center; gap: 0; border-radius: 0; padding: 8px 12px;
-  color: var(--text-2); border: 0; background: none; white-space: nowrap; font-weight: 500;
-  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
-}
-body > header nav a::before,
-body > header nav a:nth-child(n)::before,
-body > header nav a.active::before { content: none !important; display: none !important; background: none !important; border: 0 !important; width: 0 !important; height: 0 !important; }
-body > header nav a:hover { background: none !important; color: var(--ink) !important; }
-body > header nav a.active { background: none !important; color: var(--ink) !important; font-weight: 600; }
-.header-cta {
-  background: var(--yellow) !important; color: var(--ink) !important; border: var(--bd); border-radius: 6px !important;
-  box-shadow: var(--shadow) !important; font-weight: 800; font-size: 14px; padding: 8px 14px;
-  transition: transform .12s ease, box-shadow .12s ease;
-}
-.header-cta::before { background: var(--ink) !important; box-shadow: none !important; width: 7px; height: 7px; }
-.header-cta:hover { background: var(--yellow) !important; transform: translateY(-1px); box-shadow: var(--shadow-lift) !important; }
-.header-cta:active { transform: translateY(0); box-shadow: var(--shadow-1) !important; }
-
-@media (min-width: 1100px) {
-  body { padding-left: var(--side) !important; }
-  body > header {
-    position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); height: 100vh;
-    border-bottom: 0 !important; border-right: var(--bd) !important; background: var(--surface-2) !important;
-  }
-  body > header .header-top {
-    height: 100%; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    padding: 18px 14px 18px; gap: 0; flex-wrap: nowrap;
-  }
-  body > header .logo { padding: 0 6px; margin-bottom: 28px; }
-  body > header nav { flex-direction: column; align-items: stretch; gap: 2px; overflow: visible; width: auto; margin: 0; }
-  body > header nav a {
-    padding: 8px 12px; min-height: 36px; font-size: 14.5px; font-weight: 500;
-    border-left: 2px solid transparent; border-radius: 0;
-  }
-  body > header nav a:hover { background: color-mix(in srgb, var(--ink) 5%, transparent) !important; }
-  body > header nav a.active { border-left-color: var(--ink); background: none !important; font-weight: 600; }
-  body > header .header-cta { margin-top: auto; text-align: center; justify-content: center; display: flex !important; align-items: center; min-height: 44px; }
-}
-@media (max-width: 1099px) {
-  body > header .header-top { flex-wrap: wrap; height: auto; padding: 10px 16px 0; }
-  body > header nav {
-    order: 3; width: calc(100% + 32px); margin: 0 -16px; padding: 0 8px;
-    gap: 0; border-top: 1px solid var(--border) !important; overflow-x: auto; scrollbar-width: none;
-  }
-  body > header nav::-webkit-scrollbar { display: none; }
-  body > header nav a {
-    border: 0 !important; background: none !important; box-shadow: none !important;
-    padding: 12px 14px 10px; min-height: 42px; font-size: 14px; font-weight: 500; gap: 0;
-    border-radius: 0; border-bottom: 2px solid transparent !important; color: var(--text-2);
-  }
-  body > header nav a::before { display: none !important; content: none !important; }
-  body > header nav a:hover { background: none !important; color: var(--ink) !important; }
-  body > header nav a.active {
-    background: none !important; color: var(--ink) !important; font-weight: 600;
-    border-bottom-color: var(--ink) !important; box-shadow: none !important;
-  }
-  .header-cta { min-height: 38px; display: inline-flex !important; align-items: center; }
-}
 
 /* ---------- market snapshot: quiet top strip, no motion ---------- */
 .ticker-bar {
@@ -598,46 +527,6 @@ html::before {
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-sub, .btn-subscribe, .subscribe .sub-form button, .feed-more, .pill, .intro-mem, .header-cta, .ryzm-dash .ck-cta-btn { transition: none !important; }
-}
-
-/* ==========================================================================
-   v7: a purposeful desktop sidebar. Subscribe sits in a compact footer
-   block (v14 sets the four-item menu). Mobile (below 1100px) is unchanged.
-   ========================================================================== */
-@media (min-width: 1100px) {
-  body > header {
-    border-right: 1px solid var(--line-2) !important;
-  }
-  body > header .header-top {
-    padding: 18px 14px 16px;
-  }
-  body > header .logo {
-    padding: 0 6px 16px; margin-bottom: 4px;
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-  }
-  body > header nav {
-    display: flex; flex-direction: column; margin-top: 14px; gap: 1px;
-  }
-  body > header nav a {
-    padding: 7px 12px; min-height: 34px; font-size: 14.5px;
-  }
-  /* Subscribe docks at the bottom, with a quiet line and a one-line value prop */
-  body > header .header-cta {
-    margin-top: auto; width: 100%; box-sizing: border-box;
-    display: flex !important; align-items: center; justify-content: center;
-    min-height: 42px; position: relative;
-  }
-  body > header .header-cta::after {
-    content: ""; position: absolute; left: 0; right: 0; top: -14px;
-    border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-    width: auto; height: 0; background: none; box-shadow: none;
-  }
-  body > header .header-top::after {
-    content: "Rates, funding, FX and Korea. Free.";
-    display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500;
-    line-height: 1.4; color: var(--text-muted); letter-spacing: 0.01em;
-    padding: 10px 2px 0; text-wrap: pretty;
-  }
 }
 
 /* ==========================================================================
@@ -1057,17 +946,6 @@ body:has(> section.market-read) > .home-hero,
   }
 }
 
-/* Top bar: a little more room for the wordmark; keep the scrollable nav aligned. */
-@media (max-width: 1099px) {
-  body > header .header-top { padding-left: 20px !important; padding-right: 20px !important; }
-  body > header nav {
-    width: calc(100% + 40px) !important;
-    margin-left: -20px !important;
-    margin-right: -20px !important;
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
-}
 
 footer {
   padding-left: var(--page-gutter) !important;
@@ -1264,13 +1142,8 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible { outline-color: var(--gold) !important; }
 
 /* chrome: sidebar, top bar, ticker */
-body > header { background: #0b0c0e !important; }
-@media (min-width: 1100px) { body > header { background: #0e1012 !important; border-right: 1px solid var(--line) !important; } }
 .ticker-bar { background: #0e1012 !important; border-bottom: 1px solid var(--line) !important; }
 .ticker-item strong { background: transparent !important; color: var(--gold-2) !important; border-color: rgba(214,179,106,.35) !important; }
-body > header nav a { color: var(--text-2) !important; }
-body > header nav a:hover, body > header nav a.active { color: var(--gold-2) !important; }
-
 /* cards: lifted dark glass */
 .card-box, .market-read, #breaking, .home-panel, body > .ryzm-dash, .calendar-card, .fw-card, .subscribe-inner, .hh-card, .brief-card, #close-list, .ledger table, .prose table, .hh-bar {
   background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 40%), var(--surface) !important;
@@ -1675,7 +1548,7 @@ body:has(> section.market-read) > .home-hero { margin-top: 26px !important; }
 @media (min-width: 1400px) {
   html.has-market-rail body { padding-right: var(--market-rail-width) !important; }
   html.has-market-rail .mkt-rail {
-    position: fixed; inset: 0 0 0 auto; z-index: 40; width: var(--market-rail-width);
+    position: fixed; inset: var(--bar) 0 0 auto; z-index: 40; width: var(--market-rail-width);
     overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
     margin: 0; padding: 22px 14px; border-width: 0 0 0 1px; border-radius: 0;
     background: radial-gradient(120% 40% at 100% 0%, rgba(214,179,106,.08), transparent 60%), var(--surface-2);
@@ -1779,37 +1652,6 @@ body:has(> section.market-read) > .intro .intro-lead { display: block !important
    ========================================================================== */
 
 /* ---------- sidebar foot: outline Subscribe and the X link ---------- */
-.header-foot { display: flex; align-items: center; gap: 8px; }
-body > header .header-cta, body > header .header-x {
-  box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center;
-  min-height: 42px; margin: 0; border-radius: 8px !important; transform: none !important;
-  background: transparent !important; box-shadow: none !important; border: 1px solid rgba(214,179,106,.38) !important;
-  color: var(--gold-2) !important; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-body > header .header-cta { width: auto; padding: 0 16px; font: 500 14px/1 var(--sans); }
-body > header .header-cta::before, body > header .header-cta::after { content: none !important; display: none !important; }
-body > header .header-x { flex: none; width: 42px; border-color: var(--line-2) !important; color: var(--text-2) !important; }
-body > header .header-cta:hover, body > header .header-x:hover {
-  background: rgba(214,179,106,.1) !important; border-color: rgba(214,179,106,.65) !important; color: var(--gold-2) !important;
-}
-@media (min-width: 1100px) {
-  body > header nav { margin-top: 18px; gap: 4px; }
-  body > header nav a { min-height: 42px; padding: 0 12px; font-size: 15.5px; border-radius: 0 8px 8px 0; }
-  body > header nav a:hover { background: rgba(236,229,214,.04) !important; }
-  body > header nav a.active { border-left-color: var(--gold) !important; background: rgba(214,179,106,.07) !important; }
-  .header-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-2); }
-  body > header .header-cta { flex: 1; margin: 0; }
-}
-@media (max-width: 1099px) {
-  body > header .header-foot { margin-left: auto; }
-  body > header .header-cta, body > header .header-x { min-height: 40px; }
-  body > header .header-x { width: 40px; }
-  body > header nav { justify-content: flex-start; }
-}
-@media (max-width: 430px) {
-  body > header nav a { flex: 1; justify-content: center; padding-left: 4px; padding-right: 4px; }
-}
-
 /* ---------- section tabs ---------- */
 .sec-tabs {
   display: flex; gap: 4px 26px; max-width: 100%; margin: 0 0 30px; overflow-x: auto; scrollbar-width: none;
@@ -1944,3 +1786,145 @@ main > .article-wrap, .briefs-wrap:has(> article) { width: 100%; max-width: var(
 }
 /* Wide tables scroll inside the column instead of being cut off at the screen edge. */
 @media (max-width: 720px) { .brief-body table { display: block; overflow-x: auto; } .brief-body :is(th, td) { white-space: nowrap; } .brief-body td:first-child { white-space: normal; min-width: 84px; } }
+
+/* ==========================================================================
+   v15 (2026-12-20): one page frame everywhere. A slim bar on top (logo, Subscribe,
+   X), the four menu items in a card on the left, and the same four as a row of
+   icons on phones. The markup comes from scripts/site_chrome.py. !important is
+   here because published pages carry older inline header styles.
+   ========================================================================== */
+:root { --bar: 68px; }
+html body > header {
+  position: sticky !important; top: 0; z-index: 200; background: #0e1012 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body > header .header-top { max-width: none; box-sizing: border-box; height: var(--bar); margin: 0; padding: 0 28px; gap: 16px; justify-content: flex-start; }
+html body > header nav {
+  border: 0 !important; background: none !important; padding: 0; margin: 0; gap: 4px;
+  -webkit-mask-image: none !important; mask-image: none !important; overflow: visible; font-family: var(--sans);
+}
+html body > header nav a {
+  display: flex; align-items: center; border: 0; background: none; border-radius: 12px; white-space: nowrap;
+  color: var(--text-2) !important; text-decoration: none; transition: background-color .15s ease, color .15s ease;
+}
+html body > header nav a::before { content: none !important; display: none !important; }
+html body > header nav a svg { flex: none; }
+html body > header nav a:hover { background: rgba(236,229,214,.05) !important; color: var(--text) !important; }
+html body > header nav a.active { background: #1d2024 !important; color: var(--text) !important; }
+html body > header nav a.active svg { color: var(--gold-2); }
+html body > header nav a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -2px; }
+.header-tag { margin: 0; color: var(--text-muted); font: 400 14px/1.3 var(--sans); white-space: nowrap; }
+.header-foot { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+html body > header .header-cta, html body > header .header-x {
+  box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center;
+  width: auto; min-height: 42px; margin: 0; border-radius: 10px !important; transform: none !important; white-space: pre;
+  background: transparent !important; box-shadow: none !important; border: 1px solid rgba(214,179,106,.38) !important;
+  color: var(--gold-2) !important; transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+html body > header .header-cta { padding: 0 16px; font: 600 14px/1 var(--sans); }
+html body > header .header-cta::before, html body > header .header-cta::after { content: none !important; display: none !important; }
+html body > header .header-x { flex: none; width: 42px; border-color: var(--line-2) !important; color: var(--text-2) !important; }
+html body > header .header-cta:hover, html body > header .header-x:hover {
+  background: rgba(214,179,106,.1) !important; border-color: rgba(214,179,106,.65) !important; color: var(--gold-2) !important;
+}
+@media (min-width: 1100px) {
+  html { scroll-padding-top: 88px; }
+  body { padding-left: var(--side) !important; padding-top: var(--bar) !important; }
+  html body > header { position: fixed !important; left: 0; right: 0; top: 0; }
+  html body > header nav {
+    position: fixed; left: 20px; top: calc(var(--bar) + 18px); width: 232px; display: grid;
+    padding: 12px; border: 1px solid var(--line) !important; border-radius: 18px !important; background: #131518 !important;
+  }
+  html body > header nav a { gap: 13px; min-height: 46px; padding: 0 14px; font-size: 16px; font-weight: 600; }
+}
+@media (max-width: 1099px) {
+  html { scroll-padding-top: 138px; }
+  html body > header .header-top { flex-wrap: wrap; height: auto; padding: 8px 14px 0; gap: 0 8px; }
+  .header-tag { display: none; }
+  html body > header .header-cta, html body > header .header-x { min-height: 40px; }
+  html body > header .header-x { width: 40px; }
+  html body > header nav {
+    order: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: calc(100% + 28px); margin: 8px -14px 0;
+    padding: 5px 8px; border-top: 1px solid var(--line) !important; border-radius: 0 !important;
+  }
+  html body > header nav a { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0 2px; font-size: 12.5px; font-weight: 600; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { html body > header nav a { flex-direction: row; gap: 9px; min-height: 44px; font-size: 15px; } }
+@media (max-width: 340px) { .hc-free { display: none; } }
+
+/* ---------- v15 lists: one boxed row per story, bold sans headline, time and topic first ---------- */
+:is(#lib-list, #close-list, .list) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+:is(#lib-list, #close-list, .list) > .month { margin: 28px 0 12px !important; padding: 0 !important; color: var(--text) !important; font: 700 17px/1.3 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is(#lib-list, #close-list, .list) > .month::after { display: none !important; }
+:is(#lib-list, #close-list, .list) > .item {
+  margin: 0 0 9px !important; padding: 14px 20px 14px 14px !important; border: 1px solid var(--line) !important; border-radius: 14px !important; background: var(--surface) !important;
+}
+:is(#lib-list, #close-list, .list) > .item:hover { border-color: rgba(214,179,106,.45) !important; background: var(--surface) !important; }
+:is(.item h3, .item h2, .brief-card h2, .rel-title, #feed .card h3) { font: 600 18px/1.42 var(--sans) !important; letter-spacing: -.005em !important; color: var(--text) !important; text-wrap: pretty; }
+:is(.item, .brief-card, .card) :is(p, .summary) { font-family: var(--sans); font-size: 15.5px !important; line-height: 1.6 !important; }
+:is(.item, .brief-card, #feed .card) :is(.meta, .brief-card-meta, .card-meta) { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is(.item, .brief-card, #feed .card) :is(.meta > time, .brief-card-meta > span:not(.brief-card-cat), .card-meta .time) { color: var(--gold-2) !important; font: 600 14px/1.4 var(--sans) !important; letter-spacing: 0 !important; }
+:is(.item, .brief-card, #feed .card) :is(.tag, .cat-label, .brief-card-cat) {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px !important; border: 0 !important; border-radius: 99px !important; background: #22262b !important;
+  color: var(--text-2) !important; font: 600 12.5px/1 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+
+/* All updates: the same row, with the RYZM view already open */
+#feed .feed > .card {
+  display: block !important; margin: 0 0 9px !important; padding: 18px 20px !important; border: 1px solid var(--line) !important; border-radius: 14px !important; background: var(--surface) !important;
+}
+#feed .feed > .card::before, #feed .feed > .card::after { content: none !important; display: none !important; }
+#feed .feed > .card.is-hidden { display: none !important; }
+#feed .card .card-meta { display: flex; align-items: center; gap: 10px; margin: 0 0 8px !important; }
+#feed .card .card-meta .source { margin-left: auto; color: var(--text-muted) !important; font: 400 13.5px/1.4 var(--sans) !important; }
+#feed .card h3 { margin: 0 0 8px !important; }
+#feed .card .summary { max-width: 76ch; margin: 0 !important; color: var(--text-2) !important; font-size: 16px !important; }
+#feed .card .ryzm-view {
+  position: relative; max-width: 76ch; min-height: 48px; margin: 16px 0 0 !important; padding: 0 0 0 64px !important; border: 0 !important; background: none !important;
+  color: var(--text) !important; font: 400 16px/1.65 var(--sans) !important;
+}
+#feed .card .ryzm-view::before { content: "" !important; position: absolute; left: 0; top: 2px; width: 48px; height: 48px; border-radius: 50%; background: #921308 url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
+#feed .card .ryzm-view .rv-label { display: block; margin: 0; padding: 0; border: 0; background: none; color: var(--gold-2) !important; font: 700 14px/1.5 var(--sans) !important; letter-spacing: 0; text-transform: none; }
+.feed-filters .filter-btn { min-height: 40px; padding: 0 16px !important; font: 500 15px/1 var(--sans) !important; border-radius: 99px !important; }
+
+/* Blocks that moved here from the old home page (scripts/news_home.py) */
+.moved { margin: 0 0 34px; text-align: left; }
+.mv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; }
+.moved h2 { margin: 0 !important; color: var(--text) !important; font: 700 19px/1.3 var(--sans) !important; letter-spacing: 0 !important; }
+.mv-head p, .mv-src { margin: 0; color: var(--text-muted); font: 400 13.5px/1.5 var(--sans); }
+.moved a { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+.mv-take { max-width: 76ch; margin: 0 0 6px; color: var(--text); font: 500 17px/1.6 var(--sans); }
+.mv-src { margin: 0 0 16px; }
+.moved ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.moved li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.moved li > span { display: inline-flex; align-items: center; height: 24px; margin-bottom: 9px; padding: 0 10px; border-radius: 99px; background: #22262b; color: var(--gold-2); font: 600 12.5px/1 var(--sans); }
+.moved li > strong { display: block; margin-bottom: 6px; color: var(--text); font: 600 16.5px/1.4 var(--sans); }
+.moved li > p { margin: 0; color: var(--text-2); font: 400 15px/1.6 var(--sans); }
+.tools-hub .moved { margin-top: 34px; }
+#markets .mkt-rail { width: 100%; max-width: none; margin: 40px 0 0; }
+
+/* The RYZM illustration beside the email form at the end of every page */
+.subscribe .subscribe-inner { position: relative; overflow: hidden; background: #131518 !important; border: 1px solid var(--line) !important; border-radius: 18px !important; }
+@media (min-width: 861px) {
+  .subscribe .subscribe-inner { min-height: 220px; padding-left: 268px !important; }
+  .subscribe .subscribe-inner::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 232px; background: #921308 url("/assets/img/brand/ryzm-portrait.webp") 50% 22% / cover no-repeat; }
+}
+@media (max-width: 860px) {
+  .subscribe .subscribe-inner { padding-top: 226px !important; }
+  .subscribe .subscribe-inner::before { content: ""; position: absolute; inset: 0 0 auto 0; width: auto; height: 200px; background: #921308 url("/assets/img/brand/ryzm-portrait.webp") 50% 34% / cover no-repeat; }
+}
+.moved ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.moved + .lib-tools { margin-top: 0; }
+.page-head + .moved { width: min(100%, var(--lists, 920px)); margin-left: auto; margin-right: auto; }
+:is(.brief-card, .tool-card) { background: var(--surface) !important; border-radius: 14px !important; }
+.tools-hub h2 { font: 700 19px/1.3 var(--sans) !important; margin: 40px 0 12px; }
+.tools-hub .mv-head h2 { margin: 0 !important; }
+.tools-hub .calendar-card { background: var(--surface) !important; }
+#markets .mkt-rail { display: block; box-sizing: border-box; width: 100% !important; max-width: none !important; margin: 40px 0 0 !important; padding: 20px !important; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+#markets .mkt-rail h2 { margin: 0 !important; }
+#markets .mkr-head { padding-top: 0 !important; }
+@media (max-width: 720px) {
+  /* On phones a Close card only repeats its own date, so the text leads. */
+  #close-list > .item { padding: 14px 16px !important; }
+  #close-list > .item::before { display: none !important; }
+}

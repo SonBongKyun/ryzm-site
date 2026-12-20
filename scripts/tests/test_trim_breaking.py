@@ -67,7 +67,7 @@ class BuildTrimTests(unittest.TestCase):
     def test_vercel_build_trims_breaking_to_20(self):
         root = Path(__file__).resolve().parents[2]
         script = (root / "scripts/decode_assets.sh").read_text(encoding="utf-8")
-        self.assertIn("python3 scripts/trim_breaking.py index.html --limit 20", script)
+        self.assertIn("python3 scripts/trim_breaking.py index.html --limit 60", script)
 
 
 if __name__ == "__main__":

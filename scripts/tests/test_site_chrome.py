@@ -10,7 +10,7 @@ MENU = ["Feed", "Briefs", "Frameworks", "Tools"]
 
 
 def nav(page):
-    return re.search(r"<nav>(.*?)</nav>", page, re.S).group(1)
+    return re.search(r"<nav aria-label=\"Main\">(.*?)</nav>", page, re.S).group(1)
 
 
 class SiteChrome(unittest.TestCase):
@@ -21,7 +21,7 @@ class SiteChrome(unittest.TestCase):
             page = Path(path).read_text(encoding="utf-8")
             count += 1
             with self.subTest(url=url):
-                self.assertEqual(re.findall(r"<a [^>]*>([^<]+)</a>", nav(page)), MENU)
+                self.assertEqual(re.findall(r"<span>([^<]+)</span></a>", nav(page)), MENU)
                 header = page[page.index("<header>"):page.index("</header>")]
                 self.assertEqual(header.count('href="https://x.com/ryzm6121" target="_blank" rel="noopener"'), 1)
                 self.assertEqual(header.count('class="header-cta"'), 1)
@@ -41,18 +41,18 @@ class SiteChrome(unittest.TestCase):
     def test_a_tab_never_switches_to_another_menu_item(self):
         for section, rows in site_chrome.TABS.items():
             for label, href in rows:
-                if not href.startswith("/#"):
+                if href != "/":  # the home page marks Feed itself
                     with self.subTest(label=label):
                         self.assertEqual(site_chrome.section_for(href), section)
 
     def test_every_old_menu_page_is_still_one_click_from_its_section(self):
         tabs = {href for rows in site_chrome.TABS.values() for _, href in rows}
-        for old in ("/#feed", "/#breaking", "/articles/", "/articles/frameworks/", "/briefs/", "/notes/"):
+        for old in ("/", "/updates/", "/articles/", "/articles/frameworks/", "/briefs/", "/notes/"):
             self.assertIn(old, tabs)
         self.assertIn("/tools/#calendar", tabs)
         for href in tabs:
             path = href.split("#")[0]
-            if path not in ("/", "/tools/"):  # /tools/ is written at deploy time by build_home.py
+            if path not in ("/", "/tools/", "/updates/"):  # /tools/ and /updates/ are written at deploy time by build_home.py
                 self.assertTrue((ROOT / path.strip("/") / "index.html").is_file(), href)
 
     def test_list_pages_show_their_tabs_once(self):

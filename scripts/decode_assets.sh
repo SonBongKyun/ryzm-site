@@ -13,13 +13,13 @@ find assets -name '*.b64' -delete
 cp assets/img/ryzm-mark-32.png favicon-32.png
 cp assets/img/ryzm-mark.png apple-touch-icon.png
 
-# Cap the home Breaking list at the newest 20 items in the deployed page.
+# Cap the home Breaking list at the newest 60 items in the deployed page.
 # The hourly Breaking routine prepends items to index.html and never trims,
 # so the committed file keeps growing; the build trims its own copy.
 if command -v python3 >/dev/null 2>&1; then
   python3 scripts/pipeline/home_proof.py
-  python3 scripts/trim_breaking.py index.html --limit 20
-  # Split the hidden Feed tab and home CSS only in this deployment copy.
+  python3 scripts/trim_breaking.py index.html --limit 60
+  # Build the news-first home, /updates/ and /tools/ only in this deployment copy.
   python3 scripts/build_home.py
 else
   echo "warning: python3 not found, serving the full source homepage" >&2

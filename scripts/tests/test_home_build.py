@@ -1,4 +1,5 @@
 """Deployment invariants and dial geometry, without a network or a browser."""
+import html
 import json
 from pathlib import Path
 import re
@@ -30,15 +31,25 @@ class HomeBuild(unittest.TestCase):
         self.state = (ROOT / "data/dashboard_state.json").read_text(encoding="utf-8")
         (self.root / "data/dashboard_state.json").write_text(self.state, encoding="utf-8")
 
+    def home(self):
+        build(self.root)
+        return self.page.read_text(encoding="utf-8")
+
     def test_build_keeps_the_news_and_transfers_every_card_once(self):
         breaking, cards = validate_document(self.source)
-        build(self.root)
-        home = self.page.read_text(encoding="utf-8")
-        rows, feed = validate_document(home)
-        self.assertEqual(len(feed), 0)
-        self.assertEqual([list(row.itertext()) for row in rows],
-                         [list(row.itertext()) for row in breaking])
-        self.assertIn('href="/updates/" data-feed-link', home)
+        home = self.home()
+        rows, _ = validate_document(home)
+        rows = rows.findall("li[@data-cat]")
+        self.assertEqual(len(rows), len(breaking))
+        flat = lambda node: " ".join(" ".join(node.itertext()).split())  # noqa: E731
+        for row, source in zip(rows, breaking):
+            self.assertEqual(flat(row.find(".//strong")), flat(source.find("details/summary")))
+            for text in source.findall("details/p"):
+                self.assertIn(flat(text), flat(row))
+            stamp = source.findtext("span[@class='b-time']")
+            self.assertEqual(row.findtext(".//time"), stamp.split(", ")[1].replace(" KST", ""))
+            self.assertEqual(row.get("data-cat"), row.findtext(".//span[@class='n-tag']"))
+        self.assertIn("All %d updates" % len(cards), home)
         archive = (self.root / "updates/index.html").read_text(encoding="utf-8")
         tree = html5lib.parse(archive, namespaceHTMLElements=False)
         self.assertIn('href="/assets/css/home.css"', archive)
@@ -47,16 +58,58 @@ class HomeBuild(unittest.TestCase):
         self.assertGreater(len(articles), 0)
         self.assertEqual([(c.attrib, list(c.itertext())) for c in cards],
                          [(c.attrib, list(c.itertext())) for c in articles])
-        self.assertNotIn("<style>", home)
+        self.assertNotIn("<style>", home.split("</head>")[0])
+        self.assertNotIn("saveticker", home)
         self.assertEqual((self.root / "assets/css/home.css").read_text(encoding="utf-8"),
                          self.source.split("<style>", 1)[1].split("</style>", 1)[0])
-        def metadata(s):
-            return [json.loads(v) for v in re.findall(
-                r'<script type="application/ld\+json"[^>]*>(.*?)</script>', s, re.S)]
-        self.assertEqual(metadata(home), metadata(self.source))
+        ld = re.compile(r'<script type="application/ld\+json" id="ryzm-jsonld">(.*?)</script>', re.S)
+        self.assertEqual(json.loads(ld.search(home).group(1)), json.loads(ld.search(self.source).group(1)))
         build(self.root)
         self.assertEqual(home, self.page.read_text(encoding="utf-8"))
         self.assertEqual(archive, (self.root / "updates/index.html").read_text(encoding="utf-8"))
+
+    def test_headlines_are_grouped_by_day_in_published_order(self):
+        tree = html5lib.parse(self.home(), namespaceHTMLElements=False)
+        days = [h.get("data-day") for h in tree.iterfind(".//li/h2")]
+        published = [m.split(",")[0] for m in re.findall(r'class="b-time">([^<]+)', self.source)]
+        self.assertEqual(days, list(dict.fromkeys(published)))
+
+    def test_one_h1_one_key_section_and_the_four_menu_items(self):
+        tree = html5lib.parse(self.home(), namespaceHTMLElements=False)
+        self.assertEqual(len(tree.findall(".//h1")), 1)
+        self.assertEqual(len(tree.findall(".//a[@class='key']")), 3)
+        ids = {n.get("id") for n in tree.iter() if n.get("id")}
+        for card in tree.findall(".//a[@class='key']"):
+            self.assertIn(card.get("href")[1:], ids)
+        self.assertEqual([a.get("href") for a in tree.findall(".//header//nav/a")],
+                         ["/", "/briefs/", "/articles/frameworks/", "/tools/"])
+        self.assertEqual(tree.find(".//a[@class='side-dial']/strong").text, json.loads(self.state)["regime"]["label"])
+
+    def test_an_unreadable_row_stops_the_build_before_the_page_changes(self):
+        broken = self.source.replace('<span class="b-time">', '<span class="b-clock">', 1)
+        self.page.write_text(broken, encoding="utf-8")
+        with self.assertRaises(ValueError):
+            build(self.root)
+        self.assertEqual(self.page.read_text(encoding="utf-8"), broken)
+
+    def test_moved_sections_land_on_briefs_frameworks_and_tools(self):
+        for path in ("briefs/index.html", "articles/frameworks/index.html"):
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text((ROOT / path).read_text(encoding="utf-8"), encoding="utf-8")
+        (self.root / "data/home_hero.json").write_text((ROOT / "data/home_hero.json").read_text(encoding="utf-8"), encoding="utf-8")
+        hero = json.loads((ROOT / "data/home_hero.json").read_text(encoding="utf-8"))
+        build(self.root)
+        read = lambda p: html.unescape((self.root / p).read_text(encoding="utf-8"))  # noqa: E731
+        briefs = read("briefs/index.html")
+        for text in [hero["recap"]["take"]["text"]] + [x["if"] for x in hero["watch"]["items"]] + \
+                [x["text"] for x in hero["recap"]["signal"] + hero["recap"]["noise"]]:
+            self.assertEqual(briefs.count(text), 1, text[:40])
+        self.assertIn("Credit leads equities", read("articles/frameworks/index.html"))
+        self.assertIn("Korea transmission", read("tools/index.html"))
+
+    def test_a_broken_recap_file_never_blocks_the_news_deploy(self):
+        (self.root / "data/home_hero.json").write_text('{"recap": []}', encoding="utf-8")
+        self.assertIn('class="news-list"', self.home())
 
     def test_updates_metadata_and_sitemap_survive_rebuild(self):
         build(self.root)
@@ -92,11 +145,11 @@ class HomeBuild(unittest.TestCase):
         body = html5lib.parse(page, namespaceHTMLElements=False).find("body")
         self.assertEqual(body.find("header//a[@class='logo']").get("href"), "/")
         nav = body.find("header//nav")
-        self.assertEqual(nav.find("a[@aria-current='page']").get("href"), "/updates/")
+        self.assertEqual(nav.find("a[@class='active']").get("href"), "/")
         self.assertEqual([a.get("href") for a in nav.findall("a")],
-                         ["/updates/", "/briefs/", "/articles/frameworks/", "/tools/"])
+                         ["/", "/briefs/", "/articles/frameworks/", "/tools/"])
         tabs = body.find(".//div[@class='sec-tabs']")
-        self.assertEqual([a.get("href") for a in tabs.findall("a")], ["/updates/", "/#breaking"])
+        self.assertEqual([a.get("href") for a in tabs.findall("a")], ["/", "/updates/"])
         self.assertNotIn("data-feed-link", page)
         self.assertIsNotNone(body.find("header//a[@href='/subscribe/']"))
         self.assertIsNotNone(body.find("footer"))
@@ -159,12 +212,13 @@ class HomeBuild(unittest.TestCase):
 
     def test_feed_growth_does_not_increase_landing_page_size(self):
         build(self.root)
-        original = self.page.read_bytes()
+        count = lambda text: re.sub(r"All \d+ updates", "All N updates", text)  # noqa: E731
+        original = count(self.page.read_text(encoding="utf-8"))
         card = '<article class="card" data-cat="FX"><h3>Example</h3></article>'
         self.page.write_text(self.source.replace('<div class="feed">', '<div class="feed">' + card * 100),
                              encoding="utf-8")
         build(self.root)
-        self.assertEqual(self.page.read_bytes(), original)
+        self.assertEqual(count(self.page.read_text(encoding="utf-8")), original)
         self.assertEqual((self.root / "updates/index.html").read_text(encoding="utf-8").count(card), 100)
 
     def test_changed_boundaries_fail_before_overwriting_the_page(self):

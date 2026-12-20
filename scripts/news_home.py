@@ -1,0 +1,250 @@
+"""The page readers see at ryzm.app: headlines first, one line each, grouped by day.
+
+The committed index.html stays the publishers' source (Breaking rows, Feed cards,
+ticker, recap, market read). build_home.py calls this module on the deploy copy:
+
+    render(home, state, picks, total)  -> main content of the new home page
+    place_moved_sections(root, home)  -> recap on /briefs/, framework notes on /articles/frameworks/
+
+Three "Key news" cards lead the page. data/key_news.json holds the ids picked by the
+Breaking publisher ({"ids": ["news_300549"]}); without fresh picks the newest headlines
+in RYZM's own fields come first.
+"""
+from datetime import datetime, timedelta
+import html
+import json
+import re
+
+ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
+FIRST = 20          # rows shown before "Show more headlines"
+KEY_HOURS = 30      # a pick older than this, against the newest row, is dropped
+FOCUS = ("Rates", "Funding", "FX", "Credit", "Korea", "Policy")
+CATEGORIES = ("Rates", "Funding", "FX", "Credit", "Korea", "Equities", "Tech", "Commodities", "Policy")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+TITLE = "Market news on US rates, dollar funding, FX and Korea"
+
+
+def one(pattern, text, default=""):
+    m = re.search(pattern, text, re.S)
+    return m.group(1).strip() if m else default
+
+
+def between(text, start, end):
+    """The block from one marker to the next, or '' when a marker is missing."""
+    i = text.find(start)
+    j = text.find(end, i + len(start)) if i >= 0 else -1
+    return text[i + len(start):j].strip() if j >= 0 else ""
+
+
+def when(stamp):
+    """Sort key for 'Dec 20, 03:42 KST'. The year is not published, so only gaps matter."""
+    m = re.match(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{2}):(\d{2})", stamp)
+    if not m or m.group(1) not in MONTHS:
+        return None
+    month = MONTHS.index(m.group(1)) + 1
+    return datetime(2000, month, int(m.group(2)), int(m.group(3)), int(m.group(4)))  # 2000 has a Feb 29
+
+
+def rows_of(home):
+    """Every Breaking row as a dict. Text stays as published (already escaped HTML)."""
+    body = between(home, '<ul class="breaking-list">', "</ul>")
+    rows = []
+    for li in ROW_RE.findall(body):
+        details = one(r'<details class="b-more">(.*)</details>', li)
+        row = {
+            "id": one(r'data-src="([^"]*)"', li),
+            "stamp": one(r'class="b-time">([^<]+)', li),
+            "tag": one(r'class="tag [a-z]+">([^<]+)', li),
+            "head": one(r"<summary>(.*?)</summary>", details) if details else one(r'class="b-head">([^<]+)', li),
+            "more": details.split("</summary>", 1)[1].strip() if "</summary>" in details else "",
+            "source": one(r'class="b-src">([^<]+)', li),
+        }
+        if not row["head"] or ", " not in row["stamp"]:
+            raise ValueError("Unreadable Breaking row: %s" % li[:120])
+        row["day"], row["clock"] = row["stamp"].replace(" KST", "").split(", ", 1)
+        rows.append(row)
+    if not rows:
+        raise ValueError("The Breaking list is empty")
+    return rows
+
+
+def hours_behind(row, newest):
+    a, b = when(newest["stamp"]), when(row["stamp"])
+    if a is None or b is None:
+        return 0
+    if b > a + timedelta(days=180):  # December rows seen from January
+        b = b.replace(year=1999) if (b.month, b.day) != (2, 29) else b
+    return (a - b).total_seconds() / 3600
+
+
+def key_rows(rows, picks, count=3):
+    """Indexes of the key headlines: the publisher's fresh picks, then RYZM's own fields, then the newest."""
+    fresh = [i for i, r in enumerate(rows[:FIRST]) if hours_behind(r, rows[0]) <= KEY_HOURS]
+    chosen = []
+    for pick in picks:
+        chosen += [i for i in fresh if pick and (rows[i]["id"] == pick or rows[i]["id"].endswith("#" + pick))]
+    chosen += [i for i in fresh if rows[i]["tag"] in FOCUS] + fresh + list(range(len(rows)))
+    return list(dict.fromkeys(chosen))[:count]
+
+
+def load_picks(root):
+    """A missing or broken picks file must never stop a news deploy."""
+    try:
+        ids = json.loads((root / "data/key_news.json").read_text(encoding="utf-8")).get("ids") or []
+        return [i for i in ids if isinstance(i, str)]
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+
+
+def tag(name):
+    return '<span class="n-tag">%s</span>' % name
+
+
+def key_card(i, row, newest):
+    stamp = row["clock"] if row["day"] == newest["day"] else row["day"]
+    return """<a class="key" href="#n%d">
+<span class="key-top"><span class="key-badge">Key news</span>%s<time>%s</time></span>
+<strong>%s</strong>
+<span class="n-src">%s</span>
+</a>""" % (i, tag(row["tag"]), stamp, row["head"], row["source"])
+
+
+def list_row(i, row):
+    extra = ' class="n-late"' if i >= FIRST else ""
+    line = """<time>%s</time>%s<strong>%s</strong><span class="n-src">%s</span>""" % (
+        row["clock"], tag(row["tag"]), row["head"], row["source"])
+    if not row["more"]:
+        return '<li%s id="n%d" data-cat="%s"><div class="n-line">%s</div></li>' % (extra, i, row["tag"], line)
+    view = "RYZM view" if 'class="b-view"' in row["more"] else "Details"
+    return """<li%s id="n%d" data-cat="%s"><details><summary class="n-line">%s<span class="n-open">%s</span></summary>
+<div class="n-body">%s</div></details></li>""" % (extra, i, row["tag"], line, view, row["more"])
+
+
+def day_list(rows):
+    out, day = [], None
+    for i, row in enumerate(rows):
+        if row["day"] != day:
+            day = row["day"]
+            late = " n-late" if i >= FIRST else ""
+            out.append('<li class="n-day%s"><h2 data-day="%s">%s</h2></li>' % (late, day, day))
+        out.append(list_row(i, row))
+    return "\n".join(out)
+
+
+def ryzm_strip(home):
+    """Yesterday's close and the newest brief, one line each."""
+    links = []
+    hero = between(home, "<!-- home-hero -->", "<!-- /home-hero -->")
+    take = one(r'<p class="hh-take">(.*?)</p>', hero)
+    close = one(r'<p class="hh-src">Sources: <a href="([^"]+)"', hero)
+    if take and close:
+        links.append(("Market recap", close, take))
+    brief = between(home, "<!-- home-latest-brief -->", "<!-- /home-latest-brief -->")
+    href, head = one(r'class="panel-feature" href="([^"]+)"', brief), one(r"<h2>(.*?)</h2>", brief)
+    if href and head:
+        links.append(("Latest brief", href, head))
+    if not links:
+        return ""
+    return '<div class="n-ours">%s</div>' % "\n".join(
+        '<a href="%s"><span>%s</span><strong>%s</strong></a>' % (href, label, text) for label, href, text in links)
+
+
+def render(home, state, picks, total):
+    rows = rows_of(home)
+    newest = rows[0]
+    ticker = between(home, "<!-- ticker -->", "<!-- /ticker -->")
+    used = {r["tag"] for r in rows}
+    chips = '<button type="button" class="chip" data-cat="All" aria-pressed="true">All</button>' + "".join(
+        '<button type="button" class="chip" data-cat="%s" aria-pressed="false">%s</button>' % (c, c)
+        for c in CATEGORIES if c in used)
+    cards = "\n".join(key_card(i, rows[i], newest) for i in key_rows(rows, picks))
+    dial = html.escape((state.get("regime") or {}).get("label") or "") if state.get("compass") else ""
+    dial_card = """<a class="side-dial" href="/regime-dial/"><span>Regime Dial now</span><strong>%s</strong><em>See why</em></a>
+""" % dial if dial else ""
+    more = ('<button type="button" class="n-more" id="n-more" hidden>Show more headlines</button>'
+            if len(rows) > FIRST else "")
+    return """<h1 class="sr-only">%s</h1>
+<noscript><style>.n-search,.n-chips{display:none}</style></noscript>
+<div class="n-bar">
+<label class="n-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+<span class="sr-only">Search headlines</span><input type="search" id="n-q" placeholder="Search headlines" autocomplete="off"></label>
+<div class="n-ticker" role="region" tabindex="0" aria-label="Market snapshot">%s</div>
+</div>
+<div class="n-chips" role="group" aria-label="Filter headlines by topic">%s</div>
+<section class="n-keys" aria-labelledby="key-title">
+<div class="n-head"><h2 id="key-title">Key news</h2><p>Updated %s</p></div>
+<div class="keys">
+%s
+</div>
+</section>
+%s
+<aside class="n-side" aria-label="RYZM">
+%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="464" height="388" alt=""><span><strong>Frameworks for markets, <i>not forecasts.</i></strong><em>What RYZM is</em></span></a>
+</aside>
+<section aria-label="Latest headlines">
+<ul class="news-list">
+%s
+</ul>
+<p class="n-none" id="n-none" role="status" hidden></p>
+<div class="n-foot">%s<a href="/updates/">All %d updates</a></div>
+</section>""" % (TITLE, ticker, chips, newest["stamp"], cards, ryzm_strip(home), dial_card,
+                  day_list(rows), more, total)
+
+
+def insert(path, anchor, block, after=False):
+    """Add a block to a built page. A page whose markup moved on is left alone."""
+    if not block or not path.is_file():
+        return False
+    page = path.read_text(encoding="utf-8")
+    if page.count(anchor) != 1 or block in page:
+        return False
+    i = page.index(anchor) + (len(anchor) if after else 0)
+    path.write_text(page[:i] + block + page[i:], encoding="utf-8", newline="\n")
+    return True
+
+
+def moved(title, note, items):
+    """A plain titled block: (heading, text, small label) per item. Text is already escaped."""
+    cells = "\n".join("<li>%s<strong>%s</strong><p>%s</p></li>" % (
+        "<span>%s</span>" % label if label else "", head, text) for head, text, label in items)
+    return """<section class="moved">
+<div class="mv-head"><h2>%s</h2>%s</div>
+<ul>
+%s
+</ul>
+</section>
+""" % (title, "<p>%s</p>" % note if note else "", cells)
+
+
+def recap(root):
+    """The daily recap and the dates to watch, from the same file that fills the source home page."""
+    try:
+        hero = json.loads((root / "data/home_hero.json").read_text(encoding="utf-8"))
+        e = lambda value: html.escape(str(value))
+        take = hero["recap"]["take"]
+        links = " · ".join('<a href="%s">%s</a>' % (e(x["href"]), e(x["label"])) for x in hero["recap"]["sources"])
+        today = [(e(x["head"]), e(x["text"]), "What moved") for x in hero["recap"]["signal"]]
+        today += [(e(x["tag"]), e(x["text"]), "What to ignore") for x in hero["recap"]["noise"]]
+        watch = [(e(x["head"]), e(x["if"]), e(x["when"])) for x in hero["watch"]["items"]]
+        return (moved("Market recap", e(hero["pulse"]["asof"]), today)
+                .replace("</div>\n<ul>", '</div>\n<p class="mv-take">%s</p>\n<p class="mv-src">%s</p>\n<ul>' % (e(take["text"]), links), 1)
+                + moved("What to watch", "Scenarios, not forecasts", watch))
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+
+
+def framework_notes(home):
+    grid = one(r'(<div class="frameworks-grid">.*</div>)\s*</div>\s*</main>', home)
+    items = [(h.strip(), t.strip(), "") for h, t in re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", grid, re.S)]
+    return moved("Active frameworks", "", items) if items else ""
+
+
+def market_read(home):
+    block = between(home, "<!-- market-read -->", "<!-- /market-read -->").replace('href="#calendar"', 'href="/tools/#calendar"')
+    items = [(dt, dd.strip(), "") for dt, dd in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", block, re.S)]
+    return moved("Today&rsquo;s market read", one(r'<p class="mr-stamp">(.*?)</p>', block), items) if items else ""
+
+
+def place_moved_sections(root, home):
+    return [insert(root / "briefs/index.html", '<ul class="brief-list">', recap(root)),
+            insert(root / "articles/frameworks/index.html", '<div class="lib-tools" id="lib-tools"', framework_notes(home))]
