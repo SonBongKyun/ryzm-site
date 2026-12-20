@@ -1932,6 +1932,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 .key[data-cat="FX"] { --fill: #55407d; }
 .key[data-cat="Credit"] { --fill: #d9cfbd; --ink: #17130b; }
 .key[data-cat="Commodities"] { --fill: #d08543; --ink: #17130b; }
+.key[data-cat="Crypto"] { --fill: #2b5f73; }
 .key[data-fill="close-us"] { --fill: #234a78; }
 .key[data-fill="close-korea"] { --fill: #a3200f; }
 .key[data-fill="brief"] { --fill: #e3bf78; --ink: #17130b; }
@@ -2030,6 +2031,9 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
 .src-list li::marker { color: var(--gold-2); }
 .src-list li:target { border-radius: 6px; background: rgba(214,179,106,.16); box-shadow: 0 0 0 6px rgba(214,179,106,.16); }
 .mv-go { margin-top: 10px !important; }
+.n-ticker .tk-term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.n-ticker .tk-terms { display: inline-flex; align-items: center; align-self: stretch; margin-left: auto; padding: 0 14px; color: var(--gold-2); font: 600 13px/1 var(--sans); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.n-ticker .tk-terms + .tk-sources { margin-left: 0; }
 .n-ticker .tk-sources { position: sticky; right: 0; z-index: 1; display: inline-flex; align-items: center; align-self: stretch; margin-left: auto; padding: 0 14px; background: #1b1e22; border-left: 1px solid var(--line); color: var(--gold-2); font: 600 13px/1 var(--sans); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .tbl table { width: 100%; border-collapse: collapse; color: var(--text-2); font: 400 15px/1.5 var(--sans); }

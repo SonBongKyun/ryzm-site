@@ -51,7 +51,7 @@ RULES = [
 ]
 CATEGORY = {
     "Korea": "seoul", "Equities": "wallst", "Tech": "datacenter", "Policy": "capitol", "Rates": "dollar",
-    "Funding": "dollar", "FX": "dollar", "Credit": "bank", "Commodities": "oil", "Frameworks": "bank",
+    "Funding": "dollar", "FX": "dollar", "Credit": "bank", "Crypto": "bitcoin", "Commodities": "oil", "Frameworks": "bank",
     "Korea Bridge": "seoul", "Research Summary": "wallst", "Market Close": "wallst",
 }
 DEFAULT = "news"

@@ -922,10 +922,11 @@ FOOTER = """<footer>
   <div class="footer-inner footer-v2">
     <div class="footer-brand">
       <div class="footer-logo">RYZM</div>
-      <p>Frameworks, not forecasts. How rates, dollar funding and FX move through global markets, with Korea as the early signal.</p>
+      <p>Frameworks, not forecasts. Korea as the early signal.</p>
     </div>
     <div class="footer-col" role="navigation" aria-label="Read">
       <div class="footer-h">Read</div>
+      <a href="/start/">Start here</a>
       <a href="/briefs/">Briefs</a>
       <a href="/notes/">Daily Briefs</a>
       <a href="/closes/">Market Closes</a>
@@ -1371,7 +1372,7 @@ def render_about(pg, url_map):
     content = pg["content"] if pg.get("ready") else sanitize(pg["content"], url_map)
     content = re.sub(r"^\s*<h2>\s*%s\s*</h2>\s*" % re.escape(esc(title)), "", content)
     content = rewrite_subscribe_hrefs(korea_based(content))
-    desc = "RYZM is an independent, Korea-based research publication covering US rates, dollar funding, FX and Korean markets."
+    desc = "Frameworks, not forecasts. Korea as the early signal. RYZM explains how US rates, dollar funding and FX move through global markets."
     ld = jsonld({
         "@context": "https://schema.org", "@type": "AboutPage", "@id": url, "url": url,
         "name": title, "description": desc, "inLanguage": "en-US",
@@ -1389,7 +1390,7 @@ def render_about(pg, url_map):
   <div class="dispatch-head">
     <div>
       <p class="dispatch-kicker">ABOUT RYZM</p>
-      <h1 class="title">Macro structure without the forecast noise.</h1>
+      <h1 class="title">Frameworks, not forecasts. <em>Korea as the early signal.</em></h1>
       <p class="dispatch-lead">RYZM is an independent, Korea-based research publication. We track what US rates, dollar funding and FX markets already price in, how those flows reach Korea and which data could change the picture.</p>
     </div>
     <section class="dispatch-box">
@@ -1397,6 +1398,10 @@ def render_about(pg, url_map):
       {form}
     </section>
   </div>
+  <section class="about-ryzm" id="meet-ryzm">
+    <h2>Meet RYZM</h2>
+    <p>RYZM is an illustrated character, not a real person. She is the voice of this publication: a Korean unni (언니, an older sister) who explains how rates, dollar funding and FX move through markets, with Korea as the early signal. She makes no forecasts and has no trading résumé to sell you. Judge her by the sources and the record on this site.</p>
+  </section>
   <h2>Three ways to use RYZM</h2>
   <ol class="dispatch-cards">
     <li><h3>Check the posture</h3><p>See where cross-asset risk and dollar liquidity sit today.</p><a href="/regime-dial/">Open Regime Dial</a></li>
@@ -1755,7 +1760,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
             urls.append((SITE + cat_href(c), cat_mod, "weekly"))
     urls += [(SITE + "/closes/", newest, "daily"), (SITE + "/archive/", newest, "daily"),
              (SITE + "/search/", today, None), (SITE + "/membership/", today, None),
-             (SITE + "/community-guidelines/", today, None),
+             (SITE + "/community-guidelines/", today, None), (SITE + "/start/", today, None),
              (SITE + "/regime-dial/", today, "daily"), (SITE + "/priced-in-map/", today, "daily"),
              (SITE + "/book/priced-in/", today, None),
              (SITE + "/regime/", today, "daily")]
@@ -1874,7 +1879,7 @@ def write_rss(arts, briefs):
         "<title>RYZM</title>",
         "<link>%s/</link>" % SITE,
         "<description>%s</description>" % esc(
-            "RYZM maps how US rates, dollar funding and FX move into Korean markets. Frameworks, not forecasts."),
+            "Frameworks, not forecasts. Korea as the early signal. RYZM explains how US rates, dollar funding and FX move through global markets."),
         "<language>en-us</language>",
         "<lastBuildDate>%s</lastBuildDate>" % pub(last),
     ]
