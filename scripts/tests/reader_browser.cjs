@@ -11,88 +11,51 @@ async function check(browser, width, height) {
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(10000);
   const box = selector => page.locator(selector).boundingBox();
-  async function visit(path) {
-    await page.goto(path, {waitUntil: 'domcontentloaded'});
-    await page.locator('.mkt-rail').waitFor();
+
+  for (const path of ['/subscribe/', '/briefs/', '/about/', '/regime-dial/', '/priced-in-map/', '/articles/frameworks/']) {
+    await page.goto(path, {waitUntil: 'load'});
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, path);
+    assert.equal(await page.locator('.mkt-rail, .mkt-toggle').count(), 0, path);
+    assert((await box('h1')).y <= 280, path);
+    const input = page.locator('.dispatch-box input');
+    if (path !== '/subscribe/') continue;
+    const field = await input.boundingBox(), button = await box('.dispatch-box button');
+    assert(field.y <= 400 && button.y + button.height < height, path);
+    // Exercise native validation and serialization without sending an address.
+    await input.fill('invalid');
+    assert.equal(await input.evaluate(el => el.checkValidity()), false);
+    await input.fill('reader+test@example.com');
+    assert.equal(await input.evaluate(el => el.checkValidity()), true);
+    assert.equal(await input.evaluate(el => new FormData(el.form).get('email')), 'reader+test@example.com');
   }
 
-  for (const path of ['/subscribe/', '/briefs/', '/about/', '/regime-dial/', '/priced-in-map/']) {
-    await visit(path);
-    const main = await box('main'), rail = await box('.mkt-rail');
-    assert(rail.y >= main.y + main.height - 1 || rail.x >= main.x + main.width - 1, path);
-    const tool = await page.locator('.tool-head').count();
-    // Section tabs sit above the heading on /briefs/ and the tools; the form must still fit the first screen.
-    assert((await box('h1')).y <= (tool ? 280 : path === '/briefs/' ? 220 : 140), path);
-    if (!tool) {
-      const input = page.locator('.dispatch-box input');
-      const field = await input.boundingBox();
-      const button = await box('.dispatch-box button');
-      assert(button.y + button.height < height && field.y + field.height < height, path);
-      if (path === '/subscribe/') assert(field.y <= 320 && button.y <= 420);
-      // Exercise native validation and serialization without sending an address.
-      await input.fill('invalid');
-      assert.equal(await input.evaluate(el => el.checkValidity()), false);
-      await input.fill('reader+test@example.com');
-      assert.equal(await input.evaluate(el => el.checkValidity()), true);
-      assert.equal(await input.evaluate(el => new FormData(el.form).get('email')), 'reader+test@example.com');
-    }
-    if (path === '/briefs/') assert((await page.locator('.brief-card').first().boundingBox()).y < height);
-  }
+  // What moved off the home page: recap and dates on Briefs, notes on Frameworks, market read on Tools.
+  await page.goto('/briefs/', {waitUntil: 'domcontentloaded'});
+  assert.deepEqual(await page.locator('.moved h2').allInnerTexts(), ['Market recap', 'What to watch']);
+  await page.goto('/articles/frameworks/', {waitUntil: 'domcontentloaded'});
+  assert.deepEqual(await page.locator('.moved h2').allInnerTexts(), ['Active frameworks']);
+  await page.goto('/tools/', {waitUntil: 'domcontentloaded'});
+  assert.equal(await page.locator('.moved').count(), 1);
+  await page.locator('#markets .mkt-rail').waitFor();
+  await page.locator('#markets').scrollIntoViewIfNeeded();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
 
-  const plain = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: {width, height} });
-  await plain.goto('/');
-  const state = await (await plain.request.get('/data/dashboard_state.json')).json();
-  assert.equal(await plain.locator('#proof-regime').innerText(), state.regime.label);
-  await plain.close();
-
-  await visit('/');
-  const input = await box('#intro-email');
-  assert(input.y + input.height < height);
-  if (mobile) {
-    assert(input.y <= 340);
-    assert((await box('.proof-snapshot')).y <= 520);
-    const lines = await page.locator('.intro-lead').evaluate(el =>
-      Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)));
-    assert(lines >= 2 && lines <= 4);
-  }
-  assert.equal(await page.locator('.intro form').getAttribute('action'),
-               await page.locator('.subscribe form').getAttribute('action'));
-  assert.equal(await page.locator('.proof-snapshot strong').innerText(),
-               await page.locator('#regime-name').textContent());
-  const sections = ['.intro', '#breaking', '.hh-pulse', '#cockpit', '.home-panels-wrap'];
-  const tops = await Promise.all(sections.map(async sel => (await box(sel)).y));
-  assert.deepEqual(tops, [...tops].sort((a,b) => a-b));
-  assert(tops[1] < height, JSON.stringify(tops));
-  if (mobile) await page.locator('.live-proof summary').click();
-  assert.equal(await page.locator('.proof-latest').getAttribute('href'),
-               await page.locator('#latest-brief-title + .panel-feature').evaluate(el => el.href));
-  if (mobile) await page.locator('.hh-schedule > summary').click();
-  await page.locator('.hh-ev > summary').first().click();
-  await page.locator('.hh-ev[open] .hh-if').first().waitFor();
-  // Old hash links and the four-item menu lead to the same views.
-  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['Feed', 'Briefs', 'Frameworks', 'Tools']);
-  await page.locator('header nav a').first().click();
-  await page.locator('#feed .sec-tabs a', {hasText: /^Breaking$/i}).click();
-  await page.locator('#breaking.tab-active').waitFor();
-  assert((await box('#breaking')).y < height);
-  assert.equal(await page.locator('header nav a.active').innerText(), 'Feed');
-  await page.goto('/#calendar');
-  await page.locator('#calendar.tab-active').waitFor();
-  assert.equal(await page.locator('header nav a.active').innerText(), 'Tools');
+  const state = await (await page.request.get('/data/dashboard_state.json')).json();
+  await page.goto('/', {waitUntil: 'load'});
+  assert.equal(await page.locator('.side-dial strong').innerText(), state.regime.label);
   // Past releases disappear, future ones stay: the same page seen before and after every event.
   for (const [year, shown] of [[2020, true], [2040, false]]) {
     const later = await browser.newPage({ baseURL, viewport: {width, height} });
     await later.clock.setFixedTime(new Date(Date.UTC(year, 0, 1)));
     // One fixed event, so the check still bites in a week without releases.
-    await later.route(url => ['/', '/tools/'].includes(url.pathname), async route => {
+    await later.route(url => url.pathname === '/tools/', async route => {
       const response = await route.fetch();
       const body = (await response.text()).replace('<div class="calendar-card">',
         '$&<div class="calendar-item" data-ts="2030-01-01T22:30:00+09:00"><div class="cal-time">Test</div></div>');
       await route.fulfill({ response, body });
     });
-    for (const path of ['/#calendar', '/tools/#calendar']) {
+    for (const path of ['/tools/#calendar']) {
       await later.goto(path, {waitUntil: 'domcontentloaded'});
       const items = later.locator('#calendar .calendar-item[data-ts]');
       assert(await items.count() > 0, path);
@@ -123,8 +86,8 @@ async function check(browser, width, height) {
     assert.equal(await page.locator('.mkt-rail').count(), 0, path);
     assert.equal(quotes.length, 0, path);
     assert((await toggle.boundingBox()).y < 240, path);
-    const text = await box('.prose, .brief-body'), side = width < 1100 ? 0 : (await box('body > header')).width;
-    const left = text.x - side, right = width - text.x - text.width;
+    const text = await box('.prose, .brief-body'), column = await box('main');
+    const left = text.x - column.x, right = column.x + column.width - text.x - text.width;
     assert(Math.abs(left - right) < 2 && text.width <= 762, path + JSON.stringify([left, right, text.width]));
     await toggle.click();
     await page.locator('.mkt-rail').waitFor();
@@ -139,7 +102,7 @@ async function check(browser, width, height) {
     page.off('request', track);
   }
   assert.deepEqual(errors, []);
-  console.log(width, 'passed', Object.fromEntries(sections.map((sel,i) => [sel,Math.round(tops[i])])));
+  console.log(width, 'passed');
   await page.close();
 }
 

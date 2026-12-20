@@ -1,0 +1,86 @@
+// The news-first home: topic chips, search, day labels, and key cards that open their row.
+(function () {
+  var list = document.querySelector('.news-list');
+  if (!list) return;
+  // Addresses of views that used to live on this page.
+  var moved = { '#calendar': '/tools/#calendar', '#frameworks': '/articles/frameworks/' };
+  function route() {
+    if (moved[location.hash]) location.replace(moved[location.hash]);
+  }
+  route();
+
+  var rows = Array.prototype.slice.call(list.querySelectorAll('li[data-cat]'));
+  var days = Array.prototype.slice.call(list.querySelectorAll('.n-day'));
+  var chips = document.querySelectorAll('.chip');
+  var box = document.getElementById('n-q');
+  var more = document.getElementById('n-more');
+  var none = document.getElementById('n-none');
+  var keys = document.querySelector('.n-keys');
+  var category = 'All';
+  var expanded = false;
+  var text = rows.map(function (row) { 
+    return [].map.call(row.querySelectorAll('strong, .n-tag, .n-src'), function (n) { return n.textContent; }).slice(0, 3).join(' ').toLowerCase();
+  });
+
+  function apply() {
+    var query = box.value.trim().toLowerCase();
+    var filtering = category !== 'All' || query !== '';
+    var shown = 0, late = 0;
+    rows.forEach(function (row, i) {
+      var match = (category === 'All' || row.dataset.cat === category) && text[i].indexOf(query) !== -1;
+      var held = match && !filtering && !expanded && row.classList.contains('n-late');
+      row.hidden = !match || held;
+      if (match && !held) shown++;
+      if (held) late++;
+    });
+    // A day heading stays while it still has a visible row below it.
+    days.forEach(function (day) {
+      var next = day.nextElementSibling;
+      while (next && !next.classList.contains('n-day') && next.hidden) next = next.nextElementSibling;
+      day.hidden = !next || next.classList.contains('n-day');
+    });
+    if (more) more.hidden = late === 0;
+    if (keys) keys.hidden = filtering;
+    none.hidden = shown > 0;
+    none.textContent = shown ? '' : 'No recent headline matches. Try another topic, or open all updates below.';
+    chips.forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.cat === category)); });
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { category = chip.dataset.cat; apply(); });
+  });
+  box.addEventListener('input', apply);
+  if (more) more.addEventListener('click', function () {
+    var first = list.querySelector('li[data-cat].n-late');
+    expanded = true;
+    apply();
+    var target = first && (first.querySelector('summary') || first);
+    if (target) target.focus({ preventScroll: true });
+  });
+
+  function openRow() {
+    var row = /^#n-\w+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (!row) return;
+    if (row.hidden) { category = 'All'; box.value = ''; expanded = true; apply(); }
+    var details = row.querySelector('details');
+    if (details) details.open = true;
+    row.scrollIntoView({ block: 'center' });
+  }
+  document.querySelectorAll('.key').forEach(function (card) {
+    card.addEventListener('click', function () { setTimeout(openRow); });
+  });
+  window.addEventListener('hashchange', function () { route(); openRow(); });
+
+  // Headlines are dated in Korea time, so "Today" is the Korean date for every reader.
+  function label(offset) {
+    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'Asia/Seoul' })
+      .format(new Date(Date.now() - offset * 864e5));
+  }
+  var names = {};
+  names[label(1)] = 'Yesterday';
+  names[label(0)] = 'Today';
+  list.querySelectorAll('[data-day]').forEach(function (heading) {
+    if (names[heading.dataset.day]) heading.textContent = names[heading.dataset.day] + ' · ' + heading.dataset.day;
+  });
+  apply();
+  openRow();
+})();

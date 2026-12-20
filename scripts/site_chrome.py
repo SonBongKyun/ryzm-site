@@ -3,9 +3,9 @@
 Every page shows the same four menu items: Feed, Briefs, Frameworks, Tools.
 Each item groups older pages with a row of tabs, so no old URL changes:
 
-    Feed        /#feed (RYZM View), /#breaking
-    Briefs      /briefs/, /closes/, /notes/
-    Frameworks  /articles/frameworks/, /articles/ and its topic pages
+    Feed        / (headlines), /updates/ (every update; both built at deploy time)
+    Briefs      /briefs/, /closes/
+    Frameworks  /articles/frameworks/, /articles/ and its topic pages, /notes/
     Tools       /tools/ (built at deploy time), /regime-dial/, /priced-in-map/, calendar, /regime/
 
 The page builders import this module. To push a menu change to the pages that are
@@ -24,7 +24,7 @@ X_URL = "https://x.com/ryzm6121"
 
 # (section, label, href)
 MENU = (
-    ("feed", "Feed", "/#feed"),
+    ("feed", "Feed", "/"),
     ("briefs", "Briefs", "/briefs/"),
     ("frameworks", "Frameworks", "/articles/frameworks/"),
     ("tools", "Tools", "/tools/"),
@@ -33,7 +33,7 @@ MENU = (
 HOME_VIEWS = {"feed": "feed breaking", "frameworks": "frameworks", "tools": "calendar"}
 
 TABS = {
-    "feed": (("RYZM View", "/#feed"), ("Breaking", "/#breaking")),
+    "feed": (("Latest", "/"), ("All updates", "/updates/")),
     "briefs": (("Korea Bridge", "/briefs/"), ("Market Closes", "/closes/")),
     "frameworks": (("Frameworks", "/articles/frameworks/"), ("Articles", "/articles/"), ("Notes", "/notes/")),
     "tools": (("Overview", "/tools/"), ("Regime Dial", "/regime-dial/"), ("Priced-In Map", "/priced-in-map/"),
@@ -43,6 +43,15 @@ TABS = {
 # Words dropped from a tab on phones, so the five Tools tabs fit a 390px screen.
 SHORT = {"Regime Dial": '<span class="st-wide">Regime </span>Dial',
          "Priced-In Map": 'Priced-In<span class="st-wide"> Map</span>'}
+
+ICONS = {
+    "feed": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    "briefs": '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',
+    "frameworks": '<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',
+    "tools": '<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/>',
+}
+ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">%s</svg>')
 
 X_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">'
           '<path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7'
@@ -82,21 +91,22 @@ def header(section=None, home=False):
     for key, label, href in MENU:
         attrs = ""
         if home:
-            href = href.replace("/#", "#")
+            href = "#feed" if key == "feed" else href
             attrs = ' data-tab-link="feed"' if key == "feed" else ""
             if key in HOME_VIEWS:
                 attrs += ' data-views="%s"' % HOME_VIEWS[key]
         elif key == section:
             attrs = ' class="active"'
-        rows.append('      <a href="%s"%s>%s</a>' % (href, attrs, label))
+        rows.append('      <a href="%s"%s>%s<span>%s</span></a>' % (href, attrs, ICON % ICONS[key], label))
     return """<header>
   <div class="header-top">
     <a class="logo" href="/"%s>RY<span>ZM</span></a>
-    <nav>
+    <p class="header-tag">US rates, dollar funding, FX and Korea</p>
+    <nav aria-label="Main">
 %s
     </nav>
     <div class="header-foot">
-      <a class="header-cta" href="/subscribe/">Subscribe</a>
+      <a class="header-cta" href="/subscribe/">Subscribe<span class="hc-free"> free</span></a>
       <a class="header-x" href="%s" target="_blank" rel="noopener" aria-label="RYZM on X (opens in a new tab)">%s</a>
     </div>
   </div>

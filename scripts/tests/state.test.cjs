@@ -123,7 +123,7 @@ test('resize coalesces redraws and clears old tap timer', async () => {
 
 function rail() {
   const p = page();
-  p.doc.selectors['body > .home-hero'] = [p.doc.appendChild(new Element())];
+  p.add('markets');
   p.run('assets/js/rail.js');
   return p;
 }

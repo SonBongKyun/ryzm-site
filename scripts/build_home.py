@@ -1,7 +1,8 @@
-"""Split the deploy copy only. Publishers keep all cards in the source index.
+"""Build the deploy copy only. Publishers keep every row and card in the source index.
 
-The Feed tab is hidden on the landing page. Serve its contents as a linked,
-crawlable HTML page, also used by the tab. No second feed format or data file.
+index.html becomes the news-first home (news_home.py). The Feed cards move to
+/updates/, a crawlable HTML page. The recap and the framework notes of the source
+page move to /briefs/ and /articles/frameworks/, the market read to /tools/.
 
 The Tools page (/tools/) is written here too, from the home calendar and the
 published dashboard state, so both stay current with every deploy.
@@ -11,6 +12,7 @@ import json
 from pathlib import Path
 import re
 
+import news_home
 import site_chrome
 
 
@@ -98,7 +100,8 @@ def tools_main(home, state):
         else '<p class="cal-note">No releases are scheduled right now.</p>'
     # The pipeline may publish no bubbles, no dial, or a kept dial marked stale.
     dial = state.get("compass") or {}
-    bubbles = [b for b in (state.get("bubble_map") or {}).get("bubbles") or [] if not b.get("stale")]
+    bubbles = [b for b in (state.get("bubble_map") or {}).get("bubbles") or []
+               if not b.get("stale") and isinstance(b.get("tension"), (int, float))]
     bubbles.sort(key=lambda b: -b["tension"])
     top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], round(b["tension"]))) for b in bubbles[:3])
     stamp = html.escape(dial.get("snapshot_stamp") or state.get("as_of") or "")
@@ -122,6 +125,7 @@ def tools_main(home, state):
         card("/regime/", "Ledger", "Every past reading",
              "Each published dial reading, kept in order. A record, not a forecast.", "Public archive"),
     ))
+    read = news_home.market_read(home, dial)
     return f"""<div class="tools-hub">
 {site_chrome.tabs("tools", "Overview")}
 <h1 class="page-title">Tools</h1>
@@ -129,10 +133,11 @@ def tools_main(home, state):
 <div class="tool-cards">
 {cards}
 </div>
-<section id="calendar">
+{read}<section id="calendar">
 <h2>Macro calendar</h2>
 {calendar}
 </section>
+<section id="markets"></section>
 </div>
 <script>
 (function () {{
@@ -171,37 +176,67 @@ def build(root):
         raise ValueError("Missing or incomplete feed cards")
 
     filters = home[home.index('<div class="feed-filters">'):start]
-    home = home[:start] + FEED + '</div>\n      ' + home[end:]
-    # The static link works without JS. refresh.js restores the in-page tab.
-    home = home.replace('href="#feed"', f'href="{UPDATES}" data-feed-link')
     before, css = home.split("<style>", 1)
     css, after = css.split("</style>", 1)
-    home = before + CSS + after
-    # Strip indentation before tags only, leaving the publisher's rows intact.
-    home = re.sub(r"^ +(?=<)", "", home, flags=re.M)
-
-    styles = "\n".join(re.findall(r'<link [^>]*rel="(?:preconnect|stylesheet)"[^>]*>', home))
+    page_styles = "\n".join(re.findall(r'<link [^>]*rel="(?:preconnect|stylesheet)"[^>]*>', before + CSS + after))
     bottom = page_bottom(home)
-    header = site_chrome.header("feed").replace(
-        'href="/#feed" class="active"', f'href="{UPDATES}" class="active" aria-current="page"')
+    state = json.loads((root / "data/dashboard_state.json").read_text(encoding="utf-8"))
+
     updates = shell(
-        page_metadata(URL, TITLE, DESCRIPTION, "Market updates"), styles, header,
+        page_metadata(URL, TITLE, DESCRIPTION, "Market updates"), page_styles, site_chrome.header("feed"),
         f"""<div id="feed" class="tab-section tab-active">
-{site_chrome.tabs("feed", "RYZM View").replace("/#feed", UPDATES)}
+{site_chrome.tabs("feed", "All updates")}
 <h1>Market updates</h1>
 {filters}{feed}
 </div>""", bottom, body_class=' class="tab-mode"',
         scripts="""<script src="/assets/js/refresh.js" defer></script>
 <noscript><style>.feed-filters { display: none; }</style></noscript>""")
-    state = json.loads((root / "data/dashboard_state.json").read_text(encoding="utf-8"))
-    tools = shell(page_metadata(SITE + TOOLS, TOOLS_TITLE, TOOLS_DESCRIPTION, "Tools"), styles,
-                  site_chrome.header("tools"), tools_main(home, state), bottom)
+    tools = shell(page_metadata(SITE + TOOLS, TOOLS_TITLE, TOOLS_DESCRIPTION, "Tools"), page_styles,
+                  site_chrome.header("tools"), tools_main(home, state), bottom,
+                  scripts='<script src="/assets/js/rail.js" defer></script>')
+    news = landing(before, after, news_home.render(home, state, news_home.load_picks(root),
+                                                   feed.count('<article class="card"')), bottom)
     archive.parent.mkdir(exist_ok=True)
     hub.parent.mkdir(exist_ok=True)
+    news_home.place_moved_sections(root, home)
     hub.write_text(tools, encoding="utf-8", newline="\n")
     sheet.write_text(css, encoding="utf-8", newline="\n")
     archive.write_text(updates, encoding="utf-8", newline="\n")
-    page.write_text(home, encoding="utf-8", newline="\n")
+    page.write_text(news, encoding="utf-8", newline="\n")
+
+
+def live_graph(m):
+    """Search data for the news home: no article list and no fixed date, because neither is on the page."""
+    try:
+        data = json.loads(m.group(2))
+        data["@graph"] = [node for node in data["@graph"] if node.get("@type") != "ItemList"]
+        for node in data["@graph"]:
+            node.pop("dateModified", None)
+        return m.group(1) + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + m.group(3)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return m.group(0)
+
+
+def landing(before, after, main, bottom):
+    """The source head (metadata, JSON-LD, icons, analytics) around the news-first body."""
+    head = before + CSS + after[:after.index("</head>")]
+    head = head.replace('<link rel="stylesheet" href="/assets/css/thumbs.css">\n', "")  # no photos here
+    head = head.replace('<script defer src="/assets/js/rail.js"></script>\n', "")
+    head = re.sub(r'<script>if \("IntersectionObserver" in window\).*?</script>\n', "", head)
+    head = re.sub(r'(<script type="application/ld\+json" id="ryzm-jsonld">)(.*?)(</script>)', live_graph, head, flags=re.S)
+    return f"""{head.rstrip()}
+<link rel="stylesheet" href="/assets/css/news.css">
+<script src="/assets/js/news.js" defer></script>
+</head>
+<body class="news-home">
+{site_chrome.header("feed").replace('href="/" class="active"', 'href="/" class="active" aria-current="page"')}
+<main id="main">
+{main}
+</main>
+{bottom}
+</body>
+</html>
+"""
 
 
 if __name__ == "__main__":

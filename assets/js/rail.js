@@ -167,19 +167,16 @@
     return section;
   }
 
-  const homeHero = document.querySelector("body > .home-hero");
-  const main = document.querySelector("body > main");
   // Reading pages start without the panel. It is built, and TradingView is
   // loaded, only after the reader opens it with the Markets button.
   const reading = /^\/(articles|briefs|notes)\/[^/]+\//.test(location.pathname) &&
     document.querySelector("main > :is(.article-wrap, .briefs-wrap):has(> article)");
-  // Other pages keep their heading ahead of the inline panel on small screens.
-  // The wide layout pins the same panel to the right.
-  const anchor = homeHero || main || document.querySelector("body > header");
-  if (!anchor || document.querySelector(".mkt-rail, .mkt-toggle")) return;
+  // The Tools page shows the same panel as a section. Lists and the home page have none.
+  const section = document.getElementById("markets");
+  if (document.querySelector(".mkt-rail, .mkt-toggle")) return;
 
   if (reading) addToggle(reading);
-  else mount(anchor);
+  else if (section) mount(section);
 
   function addToggle(column) {
     const bar = el("div", "read-bar");
@@ -204,8 +201,7 @@
   }
 
   function mount(anchor, onClose) {
-    const wide = matchMedia(homeHero || document.querySelector("section.ryzm-dash, .layout")
-      ? "(min-width: 1680px)" : "(min-width: 1400px)");
+    const wide = matchMedia("(min-width: 1400px)");
     const rail = el("aside", "mkt-rail");
     rail.setAttribute("aria-label", "Markets");
     const head = el("div", "mkr-head");
@@ -226,7 +222,7 @@
     const funding = el("section", "mkr-funding");
     funding.hidden = true;
     const quotes = el("details", "mkr-quotes");
-    quotes.open = wide.matches || !!homeHero || !!onClose;
+    quotes.open = true;
     const chartSection = widgetSection("mkr-chart", "Price chart", "Loading chart…");
     const listSection = widgetSection("mkr-list", "Market quotes", "Loading quotes…");
     const credit = el("p", "tradingview-widget-copyright mkr-credit");
@@ -237,10 +233,11 @@
     credit.append(link, document.createTextNode(" · quotes may be delayed"));
     quotes.append(el("summary", "mkr-summary", "Market charts & quotes"), chartSection, credit, funding, listSection);
     rail.append(head, quotes);
-    anchor.after(rail);
+    if (onClose) anchor.after(rail);
+    else anchor.append(rail);
 
     function setLayout() {
-      const pinned = wide.matches && !rail.hidden;
+      const pinned = !!onClose && wide.matches && !rail.hidden;
       document.documentElement.classList.toggle("has-market-rail", pinned);
       if (pinned) {
         quotes.open = true;

@@ -35,4 +35,4 @@ class RailTest(unittest.TestCase):
         for path in ("/", "/articles/", "/briefs/", "/notes/", "/closes/", "/regime-dial/", "/about/"):
             self.assertNotRegex(path, pattern)
         # Opening is the only way to build the panel there.
-        self.assertIn("if (reading) addToggle(reading);\n  else mount(anchor);", js)
+        self.assertIn("if (reading) addToggle(reading);\n  else if (section) mount(section);", js)
