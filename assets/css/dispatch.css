@@ -70,3 +70,15 @@
   .dispatch-notes { gap: 0; }
   .dispatch-links { gap: 10px 16px; }
 }
+/* Meet RYZM (About, Start here) and the Start here lists */
+.about-ryzm { max-width: 72ch; }
+.about-ryzm p { margin: 0 0 12px; }
+.about-ryzm a, .start-read a { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+.start-read { display: grid; gap: 10px; padding-left: 20px; max-width: 72ch; }
+.start-read strong { color: var(--ink); }
+.start-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin: 0; }
+.start-terms div { padding: 12px 0; border-top: 1px solid var(--border); }
+.start-terms dt { color: var(--ink); font: 600 14px/1.4 var(--mono); }
+.start-terms dd { margin: 4px 0 0; }
+.start-fine { margin-top: 28px; color: var(--text-muted); font-size: 14px; }
+@media (max-width: 700px) { .start-terms { grid-template-columns: minmax(0, 1fr); } }

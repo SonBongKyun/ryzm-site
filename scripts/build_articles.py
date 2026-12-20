@@ -926,6 +926,7 @@ FOOTER = """<footer>
     </div>
     <div class="footer-col" role="navigation" aria-label="Read">
       <div class="footer-h">Read</div>
+      <a href="/start/">Start here</a>
       <a href="/briefs/">Briefs</a>
       <a href="/notes/">Daily Briefs</a>
       <a href="/closes/">Market Closes</a>
@@ -1759,7 +1760,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
             urls.append((SITE + cat_href(c), cat_mod, "weekly"))
     urls += [(SITE + "/closes/", newest, "daily"), (SITE + "/archive/", newest, "daily"),
              (SITE + "/search/", today, None), (SITE + "/membership/", today, None),
-             (SITE + "/community-guidelines/", today, None),
+             (SITE + "/community-guidelines/", today, None), (SITE + "/start/", today, None),
              (SITE + "/regime-dial/", today, "daily"), (SITE + "/priced-in-map/", today, "daily"),
              (SITE + "/book/priced-in/", today, None),
              (SITE + "/regime/", today, "daily")]

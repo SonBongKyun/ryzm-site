@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import common as c  # noqa: E402
 import site_chrome  # noqa: E402
+import glossary  # noqa: E402
 
 ROOT = os.path.dirname(c.DATA)
 SHELL = os.path.join(ROOT, "about", "index.html")
@@ -661,6 +662,8 @@ def build_regime_dial(state):
     drivers_inline = " ".join(d.get("text", "") for d in drivers[:3])
     note_text = (rg.get("note") or {}).get("text") or ""
     quad_read = " ".join(quad.get("read") or [])
+    plain = glossary.REGIME_PLAIN.get(rg.get("quadrant") or "")
+    plain_html = ('    <p class="rg-plain"><strong>In plain words:</strong> %s</p>\n' % html.escape(plain)) if plain else ""
     prev = cp.get("prev_needle")
     prev_str = (
         " (1W ago: rates %s, liquidity %s)" % (_sgn(prev["y"]), _sgn(prev["x"]))
@@ -775,7 +778,7 @@ def build_regime_dial(state):
     <p>%s: Rate pressure stands at %s and liquidity flow stands at %s on a -50 to +50 scale%s.</p>
     <p>Primary 20-session drivers: %s</p>
     <p>%s %s</p>
-  </section>
+%s  </section>
   <!-- /regime-dial-summary -->
 
   <article class="tool-prose">
@@ -833,6 +836,7 @@ def build_regime_dial(state):
         html.escape(drivers_inline),
         html.escape(quad_read),
         html.escape(note_text),
+        plain_html,
         faq_html,
         _subscribe_block("sub-email-dial"),
         json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),

@@ -18,6 +18,7 @@ import re
 from urllib.parse import urlsplit
 
 import color_cards
+import glossary
 
 ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
 FIRST = 20          # rows shown before "Show more headlines"
@@ -204,7 +205,11 @@ def quote_basis(ticker):
     """Every number says what it is: an official daily figure, a close or a delayed quote. The link opens the source table."""
     ticker = re.sub(r'(<span class="ticker-item"><strong>(?:US\w+|SOFR|ON RRP)</strong>[^<]*<em>[^<]*</em>)(</span>)',
                     r'\1 <small class="tk-basis">official</small>\2', ticker)
-    return ticker + '<a class="tk-sources" href="/tools/#sources">Sources</a>' if ticker else ""
+    ticker = re.sub(r'<span class="ticker-item"><strong>([^<]+)</strong>',
+                    lambda m: '<span class="ticker-item"><strong><abbr title="%s">%s</abbr></strong>' % (html.escape(glossary.TERM[m[1]]), m[1])
+                    if m[1] in glossary.TERM else m[0], ticker)
+    return (ticker + '<a class="tk-terms" href="/start/#terms">Terms</a>'
+            '<a class="tk-sources" href="/tools/#sources">Sources</a>') if ticker else ""
 
 
 def render(home, state, picks, total):
