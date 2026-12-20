@@ -159,10 +159,6 @@ body > header nav a.active { background: none !important; color: var(--ink) !imp
   }
   body > header .logo { padding: 0 6px; margin-bottom: 28px; }
   body > header nav { flex-direction: column; align-items: stretch; gap: 2px; overflow: visible; width: auto; margin: 0; }
-  body > header nav::before {
-    content: "Sections"; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--text-muted); padding: 0 12px 14px;
-  }
   body > header nav a {
     padding: 8px 12px; min-height: 36px; font-size: 14.5px; font-weight: 500;
     border-left: 2px solid transparent; border-radius: 0;
@@ -606,7 +602,7 @@ html::before {
 
 /* ==========================================================================
    v7: a purposeful desktop sidebar. Subscribe sits in a compact footer
-   block; the nav is grouped. Mobile (below 1100px) is unchanged.
+   block (v14 sets the four-item menu). Mobile (below 1100px) is unchanged.
    ========================================================================== */
 @media (min-width: 1100px) {
   body > header {
@@ -622,33 +618,8 @@ html::before {
   body > header nav {
     display: flex; flex-direction: column; margin-top: 14px; gap: 1px;
   }
-  /* Home sections first (Feed, Breaking, Calendar), then the library */
-  body > header nav a:nth-child(1),
-  body > header nav a:nth-child(2) { order: 1; }
-  body > header nav a:nth-child(7) { order: 2; }
-  body > header nav a:nth-child(3),
-  body > header nav a:nth-child(4),
-  body > header nav a:nth-child(5),
-  body > header nav a:nth-child(6) { order: 3; }
-  body > header nav::before {
-    content: "Home"; order: 1;
-    font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--text-muted); padding: 0 12px 8px;
-  }
   body > header nav a {
     padding: 7px 12px; min-height: 34px; font-size: 14.5px;
-  }
-  /* Library label sits above Articles, after the Home group */
-  body > header nav a:nth-child(3) {
-    margin-top: 28px; position: relative;
-  }
-  body > header nav a:nth-child(3)::before {
-    content: "Library" !important; display: block !important;
-    position: absolute; left: 12px; top: -18px;
-    width: auto !important; height: auto !important; background: none !important; border: 0 !important;
-    box-shadow: none !important; font-family: var(--mono); font-size: 10.5px; font-weight: 500;
-    letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); line-height: 1;
-    padding: 0; margin: 0;
   }
   /* Subscribe docks at the bottom, with a quiet line and a one-line value prop */
   body > header .header-cta {
@@ -1293,7 +1264,7 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible { outline-color: var(--gold) !important; }
 
 /* chrome: sidebar, top bar, ticker */
-body > header { background: rgba(11,12,14,.92) !important; }
+body > header { background: #0b0c0e !important; }
 @media (min-width: 1100px) { body > header { background: #0e1012 !important; border-right: 1px solid var(--line) !important; } }
 .ticker-bar { background: #0e1012 !important; border-bottom: 1px solid var(--line) !important; }
 .ticker-item strong { background: transparent !important; color: var(--gold-2) !important; border-color: rgba(214,179,106,.35) !important; }
@@ -1800,3 +1771,176 @@ body:has(> section.market-read) > .intro .intro-lead { display: block !important
   .hh-cards { gap: 12px; }
   .hh-take { font-size: 16px !important; line-height: 1.45 !important; }
 }
+
+/* ==========================================================================
+   v14 (2026-12-20): four menu items, section tabs, a quiet Subscribe, and a
+   reading mode. Flat surfaces, thin serif display type and small mono labels.
+   The markup comes from scripts/site_chrome.py.
+   ========================================================================== */
+
+/* ---------- sidebar foot: outline Subscribe and the X link ---------- */
+.header-foot { display: flex; align-items: center; gap: 8px; }
+body > header .header-cta, body > header .header-x {
+  box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center;
+  min-height: 42px; margin: 0; border-radius: 8px !important; transform: none !important;
+  background: transparent !important; box-shadow: none !important; border: 1px solid rgba(214,179,106,.38) !important;
+  color: var(--gold-2) !important; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+body > header .header-cta { width: auto; padding: 0 16px; font: 500 14px/1 var(--sans); }
+body > header .header-cta::before, body > header .header-cta::after { content: none !important; display: none !important; }
+body > header .header-x { flex: none; width: 42px; border-color: var(--line-2) !important; color: var(--text-2) !important; }
+body > header .header-cta:hover, body > header .header-x:hover {
+  background: rgba(214,179,106,.1) !important; border-color: rgba(214,179,106,.65) !important; color: var(--gold-2) !important;
+}
+@media (min-width: 1100px) {
+  body > header nav { margin-top: 18px; gap: 4px; }
+  body > header nav a { min-height: 42px; padding: 0 12px; font-size: 15.5px; border-radius: 0 8px 8px 0; }
+  body > header nav a:hover { background: rgba(236,229,214,.04) !important; }
+  body > header nav a.active { border-left-color: var(--gold) !important; background: rgba(214,179,106,.07) !important; }
+  .header-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-2); }
+  body > header .header-cta { flex: 1; margin: 0; }
+}
+@media (max-width: 1099px) {
+  body > header .header-foot { margin-left: auto; }
+  body > header .header-cta, body > header .header-x { min-height: 40px; }
+  body > header .header-x { width: 40px; }
+  body > header nav { justify-content: flex-start; }
+}
+@media (max-width: 430px) {
+  body > header nav a { flex: 1; justify-content: center; padding-left: 4px; padding-right: 4px; }
+}
+
+/* ---------- section tabs ---------- */
+.sec-tabs {
+  display: flex; gap: 4px 26px; max-width: 100%; margin: 0 0 30px; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--line-2); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.sec-tabs::-webkit-scrollbar { display: none; }
+.sec-tabs a {
+  display: inline-flex; align-items: center; flex: none; min-height: 44px; margin-bottom: -1px;
+  border-bottom: 2px solid transparent; color: var(--text-muted) !important; text-decoration: none !important; white-space: pre;
+  transition: color .2s ease, border-color .2s ease;
+}
+.sec-tabs a:hover { color: var(--text) !important; }
+.sec-tabs a.active { color: var(--gold-2) !important; border-bottom-color: var(--gold); }
+.sec-tabs a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -2px; }
+body:not(.tab-mode) .tab-section > .sec-tabs { display: none; }
+body.tab-mode .tab-section > .sec-tabs + .section-title { display: none; }
+@media (max-width: 720px) { .sec-tabs { gap: 4px 20px; margin-bottom: 22px; font-size: 11.5px; } }
+@media (max-width: 480px) {
+  .st-wide { display: none; }
+  .sec-tabs[aria-label^="Tools"] { gap: 4px 14px; letter-spacing: .04em; }
+}
+/* Both Feed tabs share one flat column, so switching between them does not move the page. */
+body.tab-mode:has(> section.market-read) #breaking.tab-active {
+  max-width: 920px !important; padding: 24px 0 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+}
+#feed > h1, main #feed > h1 { font: 400 42px/1.1 var(--display) !important; letter-spacing: -.01em !important; }
+/* Past releases carry the hidden attribute; the card layout must not undo it. */
+.calendar-item[hidden] { display: none !important; }
+
+/* ---------- Tools page ---------- */
+.tools-hub { max-width: 1000px; margin: 0 auto; padding-top: 36px; }
+.tools-hub #calendar { position: static !important; margin: 0 !important; scroll-margin-top: 24px; }
+@media (max-width: 1099px) { .tools-hub #calendar { scroll-margin-top: 130px; } }
+.tools-hub #calendar .calendar-item { padding: 20px !important; }
+.tools-hub .page-lead { margin: 14px 0 30px; color: var(--text-2); font-size: 17px; line-height: 1.6; }
+.tools-hub h1.page-title { margin: 0; }
+.tools-hub h2 { margin: 56px 0 18px; font: 400 32px/1.1 var(--display); }
+.tool-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tool-card {
+  display: flex; flex-direction: column; gap: 12px; min-height: 250px; padding: 26px; border-radius: 16px;
+  background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; transition: background-color .2s ease, border-color .2s ease;
+}
+.tool-card:hover { background: var(--surface-3); border-color: rgba(214,179,106,.4); }
+.tool-card:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+.tc-kicker, .tc-foot { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-2); }
+.tc-foot { margin-top: auto; color: var(--text-muted); }
+.tool-card strong { font: 400 34px/1.02 var(--display); color: var(--text); letter-spacing: -.01em; }
+.tc-text { font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+@media (max-width: 860px) { .tools-hub { padding-top: 12px; } .tool-cards { grid-template-columns: minmax(0, 1fr); } .tool-card { min-height: 0; } }
+
+/* ---------- RYZM originals: typography cards instead of stock photos ----------
+   --tk text, --ta line art, --tb background and an optional --thumb illustration
+   come from scripts/pipeline/thumbs.py (data/thumbs.json). A page without a rule
+   still gets a RYZM card. The text is decorative, so it has an empty alternative. */
+:root { --card-art: url("/assets/img/cards/rings.svg"); }
+:is(.item, .brief-card, .rel-item, .feat-item, .panel-feature)::before, .fw-card::after {
+  content: var(--tk, "RYZM"); box-sizing: border-box; display: flex; align-items: flex-end; overflow: hidden;
+  white-space: pre-line; text-align: left; font: 400 27px/.98 var(--display); letter-spacing: -.01em; color: #efe8da;
+  padding: 14px 15px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(236,229,214,.07); filter: none !important;
+  background: var(--thumb, var(--ta, var(--card-art))) center / cover no-repeat var(--tb, #16181b);
+}
+@supports (content: "a" / "") {
+  :is(.item, .brief-card, .rel-item, .feat-item, .panel-feature)::before, .fw-card::after { content: var(--tk, "RYZM") / ""; }
+}
+/* The date and tags sit above the title, never under the card. */
+.item { grid-template-areas: none !important; row-gap: 8px; padding: 24px 0; }
+.item > .meta { grid-area: 1 / 2 !important; flex-direction: row; flex-wrap: wrap; align-items: center; padding-top: 0; }
+.item > h2 { grid-area: 2 / 2 !important; }
+.item > p { grid-area: 3 / 2 !important; }
+.item::before { grid-row: 1 / span 4; }
+.brief-card::before { font-size: 30px; }
+.panel-feature::before { font-size: 44px; padding: 20px 22px; border-radius: 14px; }
+.rel-item::before { font-size: 15px; padding: 8px 9px; border-radius: 8px; }
+.feat-item::before { font-size: 15.5px; padding: 8px 9px; border-radius: 8px; }
+.fw-card::after { font-size: 46px; padding: 22px; border-radius: 12px 12px 0 0; }
+.hh-recap::before { background: linear-gradient(180deg, transparent 35%, rgba(19,21,24,.92)), url("/assets/img/cards/session-us.svg") center 40% / cover no-repeat #161a20; filter: none; box-shadow: none; }
+@media (hover: hover) { :is(.item, .brief-card, .panel-feature):hover::before { filter: brightness(1.12) !important; } }
+@media (max-width: 720px) {
+  .item::before, .brief-card::before { font-size: 46px; padding: 20px 22px; border-radius: 14px; aspect-ratio: 2 / 1; }
+  .panel-feature::before { font-size: 46px; padding: 20px 22px; aspect-ratio: 2 / 1; }
+  .item > :is(.meta, h2, p) { grid-area: auto / 1 !important; }
+  .item::before { grid-area: 1 / 1; }
+}
+
+/* ---------- reading mode: one centred column, magazine type ---------- */
+:root { --read: 700px; }
+main > .article-wrap, .briefs-wrap:has(> article) { width: 100%; max-width: var(--read); margin: 0 auto; }
+.briefs-wrap:has(> article) { padding: 0 0 48px; }
+:is(main:has(> .article-wrap), .briefs-wrap:has(> article)) > :is(.related, .subscribe, .origin, .brief-related) { max-width: var(--read); margin-left: auto; margin-right: auto; }
+.read-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 10px; }
+.read-bar > :is(.back, .brief-crumb) { min-width: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; }
+.mkt-toggle, .mkr-close {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: transparent; color: var(--text-2); cursor: pointer;
+  font: 500 12px/1 var(--mono); letter-spacing: .06em; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.mkt-toggle:hover, .mkr-close:hover, .mkt-toggle[aria-expanded="true"] { border-color: rgba(214,179,106,.5); color: var(--gold-2); background: rgba(214,179,106,.08); }
+.mkt-toggle svg { width: 14px; height: 14px; }
+.mkr-close { min-height: 36px; padding: 0 12px; }
+.mkt-rail[hidden] { display: none !important; }
+.article-wrap > .mkt-rail, .briefs-wrap > .mkt-rail { width: 100%; margin: 0 0 24px; }
+:is(.article-wrap > article > .article-head, .briefs-wrap > article > .brief-head) { padding: 22px 0 30px; margin: 0 0 38px; border-bottom: 1px solid var(--line-2) !important; max-width: none; }
+.article-wrap > article h1.title, .briefs-wrap > article .brief-title {
+  font-size: clamp(38px, 4.3vw, 62px) !important; line-height: 1.02 !important; letter-spacing: -.018em !important; text-wrap: balance;
+}
+.briefs-wrap > article .brief-title { margin: 8px 0 22px; }
+.briefs-wrap > article .brief-desc { font-size: 20px; line-height: 1.5; color: var(--text-2); margin-bottom: 22px; }
+.briefs-wrap > article .brief-meta { border: 0; padding: 0; }
+.article-wrap > article > .prose, .briefs-wrap > article > .brief-body {
+  max-width: none !important; font-size: 18.5px !important; line-height: 1.8 !important; color: #d5cec0 !important; letter-spacing: -.003em;
+}
+.briefs-wrap > article > .brief-body > p { margin-bottom: 1.3em; }
+.article-wrap > article > .prose > p + p { margin-top: 1.3em; }
+.article-wrap > article > .prose h2, .briefs-wrap > article > .brief-body > h2 {
+  font: 400 36px/1.1 var(--display) !important; letter-spacing: -.012em !important; color: var(--text); margin: 1.75em 0 .55em; text-wrap: balance;
+}
+.article-wrap > article > .prose h3, .briefs-wrap > article > .brief-body > h3 {
+  font: 400 26px/1.2 var(--display) !important; color: var(--text); margin: 1.6em 0 .45em;
+}
+@media (min-width: 1700px) {
+  :root { --read: 760px; }
+  .article-wrap > article > .prose, .briefs-wrap > article > .brief-body { font-size: 20px !important; }
+}
+@media (max-width: 720px) {
+  .briefs-wrap:has(> article) { padding: 0 0 40px; }
+  :is(.article-wrap > article > .article-head, .briefs-wrap > article > .brief-head) { padding: 14px 0 22px; margin-bottom: 26px; }
+  .article-wrap > article h1.title, .briefs-wrap > article .brief-title { font-size: clamp(34px, 9.6vw, 44px) !important; }
+  .briefs-wrap > article .brief-desc { font-size: 18px; }
+  .article-wrap > article > .prose, .briefs-wrap > article > .brief-body { font-size: 17.5px !important; line-height: 1.74 !important; }
+  .article-wrap > article > .prose h2, .briefs-wrap > article > .brief-body > h2 { font-size: 30px !important; }
+  .article-wrap > article > .prose h3, .briefs-wrap > article > .brief-body > h3 { font-size: 23px !important; }
+}
+/* Wide tables scroll inside the column instead of being cut off at the screen edge. */
+@media (max-width: 720px) { .brief-body table { display: block; overflow-x: auto; } .brief-body :is(th, td) { white-space: nowrap; } .brief-body td:first-child { white-space: normal; min-width: 84px; } }

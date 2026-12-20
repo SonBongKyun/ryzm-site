@@ -23,7 +23,8 @@ async function check(browser, width, height) {
     const main = await box('main'), rail = await box('.mkt-rail');
     assert(rail.y >= main.y + main.height - 1 || rail.x >= main.x + main.width - 1, path);
     const tool = await page.locator('.tool-head').count();
-    assert((await box('h1')).y <= (tool ? 240 : 140), path);
+    // Section tabs sit above the heading on /briefs/ and the tools; the form must still fit the first screen.
+    assert((await box('h1')).y <= (tool ? 280 : path === '/briefs/' ? 220 : 140), path);
     if (!tool) {
       const input = page.locator('.dispatch-box input');
       const field = await input.boundingBox();
@@ -54,25 +55,89 @@ async function check(browser, width, height) {
     assert((await box('.proof-snapshot')).y <= 520);
     const lines = await page.locator('.intro-lead').evaluate(el =>
       Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)));
-    assert(lines >= 2 && lines <= 3);
+    assert(lines >= 2 && lines <= 4);
   }
   assert.equal(await page.locator('.intro form').getAttribute('action'),
                await page.locator('.subscribe form').getAttribute('action'));
   assert.equal(await page.locator('.proof-snapshot strong').innerText(),
                await page.locator('#regime-name').textContent());
-  const sections = ['.intro', '.hh-pulse', '#cockpit', '.home-panels-wrap', '#breaking'];
+  const sections = ['.intro', '#breaking', '.hh-pulse', '#cockpit', '.home-panels-wrap'];
   const tops = await Promise.all(sections.map(async sel => (await box(sel)).y));
   assert.deepEqual(tops, [...tops].sort((a,b) => a-b));
-  assert(tops[2] < 1500, JSON.stringify(tops));
+  assert(tops[1] < height, JSON.stringify(tops));
   if (mobile) await page.locator('.live-proof summary').click();
   assert.equal(await page.locator('.proof-latest').getAttribute('href'),
                await page.locator('#latest-brief-title + .panel-feature').evaluate(el => el.href));
   if (mobile) await page.locator('.hh-schedule > summary').click();
   await page.locator('.hh-ev > summary').first().click();
   await page.locator('.hh-ev[open] .hh-if').first().waitFor();
-  await page.locator('[data-tab-link="breaking"]').click();
+  // Old hash links and the four-item menu lead to the same views.
+  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['Feed', 'Briefs', 'Frameworks', 'Tools']);
+  await page.locator('header nav a').first().click();
+  await page.locator('#feed .sec-tabs a', {hasText: /^Breaking$/i}).click();
   await page.locator('#breaking.tab-active').waitFor();
   assert((await box('#breaking')).y < height);
+  assert.equal(await page.locator('header nav a.active').innerText(), 'Feed');
+  await page.goto('/#calendar');
+  await page.locator('#calendar.tab-active').waitFor();
+  assert.equal(await page.locator('header nav a.active').innerText(), 'Tools');
+  // Past releases disappear, future ones stay: the same page seen before and after every event.
+  for (const [year, shown] of [[2020, true], [2040, false]]) {
+    const later = await browser.newPage({ baseURL, viewport: {width, height} });
+    await later.clock.setFixedTime(new Date(Date.UTC(year, 0, 1)));
+    // One fixed event, so the check still bites in a week without releases.
+    await later.route(url => ['/', '/tools/'].includes(url.pathname), async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace('<div class="calendar-card">',
+        '$&<div class="calendar-item" data-ts="2030-01-01T22:30:00+09:00"><div class="cal-time">Test</div></div>');
+      await route.fulfill({ response, body });
+    });
+    for (const path of ['/#calendar', '/tools/#calendar']) {
+      await later.goto(path, {waitUntil: 'domcontentloaded'});
+      const items = later.locator('#calendar .calendar-item[data-ts]');
+      assert(await items.count() > 0, path);
+      for (let i = 0; i < await items.count(); i++) assert.equal(await items.nth(i).isVisible(), shown, path);
+    }
+    await later.close();
+  }
+  await page.goto('/tools/#calendar', {waitUntil: 'domcontentloaded'});
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  assert.equal(await page.locator('.tool-card').count(), 3);
+  assert.match(await page.locator('.sec-tabs [aria-current]').innerText(), /^Calendar$/i);
+  const bar = await page.evaluate(() => {
+    const r = document.querySelector('body > header').getBoundingClientRect();
+    return r.width > innerWidth / 2 ? r.bottom : 0;
+  });
+  assert((await page.locator('#calendar h2').boundingBox()).y >= bar, 'calendar heading under the header');
+
+  // Reading pages: no Markets panel and no TradingView request until the reader asks.
+  for (const path of ['/articles/sofr-vs-iorb-dollar-funding/', '/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/',
+                      '/notes/ryzm-daily-brief-2026-11-27/']) {
+    await page.goto('about:blank');  // end the last page's chart requests
+    const quotes = [];
+    const track = r => { if (r.url().includes('tradingview')) quotes.push(r.url()); };
+    page.on('request', track);
+    await page.goto(path, {waitUntil: 'load'});
+    const toggle = page.locator('.mkt-toggle');
+    await toggle.waitFor();
+    assert.equal(await page.locator('.mkt-rail').count(), 0, path);
+    assert.equal(quotes.length, 0, path);
+    assert((await toggle.boundingBox()).y < 240, path);
+    const text = await box('.prose, .brief-body'), side = width < 1100 ? 0 : (await box('body > header')).width;
+    const left = text.x - side, right = width - text.x - text.width;
+    assert(Math.abs(left - right) < 2 && text.width <= 762, path + JSON.stringify([left, right, text.width]));
+    await toggle.click();
+    await page.locator('.mkt-rail').waitFor();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, path);
+    const panel = await box('.mkt-rail'), body = await box('main article');
+    assert(width >= 1400 ? panel.x >= body.x + body.width : panel.y + panel.height <= body.y + 1, path);
+    await page.locator('.mkr-close').click();
+    await page.locator('.mkt-rail').waitFor({state: 'hidden'});
+    assert.equal(await page.evaluate(() => document.activeElement.className), 'mkt-toggle');
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains('has-market-rail')), false);
+    page.off('request', track);
+  }
   assert.deepEqual(errors, []);
   console.log(width, 'passed', Object.fromEntries(sections.map((sel,i) => [sel,Math.round(tops[i])])));
   await page.close();

@@ -16,6 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import common as c  # noqa: E402
+import site_chrome  # noqa: E402
 
 LEDGER = os.path.join(c.DATA, "regime_ledger.json")
 HISTORY = os.path.join(c.DATA, "compass_history.json")
@@ -148,6 +149,7 @@ def build_page():
     main = """<main>
 %s
 <section class="ledger">
+  %s
   <h1 class="title">Regime Ledger</h1>
   <p class="lead">Every published reading of the RYZM Regime Dial, kept in order. Each row is what the dial showed at that snapshot: the regime, rate pressure and liquidity flow on a &minus;50 to +50 scale, and the signals under the most tension.</p>
   <p class="fine">A historical archive of readings, not forecasts. Scores are computed from sourced market data with published formulas. <a href="/regime-dial/">Live Regime Dial</a> &middot; <a href="/priced-in-map/">Priced-In Map</a> &middot; <a href="/data/regime_ledger.json">Data (JSON)</a></p>
@@ -176,10 +178,10 @@ def build_page():
     </div>
   </div>
 </aside>
-</main>""" % (STYLE, body_rows, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+</main>""" % (STYLE, site_chrome.tabs_for(URL), body_rows, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        f.write(head + main + tail)
+        f.write(site_chrome.set_header(head + main + tail, URL))
     return len(rows)
 
 

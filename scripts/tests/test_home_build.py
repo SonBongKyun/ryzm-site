@@ -26,6 +26,9 @@ class HomeBuild(unittest.TestCase):
         self.page = self.root / "index.html"
         self.source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.page.write_text(self.source, encoding="utf-8")
+        (self.root / "data").mkdir()
+        self.state = (ROOT / "data/dashboard_state.json").read_text(encoding="utf-8")
+        (self.root / "data/dashboard_state.json").write_text(self.state, encoding="utf-8")
 
     def test_build_keeps_the_news_and_transfers_every_card_once(self):
         breaking, cards = validate_document(self.source)
@@ -90,7 +93,10 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual(body.find("header//a[@class='logo']").get("href"), "/")
         nav = body.find("header//nav")
         self.assertEqual(nav.find("a[@aria-current='page']").get("href"), "/updates/")
-        self.assertTrue({"/#breaking", "/#calendar"} <= {a.get("href") for a in nav.findall("a")})
+        self.assertEqual([a.get("href") for a in nav.findall("a")],
+                         ["/updates/", "/briefs/", "/articles/frameworks/", "/tools/"])
+        tabs = body.find(".//div[@class='sec-tabs']")
+        self.assertEqual([a.get("href") for a in tabs.findall("a")], ["/updates/", "/#breaking"])
         self.assertNotIn("data-feed-link", page)
         self.assertIsNotNone(body.find("header//a[@href='/subscribe/']"))
         self.assertIsNotNone(body.find("footer"))
@@ -99,6 +105,57 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual(forms[0].get("action"), "https://ryzm6121.substack.com/subscribe")
         ids = [node.get("id") for node in body.iter() if node.get("id")]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_tools_page_carries_the_calendar_and_the_current_reading(self):
+        # A fixed event, so the test does not depend on this week's releases.
+        item = ('<div class="calendar-card"><div class="calendar-item" data-ts="2030-01-01T22:30:00+09:00">'
+                '<div class="cal-time">Jan 1</div><div>Test release</div><div></div></div></div>')
+        source = re.sub(r'(<aside id="calendar".*?)</aside>', lambda m: m.group(1)
+                        .replace('class="calendar-card"', 'class="old-card"') + item + "</aside>", self.source, flags=re.S)
+        self.page.write_text(source, encoding="utf-8")
+        build(self.root)
+        page = (self.root / "tools/index.html").read_text(encoding="utf-8")
+        tree = html5lib.parse(page, namespaceHTMLElements=False)
+        def events(doc):
+            return [" ".join("".join(n.itertext()).split()) for n in doc.iterfind(".//*[@class='calendar-item']")]
+        self.assertEqual(events(tree), ["Jan 1Test release"])
+        state = json.loads(self.state)
+        self.assertIn("<strong>%s</strong>" % state["regime"]["label"], page)
+        self.assertEqual(tree.find("head/link[@rel='canonical']").get("href"), "https://ryzm.app/tools/")
+        for href in ("/regime-dial/", "/priced-in-map/", "/regime/", "/tools/#calendar"):
+            self.assertIn('href="%s"' % href, page)
+        ids = [node.get("id") for node in tree.iter() if node.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def tools_with(self, change):
+        state = json.loads(self.state)
+        change(state)
+        (self.root / "data/dashboard_state.json").write_text(json.dumps(state), encoding="utf-8")
+        build(self.root)
+        return (self.root / "tools/index.html").read_text(encoding="utf-8")
+
+    def test_missing_bubbles_never_block_the_news_deploy(self):
+        page = self.tools_with(lambda s: s["bubble_map"].update(bubbles=[]))
+        self.assertIn("Scores are unavailable right now.", page)
+
+    def test_cached_scores_are_not_called_current(self):
+        page = self.tools_with(lambda s: [b.update(stale=True) for b in s["bubble_map"]["bubbles"]])
+        self.assertIn("Scores are unavailable right now.", page)
+        self.assertNotIn("Highest tension now", page)
+
+    def test_a_missing_dial_never_blocks_the_news_deploy(self):
+        page = self.tools_with(lambda s: s.update(compass=None))
+        self.assertIn("The reading is unavailable right now.", page)
+
+    def test_a_kept_dial_reading_is_not_shown_as_current(self):
+        self.assertIn("Last valid reading, data to 20", self.tools_with(lambda s: s["compass"].update(stale=True)))
+
+    def test_an_empty_calendar_never_blocks_the_news_deploy(self):
+        source = re.sub(r'<div class="calendar-item".*?(?=</div>\s*<p class="cal-note">)', "", self.source, flags=re.S)
+        self.assertNotIn('class="calendar-item"', source)
+        self.page.write_text(source, encoding="utf-8")
+        build(self.root)
+        self.assertIn("No releases are scheduled", (self.root / "tools/index.html").read_text(encoding="utf-8"))
 
     def test_feed_growth_does_not_increase_landing_page_size(self):
         build(self.root)

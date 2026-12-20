@@ -168,79 +168,126 @@
   }
 
   const homeHero = document.querySelector("body > .home-hero");
-  // These pages need their heading or signup form ahead of the inline rail.
-  // The wide layout still pins the same panel to the right.
-  const readerPage = /^\/(subscribe|briefs|about|regime-dial|priced-in-map)(?:\/(?:index\.html)?)?$/.test(location.pathname);
-  const anchor = homeHero || (readerPage && document.querySelector("body > main")) ||
-    document.querySelector("body > header");
-  if (!anchor || document.querySelector(".mkt-rail")) return;
+  const main = document.querySelector("body > main");
+  // Reading pages start without the panel. It is built, and TradingView is
+  // loaded, only after the reader opens it with the Markets button.
+  const reading = /^\/(articles|briefs|notes)\/[^/]+\//.test(location.pathname) &&
+    document.querySelector("main > :is(.article-wrap, .briefs-wrap):has(> article)");
+  // Other pages keep their heading ahead of the inline panel on small screens.
+  // The wide layout pins the same panel to the right.
+  const anchor = homeHero || main || document.querySelector("body > header");
+  if (!anchor || document.querySelector(".mkt-rail, .mkt-toggle")) return;
 
-  const wide = matchMedia(homeHero || document.querySelector("section.ryzm-dash, .layout")
-    ? "(min-width: 1680px)" : "(min-width: 1400px)");
-  const rail = el("aside", "mkt-rail");
-  rail.setAttribute("aria-label", "Markets");
-  const head = el("div", "mkr-head");
-  head.append(el("h2", "mkr-title", "Markets"));
-  const dial = el("a", "mkr-dial", "Regime Dial");
-  dial.href = "/regime-dial/";
-  head.append(dial);
+  if (reading) addToggle(reading);
+  else mount(anchor);
 
-  const funding = el("section", "mkr-funding");
-  funding.hidden = true;
-  const quotes = el("details", "mkr-quotes");
-  quotes.open = wide.matches || !!homeHero;
-  const chartSection = widgetSection("mkr-chart", "Price chart", "Loading chart…");
-  const listSection = widgetSection("mkr-list", "Market quotes", "Loading quotes…");
-  const credit = el("p", "tradingview-widget-copyright mkr-credit");
-  const link = el("a", "", "Market data by TradingView");
-  link.href = "https://www.tradingview.com/markets/";
-  link.target = "_blank";
-  link.rel = "noopener nofollow";
-  credit.append(link, document.createTextNode(" · quotes may be delayed"));
-  quotes.append(el("summary", "mkr-summary", "Market charts & quotes"), chartSection, credit, funding, listSection);
-  rail.append(head, quotes);
-  anchor.after(rail);
-
-  function setLayout() {
-    document.documentElement.classList.toggle("has-market-rail", wide.matches);
-    if (wide.matches) {
-      quotes.open = true;
-      rail.tabIndex = 0;
-    } else {
-      rail.removeAttribute("tabindex");
+  function addToggle(column) {
+    const bar = el("div", "read-bar");
+    const button = el("button", "mkt-toggle");
+    button.type = "button";
+    button.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 12.5 5.5 8l3 2.5 6-7"/></svg>';
+    const label = el("span");
+    button.append(label);
+    let panel = null;
+    function show(open) {
+      if (open && !panel) panel = mount(bar, () => { show(false); button.focus(); });
+      if (panel) panel.set(open);
+      button.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Close Markets" : "Open Markets";
     }
+    show(false);
+    button.addEventListener("click", () => show(button.getAttribute("aria-expanded") !== "true"));
+    const back = column.querySelector(":scope > .back, .brief-crumb");
+    column.prepend(bar);
+    if (back) bar.append(back);
+    bar.append(button);
   }
-  setLayout();
-  wide.addEventListener("change", setLayout);
 
-  let nearViewport = false;
-  let loaded = false;
-  function loadQuotes() {
-    if (loaded || !nearViewport || !quotes.open) return;
-    loaded = true;
-    mountWidget(chartSection, chart);
-    mountWidget(listSection, quotesList);
-  }
-  function placeFunding() {
-    (quotes.open ? credit : quotes).after(funding);
-  }
-  placeFunding();
-  quotes.addEventListener("toggle", () => {
+  function mount(anchor, onClose) {
+    const wide = matchMedia(homeHero || document.querySelector("section.ryzm-dash, .layout")
+      ? "(min-width: 1680px)" : "(min-width: 1400px)");
+    const rail = el("aside", "mkt-rail");
+    rail.setAttribute("aria-label", "Markets");
+    const head = el("div", "mkr-head");
+    head.append(el("h2", "mkr-title", "Markets"));
+    if (onClose) {
+      const close = el("button", "mkr-close", "Close");
+      close.type = "button";
+      close.setAttribute("aria-label", "Close Markets");
+      close.addEventListener("click", onClose);
+      head.append(close);
+      rail.addEventListener("keydown", event => { if (event.key === "Escape") onClose(); });
+    } else {
+      const dial = el("a", "mkr-dial", "Regime Dial");
+      dial.href = "/regime-dial/";
+      head.append(dial);
+    }
+
+    const funding = el("section", "mkr-funding");
+    funding.hidden = true;
+    const quotes = el("details", "mkr-quotes");
+    quotes.open = wide.matches || !!homeHero || !!onClose;
+    const chartSection = widgetSection("mkr-chart", "Price chart", "Loading chart…");
+    const listSection = widgetSection("mkr-list", "Market quotes", "Loading quotes…");
+    const credit = el("p", "tradingview-widget-copyright mkr-credit");
+    const link = el("a", "", "Market data by TradingView");
+    link.href = "https://www.tradingview.com/markets/";
+    link.target = "_blank";
+    link.rel = "noopener nofollow";
+    credit.append(link, document.createTextNode(" · quotes may be delayed"));
+    quotes.append(el("summary", "mkr-summary", "Market charts & quotes"), chartSection, credit, funding, listSection);
+    rail.append(head, quotes);
+    anchor.after(rail);
+
+    function setLayout() {
+      const pinned = wide.matches && !rail.hidden;
+      document.documentElement.classList.toggle("has-market-rail", pinned);
+      if (pinned) {
+        quotes.open = true;
+        rail.tabIndex = 0;
+      } else {
+        rail.removeAttribute("tabindex");
+      }
+    }
+    setLayout();
+    wide.addEventListener("change", setLayout);
+
+    let nearViewport = false;
+    let loaded = false;
+    function loadQuotes() {
+      if (loaded || rail.hidden || !nearViewport || !quotes.open) return;
+      loaded = true;
+      mountWidget(chartSection, chart);
+      mountWidget(listSection, quotesList);
+    }
+    function placeFunding() {
+      (quotes.open ? credit : quotes).after(funding);
+    }
     placeFunding();
-    loadQuotes();
-  });
-  if ("IntersectionObserver" in window) {
-    const viewport = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      nearViewport = true;
-      viewport.disconnect();
+    quotes.addEventListener("toggle", () => {
+      placeFunding();
       loadQuotes();
-    }, { rootMargin: "250px" });
-    viewport.observe(rail);
-  } else {
-    nearViewport = true;
-    loadQuotes();
-  }
+    });
+    if ("IntersectionObserver" in window) {
+      const viewport = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearViewport = true;
+        viewport.disconnect();
+        loadQuotes();
+      }, { rootMargin: "250px" });
+      viewport.observe(rail);
+    } else {
+      nearViewport = true;
+      loadQuotes();
+    }
 
-  showRates(funding);
+    showRates(funding);
+    return {
+      set(open) {
+        rail.hidden = !open;
+        setLayout();
+        loadQuotes();
+      },
+    };
+  }
 })();
