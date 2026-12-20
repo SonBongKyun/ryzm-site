@@ -16,6 +16,7 @@ import re
 import close_ending
 import color_cards
 import news_home
+import page_guides
 import reading_aids
 import site_chrome
 import topics
@@ -100,7 +101,9 @@ def shell(meta, styles, header, main, bottom, *, scripts="", body_class=""):
 
 TIMING = {"US2Y": "Official daily yield", "US10Y": "Official daily yield", "SOFR": "Official rate, published the next business day",
           "ON RRP": "Official result of the day's operation"}
-BASIS = {"close": "Daily close", "Seoul close": "Seoul 15:30 KST mark", "delayed": "Delayed quote", "weekend": "Weekend quote, currency markets closed"}
+BASIS = {"close": "Daily close", "Seoul close": "Seoul 15:30 KST mark", "delayed": "Delayed quote", "weekend": "Last price before the weekend, currency markets closed"}
+# A day is the source's own: 15:59 in Seoul can still be the day before in New York.
+ZONE = {"US2Y": "US", "US10Y": "US", "SOFR": "US", "ON RRP": "US", "DXY": "US", "KOSPI": "Seoul", "USD/KRW": "London"}
 
 
 def sources_table(home, root):
@@ -109,25 +112,27 @@ def sources_table(home, root):
         known = json.loads((root / "data/snapshot.json").read_text(encoding="utf-8"))["items"].values()
         known = {item["label"]: item for item in known}
         rows = []
-        for label, value, day, basis in update_ticker.ITEM_RE.findall(news_home.between(home, "<!-- ticker -->", "<!-- /ticker -->")):
+        ticker = news_home.between(home, "<!-- ticker -->", "<!-- /ticker -->")
+        read = news_home.one(r'ticker-stamp">(?:Prices )?[Uu]pdated ([^<]+)<', ticker)
+        for label, value, day, basis in update_ticker.ITEM_RE.findall(ticker):
             item = known[label]
             rows.append('<tr><th scope="row">%s</th><td data-label="Latest">%s</td><td data-label="As of">%s</td><td data-label="Timing">%s</td>'
                         '<td data-label="Source"><a href="%s" target="_blank" rel="noopener">%s</a></td></tr>' % (
-                label, value, day, BASIS.get(basis) or TIMING.get(label, "Delayed quote"), html.escape(item["source_url"]), html.escape(item["source"])))
+                label, value, day + (" (%s)" % ZONE[label] if label in ZONE else ""), BASIS.get(basis) or TIMING.get(label, "Delayed quote"), html.escape(item["source_url"]), html.escape(item["source"])))
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return ""  # the table never stops a news deploy
     if not rows:
         return ""
     return """<section id="sources">
 <h2>Where the numbers come from</h2>
-<div class="tbl"><table>
+%s<div class="tbl"><table>
 <thead><tr><th scope="col">Number</th><th scope="col">Latest</th><th scope="col">As of</th><th scope="col">Timing</th><th scope="col">Source</th></tr></thead>
 <tbody>
 %s
 </tbody></table></div>
-<p class="tbl-note"><strong>Why USD/KRW can show two prices.</strong> The ticker uses a delayed Yahoo Finance quote. The price chart below uses TradingView's own feed, which updates at other times. Korea Closes use the 15:30 KST mark in Seoul. Compare prices only when source and time match.</p>
+<p class="tbl-note"><strong>Why USD/KRW can show two prices.</strong> The ticker uses a delayed Yahoo Finance quote, and Friday's last price over a weekend. The price chart below uses TradingView's own feed, which updates at other times. Korea Closes use the 15:30 KST mark in Seoul. Compare prices only when source and time match.</p>
 </section>
-""" % "\n".join(rows)
+""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown.</p>\n' % read if read else "", "\n".join(rows))
 
 
 def tools_main(home, state, root):
@@ -211,6 +216,7 @@ def build(root):
     if not feed.endswith("</div>") or '<article class="card"' not in feed:
         raise ValueError("Missing or incomplete feed cards")
 
+    feed = news_home.link_cards(feed)
     filters = home[home.index('<div class="feed-filters">'):start]
     before, css = home.split("<style>", 1)
     css, after = css.split("</style>", 1)
@@ -223,10 +229,14 @@ def build(root):
         f"""<div id="feed" class="tab-section tab-active">
 {site_chrome.tabs("feed", "All updates")}
 <h1>Market updates</h1>
-{filters}{feed}
+<p class="feed-lead">Most items name the outlet that reported them. Where we have the publisher's address, the item links to the original.</p>
+<label class="n-search feed-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+<span class="sr-only">Search all updates</span><input type="search" id="feed-q" placeholder="Search all updates" autocomplete="off"></label>
+{filters}<p class="feed-count" id="feed-count" role="status" hidden></p>
+{feed}
 </div>""", bottom, body_class=' class="tab-mode"',
         scripts="""<script src="/assets/js/refresh.js" defer></script>
-<noscript><style>.feed-filters { display: none; }</style></noscript>""")
+<noscript><style>.feed-filters, .feed-search { display: none; }</style></noscript>""")
     tools = shell(page_metadata(SITE + TOOLS, TOOLS_TITLE, TOOLS_DESCRIPTION, "Tools"), page_styles,
                   site_chrome.header("tools"), tools_main(home, state, root), bottom,
                   scripts='<script src="/assets/js/rail.js" defer></script>')
@@ -240,6 +250,7 @@ def build(root):
     archive.write_text(updates, encoding="utf-8", newline="\n")
     close_ending.end_closes(root)
     reading_aids.apply(root, state)
+    page_guides.apply(root)
     close_ending.count_visits(root)
     page.write_text(news.replace(close_ending.COUNTER, close_ending.VISITS + "\n" + close_ending.COUNTER), encoding="utf-8", newline="\n")
 

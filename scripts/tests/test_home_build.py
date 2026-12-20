@@ -69,8 +69,13 @@ class HomeBuild(unittest.TestCase):
         articles = tree.findall(".//div[@class='feed']/article")
         self.assertGreater(len(articles), 0)
         _, cards = validate_document(topics.retag(self.source))  # only the Korea topic may change
-        self.assertEqual([(c.attrib, list(c.itertext())) for c in cards],
-                         [(c.attrib, list(c.itertext())) for c in articles])
+        for card in articles:  # the one addition: a link to the publisher
+            for link in card.findall(".//p[@class='n-orig']"):
+                self.assertEqual(link.find("a").get("rel"), "noopener")
+                next(node for node in card.iter() if link in list(node)).remove(link)
+        texts = lambda card: (card.attrib, [t for t in card.itertext() if t.strip()])  # noqa: E731
+        self.assertEqual([texts(c) for c in cards], [texts(c) for c in articles])
+        self.assertNotIn('href="https://www.saveticker', archive)
         self.assertNotIn("<style>", home.split("</head>")[0])
         self.assertNotIn("saveticker", home)
         self.assertEqual((self.root / "assets/css/home.css").read_text(encoding="utf-8"),

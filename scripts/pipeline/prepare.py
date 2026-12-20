@@ -119,6 +119,8 @@ def code_items(full, snapshot):
         hist = [(h["date"], h["value"]) for h in s["history"]]
         snap_item = (snapshot.get("items") or {}).get(key)
         last_v, last_d = hist[-1][1], hist[-1][0]
+        if key == "USDKRW" and snap_item and c.is_weekend(snap_item.get("date")):
+            snap_item = None                            # a quote from a closed market is not a price
         if snap_item and snap_item.get("date") and snap_item["date"] >= last_d:
             if is_new_session(snap_item, last_d, last_v):
                 last_v, last_d = snap_item["value"], snap_item["date"]

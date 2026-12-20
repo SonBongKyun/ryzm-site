@@ -15,6 +15,7 @@ import hashlib
 import html
 import json
 import re
+from urllib.parse import urlsplit
 
 import color_cards
 
@@ -49,6 +50,43 @@ def when(stamp, near):
         except (AttributeError, ValueError):  # not a stamp, or Feb 29 in a common year
             continue
     return min(found, key=lambda day: abs(day - near)) if found else None
+
+
+def original(address):
+    """(link, site) when the row stores the publisher's own address, or None.
+
+    Most rows reach RYZM through a news wire that does not pass on the address. Those name the outlet only."""
+    url = html.unescape(address or "")
+    try:
+        parts = urlsplit(url)
+        site = re.sub(r"^www\.", "", (parts.hostname or "").rstrip("."))
+    except ValueError:
+        return None
+    if parts.scheme != "https" or "." not in site or re.search(r"(?:^|\.)(?:saveticker\.com|ryzm\.app)$", site) or re.search(r'[\s<>"]', url):
+        return None
+    if re.search(r"(?:^|&)(?:mod=|syn-)", parts.query):  # feed tracking, not part of the address
+        url = url.split("?", 1)[0]
+    return html.escape(url), html.escape(site)
+
+
+def original_link(address):
+    found = original(address)
+    return '<p class="n-orig"><a href="%s" target="_blank" rel="noopener">Read the original at %s</a></p>' % found if found else ""
+
+
+def before_view(text, link, end=""):
+    """The link belongs to the reported facts, so it goes above the RYZM view, or to the end when there is none."""
+    view = re.search(r'\s*<p class="(?:b-view|ryzm-view)">', text)
+    at = view.start() if view else len(text) - len(end)
+    return text[:at].rstrip() + "\n" + link + text[at:]
+
+
+def link_cards(feed):
+    """The same link at the end of each Feed card on /updates/."""
+    def card(m):
+        link = original_link(one(r'<article\b[^>]*data-src="([^"]*)"', m[0]))
+        return before_view(m[0], link, "</article>") if link else m[0]
+    return re.sub(r'<article class="card"(?:(?!<article\b).)*?</article>', card, feed, flags=re.S)
 
 
 def rows_of(home):
@@ -122,11 +160,15 @@ def list_row(i, row):
     extra = ' class="n-late"' if i >= FIRST else ""
     line = """<time>%s</time>%s<strong>%s</strong><span class="n-src">%s</span>""" % (
         row["clock"], tag(row["tag"]), row["head"], row["source"])
+    link = original_link(row["id"])
     if not row["more"]:
+        if link:
+            line = line.replace('<span class="n-src">%s</span>' % row["source"],
+                                '<span class="n-src"><a href="%s" target="_blank" rel="noopener">%s</a></span>' % (original(row["id"])[0], row["source"]))
         return '<li%s id="%s" data-cat="%s" tabindex="-1"><div class="n-line">%s</div></li>' % (extra, row["key"], row["tag"], line)
     view = "RYZM view" if 'class="b-view"' in row["more"] else "Details"
     return """<li%s id="%s" data-cat="%s"><details><summary class="n-line">%s<span class="n-open">%s</span></summary>
-<div class="n-body">%s</div></details></li>""" % (extra, row["key"], row["tag"], line, view, row["more"])
+<div class="n-body">%s</div></details></li>""" % (extra, row["key"], row["tag"], line, view, before_view(row["more"], link) if link else row["more"])
 
 
 def day_list(rows):

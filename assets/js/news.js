@@ -16,6 +16,10 @@
   var more = document.getElementById('n-more');
   var none = document.getElementById('n-none');
   var keys = document.querySelector('.n-keys');
+  // "All updates" and "Latest" keep the same search: ?topic=Korea&q=won
+  var wide = document.querySelectorAll('a[href="/updates/"]');
+  var foot = document.querySelector('.n-foot a[href="/updates/"]');
+  var footText = foot ? foot.textContent : '';
   var category = 'All';
   var expanded = false;
   var text = rows.map(function (row) { 
@@ -42,8 +46,24 @@
     if (more) more.hidden = late === 0;
     if (keys) keys.hidden = filtering;
     none.hidden = shown > 0;
-    none.textContent = shown ? '' : 'No recent headline matches. Try another topic, or open all updates below.';
+    none.textContent = shown ? '' : 'No recent' + (category === 'All' ? '' : ' ' + category) + ' headline matches. Try another topic, or open all updates below.';
     chips.forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.dataset.cat === category)); });
+    var params = new URLSearchParams(location.search);
+    if (category === 'All') params.delete('topic'); else params.set('topic', category);
+    if (box.value.trim()) params.set('q', box.value.trim()); else params.delete('q');
+    var search = params.toString() ? '?' + params : '';
+    try {  // some browsers limit how often an address may change
+      if (search !== location.search) history.replaceState(history.state, '', location.pathname + search + location.hash);
+    } catch (e) { /* the links below still carry the search */ }
+    wide.forEach(function (a) { a.href = '/updates/' + search; });
+    if (foot) foot.textContent = !filtering ? footText : 'Search all updates' +
+      (box.value.trim() ? ' for "' + box.value.trim() + '"' : '') + (category === 'All' ? '' : ' in ' + category);
+  }
+  function readAddress() {
+    var params = new URLSearchParams(location.search), topic = params.get('topic');
+    // A topic without a recent headline has no chip here, but the search keeps it
+    category = /^(Rates|Funding|FX|Credit|Korea|Equities|Tech|Commodities|Policy)$/.test(topic) ? topic : 'All';
+    box.value = params.get('q') || '';
   }
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () { category = chip.dataset.cat; apply(); });
@@ -81,6 +101,7 @@
   list.querySelectorAll('[data-day]').forEach(function (heading) {
     if (names[heading.dataset.day]) heading.textContent = names[heading.dataset.day] + ' · ' + heading.dataset.day;
   });
+  readAddress();
   apply();
   openRow();
 })();

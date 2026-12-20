@@ -63,15 +63,48 @@
   if (!feed) return;
   var filters = document.querySelectorAll('#feed .filter-btn');
   var category = 'All';
+  var box = document.getElementById('feed-q');     // only on /updates/
+  var count = document.getElementById('feed-count');
+  var latest = document.querySelectorAll('.sec-tabs a[href="/"]');
+  // The same address as the news home: ?topic=Korea&q=won
+  if (box) {
+    var asked = new URLSearchParams(location.search);
+    filters.forEach(function (button) { if (button.dataset.cat === asked.get('topic')) category = asked.get('topic'); });
+    box.value = asked.get('q') || '';
+    box.addEventListener('input', filter);
+  }
+  function text(card) {
+    if (card.searchText === undefined) {
+      card.searchText = Array.prototype.map.call(card.querySelectorAll('h3, .tag, .source, .summary'), function (n) { return n.textContent; }).join(' ').toLowerCase();
+    }
+    return card.searchText;
+  }
   function filter() {
+    var words = box ? box.value.trim() : '';
+    var query = words.toLowerCase();
+    var shown = 0;
     filters.forEach(function (button) {
       var active = button.dataset.cat === category;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
     feed.querySelectorAll('.card').forEach(function (card) {
-      card.classList.toggle('is-hidden', category !== 'All' && card.dataset.cat !== category);
+      var hide = (category !== 'All' && card.dataset.cat !== category) || (query !== '' && text(card).indexOf(query) === -1);
+      card.classList.toggle('is-hidden', hide);
+      if (!hide) shown++;
     });
+    if (!box) return;
+    var params = new URLSearchParams(location.search);
+    if (category === 'All') params.delete('topic'); else params.set('topic', category);
+    if (words) params.set('q', words); else params.delete('q');
+    var search = params.toString() ? '?' + params : '';
+    try {  // some browsers limit how often an address may change
+      if (search !== location.search) history.replaceState(history.state, '', location.pathname + search + location.hash);
+    } catch (e) { /* the links below still carry the search */ }
+    latest.forEach(function (a) { a.href = '/' + search; });
+    count.hidden = category === 'All' && !words;
+    count.textContent = (shown ? shown + (shown === 1 ? ' update' : ' updates') : 'No update') +
+      (words ? ' for "' + words + '"' : '') + (category === 'All' ? '' : ' in ' + category);
   }
   filters.forEach(function (button) {
     button.addEventListener('click', function () {

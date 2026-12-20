@@ -7,10 +7,13 @@
 4. Priced-In Map: what the axes mean, and the same readings as a table.
 5. Footers: the /notes/ link is called "Daily Briefs archive" everywhere.
 """
+from datetime import date
 import html
 import json
 import re
 from urllib.parse import urlsplit
+
+import page_guides
 
 PROSE = '<div class="prose">'
 HEAD = re.compile(r"<h2>Sources(?: and scope)?</h2>")
@@ -145,7 +148,7 @@ def cite(prose, items):
     return re.sub(r"(<(?:p|li)>)(.*?)(</(?:p|li)>)", block, prose, flags=re.S)
 
 
-def sources(page):
+def sources(page, auto=True):
     """The page with named, numbered sources, or None when it has no plain source list."""
     heads = list(HEAD.finditer(page))
     found = LIST.match(page, heads[0].end()) if len(heads) == 1 else None
@@ -163,7 +166,7 @@ def sources(page):
     prose = page[start:heads[0].start()] if 0 <= start < heads[0].start() else ""
     made = '\n<ol class="src-list">\n%s\n</ol>' % "\n".join('<li id="source-%d">%s</li>' % (n, t) for n, t in enumerate(new, 1))
     text = page[:heads[0].end()] + made + page[found.end():]
-    return text.replace(prose, cite(prose, items), 1) if prose else text
+    return text.replace(prose, cite(prose, items), 1) if prose and auto else text
 
 
 def summary(aid):
@@ -188,6 +191,13 @@ def day(iso):
     return "%s %d" % ("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(m[1]) - 1], int(m[2])) if m else iso
 
 
+def reading_day(bubble):
+    """The day of the reading. Currency markets are closed on weekends, so a price from then says so."""
+    iso = bubble.get("published_at") or ""
+    closed = "%3DX" in (bubble.get("source_url") or "") and re.fullmatch(r"\d{4}-\d\d-\d\d", iso) and date.fromisoformat(iso).weekday() > 4
+    return day(iso) + (" (weekend quote)" if closed else "")
+
+
 def map_table(state):
     """The bubbles as a table, most tension first, and what each axis means."""
     e = lambda v: html.escape(str(v))
@@ -199,7 +209,7 @@ def map_table(state):
         rows.append("<tr><th scope=\"row\">%s</th><td data-label=\"Priced in\">%d%%</td><td data-label=\"Flow\">%+d, %s</td><td data-label=\"Tension\">%d</td>"
                     "<td data-label=\"Latest\">%s</td><td data-label=\"As of, range\">%s</td><td data-label=\"Source\">%s</td></tr>" % (
             e(b["label"]), round(float(b["priced_in"])), round(flow), "inflow" if flow > 12 else "outflow" if flow < -12 else "neutral",
-            round(float(b["tension"])), e(b.get("metric_value") or ""), e("%s, %s" % (day(b.get("published_at") or ""), (b.get("range_label") or "1-year") + " range")),
+            round(float(b["tension"])), e(b.get("metric_value") or ""), e("%s, %s" % (reading_day(b), (b.get("range_label") or "1-year") + " range")),
             '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(b["source_url"]), e(b["source"])) if b.get("source_url") else e(b.get("source") or "")))
     if not rows:
         return ""
@@ -212,13 +222,13 @@ def map_table(state):
 <p><strong>Turned around:</strong> for Treasury yields, credit spreads and USD/KRW both scales are reversed. Further right means low yields, tight spreads or a firm won, and higher means they are moving that way.</p>
 <details class="map-table"><summary>View the current readings as a table</summary>
 <div class="tbl"><table>
-<caption>The latest snapshot. Scenario buttons and sliders change the map, not this table.</caption>
+<caption>%sScenario buttons and sliders change the map, not this table.</caption>
 <thead><tr><th scope="col">Market</th><th scope="col">Priced in</th><th scope="col">Flow</th><th scope="col">Tension</th><th scope="col">Latest</th><th scope="col">As of, range</th><th scope="col">Source</th></tr></thead>
 <tbody>
 %s
 </tbody></table></div></details>
 </div>
-""" % "\n".join(rows)
+""" % ("Map readings as of %s. The date in each row is the day of that price at its source. " % e(state["as_of"]) if state.get("as_of") else "", "\n".join(rows))
 
 
 def apply(root, state):
@@ -227,6 +237,7 @@ def apply(root, state):
         aids = json.loads((root / "data/framework_aids.json").read_text(encoding="utf-8"))["items"]
     except (OSError, ValueError, KeyError):
         aids = {}
+    listed = page_guides.load_claims(root)              # briefs whose claims are numbered by hand
     done = [0, 0, 0]
     old, new = '<a href="/notes/">Daily Briefs</a>', '<a href="/notes/">Daily Briefs archive</a>'
     for path in [root / "index.html", *root.glob("*/index.html"), *root.glob("*/*/index.html")]:
@@ -236,7 +247,7 @@ def apply(root, state):
     for path in sorted([*root.glob("articles/*/index.html"), *root.glob("briefs/*/index.html"), *root.glob("notes/*/index.html")]):
         try:
             page = path.read_text(encoding="utf-8")
-            new = sources(page)
+            new = sources(page, auto=path.parent.name not in listed)
             done[1] += bool(new)
             new = new or page
             aid = aids.get(path.parent.name) if path.parent.parent.name == "articles" else None

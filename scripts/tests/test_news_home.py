@@ -17,6 +17,23 @@ ROWS = [row(1, "Dec 20, 09:00 KST", "Tech"), row(2, "Dec 20, 08:00 KST", "Equiti
         row(4, "Dec 20, 06:00 KST", "Korea", "https://en.yna.co.kr/view/A1"), row(5, "Dec 18, 06:00 KST", "Rates")]
 
 
+class OriginalReports(unittest.TestCase):
+    def test_only_a_publisher_address_is_a_link(self):
+        for address in ("", None, "news_12", "https://www.saveticker.com/news#news_1", "https://saveticker.com/a", "https://saveticker.com./a", "https://ryzm.app/x/",
+                        "http://example.com/a", "javascript:alert(1)", 'https://example.com/"onclick=1', "https://[broken"):
+            self.assertEqual(news_home.original_link(address), "", address)
+        self.assertIn('href="https://en.yna.co.kr/view/A1?a=1&amp;b=2"', news_home.original_link("https://en.yna.co.kr/view/A1?a=1&amp;b=2"))
+        self.assertIn('href="https://www.wsj.com/a"', news_home.original_link("https://www.wsj.com/a?mod=rss"))
+
+    def test_the_link_stands_before_the_ryzm_view(self):
+        card = '<article class="card" data-src="%s"><h3>H</h3><p class="summary">S</p>%s</article>'
+        view = '<p class="ryzm-view">V</p>'
+        made = news_home.link_cards(card % ("https://www.cnbc.com/a", view) + card % ("https://www.saveticker.com/news#1", view) + card % ("https://www.cnbc.com/b", ""))
+        self.assertEqual(made.count("n-orig"), 2)
+        self.assertLess(made.index("n-orig"), made.index("ryzm-view"))
+        self.assertTrue(made.endswith("</p></article>"))
+
+
 class KeyNews(unittest.TestCase):
     def test_picks_lead_then_core_topics_then_newest(self):
         self.assertEqual(news_home.key_rows(ROWS, ["news_2"]), [1, 2, 3])

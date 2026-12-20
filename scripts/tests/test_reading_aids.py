@@ -129,7 +129,7 @@ class NumbersWithSources(unittest.TestCase):
         items = update_ticker.ITEM_RE.findall(news_home.between(self.HOME, "<!-- ticker -->", "<!-- /ticker -->"))
         self.assertEqual(table.count('<th scope="row">'), len(items))
         for label, value, day, _ in items:
-            self.assertIn('<th scope="row">%s</th><td data-label="Latest">%s</td><td data-label="As of">%s</td>' % (label, value, day), table)
+            self.assertIn('<th scope="row">%s</th><td data-label="Latest">%s</td><td data-label="As of">%s (%s)</td>' % (label, value, day, build_home.ZONE[label]), table)
 
     def test_a_missing_snapshot_leaves_the_table_out(self):
         self.assertEqual(build_home.sources_table(self.HOME, ROOT / "nowhere"), "")
