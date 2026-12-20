@@ -282,7 +282,10 @@ def place_moved_sections(root, home):
             ("briefs/index.html", '<ul class="brief-list">', lambda: front_cards(root) + recap(root)),
             ("articles/frameworks/index.html", '<div class="lib-tools" id="lib-tools"', lambda: framework_notes(home))):
         try:
-            done.append(insert(root / path, anchor, block()))
+            (root / path).read_text(encoding="utf-8")
+            extra = block()
         except (OSError, ValueError):
             done.append(False)
+            continue
+        done.append(insert(root / path, anchor, extra))  # a failed write must stop the build
     return done
