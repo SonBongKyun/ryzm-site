@@ -34,7 +34,7 @@ HOME_VIEWS = {"feed": "feed breaking", "frameworks": "frameworks", "tools": "cal
 
 TABS = {
     "feed": (("RYZM View", "/#feed"), ("Breaking", "/#breaking")),
-    "briefs": (("Korea Bridge", "/briefs/"), ("Market Closes", "/closes/"), ("Daily Briefs", "/notes/")),
+    "briefs": (("Korea Bridge", "/briefs/"), ("Market Closes", "/closes/")),
     "frameworks": (("Frameworks", "/articles/frameworks/"), ("Articles", "/articles/"), ("Notes", "/notes/")),
     "tools": (("Overview", "/tools/"), ("Regime Dial", "/regime-dial/"), ("Priced-In Map", "/priced-in-map/"),
               ("Calendar", "/tools/#calendar"), ("Ledger", "/regime/")),
@@ -66,8 +66,10 @@ def section_for(url):
         return None
     if parts[0] == "updates":
         return "feed"
-    if parts[0] in ("briefs", "closes", "notes"):
+    if parts[0] in ("briefs", "closes"):
         return "briefs"
+    if parts[0] == "notes":  # daily brief archive, last entry Nov 27, 2026
+        return "frameworks"
     if parts[0] == "articles":
         return "briefs" if len(parts) > 1 and CLOSE_SLUG.match(parts[1]) else "frameworks"
     if parts[0] in ("tools", "regime-dial", "priced-in-map", "regime"):

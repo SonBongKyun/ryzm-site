@@ -96,10 +96,14 @@ def tools_main(home, state):
     # An empty calendar must never stop an hourly news deploy.
     calendar = calendar[calendar.index('<div class="calendar-card">'):].rstrip() if 'class="calendar-item"' in calendar \
         else '<p class="cal-note">No releases are scheduled right now.</p>'
-    dial = state["compass"]
-    bubbles = sorted(state["bubble_map"]["bubbles"], key=lambda b: -b["tension"])
+    # The pipeline may publish no bubbles, no dial, or a kept dial marked stale.
+    dial = state.get("compass") or {}
+    bubbles = sorted((state.get("bubble_map") or {}).get("bubbles") or [], key=lambda b: -b["tension"])
     top = ", ".join(html.escape("%s %d" % (b.get("short") or b["label"], round(b["tension"]))) for b in bubbles[:3])
-    stamp = html.escape(dial["snapshot_stamp"])
+    stamp = html.escape(dial.get("snapshot_stamp") or state.get("as_of") or "")
+    dial_text = "The reading is unavailable right now."
+    if dial:
+        dial_text = "Rate pressure %+.1f, liquidity flow %+.1f on a -50 to +50 scale." % (dial["y"], dial["x"])
 
     def card(href, kicker, value, text, foot):
         return f"""<a class="tool-card" href="{href}">
@@ -110,10 +114,10 @@ def tools_main(home, state):
 </a>"""
 
     cards = "\n".join((
-        card("/regime-dial/", "Regime Dial", html.escape(state["regime"]["label"]),
-             "Rate pressure %+.1f, liquidity flow %+.1f on a -50 to +50 scale." % (dial["y"], dial["x"]), stamp),
-        card("/priced-in-map/", "Priced-In Map", html.escape(bubbles[0]["label"]),
-             "Highest tension now. Top three scores: %s." % top, stamp),
+        card("/regime-dial/", "Regime Dial", html.escape(state["regime"]["label"]) if dial else "No reading", dial_text,
+             "Last valid reading, data to %s" % html.escape(dial.get("as_of_data") or "an earlier date") if dial.get("stale") else stamp),
+        card("/priced-in-map/", "Priced-In Map", html.escape(bubbles[0]["label"]) if bubbles else "No scores",
+             "Highest tension now. Top three scores: %s." % top if bubbles else "Scores are unavailable right now.", stamp),
         card("/regime/", "Ledger", "Every past reading",
              "Each published dial reading, kept in order. A record, not a forecast.", "Public archive"),
     ))
@@ -128,7 +132,22 @@ def tools_main(home, state):
 <h2>Macro calendar</h2>
 {calendar}
 </section>
-</div>"""
+</div>
+<script>
+(function () {{
+  var links = document.querySelectorAll(".sec-tabs a");
+  function mark() {{
+    var want = location.hash === "#calendar" ? "/tools/#calendar" : "/tools/";
+    links.forEach(function (a) {{
+      var on = a.getAttribute("href") === want;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }});
+  }}
+  mark();
+  addEventListener("hashchange", mark);
+}})();
+</script>"""
 
 
 def build(root):

@@ -955,7 +955,7 @@ def write_index(briefs):
     </section>
   </header>
   <div class="dispatch-links">
-    <a href="/regime-dial/">Regime Dial</a><a href="/priced-in-map/">Priced-In Map</a><a href="/rss.xml">RSS</a>
+    <a href="/notes/">Daily Briefs archive</a><a href="/regime-dial/">Regime Dial</a><a href="/priced-in-map/">Priced-In Map</a><a href="/rss.xml">RSS</a>
   </div>
   %s
   %s

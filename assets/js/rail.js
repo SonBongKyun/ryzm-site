@@ -255,7 +255,7 @@
     let nearViewport = false;
     let loaded = false;
     function loadQuotes() {
-      if (loaded || !nearViewport || !quotes.open) return;
+      if (loaded || rail.hidden || !nearViewport || !quotes.open) return;
       loaded = true;
       mountWidget(chartSection, chart);
       mountWidget(listSection, quotesList);
@@ -286,6 +286,7 @@
       set(open) {
         rail.hidden = !open;
         setLayout();
+        loadQuotes();
       },
     };
   }

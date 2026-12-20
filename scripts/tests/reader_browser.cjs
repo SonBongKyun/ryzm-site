@@ -81,10 +81,26 @@ async function check(browser, width, height) {
   await page.goto('/#calendar');
   await page.locator('#calendar.tab-active').waitFor();
   assert.equal(await page.locator('header nav a.active').innerText(), 'Tools');
-  assert.equal(await page.locator('#calendar .calendar-item[hidden]:visible').count(), 0);
+  // Past releases disappear, future ones stay: the same page seen before and after every event.
+  for (const [year, shown] of [[2020, true], [2040, false]]) {
+    const later = await browser.newPage({ baseURL, viewport: {width, height} });
+    await later.clock.setFixedTime(new Date(Date.UTC(year, 0, 1)));
+    for (const path of ['/#calendar', '/tools/#calendar']) {
+      await later.goto(path, {waitUntil: 'domcontentloaded'});
+      const items = later.locator('#calendar .calendar-item[data-ts]');
+      for (let i = 0; i < await items.count(); i++) assert.equal(await items.nth(i).isVisible(), shown, path);
+    }
+    await later.close();
+  }
   await page.goto('/tools/#calendar', {waitUntil: 'domcontentloaded'});
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   assert.equal(await page.locator('.tool-card').count(), 3);
+  assert.match(await page.locator('.sec-tabs [aria-current]').innerText(), /^Calendar$/i);
+  const bar = await page.evaluate(() => {
+    const r = document.querySelector('body > header').getBoundingClientRect();
+    return r.width > innerWidth / 2 ? r.bottom : 0;
+  });
+  assert((await page.locator('#calendar h2').boundingBox()).y >= bar, 'calendar heading under the header');
 
   // Reading pages: no Markets panel and no TradingView request until the reader asks.
   for (const path of ['/articles/sofr-vs-iorb-dollar-funding/', '/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/',

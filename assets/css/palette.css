@@ -1264,7 +1264,7 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible { outline-color: var(--gold) !important; }
 
 /* chrome: sidebar, top bar, ticker */
-body > header { background: rgba(11,12,14,.92) !important; }
+body > header { background: #0b0c0e !important; }
 @media (min-width: 1100px) { body > header { background: #0e1012 !important; border-right: 1px solid var(--line) !important; } }
 .ticker-bar { background: #0e1012 !important; border-bottom: 1px solid var(--line) !important; }
 .ticker-item strong { background: transparent !important; color: var(--gold-2) !important; border-color: rgba(214,179,106,.35) !important; }
@@ -1842,6 +1842,7 @@ body.tab-mode:has(> section.market-read) #breaking.tab-active {
 /* ---------- Tools page ---------- */
 .tools-hub { max-width: 1000px; margin: 0 auto; padding-top: 36px; }
 .tools-hub #calendar { position: static !important; margin: 0 !important; scroll-margin-top: 24px; }
+@media (max-width: 1099px) { .tools-hub #calendar { scroll-margin-top: 130px; } }
 .tools-hub #calendar .calendar-item { padding: 20px !important; }
 .tools-hub .page-lead { margin: 14px 0 30px; color: var(--text-2); font-size: 17px; line-height: 1.6; }
 .tools-hub h1.page-title { margin: 0; }

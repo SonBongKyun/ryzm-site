@@ -30,13 +30,20 @@ class SiteChrome(unittest.TestCase):
 
     def test_pages_light_up_the_right_menu_item(self):
         for url, section in {
-            "/": None, "/about/": None, "/updates/": "feed", "/briefs/": "briefs", "/closes/": "briefs", "/notes/": "briefs",
+            "/": None, "/about/": None, "/updates/": "feed", "/briefs/": "briefs", "/closes/": "briefs", "/notes/": "frameworks",
             "/articles/": "frameworks", "/articles/frameworks/": "frameworks", "/articles/rates/": "frameworks",
             "/articles/korea-close-december-18-2026/": "briefs", "/articles/sofr-vs-iorb-dollar-funding/": "frameworks",
             "/regime/": "tools", "https://ryzm.app/regime-dial/": "tools", "/tools/#calendar": "tools",
         }.items():
             with self.subTest(url=url):
                 self.assertEqual(site_chrome.section_for(url), section)
+
+    def test_a_tab_never_switches_to_another_menu_item(self):
+        for section, rows in site_chrome.TABS.items():
+            for label, href in rows:
+                if not href.startswith("/#"):
+                    with self.subTest(label=label):
+                        self.assertEqual(site_chrome.section_for(href), section)
 
     def test_every_old_menu_page_is_still_one_click_from_its_section(self):
         tabs = {href for rows in site_chrome.TABS.values() for _, href in rows}
