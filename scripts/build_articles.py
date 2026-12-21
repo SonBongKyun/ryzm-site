@@ -1065,12 +1065,12 @@ def update_home_chrome(path=None):
     s2 = ensure_favicon_links(s2)
     s2 = rewrite_cat_query_hrefs(s2)
     s2 = s2.replace("/articles/?cat=frameworks", "/articles/frameworks/")
-    s2 = s2.replace("RYZM · Frameworks for Markets", "RYZM · Frameworks for markets")
+    s2 = s2.replace("RYZM · Frameworks for Markets", "RYZM: US Rates, Dollar Funding and Korea Markets")
     if 'name="twitter:title"' not in s2:
         s2 = s2.replace(
             '<meta name="twitter:image" content="https://ryzm.app/og-image.png">',
             '<meta name="twitter:image" content="https://ryzm.app/og-image.png">\n'
-            '<meta name="twitter:title" content="RYZM · Frameworks for markets">',
+            '<meta name="twitter:title" content="RYZM: US Rates, Dollar Funding and Korea Markets">',
             1)
     old_h1 = ('  <h1>RYZM maps how US rates, dollar funding and FX move into Korean markets.'
               '<br><em>Frameworks, not forecasts.</em></h1>')
