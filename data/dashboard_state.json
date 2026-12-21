@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-21T22:54+09:00",
- "run_id": "20261221T2250",
- "as_of": "Dec 21 22:40 KST",
+ "generated_at": "2026-12-22T08:52+09:00",
+ "run_id": "20261222T0850",
+ "as_of": "Dec 22 08:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,32 +65,32 @@
   }
  ],
  "compass": {
-  "x": -29.8,
-  "y": 10.0,
-  "rate_pressure": 10.0,
-  "liquidity_flow": -29.8,
-  "angle": 161.4,
-  "magnitude": 31.4,
+  "x": -29.3,
+  "y": 29.0,
+  "rate_pressure": 29.0,
+  "liquidity_flow": -29.3,
+  "angle": 135.3,
+  "magnitude": 41.3,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-21",
   "inputs": {
    "US2Y": {
-    "change": 5.0,
+    "change": 23.0,
     "unit": "bp",
-    "end": 4.81,
-    "end_date": "2026-12-18",
-    "base": 4.76,
-    "base_date": "2026-11-19",
+    "end": 4.86,
+    "end_date": "2026-12-21",
+    "base": 4.63,
+    "base_date": "2026-11-20",
     "end_from_snapshot": true
    },
    "US10Y": {
-    "change": -6.0,
+    "change": 10.0,
     "unit": "bp",
-    "end": 4.98,
-    "end_date": "2026-12-18",
-    "base": 5.04,
-    "base_date": "2026-11-19",
+    "end": 5.02,
+    "end_date": "2026-12-21",
+    "base": 4.92,
+    "base_date": "2026-11-20",
     "end_from_snapshot": true
    },
    "SOFR": {
@@ -103,18 +103,18 @@
     "end_from_snapshot": true
    },
    "ONRRP": {
-    "change": 0.065,
+    "change": -0.101,
     "unit": "usd_bn",
-    "end": 0.47,
-    "end_date": "2026-12-18",
-    "base": 0.405,
-    "base_date": "2026-11-19",
+    "end": 0.3,
+    "end_date": "2026-12-21",
+    "base": 0.401,
+    "base_date": "2026-11-20",
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.283,
+    "change": 2.244,
     "unit": "pct",
-    "end": 106.18,
+    "end": 106.14,
     "end_date": "2026-12-21",
     "base": 103.81,
     "base_date": "2026-11-20",
@@ -122,13 +122,13 @@
    }
   },
   "contributions": {
-   "US2Y": 0.0833,
-   "US10Y": -0.06,
+   "US2Y": 0.3833,
+   "US10Y": 0.1,
    "SOFR": 0.18,
-   "DXY": -0.6849,
-   "ONRRP": -0.0005
+   "DXY": -0.6732,
+   "ONRRP": 0.0008
   },
-  "snapshot_stamp": "Dec 21 22:40 KST",
+  "snapshot_stamp": "Dec 22 08:40 KST",
   "prev_needle": {
    "x": -30.0,
    "y": -13.0,
@@ -157,11 +157,20 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.283,
+    "change": 2.244,
     "unit": "pct",
     "from_date": "2026-11-20",
     "to_date": "2026-12-21",
-    "text": "DXY +2.3% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
+   },
+   {
+    "key": "US2Y",
+    "axis": "rate pressure",
+    "change": 23.0,
+    "unit": "bp",
+    "from_date": "2026-11-20",
+    "to_date": "2026-12-21",
+    "text": "US 2Y +23 bp in 20 sessions: more rate pressure."
    },
    {
     "key": "SOFR",
@@ -171,20 +180,11 @@
     "from_date": "2026-11-19",
     "to_date": "2026-12-18",
     "text": "SOFR +27 bp in 20 sessions: more rate pressure."
-   },
-   {
-    "key": "US2Y",
-    "axis": "rate pressure",
-    "change": 5.0,
-    "unit": "bp",
-    "from_date": "2026-11-19",
-    "to_date": "2026-12-18",
-    "text": "US 2Y +5 bp in 20 sessions: more rate pressure."
    }
   ],
   "note": {
-   "text": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, Yonhap reported.",
-   "source_url": "https://en.yna.co.kr/view/AEN20261221005100320",
+   "text": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, UPI reported.",
+   "source_url": "https://www.upi.com/Top_News/World-News/2026/12/21/korea-KOSPI-Korea-Stock-Index-rally-tech-shares-semiconductor-export/4601797846573/",
    "kind": "verified_claim"
   }
  },
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,333.80",
-    "delta": "-0.8% (20 sessions)",
+    "metric_value": "1,332.20",
+    "delta": "-0.9% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 90.9,
-    "flow": 7.0,
-    "tension": 18.9,
-    "priced_in_score": 90.9,
-    "momentum_score": 7.0,
-    "tension_score": 18.9,
-    "concentration": 18.9,
-    "disagreement": 18.9,
-    "claim": "USD/KRW at 1,333.80 on Dec 21; -0.8% over 20 sessions; 9% of its 1-year range.",
+    "priced_in": 91.6,
+    "flow": 8.0,
+    "tension": 16.5,
+    "priced_in_score": 91.6,
+    "momentum_score": 8.0,
+    "tension_score": 16.5,
+    "concentration": 16.5,
+    "disagreement": 16.5,
+    "claim": "USD/KRW at 1,332.20 on Dec 21; -0.9% over 20 sessions; 8% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [],
     "source": "Yahoo Finance (KRW=X)",
@@ -257,8 +257,8 @@
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
-      "claim": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261221005100320",
+      "claim": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, UPI reported.",
+      "source_url": "https://www.upi.com/Top_News/World-News/2026/12/21/korea-KOSPI-Korea-Stock-Index-rally-tech-shares-semiconductor-export/4601797846573/",
       "published_at": "2026-12-21"
      }
     ],
@@ -298,8 +298,8 @@
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
     "notes": [
      {
-      "claim": "South Korea's semiconductor exports rose 237.3% from a year earlier to $39.27 billion in the first 20 days of December 2026, 49.8% of total exports, according to Korea Customs Service data reported by Yonhap.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261221001851320",
+      "claim": "South Korea's semiconductor exports rose 237.3% from a year earlier in the first 20 days of December 2026 and made up 49.8% of total exports, according to Korea Customs Service data reported by Seoul Economic Daily.",
+      "source_url": "https://en.sedaily.com/economy/2026/12/21/koreas-dec-1-20-exports-hit-record-789-billion-chips-498",
       "published_at": "2026-12-21"
      }
     ],
@@ -319,38 +319,44 @@
     "detail_url": null
    },
    {
-    "id": "us10y",
-    "label": "US 10Y Treasury",
-    "short": "US 10Y",
-    "group": "Rates",
-    "node_id": "rates_funding",
-    "metric_value": "4.98%",
-    "delta": "-6 bp (20 sessions)",
+    "id": "hy",
+    "label": "US high-yield credit",
+    "short": "HY Credit",
+    "group": "Credit",
+    "node_id": "global_credit_macro",
+    "metric_value": "3.65%",
+    "delta": "-11 bp (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 24.6,
-    "flow": 7.8,
-    "tension": 49.3,
-    "priced_in_score": 24.6,
-    "momentum_score": 7.8,
-    "tension_score": 49.3,
-    "concentration": 49.3,
-    "disagreement": 49.3,
-    "claim": "US10Y at 4.98% on Dec 18; -6 bp over 20 sessions; 75% of its 1-year range.",
-    "read": "Long-end yields mix policy, inflation and term premium.",
-    "notes": [],
-    "source": "US Treasury daily par yield curve",
-    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+    "priced_in": 19.8,
+    "flow": 11.2,
+    "tension": 56.0,
+    "priced_in_score": 19.8,
+    "momentum_score": 11.2,
+    "tension_score": 56.0,
+    "concentration": 56.0,
+    "disagreement": 56.0,
+    "claim": "US high-yield OAS at 3.65% on Dec 18; -11 bp over 20 sessions; 80% of its 1-year range.",
+    "read": "Tight spreads price credit for calm. Widening is an early stress signal.",
+    "notes": [
+     {
+      "claim": "The ICE BofA US High Yield option-adjusted spread narrowed to 3.65% on December 18, 2026 from 3.71% on December 17 and 3.89% on December 16.",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "published_at": "2026-12-18"
+     }
+    ],
+    "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
     "published_at": "2026-12-18",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
     "sens": {
-     "priced_in_x": -0.1,
-     "priced_in_y": -0.2,
-     "flow_x": -0.2,
-     "flow_y": -0.25
+     "priced_in_x": 0.25,
+     "priced_in_y": -0.1,
+     "flow_x": 0.3,
+     "flow_y": -0.15
     },
-    "slot": "analysis:us10y",
+    "slot": "analysis:hy",
     "detail_url": null
    },
    {
@@ -359,23 +365,23 @@
     "short": "US Semis",
     "group": "Equities",
     "node_id": "asia_early_signal",
-    "metric_value": "10,194.41",
-    "delta": "+8.2% (20 sessions)",
+    "metric_value": "10,125.62",
+    "delta": "+20.4% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 41.2,
-    "flow": 13.8,
-    "tension": 47.2,
-    "priced_in_score": 41.2,
-    "momentum_score": 13.8,
-    "tension_score": 47.2,
-    "concentration": 47.2,
-    "disagreement": 47.2,
-    "claim": "PHLX Semiconductor at 10,194.41 on Dec 18; +8.2% over 20 sessions; 41% of its 1-year range.",
+    "priced_in": 40.3,
+    "flow": 30.3,
+    "tension": 52.5,
+    "priced_in_score": 40.3,
+    "momentum_score": 30.3,
+    "tension_score": 52.5,
+    "concentration": 52.5,
+    "disagreement": 52.5,
+    "claim": "PHLX Semiconductor at 10,125.62 on Dec 21; +20.4% over 20 sessions; 40% of its 1-year range.",
     "read": "The funding-sensitive end of US tech. It leads Korean chip flows.",
     "notes": [],
     "source": "Yahoo Finance (^SOX)",
     "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
-    "published_at": "2026-12-18",
+    "published_at": "2026-12-21",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
@@ -394,22 +400,22 @@
     "short": "ETH Lev",
     "group": "Crypto",
     "node_id": "crypto_leverage",
-    "metric_value": "0.30 bp/8h",
-    "delta": "-0.65 bp/8h (20 sessions)",
+    "metric_value": "0.31 bp/8h",
+    "delta": "-0.64 bp/8h (20 sessions)",
     "range_label": "166-day",
-    "priced_in": 63.5,
-    "flow": -28.5,
-    "tension": 45.4,
-    "priced_in_score": 63.5,
-    "momentum_score": -28.5,
-    "tension_score": 45.4,
-    "concentration": 45.4,
-    "disagreement": 45.4,
-    "claim": "ETH perp funding at 0.30 bp/8h on Dec 21; -0.65 bp/8h over 20 sessions; 64% of its 166-day range.",
+    "priced_in": 64.0,
+    "flow": -28.1,
+    "tension": 45.5,
+    "priced_in_score": 64.0,
+    "momentum_score": -28.1,
+    "tension_score": 45.5,
+    "concentration": 45.5,
+    "disagreement": 45.5,
+    "claim": "ETH perp funding at 0.31 bp/8h on Dec 21; -0.64 bp/8h over 20 sessions; 64% of its 166-day range.",
     "read": "The higher-beta read on crypto leverage.",
     "notes": [
      {
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0009% per eight hours at 08:00 UTC on December 21, 2026, down from 0.0025% at 00:00 UTC.",
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0019% per eight hours at 16:00 UTC on December 21, 2026, up from 0.0009% at 08:00 UTC.",
       "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-21"
      }
@@ -430,48 +436,48 @@
     "detail_url": null
    },
    {
-    "id": "usd",
-    "label": "US dollar (DXY)",
-    "short": "DXY",
-    "group": "FX",
+    "id": "us10y",
+    "label": "US 10Y Treasury",
+    "short": "US 10Y",
+    "group": "Rates",
     "node_id": "rates_funding",
-    "metric_value": "106.18",
-    "delta": "+2.3% (20 sessions)",
+    "metric_value": "5.02%",
+    "delta": "+10 bp (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 95.8,
-    "flow": 31.4,
-    "tension": 37.6,
-    "priced_in_score": 95.8,
-    "momentum_score": 31.4,
-    "tension_score": 37.6,
-    "concentration": 37.6,
-    "disagreement": 37.6,
-    "claim": "DXY at 106.18 on Dec 21; +2.3% over 20 sessions; 96% of its 1-year range.",
-    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
+    "priced_in": 21.6,
+    "flow": -12.8,
+    "tension": 39.1,
+    "priced_in_score": 21.6,
+    "momentum_score": -12.8,
+    "tension_score": 39.1,
+    "concentration": 39.1,
+    "disagreement": 39.1,
+    "claim": "US10Y at 5.02% on Dec 21; +10 bp over 20 sessions; 78% of its 1-year range.",
+    "read": "Long-end yields mix policy, inflation and term premium.",
     "notes": [],
-    "source": "Yahoo Finance (DX-Y.NYB)",
-    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "source": "US Treasury daily par yield curve",
+    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
     "published_at": "2026-12-21",
     "score_method": "deterministic",
     "stale": false,
     "example": false,
     "sens": {
-     "priced_in_x": -0.25,
-     "priced_in_y": 0.2,
-     "flow_x": -0.3,
-     "flow_y": 0.2
+     "priced_in_x": -0.1,
+     "priced_in_y": -0.2,
+     "flow_x": -0.2,
+     "flow_y": -0.25
     },
-    "slot": "analysis:usd",
+    "slot": "analysis:us10y",
     "detail_url": null
    }
   ]
  },
  "top_tension": [
-  "us10y",
+  "hy",
   "sox",
   "kospi",
   "eth_lev",
-  "usd",
+  "us10y",
   "memory",
   "krw"
  ],
@@ -485,9 +491,9 @@
   },
   {
    "asset_or_theme": "Fed policy rate",
-   "claim": "The effective federal funds rate was 4.14% on December 17, 2026, unchanged from December 16 and within the 4.00% to 4.25% target range.",
+   "claim": "The effective federal funds rate was 4.14% on December 18, 2026, unchanged from December 17 and within the 4.00% to 4.25% target range.",
    "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json",
-   "published_at": "2026-12-18",
+   "published_at": "2026-12-21",
    "score_method": "llm"
   },
   {
@@ -509,8 +515,8 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -29.8,
-   "y": 10.0,
+   "x": -29.3,
+   "y": 29.0,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
   },
@@ -540,42 +546,37 @@
   }
  ],
  "pipeline": {
-  "returned_nodes": 3,
+  "returned_nodes": 4,
   "nodes": {
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-21T22:50+09:00",
+    "generated_at": "2026-12-22T08:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
-    "status": "fallback",
-    "source": "lastgood",
-    "generated_at": "2026-12-21T15:50+09:00",
+    "status": "ok",
+    "source": "current",
+    "generated_at": "2026-12-22T08:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-21T22:50+09:00",
+    "generated_at": "2026-12-22T08:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-21T22:50+09:00",
+    "generated_at": "2026-12-22T08:50+09:00",
     "items": 2
    }
   },
-  "warnings": [
-   "WARNING node global_credit_macro not returned (stale); using last valid cache",
-   "WARNING returned_nodes=3 (expected 4)"
-  ],
+  "warnings": [],
   "claims_kept": 12,
   "claims_dropped": 0,
   "claims_rejected": 0,
-  "stale_series": [
-   "HYOAS"
-  ]
+  "stale_series": []
  }
 }

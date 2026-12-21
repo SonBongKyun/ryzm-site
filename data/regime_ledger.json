@@ -1981,6 +1981,51 @@
     "text": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261221005100320"
    }
+  },
+  {
+   "date": "2026-12-21",
+   "snapshot_stamp": "Dec 22 08:40 KST",
+   "recorded_at": "2026-12-22T08:52+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -29.3,
+   "y": 29.0,
+   "stale": false,
+   "drivers": [
+    "DXY +2.2% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +23 bp in 20 sessions: more rate pressure.",
+    "SOFR +27 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 56,
+     "priced_in": 20,
+     "flow": 11,
+     "delta": "-11 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 52,
+     "priced_in": 40,
+     "flow": 30,
+     "delta": "+20.4% (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 46,
+     "priced_in": 24,
+     "flow": 19,
+     "delta": "+12.4% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, UPI reported.",
+    "source_url": "https://www.upi.com/Top_News/World-News/2026/12/21/korea-KOSPI-Korea-Stock-Index-rally-tech-shares-semiconductor-export/4601797846573/"
+   }
   }
  ]
 }

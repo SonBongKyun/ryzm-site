@@ -1,13 +1,9 @@
 {
  "version": 1,
- "generated_at": "2026-12-21T22:50+09:00",
- "snapshot_stamp": "Dec 21 22:40 KST",
- "errors": [
-  "HYOAS: HTTP Error 403: Forbidden"
- ],
- "stale_series": [
-  "HYOAS"
- ],
+ "generated_at": "2026-12-22T08:50+09:00",
+ "snapshot_stamp": "Dec 22 08:40 KST",
+ "errors": [],
+ "stale_series": [],
  "series": [
   {
    "key": "US2Y",
@@ -18,12 +14,8 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
-    {
-     "date": "2025-12-05",
-     "value": 3.56
-    },
     {
      "date": "2025-12-08",
      "value": 3.57
@@ -1059,6 +1051,10 @@
     {
      "date": "2026-12-18",
      "value": 4.81
+    },
+    {
+     "date": "2026-12-21",
+     "value": 4.86
     }
    ]
   },
@@ -1071,12 +1067,8 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
-    {
-     "date": "2025-12-05",
-     "value": 4.14
-    },
     {
      "date": "2025-12-08",
      "value": 4.17
@@ -2112,6 +2104,10 @@
     {
      "date": "2026-12-18",
      "value": 4.98
+    },
+    {
+     "date": "2026-12-21",
+     "value": 5.02
     }
    ]
   },
@@ -2124,7 +2120,7 @@
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-04",
@@ -3177,7 +3173,7 @@
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-08",
@@ -4210,6 +4206,10 @@
     {
      "date": "2026-12-18",
      "value": 0.468
+    },
+    {
+     "date": "2026-12-21",
+     "value": 0.296
     }
    ]
   },
@@ -4222,7 +4222,7 @@
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -5226,7 +5226,7 @@
     },
     {
      "date": "2026-12-21",
-     "value": 106.199
+     "value": 106.145
     }
    ]
   },
@@ -5239,7 +5239,7 @@
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -6275,7 +6275,7 @@
     },
     {
      "date": "2026-12-21",
-     "value": 1334.18005
+     "value": 1332.18005
     }
    ]
   },
@@ -6288,7 +6288,7 @@
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -7261,10 +7261,6 @@
     {
      "date": "2026-12-18",
      "value": 5150.47998
-    },
-    {
-     "date": "2026-12-21",
-     "value": 5290.33984
     }
    ]
   },
@@ -7277,7 +7273,7 @@
    "source_url": "https://finance.yahoo.com/quote/JPY%3DX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -8313,7 +8309,7 @@
     },
     {
      "date": "2026-12-21",
-     "value": 161.675
+     "value": 161.71001
     }
    ]
   },
@@ -8326,7 +8322,7 @@
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -9315,12 +9311,8 @@
    "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
-    {
-     "date": "2025-12-19",
-     "value": 7067.87012
-    },
     {
      "date": "2025-12-22",
      "value": 7145.56982
@@ -10320,6 +10312,10 @@
     {
      "date": "2026-12-18",
      "value": 10194.41016
+    },
+    {
+     "date": "2026-12-21",
+     "value": 10125.61621
     }
    ]
   },
@@ -10331,13 +10327,9 @@
    "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
    "available": true,
-   "stale": true,
-   "last_success": "2026-12-21T15:50+09:00",
+   "stale": false,
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
-    {
-     "date": "2025-12-22",
-     "value": 2.88
-    },
     {
      "date": "2025-12-23",
      "value": 2.83
@@ -11373,6 +11365,10 @@
     {
      "date": "2026-12-17",
      "value": 3.71
+    },
+    {
+     "date": "2026-12-18",
+     "value": 3.65
     }
    ]
   },
@@ -11385,12 +11381,8 @@
    "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
-    {
-     "date": "2025-12-22",
-     "value": 0.8
-    },
     {
      "date": "2025-12-23",
      "value": 0.79
@@ -12426,6 +12418,10 @@
     {
      "date": "2026-12-17",
      "value": 0.99
+    },
+    {
+     "date": "2026-12-18",
+     "value": 0.97
     }
    ]
   },
@@ -12438,11 +12434,11 @@
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2026-07-08",
-     "value": 0.4247
+     "value": 0.39475
     },
     {
      "date": "2026-07-09",
@@ -13106,7 +13102,7 @@
     },
     {
      "date": "2026-12-21",
-     "value": 0.31375
+     "value": 0.35727
     }
    ]
   },
@@ -13119,11 +13115,11 @@
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-21T22:50+09:00",
+   "last_success": "2026-12-22T08:50+09:00",
    "history": [
     {
      "date": "2026-07-08",
-     "value": 0.30133
+     "value": 0.37605
     },
     {
      "date": "2026-07-09",
@@ -13787,7 +13783,7 @@
     },
     {
      "date": "2026-12-21",
-     "value": 0.2958
+     "value": 0.3063
     }
    ]
   }

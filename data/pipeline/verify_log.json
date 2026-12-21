@@ -1,65 +1,65 @@
 {
-  "run_id": "20261221T2250",
-  "verdicts": [
-    {
-      "claim_id": "374afd0d5b6a",
-      "verdict": "keep",
-      "reason": "Matches Yonhap Dec 21 market close report."
-    },
-    {
-      "claim_id": "8ae7b484221d",
-      "verdict": "keep",
-      "reason": "Matches BOJ Dec 18 statement: 7-2 vote, about 1.5%, effective Dec 21, basic loan rate 1.75%."
-    },
-    {
-      "claim_id": "9e5b67475aa8",
-      "verdict": "keep",
-      "reason": "Matches Yonhap Dec 21 report of Korea Customs Service Dec 1-20 data."
-    },
-    {
-      "claim_id": "e0cbc28818e4",
-      "verdict": "keep",
-      "reason": "Bitget API shows 0.0047% at 08:00 UTC and 0.0007% at 00:00 UTC on Dec 21."
-    },
-    {
-      "claim_id": "08732e7b76de",
-      "verdict": "keep",
-      "reason": "Bitget API shows 0.0009% at 08:00 UTC and 0.0025% at 00:00 UTC on Dec 21."
-    },
-    {
-      "claim_id": "534f136f5471",
-      "verdict": "keep",
-      "reason": "TokenPost Dec 19 article reports $12.55 million inflow on Dec 18 ending six outflow days."
-    },
-    {
-      "claim_id": "47bd29ea09fd",
-      "verdict": "keep",
-      "reason": "FRED series page lists 3.71 on Dec 17, 3.89 on Dec 16, 3.91 on Dec 15."
-    },
-    {
-      "claim_id": "08bf79e4877c",
-      "verdict": "keep",
-      "reason": "FRED series page lists 0.99 on Dec 17 and 1.03 on Dec 16."
-    },
-    {
-      "claim_id": "8622b75abcb8",
-      "verdict": "keep",
-      "reason": "FRED ICSA shows 181,000 for week ending Dec 12, updated Dec 17."
-    },
-    {
-      "claim_id": "0ee76b887e53",
-      "verdict": "keep",
-      "reason": "Treasury CSV shows 2Y 4.81 on Dec 17 and 18, 10Y 4.98 vs 4.99."
-    },
-    {
-      "claim_id": "97f98e15a343",
-      "verdict": "keep",
-      "reason": "NY Fed API shows SOFR 4.18% on Dec 18 vs 4.17% on Dec 17, volume $3,266B."
-    },
-    {
-      "claim_id": "b7cd53c1e087",
-      "verdict": "keep",
-      "reason": "NY Fed API shows EFFR 4.14% on Dec 16 and 17, range 4.00-4.25."
-    }
-  ]
+ "run_id": "20261222T0850",
+ "verdicts": [
+  {
+   "claim_id": "08f338ae09a3",
+   "verdict": "keep",
+   "reason": "UPI Dec 21: KOSPI added 139.86 points, 2.72%, to 5,290.34, highest closing since Dec 10."
+  },
+  {
+   "claim_id": "8ae7b484221d",
+   "verdict": "keep",
+   "reason": "BOJ Dec 18 statement: 7-2 vote, call rate around 1.5%, basic loan rate 1.75%, effective Dec 21."
+  },
+  {
+   "claim_id": "8a88bb01e074",
+   "verdict": "keep",
+   "reason": "Seoul Economic Daily Dec 21: chip exports up 237.3% to $39.279 billion, 49.8% of total exports."
+  },
+  {
+   "claim_id": "02b2cfac71ea",
+   "verdict": "keep",
+   "reason": "Bitget API: 0.000019 at 2026-12-21 16:00 UTC, 0.000047 at 08:00 UTC."
+  },
+  {
+   "claim_id": "16de0c42d339",
+   "verdict": "keep",
+   "reason": "Bitget API: 0.000019 at 2026-12-21 16:00 UTC, 0.000009 at 08:00 UTC."
+  },
+  {
+   "claim_id": "534f136f5471",
+   "verdict": "keep",
+   "reason": "TokenPost Dec 19 citing SoSoValue: $12.55M inflow on Dec 18 after six sessions of outflows."
+  },
+  {
+   "claim_id": "2b9efa86ea18",
+   "verdict": "keep",
+   "reason": "FRED page: 3.65 on Dec 18, 3.71 on Dec 17, 3.89 on Dec 16."
+  },
+  {
+   "claim_id": "df90a0e8e81d",
+   "verdict": "keep",
+   "reason": "FRED page: 0.97 on Dec 18, 0.99 on Dec 17."
+  },
+  {
+   "claim_id": "8622b75abcb8",
+   "verdict": "keep",
+   "reason": "FRED ICSA page: 181,000 seasonally adjusted for week ending Dec 12, updated Dec 17."
+  },
+  {
+   "claim_id": "ffa573c15734",
+   "verdict": "keep",
+   "reason": "Treasury CSV: 2Y 4.86 vs 4.81, 10Y 5.02 vs 4.98 on 12/21 and 12/18."
+  },
+  {
+   "claim_id": "97f98e15a343",
+   "verdict": "keep",
+   "reason": "NY Fed API: SOFR 4.18% on Dec 18, 4.17% on Dec 17, volume $3,266bn."
+  },
+  {
+   "claim_id": "d76048b77775",
+   "verdict": "keep",
+   "reason": "NY Fed API: EFFR 4.14% on Dec 18 and Dec 17, target range 4.00-4.25."
+  }
+ ]
 }
