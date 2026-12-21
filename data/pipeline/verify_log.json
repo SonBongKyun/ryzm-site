@@ -1,45 +1,45 @@
 {
-  "run_id": "20261221T0850",
+  "run_id": "20261221T1550",
   "verdicts": [
     {
-      "claim_id": "c59ab1106824",
+      "claim_id": "374afd0d5b6a",
       "verdict": "keep",
-      "reason": "Matches the Yonhap close report of Dec 18, 2026."
+      "reason": "Yonhap Dec 21 article states the 139.86-point, 2.72% gain to 5,290.34, highest close since Dec 10."
     },
     {
       "claim_id": "8ae7b484221d",
       "verdict": "keep",
-      "reason": "Matches the BOJ statement of Dec 18, 2026 (7-2 vote, about 1.5%, basic loan rate 1.75%, effective Dec 21)."
+      "reason": "BOJ Dec 18 statement confirms the 7-2 vote, about 1.5% call rate effective Dec 21 and 1.75% basic loan rate."
     },
     {
-      "claim_id": "89716860b437",
+      "claim_id": "9e5b67475aa8",
       "verdict": "keep",
-      "reason": "Matches the Yonhap report of Dec 18, 2026 citing Counterpoint (35% vs 34%)."
+      "reason": "Yonhap Dec 21 article cites Korea Customs Service: chip exports up 237.3% to $39.27 billion, 49.8% of exports."
     },
     {
-      "claim_id": "c885f227253f",
+      "claim_id": "b36c6f37cc4a",
       "verdict": "keep",
-      "reason": "Bitget API shows 0.0011% at 16:00 UTC and 0.0065% at 08:00 UTC on Dec 20, 2026."
+      "reason": "Bitget API shows 0.0007% at 00:00 UTC Dec 21 and 0.0011% at 16:00 UTC Dec 20."
     },
     {
-      "claim_id": "348936dc3e86",
+      "claim_id": "a4fe741d9d6b",
       "verdict": "keep",
-      "reason": "Bitget API shows 0.0064% at 16:00 UTC and 0.0082% at 08:00 UTC on Dec 20, 2026."
+      "reason": "Bitget API shows 0.0025% at 00:00 UTC Dec 21 and 0.0064% at 16:00 UTC Dec 20."
     },
     {
       "claim_id": "534f136f5471",
       "verdict": "keep",
-      "reason": "TokenPost article of Dec 19, 2026 states the $12.55M inflow citing SoSoValue."
+      "reason": "TokenPost Dec 19 article reports the $12.55 million Dec 18 inflow ending six outflow days, citing SoSoValue."
     },
     {
       "claim_id": "47bd29ea09fd",
       "verdict": "keep",
-      "reason": "FRED series page shows 3.71, 3.89 and 3.91 for Dec 17, 16 and 15."
+      "reason": "FRED data shows 3.91, 3.89 and 3.71 for Dec 15 to Dec 17."
     },
     {
       "claim_id": "08bf79e4877c",
       "verdict": "keep",
-      "reason": "FRED series page shows 0.99 on Dec 17 and 1.03 on Dec 16."
+      "reason": "FRED page shows 0.99 on Dec 17 and 1.03 on Dec 16."
     },
     {
       "claim_id": "8622b75abcb8",
@@ -49,17 +49,17 @@
     {
       "claim_id": "0ee76b887e53",
       "verdict": "keep",
-      "reason": "Treasury CSV shows 2Y 4.81 both days, 10Y 4.98 vs 4.99."
+      "reason": "Treasury CSV shows 2Y 4.81 on Dec 17 and 18, 10Y 4.99 to 4.98."
     },
     {
       "claim_id": "e0a5a07e299a",
       "verdict": "keep",
-      "reason": "NY Fed API shows SOFR 4.17% on Dec 17, 4.18% on Dec 16, $3,257B volume."
+      "reason": "NY Fed API shows SOFR 4.17% on Dec 17 with $3,257 billion volume vs 4.18% on Dec 16."
     },
     {
       "claim_id": "b7cd53c1e087",
       "verdict": "keep",
-      "reason": "NY Fed API shows EFFR 4.14% on Dec 16 and 17, range 4.00-4.25%."
+      "reason": "NY Fed API shows EFFR 4.14% on Dec 16 and 17, inside the 4.00 to 4.25 range."
     }
   ]
 }

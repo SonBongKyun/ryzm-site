@@ -1,18 +1,18 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-21T08:55+09:00",
+  "generated_at": "2026-12-21T15:55+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "KOSPI",
-      "metric_value": 5150.48,
-      "delta": "-0.06% d/d",
+      "metric_value": 5290.34,
+      "delta": "+2.72% d/d",
       "priced_in_score": 50,
-      "momentum_score": 0,
+      "momentum_score": 10,
       "tension_score": 50,
-      "claim": "The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261218008351320",
-      "published_at": "2026-12-18"
+      "claim": "The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261221005100320",
+      "published_at": "2026-12-21"
     },
     {
       "node_id": "asia_early_signal",
@@ -29,14 +29,14 @@
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": 35,
-      "delta": "1 pp ahead of Samsung (2025 DRAM share)",
+      "metric_value": 39.27,
+      "delta": "+237.3% y/y (Dec 1-20)",
       "priced_in_score": 55,
-      "momentum_score": 0,
+      "momentum_score": 10,
       "tension_score": 45,
-      "claim": "SK hynix held 35% of the global DRAM market by revenue in 2025, narrowly ahead of Samsung Electronics at 34%, according to Counterpoint Research data reported by Yonhap on December 18, 2026.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261218008500320",
-      "published_at": "2026-12-18"
+      "claim": "South Korea's semiconductor exports rose 237.3% from a year earlier to $39.27 billion in the first 20 days of December 2026, 49.8% of total exports, according to Korea Customs Service data reported by Yonhap.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261221001851320",
+      "published_at": "2026-12-21"
     }
   ]
 }
