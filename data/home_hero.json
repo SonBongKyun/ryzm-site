@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-18-2026/",
+  "korea_close": "/articles/korea-close-december-21-2026/",
   "us_close": "/articles/us-close-december-18-2026/",
-  "as_of": "Dec 18, 2026, 07:00 KST (US Close publication)"
+  "as_of": "Dec 21, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 18, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 18 16:00 ET · data delayed"
+  "date": "Dec 21, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 21 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The rally spread beyond chips, as the S&P 500 rose 1.46% to 7,301.33 and the Nasdaq Composite 1.92% to 24,888.18, while the Treasury 10-year yield eased 1 basis point to 4.98% and Brent settled at $90.02.",
+   "text": "The KOSPI rose 2.72 percent to 5,290.34 as Hyundai Motor jumped 15.23 percent and Samsung Electronics gained 4.21 percent, while foreigners sold for a 12th straight session and the won firmed to 1,332.4 per dollar.",
    "sources": [
-    "/articles/us-close-december-18-2026/"
+    "/articles/korea-close-december-21-2026/"
    ]
   },
   "signal": [
    {
-    "head": "All 11 sectors rose without chips in front",
-    "text": "The PHLX Semiconductor Index added only 0.14 percent. Microsoft rose 2.95 percent, Apple 2.75 percent and Nvidia 2.50 percent, and energy led the S&P 500 sectors with a gain of more than 2 percent.",
+    "head": "Autos and Samsung led the rebound",
+    "text": "Hyundai Motor closed at its session high, up 15.23 percent, with Hyundai Mobis up 8.50 percent and Kia up 7.17 percent ahead of CES 2027. Samsung Electronics added 4.21 percent to 185,600 won, while SK hynix rose 1.80 percent.",
     "sources": [
-     "/articles/us-close-december-18-2026/"
+     "/articles/korea-close-december-21-2026/"
     ]
    },
    {
-    "head": "Micron weighed on memory in both markets",
-    "text": "The KOSPI slipped 0.06 percent to 5,150.48 on December 18, before the U.S. session. In New York, Micron then fell 6.22 percent and SK hynix ADRs lost 3.33 percent.",
+    "head": "Institutions bought what foreigners sold",
+    "text": "Institutions net bought 1,296.2 billion won of KOSPI shares while foreigners net sold 413.7 billion won. Samsung Electronics topped both the foreign selling list and the institutional buying list.",
     "sources": [
-     "/articles/us-close-december-18-2026/"
+     "/articles/korea-close-december-21-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      4869.96,
       4708.54,
       5006.03,
       4697.51,
@@ -71,10 +70,10 @@
       5010.04,
       5039.69,
       5153.66,
-      5150.48
+      5150.48,
+      5290.34
      ],
      "dates": [
-      "2026-11-20",
       "2026-11-23",
       "2026-11-24",
       "2026-11-25",
@@ -94,36 +93,37 @@
       "2026-12-15",
       "2026-12-16",
       "2026-12-17",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-21"
      ],
-     "source_note": "20 sessions to Dec 17 from data/pipeline/history_full.json; Dec 18 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 18 from data/pipeline/history_full.json; Dec 21 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "A record options expiration",
-    "text": "Citigroup put the notional value of options expiring Friday at about $7.6 trillion, per Yonhap Infomax, and Asym Research counted about $8.3 trillion, per Newspim. That makes a single day hard to judge.",
+    "tag": "A thinner KOSPI tape",
+    "text": "KOSPI turnover fell to 14.52 trillion won from 15.63 trillion won on Friday, even as the index gained 2.72 percent. A broad rally on lighter trading is a weaker read than the price alone.",
     "sources": [
-     "/articles/us-close-december-18-2026/"
+     "/articles/korea-close-december-21-2026/"
     ]
    },
    {
-    "tag": "Yields barely moved",
-    "text": "The Treasury 2-year yield was unchanged at 4.81 percent and the 10-year slipped 1 basis point. Both ended 14 basis points above Tuesday's levels, so rates gave the three-day rebound no help.",
+    "tag": "A mixed overnight lead",
+    "text": "The S&P 500 rose 1.46 percent on December 18, but Micron fell 6.22 percent and the Philadelphia Semiconductor Index added only 0.14 percent. Seoul's chip names did not take a clear cue from New York.",
     "sources": [
-     "/articles/us-close-december-18-2026/"
+     "/articles/korea-close-december-21-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 18",
-    "href": "/articles/us-close-december-18-2026/"
+    "label": "Korea Close, Dec 21",
+    "href": "/articles/korea-close-december-21-2026/"
    },
    {
-    "label": "Korea Close, Dec 18",
-    "href": "/articles/korea-close-december-18-2026/"
+    "label": "US Close, Dec 18",
+    "href": "/articles/us-close-december-18-2026/"
    }
   ]
  },
@@ -132,33 +132,33 @@
   "items": [
    {
     "when": "Dec 21",
-    "kind": "Index",
-    "head": "Anthropic joins the Nasdaq-100",
-    "if": "If index buying continues after the stock's 12.78 percent gain on December 18 → large technology shares can keep offsetting weak memory names; if it fades → attention returns to a chip index that added only 0.14 percent.",
+    "kind": "Policy",
+    "head": "House vote on the chip export control bill",
+    "if": "If the House passes the Senate bill → tighter U.S. limits on AI chip and chipmaking equipment exports to China move closer, a test for memory names after SK hynix rose only 1.80 percent; if the vote slips → the bill stays pending.",
     "sources": [
-     "/articles/us-close-december-18-2026/"
-    ]
-   },
-   {
-    "when": "Dec 22",
-    "kind": "Data",
-    "head": "U.S. December Consumer Confidence",
-    "if": "If confidence rises → it would line up with the University of Michigan index, up to 56.4 from 51.5; if it falls → the two surveys would disagree on the U.S. consumer.",
-    "sources": [
-     "/articles/us-close-december-18-2026/"
+     "/articles/korea-close-december-21-2026/"
     ]
    },
    {
     "when": "Dec 23",
     "kind": "Data",
-    "head": "U.S. Q3 GDP third estimate and November income",
-    "if": "If the data come in strong → they would support the case for a January Fed hike, which futures put at 85 percent early Friday; if they come in soft → pressure would ease on a Treasury 10-year yield at 4.98 percent.",
+    "head": "U.S. Q3 GDP third estimate and November PCE prices",
+    "if": "If PCE prices run hot → the Treasury 10-year yield, last at 4.98 percent, and a won at 1,332.4 per dollar are the first places to look; if they run soft → rate pressure on Seoul stocks eases.",
     "sources": [
-     "/articles/us-close-december-18-2026/"
+     "/articles/korea-close-december-21-2026/"
+    ]
+   },
+   {
+    "when": "Dec 28",
+    "kind": "Calendar",
+    "head": "Last KRX session for December dividend eligibility",
+    "if": "If institutions keep buying into the record date → today's 1,296.2 billion won net purchase looks less like a one-off; if that buying fades after the December 29 ex-dividend date → the 12-session foreign selling streak is the flow to watch.",
+    "sources": [
+     "/articles/korea-close-december-21-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 18. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 21. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
