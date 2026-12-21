@@ -49,13 +49,13 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 21 08:40 KST (data through 2026-12-20)
+Snapshot: Dec 21 15:40 KST (data through 2026-12-21)
 
-Stagflation Defense: Rate pressure stands at +10.0 and liquidity flow stands at -31.6 on a -50 to +50 scale (1W ago: rates -13.0, liquidity -30.0).
+Stagflation Defense: Rate pressure stands at +10.0 and liquidity flow stands at -30.9 on a -50 to +50 scale (1W ago: rates -13.0, liquidity -30.0).
 
-Primary 20-session drivers: DXY +2.5% in 20 sessions: tighter dollar liquidity. SOFR +27 bp in 20 sessions: more rate pressure. US 2Y +5 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +2.4% in 20 sessions: tighter dollar liquidity. SOFR +27 bp in 20 sessions: more rate pressure. US 2Y +5 bp in 20 sessions: more rate pressure.
 
-Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI fell 3.18 points, or 0.06%, to close at 5,150.48 on December 18, 2026, as foreigners sold a net 294.87 billion won of shares and institutions bought a net 422.79 billion won, Yonhap reported.
+Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, Yonhap reported.
 
 In plain words: Rates are rising while dollar liquidity is getting tighter. Markets play defense, and the pressure tends to show up in USD/KRW.
 
@@ -119,13 +119,13 @@ Updated: 2026-12-21
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 21 08:40 KST (data through 2026-12-20) · Backdrop: Stagflation Defense
+Snapshot: Dec 21 15:40 KST (data through 2026-12-21) · Backdrop: Stagflation Defense
 
-Highest tension signals: US 10Y (tension 49, priced-in 25%, flow +8), US Semis (tension 47, priced-in 41%, flow +14), ETH Lev (tension 43, priced-in 95%, flow +19).
+Highest tension signals: US 10Y (tension 49, priced-in 25%, flow +8), US Semis (tension 47, priced-in 41%, flow +14), KOSPI (tension 46, priced-in 24%, flow +19).
 
-Signals in the 75+ Crowded Zone: ETH Lev (95%), DXY (98%), KRW (87%).
+Signals in the 75+ Crowded Zone: DXY (97%), KRW (91%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +10.0, liquidity -31.6).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +10.0, liquidity -30.9).
 
 ### What the Priced-In Bubble Map reads
 
