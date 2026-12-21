@@ -49,11 +49,11 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 21 15:40 KST (data through 2026-12-21)
+Snapshot: Dec 21 22:40 KST (data through 2026-12-21)
 
-Stagflation Defense: Rate pressure stands at +10.0 and liquidity flow stands at -30.9 on a -50 to +50 scale (1W ago: rates -13.0, liquidity -30.0).
+Stagflation Defense: Rate pressure stands at +10.0 and liquidity flow stands at -29.8 on a -50 to +50 scale (1W ago: rates -13.0, liquidity -30.0).
 
-Primary 20-session drivers: DXY +2.4% in 20 sessions: tighter dollar liquidity. SOFR +27 bp in 20 sessions: more rate pressure. US 2Y +5 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +2.3% in 20 sessions: tighter dollar liquidity. SOFR +27 bp in 20 sessions: more rate pressure. US 2Y +5 bp in 20 sessions: more rate pressure.
 
 Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI rose 139.86 points, or 2.72%, to close at 5,290.34 on December 21, 2026, its highest close since December 10, Yonhap reported.
 
@@ -119,13 +119,13 @@ Updated: 2026-12-21
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 21 15:40 KST (data through 2026-12-21) · Backdrop: Stagflation Defense
+Snapshot: Dec 21 22:40 KST (data through 2026-12-21) · Backdrop: Stagflation Defense
 
 Highest tension signals: US 10Y (tension 49, priced-in 25%, flow +8), US Semis (tension 47, priced-in 41%, flow +14), KOSPI (tension 46, priced-in 24%, flow +19).
 
-Signals in the 75+ Crowded Zone: DXY (97%), KRW (91%).
+Signals in the 75+ Crowded Zone: DXY (96%), KRW (91%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +10.0, liquidity -30.9).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +10.0, liquidity -29.8).
 
 ### What the Priced-In Bubble Map reads
 

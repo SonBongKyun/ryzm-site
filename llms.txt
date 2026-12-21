@@ -26,6 +26,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [US Close | December 21, 2026](https://ryzm.app/articles/us-close-december-21-2026/) (Dec 22, 2026, Market Close): The S&P 500 rose 0.66 percent to 7,349.16 on December 21, 2026, a fourth straight gain, as the 10-year Treasury yield closed at 5.02 percent. Chips slipped and Anthropic fell 4.24 percent.
 - [Korea Close | December 21, 2026](https://ryzm.app/articles/korea-close-december-21-2026/) (Dec 21, 2026, Market Close): The KOSPI rose 2.72 percent to 5,290.34 as Hyundai Motor jumped 15.23 percent and Samsung Electronics 4.21 percent. Foreigners sold for a 12th session; USD/KRW fell to 1,332.4.
 - [US Close | December 18, 2026](https://ryzm.app/articles/us-close-december-18-2026/) (Dec 19, 2026, Market Close): The S&P 500 rose 1.46 percent to 7,301.33 and the Nasdaq 1.92 percent on December 18, 2026, as gains spread beyond chips. Micron fell 6.22 percent and the 10-year yield eased to 4.98 percent.
 - [Korea Close | December 18, 2026](https://ryzm.app/articles/korea-close-december-18-2026/) (Dec 18, 2026, Market Close): The KOSPI dipped 0.06 percent to 5,150.48 as Micron's results cooled a U.S. chip rally. Shipbuilders rose, foreigners sold for an 11th session and USD/KRW fell to 1,338.1; KTB yields rose.
