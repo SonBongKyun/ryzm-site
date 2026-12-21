@@ -2,122 +2,86 @@
  "version": 1,
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
-  "kind": "korea-close",
-  "slug": "korea-close-december-21-2026",
-  "href": "/articles/korea-close-december-21-2026/",
-  "title": "Korea Close | December 21, 2026",
+  "kind": "us-close",
+  "slug": "us-close-december-21-2026",
+  "href": "/articles/us-close-december-21-2026/",
+  "title": "US Close | December 21, 2026",
   "session": "2026-12-21",
-  "published": "2026-12-21T17:00:00+09:00",
-  "label": "Korea Close, Dec 21"
+  "published": "2026-12-22T07:00:00+09:00",
+  "label": "US Close, Dec 21"
  },
  "pulse": {
   "date": "Dec 21, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 21 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 21 16:00 ET · data delayed"
  },
  "spark": {
-  "label": "KOSPI, last 21 sessions",
+  "label": "S&P 500 close",
   "values": [
-   4708.54,
-   5006.03,
-   4697.51,
-   4711.21,
-   4915.68,
-   5221.17,
-   5284.58,
-   5348.86,
-   5518.27,
-   5241.55,
-   5223.94,
-   5328.41,
-   5260.88,
-   5351.09,
-   5064.32,
-   5131.24,
-   5010.04,
-   5039.69,
-   5153.66,
-   5150.48,
-   5290.34
+   7349.16
   ],
   "dates": [
-   "2026-11-23",
-   "2026-11-24",
-   "2026-11-25",
-   "2026-11-26",
-   "2026-11-27",
-   "2026-11-30",
-   "2026-12-01",
-   "2026-12-02",
-   "2026-12-03",
-   "2026-12-04",
-   "2026-12-07",
-   "2026-12-08",
-   "2026-12-09",
-   "2026-12-10",
-   "2026-12-11",
-   "2026-12-14",
-   "2026-12-15",
-   "2026-12-16",
-   "2026-12-17",
-   "2026-12-18",
    "2026-12-21"
   ],
-  "official_close": 5290.34,
-  "source_note": "20 sessions to Dec 18 from data/pipeline/history_full.json; Dec 21 is the final close from the Korea Close."
+  "official_close": 7349.16,
+  "source_note": "Dec 21 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
  },
  "numbers": [
   {
-   "label": "KTB 3-year",
-   "value": "3.528",
-   "context": "KTB 3-year 3.528 percent, down 1.5 basis points. KTB 10-year 3.671 percent, down 0.6 basis points. Both are KOFIA final quote yields as of 4:00 p.m.",
-   "source": "/articles/korea-close-december-21-2026/"
+   "label": "Treasury 10-year",
+   "value": "5.02",
+   "context": "Treasury 10-year 5.02 percent, up 4 basis points from 4.98 percent. Treasury 2-year 4.86 percent, up 5 basis points from 4.81 percent. The 2s10s spread narrowed to 16 basis points from 17. The 30-year rose 4 basis points to 5.41 percent. All are official Treasury par yield curve values for December 21.",
+   "source": "/articles/us-close-december-21-2026/"
   },
   {
-   "label": "KTB 10-year",
-   "value": "3.671",
-   "context": "KTB 10-year 3.671 percent, down 0.6 basis points. Both are KOFIA final quote yields as of 4:00 p.m.",
-   "source": "/articles/korea-close-december-21-2026/"
+   "label": "Treasury 2-year",
+   "value": "4.86",
+   "context": "Treasury 2-year 4.86 percent, up 5 basis points from 4.81 percent. The 2s10s spread narrowed to 16 basis points from 17. The 30-year rose 4 basis points to 5.41 percent. All are official Treasury par yield curve values for December 21.",
+   "source": "/articles/us-close-december-21-2026/"
   },
   {
-   "label": "USD/KRW",
-   "value": "1,332.4",
-   "context": "USD/KRW 1,332.4 at the 15:30 Seoul close, down 5.7 won, per Yonhap.",
-   "source": "/articles/korea-close-december-21-2026/"
+   "label": "S&P 500",
+   "value": "7,349.16",
+   "context": "S&P 500 7,349.16, up 47.83 points, or 0.66 percent.",
+   "source": "/articles/us-close-december-21-2026/"
   },
   {
-   "label": "KOSPI",
-   "value": "5,290.34",
-   "context": "KOSPI 5,290.34, up 139.86 points, or 2.72 percent.",
-   "source": "/articles/korea-close-december-21-2026/"
+   "label": "Nasdaq Composite",
+   "value": "25,017.28",
+   "context": "Nasdaq Composite 25,017.28, up 129.10 points, or 0.52 percent.",
+   "source": "/articles/us-close-december-21-2026/"
   },
   {
-   "label": "KOSDAQ",
-   "value": "759.19",
-   "context": "KOSDAQ 759.19, up 12.27 points, or 1.64 percent.",
-   "source": "/articles/korea-close-december-21-2026/"
+   "label": "Dow Jones Industrial Average",
+   "value": "49,799.83",
+   "context": "Dow Jones Industrial Average 49,799.83, up 225.20 points, or 0.45 percent.",
+   "source": "/articles/us-close-december-21-2026/"
+  },
+  {
+   "label": "PHLX Semiconductor Index",
+   "value": "10,125.62",
+   "context": "PHLX Semiconductor Index 10,125.62, down 0.67 percent from 10,194.41.",
+   "source": "/articles/us-close-december-21-2026/"
+  },
+  {
+   "label": "VIX",
+   "value": "17.00",
+   "context": "VIX 17.00, down 0.39 points, or 2.24 percent.",
+   "source": "/articles/us-close-december-21-2026/"
   }
  ],
  "next": [
   {
-   "text": "December 21, U.S. time: U.S. House vote expected on the chip export control bill passed by the Senate (Yonhap).",
-   "source": "/articles/korea-close-december-21-2026/"
+   "text": "December 22, U.S. time: December Consumer Confidence, 10:00 a.m. ET (Conference Board).",
+   "source": "/articles/us-close-december-21-2026/"
   },
   {
-   "text": "December 23, U.S. time: U.S. Q3 GDP third estimate and November Personal Income and Outlays, including the PCE price index (BEA).",
-   "source": "/articles/korea-close-december-21-2026/"
+   "text": "December 23, U.S. time: U.S. Q3 GDP third estimate and November Personal Income and Outlays, 8:30 a.m. ET (BEA). Economists polled by Dow Jones expect headline PCE prices up 3.7 percent from a year earlier (CNBC).",
+   "source": "/articles/us-close-december-21-2026/"
   },
   {
-   "text": "December 24, U.S. time: NYSE closes early at 1:00 p.m. ET. December 25: NYSE closed for Christmas (NYSE).",
-   "source": "/articles/korea-close-december-21-2026/"
-  },
-  {
-   "text": "December 28: last KRX session to buy shares and receive dividends from companies with a December-end dividend record date. December 29 is their ex-dividend date (Yonhap).",
-   "source": "/articles/korea-close-december-21-2026/"
-  },
-  {
-   "text": "December 30: last KRX session of 2026. December 31 is a market holiday (Yonhap).",
-   "source": "/articles/korea-close-december-21-2026/"
+   "text": "December 24, U.S. time: Weekly jobless claims (CNBC). NYSE closes early at 1:00 p.m. ET, and U.S. markets are shut on December 25 (NYSE).",
+   "source": "/articles/us-close-december-21-2026/"
   }
  ]
 }
