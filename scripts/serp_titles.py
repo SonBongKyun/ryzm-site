@@ -23,6 +23,7 @@ UP = r"rose|gained|jumped|climbed|added|rallied|surged|soared|rebounded|advanced
 DOWN = r"fell|lost|dropped|slipped|dipped|declined|slid|sank|tumbled|plunged|edged down|dragged|down"
 NUM = r"([\d,]+\.\d+)"
 PCT = r"([\d.]+) ?(?:percent|%)"
+OTHER = r"KOSDAQ|Kosdaq|Nasdaq|Dow|Russell|Philadelphia|KOSPI 200"
 
 
 def _verb(word):
@@ -38,14 +39,16 @@ def move(index, text):
          lambda m: (_verb(m[2]), m[3].lstrip("+-"), m[1])),
         (rf"{name} closed at {NUM}, (up|down) {PCT}", lambda m: (_verb(m[2]), m[3], m[1])),
         (rf"{name} (?:closed |was )?(up|down) {PCT} at {NUM}", lambda m: (_verb(m[1]), m[2], m[3])),
-        (rf"{name}[^,;]{{0,45}}? close (up|down) {PCT} at {NUM}", lambda m: (_verb(m[1]), m[2], m[3])),
+        (rf"{name}(?:(?!{OTHER})[^,;]){{0,45}}? close (up|down) {PCT} at {NUM}", lambda m: (_verb(m[1]), m[2], m[3])),
         (rf"(?:the )?{name} ({UP}|{DOWN})(?: another)? {PCT}(?: to {NUM})?", lambda m: (_verb(m[1]), m[2], m[3])),
         (rf"({UP}|{DOWN}) the {name} {PCT}(?: to {NUM})?",
          lambda m: ("Falls" if m[1] == "dragged" else "Rises", m[2], m[3])),
     )
     # The first sentence that names the index (a lead like "Stock markets were open." comes first sometimes).
     first = next((part for part in re.split(r"(?<=[.!?])\s", text) if index in part), "")
-    for pattern, pick in patterns:
+    for number, (pattern, pick) in enumerate(patterns):
+        if number >= 5 and "intraday" in first:
+            continue  # "fell 2% intraday but closed up 1%": only the closing phrases above are safe
         m = re.search(pattern, first)
         if m:
             return pick(m)

@@ -19,6 +19,13 @@ class CloseTitles(unittest.TestCase):
         for desc, want in cases.items():
             self.assertEqual(s.close_title("korea-close-november-25-2026", desc), want)
 
+    def test_ambiguous_text_falls_back(self):
+        slug = "korea-close-november-25-2026"
+        self.assertEqual(s.close_title(slug, "The KOSPI fell 2% intraday but closed up 1%."),
+                         "KOSPI Close Nov 25, 2026: Korea Market Recap · RYZM")
+        self.assertEqual(s.close_title(slug, "The KOSPI fell and the KOSDAQ rallied to close up 2% at 850.00."),
+                         "KOSPI Close Nov 25, 2026: Korea Market Recap · RYZM")
+
     def test_us_moves(self):
         slug = "us-close-december-9-2026"
         self.assertEqual(s.close_title(slug, "Yet the S&P 500 closed flat at 7,258.07 as Micron rose."),
