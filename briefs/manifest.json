@@ -1,5 +1,6 @@
 {
  "slugs": [
+  "nps-swap-line-expiry-won-dollar-demand-2026-12-21",
   "us-korea-yield-gap-ktb-flattening-won-2026-12-18",
   "safe-haven-crowding-korea-chip-shield-2026-12-14",
   "fed-hike-portfolio-drain-won-shield-2026-12-11",
@@ -9,6 +10,23 @@
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "nps-swap-line-expiry-won-dollar-demand-2026-12-21",
+   "path": "/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21/",
+   "title": "Korea's $65 billion pension FX swap line nears its Dec 31 end date with DXY at 98% of its range",
+   "date": "2026-12-21T09:00:00+09:00",
+   "modified": "2026-12-21T09:00:00+09:00",
+   "desc": "The Bank of Korea FX swap that lets the National Pension Service get dollars outside the Seoul spot market is set to end Dec 31. RYZM found no extension notice by Dec 21 08:40 KST.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "USD/KRW",
+    "National Pension Service",
+    "FX Swaps",
+    "Dollar Liquidity"
+   ],
+   "og": "/assets/og/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21.png"
+  },
   {
    "slug": "us-korea-yield-gap-ktb-flattening-won-2026-12-18",
    "path": "/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/",
