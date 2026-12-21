@@ -118,11 +118,6 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
-    <loc>https://ryzm.app/briefs/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-  </url>
-  <url>
     <loc>https://ryzm.app/articles/us-close-december-18-2026/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
@@ -537,6 +532,15 @@
   <url>
     <loc>https://ryzm.app/notes/ryzm-weekend-brief-2026-11-01/</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://ryzm.app/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://ryzm.app/briefs/us-korea-yield-gap-ktb-flattening-won-2026-12-18/</loc>
