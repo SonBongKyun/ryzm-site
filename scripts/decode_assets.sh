@@ -22,6 +22,8 @@ if command -v python3 >/dev/null 2>&1; then
   python3 scripts/trim_breaking.py index.html --limit 60
   # Build the news-first home, /updates/ and /tools/ only in this deployment copy.
   python3 scripts/build_home.py
+  # Search-result titles for close pages (scripts/serp_titles.py). Never blocks a deploy.
+  python3 scripts/serp_titles.py || echo "warning: search titles not updated" >&2
 else
   echo "warning: python3 not found, serving the full source homepage" >&2
 fi
