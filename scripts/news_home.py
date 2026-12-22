@@ -243,7 +243,7 @@ def render(home, state, picks, total):
 </section>
 %s
 <aside class="n-side" aria-label="RYZM">
-%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="464" height="388" alt="RYZM, an illustrated character"><span><strong>Frameworks, not forecasts. <i>Korea as the early signal.</i></strong><em>Meet RYZM</em></span></a>
+%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="696" height="582" alt="RYZM, an illustrated character"><span><strong>Frameworks, not forecasts. <i>Korea as the early signal.</i></strong><em>Meet RYZM</em></span></a>
 </aside>
 <section aria-label="Latest headlines">
 <ul class="news-list">

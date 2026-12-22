@@ -1401,6 +1401,7 @@ def render_about(pg, url_map):
   <section class="about-ryzm" id="meet-ryzm">
     <h2>Meet RYZM</h2>
     <p>RYZM is an illustrated character, not a real person. She is the voice of this publication: a Korean unni (언니, an older sister) who explains how rates, dollar funding and FX move through markets, with Korea as the early signal. She makes no forecasts and has no trading résumé to sell you. Judge her by the sources and the record on this site.</p>
+    <img class="ryzm-art" src="/assets/img/brand/ryzm-evening.webp" width="1200" height="675" loading="lazy" decoding="async" alt="RYZM, an illustrated character, looks out at the Han River and Namsan in Seoul at dusk">
   </section>
   <h2>Three ways to use RYZM</h2>
   <ol class="dispatch-cards">
@@ -1924,6 +1925,7 @@ def write_subscribe():
       %s
     </div>
   </div>
+  <img class="ryzm-art ryzm-art-wide" src="/assets/img/brand/ryzm-writing.webp" width="1400" height="646" loading="lazy" decoding="async" alt="RYZM, an illustrated character, writes in a notebook at a cafe table in the evening">
   <h2>What you get</h2>
   <ul class="dispatch-cards">
     <li><h3>Market Closes (US &amp; Korea)</h3><p>End-of-session reads connecting Treasuries, dollar funding and FX moves to Korean stocks and credit.</p><a href="/articles/korea-close-december-11-2026/">Read a Korea Close</a></li>
