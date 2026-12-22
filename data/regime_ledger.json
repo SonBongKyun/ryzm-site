@@ -2116,6 +2116,51 @@
     "text": "The KOSPI fell 116.93 points, or 2.21%, to close at 5,173.41 on December 22, 2026, as foreign investors sold a net 1.13 trillion won of stocks, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261222006000320"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "snapshot_stamp": "Dec 23 08:40 KST",
+   "recorded_at": "2026-12-23T08:51+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -23.9,
+   "y": 28.0,
+   "stale": false,
+   "drivers": [
+    "DXY +1.7% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +22 bp in 20 sessions: more rate pressure.",
+    "SOFR +25 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 64,
+     "priced_in": 26,
+     "flow": 6,
+     "delta": "-6 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 48,
+     "priced_in": 34,
+     "flow": 1,
+     "delta": "+0.8% (20 sessions)"
+    },
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 42,
+     "priced_in": 22,
+     "flow": -13,
+     "delta": "+10 bp (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI fell 116.93 points, or 2.21%, to close at 5,173.41 on December 22, 2026, as foreign investors sold a net 1.13 trillion won of stocks, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261222006000320"
+   }
   }
  ]
 }

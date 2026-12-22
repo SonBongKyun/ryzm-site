@@ -1,18 +1,18 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-22T22:53+09:00",
+  "generated_at": "2026-12-23T08:53+09:00",
   "items": [
     {
       "node_id": "rates_funding",
       "asset_or_theme": "US 2Y Treasury",
-      "metric_value": 4.86,
-      "delta": "+5 bp d/d",
+      "metric_value": 4.85,
+      "delta": "-1 bp d/d",
       "priced_in_score": 65,
-      "momentum_score": 5,
+      "momentum_score": 0,
       "tension_score": 55,
-      "claim": "The 2-year Treasury par yield rose to 4.86% on December 21, 2026 from 4.81% on December 18, while the 10-year yield rose to 5.02% from 4.98%.",
+      "claim": "The 2-year Treasury par yield slipped to 4.85% on December 22, 2026 from 4.86% on December 21, while the 10-year yield was unchanged at 5.02%.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-      "published_at": "2026-12-21"
+      "published_at": "2026-12-22"
     },
     {
       "node_id": "rates_funding",
@@ -34,9 +34,9 @@
       "priced_in_score": 80,
       "momentum_score": 0,
       "tension_score": 50,
-      "claim": "The effective federal funds rate was 4.14% on December 18, 2026, unchanged from December 17 and within the 4.00% to 4.25% target range.",
+      "claim": "The effective federal funds rate was 4.14% on December 21, 2026, unchanged from December 18 and within the 4.00% to 4.25% target range.",
       "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json",
-      "published_at": "2026-12-21"
+      "published_at": "2026-12-22"
     }
   ]
 }
