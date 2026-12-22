@@ -1,5 +1,5 @@
 {
- "run_id": "20261222T1550",
+ "run_id": "20261222T2250",
  "verdicts": [
   {
    "claim_id": "0591268a68d8",
@@ -17,19 +17,19 @@
    "reason": "Seoul Economic Daily Dec 21: chip exports up 237.3% to $39.279 billion, 49.8% of total exports."
   },
   {
-   "claim_id": "626c3094fb4a",
+   "claim_id": "7f1f9531956f",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000005 at 2026-12-22 00:00 UTC, 0.000019 at Dec 21 16:00 UTC."
+   "reason": "Bitget API: 0.000029 at 2026-12-22 08:00 UTC, 0.000005 at 00:00 UTC."
   },
   {
-   "claim_id": "f19cd45d2c59",
+   "claim_id": "9d89e9fa5be6",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000066 at 2026-12-22 00:00 UTC, 0.000019 at Dec 21 16:00 UTC."
+   "reason": "Bitget API: 0.00003 at 2026-12-22 08:00 UTC, 0.000066 at 00:00 UTC."
   },
   {
    "claim_id": "a2c66eb02617",
    "verdict": "keep",
-   "reason": "TokenPost Dec 22: $216.6M net outflows on Dec 21 after a $12.6M inflow on Dec 18; Farside table matches."
+   "reason": "TokenPost Dec 22: $216.6M net outflows on Dec 21 after a $12.6M inflow on Dec 18; fund figures sum to the total."
   },
   {
    "claim_id": "2b9efa86ea18",
@@ -52,9 +52,9 @@
    "reason": "Treasury CSV: 2Y 4.86 vs 4.81, 10Y 5.02 vs 4.98 on 12/21 and 12/18."
   },
   {
-   "claim_id": "97f98e15a343",
+   "claim_id": "33588a19d30b",
    "verdict": "keep",
-   "reason": "NY Fed API: SOFR 4.18% on Dec 18, 4.17% on Dec 17, volume $3,266bn."
+   "reason": "NY Fed API: SOFR 4.17% on Dec 21, 4.18% on Dec 18, volume $3,234bn."
   },
   {
    "claim_id": "d76048b77775",

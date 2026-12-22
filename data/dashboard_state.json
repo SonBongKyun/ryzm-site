@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-22T15:53+09:00",
- "run_id": "20261222T1550",
- "as_of": "Dec 22 15:40 KST",
+ "generated_at": "2026-12-22T22:52+09:00",
+ "run_id": "20261222T2250",
+ "as_of": "Dec 22 22:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -25.5,
-  "y": 29.0,
-  "rate_pressure": 29.0,
-  "liquidity_flow": -25.5,
-  "angle": 131.3,
-  "magnitude": 38.6,
+  "x": -23.5,
+  "y": 28.6,
+  "rate_pressure": 28.6,
+  "liquidity_flow": -23.5,
+  "angle": 129.5,
+  "magnitude": 37.0,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-22",
@@ -94,12 +94,12 @@
     "end_from_snapshot": true
    },
    "SOFR": {
-    "change": 27.0,
+    "change": 25.0,
     "unit": "bp",
-    "end": 4.18,
-    "end_date": "2026-12-18",
-    "base": 3.91,
-    "base_date": "2026-11-19",
+    "end": 4.17,
+    "end_date": "2026-12-21",
+    "base": 3.92,
+    "base_date": "2026-11-20",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 1.879,
+    "change": 1.706,
     "unit": "pct",
-    "end": 106.28,
+    "end": 106.1,
     "end_date": "2026-12-22",
     "base": 104.32,
     "base_date": "2026-11-23",
@@ -124,11 +124,11 @@
   "contributions": {
    "US2Y": 0.3833,
    "US10Y": 0.1,
-   "SOFR": 0.18,
-   "DXY": -0.5637,
+   "SOFR": 0.1667,
+   "DXY": -0.5118,
    "ONRRP": 0.0008
   },
-  "snapshot_stamp": "Dec 22 15:40 KST",
+  "snapshot_stamp": "Dec 22 22:40 KST",
   "prev_needle": {
    "x": -30.7,
    "y": -18.4,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 1.879,
+    "change": 1.706,
     "unit": "pct",
     "from_date": "2026-11-23",
     "to_date": "2026-12-22",
-    "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +1.7% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US2Y",
@@ -175,11 +175,11 @@
    {
     "key": "SOFR",
     "axis": "rate pressure",
-    "change": 27.0,
+    "change": 25.0,
     "unit": "bp",
-    "from_date": "2026-11-19",
-    "to_date": "2026-12-18",
-    "text": "SOFR +27 bp in 20 sessions: more rate pressure."
+    "from_date": "2026-11-20",
+    "to_date": "2026-12-21",
+    "text": "SOFR +25 bp in 20 sessions: more rate pressure."
    }
   ],
   "note": {
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,341.20",
-    "delta": "+0.0% (20 sessions)",
+    "metric_value": "1,338.10",
+    "delta": "-0.2% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 87.9,
-    "flow": -0.1,
-    "tension": 58.9,
-    "priced_in_score": 87.9,
-    "momentum_score": -0.1,
-    "tension_score": 58.9,
-    "concentration": 58.9,
-    "disagreement": 58.9,
-    "claim": "USD/KRW at 1,341.20 on Dec 22; +0.0% over 20 sessions; 12% of its 1-year range.",
+    "priced_in": 89.1,
+    "flow": 2.0,
+    "tension": 24.9,
+    "priced_in_score": 89.1,
+    "momentum_score": 2.0,
+    "tension_score": 24.9,
+    "concentration": 24.9,
+    "disagreement": 24.9,
+    "claim": "USD/KRW at 1,338.10 on Dec 22; -0.2% over 20 sessions; 11% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [],
     "source": "Yahoo Finance (KRW=X)",
@@ -242,18 +242,18 @@
     "short": "KOSPI",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "5,158.14",
-    "delta": "+3.0% (20 sessions)",
+    "metric_value": "5,173.41",
+    "delta": "+3.3% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 21.0,
-    "flow": 4.9,
-    "tension": 37.3,
-    "priced_in_score": 21.0,
-    "momentum_score": 4.9,
-    "tension_score": 37.3,
-    "concentration": 37.3,
-    "disagreement": 37.3,
-    "claim": "KOSPI at 5,158.14 on Dec 22; +3.0% over 20 sessions; 21% of its 1-year range.",
+    "priced_in": 21.3,
+    "flow": 5.4,
+    "tension": 38.3,
+    "priced_in_score": 21.3,
+    "momentum_score": 5.4,
+    "tension_score": 38.3,
+    "concentration": 38.3,
+    "disagreement": 38.3,
+    "claim": "KOSPI at 5,173.41 on Dec 22; +3.3% over 20 sessions; 21% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
@@ -395,28 +395,28 @@
     "detail_url": null
    },
    {
-    "id": "btc_lev",
-    "label": "BTC leverage (perp funding)",
-    "short": "BTC Lev",
+    "id": "eth_lev",
+    "label": "ETH leverage (perp funding)",
+    "short": "ETH Lev",
     "group": "Crypto",
     "node_id": "crypto_leverage",
-    "metric_value": "-0.09 bp/8h",
-    "delta": "-0.49 bp/8h (20 sessions)",
-    "range_label": "167-day",
-    "priced_in": 21.7,
-    "flow": -27.1,
-    "tension": 45.0,
-    "priced_in_score": 21.7,
-    "momentum_score": -27.1,
-    "tension_score": 45.0,
-    "concentration": 45.0,
-    "disagreement": 45.0,
-    "claim": "BTC perp funding at -0.09 bp/8h on Dec 22; -0.49 bp/8h over 20 sessions; 22% of its 167-day range.",
-    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "metric_value": "0.44 bp/8h",
+    "delta": "-0.13 bp/8h (20 sessions)",
+    "range_label": "166-day",
+    "priced_in": 70.7,
+    "flow": -6.6,
+    "tension": 40.4,
+    "priced_in_score": 70.7,
+    "momentum_score": -6.6,
+    "tension_score": 40.4,
+    "concentration": 40.4,
+    "disagreement": 40.4,
+    "claim": "ETH perp funding at 0.44 bp/8h on Dec 22; -0.13 bp/8h over 20 sessions; 71% of its 166-day range.",
+    "read": "The higher-beta read on crypto leverage.",
     "notes": [
      {
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0005% per eight hours at 00:00 UTC on December 22, 2026, down from 0.0019% at 16:00 UTC on December 21.",
-      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
+      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0030% per eight hours at 08:00 UTC on December 22, 2026, down from 0.0066% at 00:00 UTC.",
+      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
       "published_at": "2026-12-22"
      }
     ],
@@ -432,7 +432,7 @@
      "flow_x": 0.4,
      "flow_y": -0.1
     },
-    "slot": "analysis:btc_lev",
+    "slot": "analysis:eth_lev",
     "detail_url": null
    },
    {
@@ -473,20 +473,20 @@
   ]
  },
  "top_tension": [
-  "krw",
   "hy",
   "sox",
-  "btc_lev",
+  "eth_lev",
   "us10y",
   "kospi",
+  "krw",
   "memory"
  ],
  "editorial_items": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate rose to 4.18% on December 18, 2026 from 4.17% on December 17, on $3,266 billion of volume.",
+   "claim": "The Secured Overnight Financing Rate slipped to 4.17% on December 21, 2026 from 4.18% on December 18, on $3,234 billion of volume.",
    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
-   "published_at": "2026-12-21",
+   "published_at": "2026-12-22",
    "score_method": "llm"
   },
   {
@@ -515,8 +515,8 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -25.5,
-   "y": 29.0,
+   "x": -23.5,
+   "y": 28.6,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
   },
@@ -551,25 +551,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-22T15:50+09:00",
+    "generated_at": "2026-12-22T22:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-22T15:50+09:00",
+    "generated_at": "2026-12-22T22:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-22T15:50+09:00",
+    "generated_at": "2026-12-22T22:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-22T15:50+09:00",
+    "generated_at": "2026-12-22T22:50+09:00",
     "items": 2
    }
   },
