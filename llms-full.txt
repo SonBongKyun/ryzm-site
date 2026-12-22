@@ -49,11 +49,11 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 22 15:40 KST (data through 2026-12-22)
+Snapshot: Dec 22 22:40 KST (data through 2026-12-22)
 
-Stagflation Defense: Rate pressure stands at +29.0 and liquidity flow stands at -25.5 on a -50 to +50 scale (1W ago: rates -18.4, liquidity -30.7).
+Stagflation Defense: Rate pressure stands at +28.6 and liquidity flow stands at -23.5 on a -50 to +50 scale (1W ago: rates -18.4, liquidity -30.7).
 
-Primary 20-session drivers: DXY +1.9% in 20 sessions: tighter dollar liquidity. US 2Y +23 bp in 20 sessions: more rate pressure. SOFR +27 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +1.7% in 20 sessions: tighter dollar liquidity. US 2Y +23 bp in 20 sessions: more rate pressure. SOFR +25 bp in 20 sessions: more rate pressure.
 
 Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI fell 116.93 points, or 2.21%, to close at 5,173.41 on December 22, 2026, as foreign investors sold a net 1.13 trillion won of stocks, Yonhap reported.
 
@@ -119,13 +119,13 @@ Updated: 2026-12-22
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 22 15:40 KST (data through 2026-12-22) · Backdrop: Stagflation Defense
+Snapshot: Dec 22 22:40 KST (data through 2026-12-22) · Backdrop: Stagflation Defense
 
-Highest tension signals: KRW (tension 59, priced-in 88%, flow 0), HY Credit (tension 56, priced-in 20%, flow +11), US Semis (tension 53, priced-in 40%, flow +30).
+Highest tension signals: HY Credit (tension 56, priced-in 20%, flow +11), US Semis (tension 53, priced-in 40%, flow +30), ETH Lev (tension 40, priced-in 71%, flow -7).
 
-Signals in the 75+ Crowded Zone: KRW (88%).
+Signals in the 75+ Crowded Zone: KRW (89%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +29.0, liquidity -25.5).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +28.6, liquidity -23.5).
 
 ### What the Priced-In Bubble Map reads
 
