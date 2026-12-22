@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-22T08:50+09:00",
- "snapshot_stamp": "Dec 22 08:40 KST",
+ "generated_at": "2026-12-22T15:50+09:00",
+ "snapshot_stamp": "Dec 22 15:40 KST",
  "errors": [],
  "stale_series": [],
  "series": [
@@ -14,7 +14,7 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-08",
@@ -1067,7 +1067,7 @@
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-08",
@@ -2120,7 +2120,7 @@
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-04",
@@ -3173,7 +3173,7 @@
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-08",
@@ -4222,7 +4222,7 @@
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -5226,7 +5226,11 @@
     },
     {
      "date": "2026-12-21",
-     "value": 106.145
+     "value": 106.16
+    },
+    {
+     "date": "2026-12-22",
+     "value": 106.31
     }
    ]
   },
@@ -5239,7 +5243,7 @@
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -6275,7 +6279,11 @@
     },
     {
      "date": "2026-12-21",
-     "value": 1332.18005
+     "value": 1342.40002
+    },
+    {
+     "date": "2026-12-22",
+     "value": 1342.27002
     }
    ]
   },
@@ -6288,7 +6296,7 @@
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -7261,6 +7269,14 @@
     {
      "date": "2026-12-18",
      "value": 5150.47998
+    },
+    {
+     "date": "2026-12-21",
+     "value": 5290.33984
+    },
+    {
+     "date": "2026-12-22",
+     "value": 5170.3501
     }
    ]
   },
@@ -7273,7 +7289,7 @@
    "source_url": "https://finance.yahoo.com/quote/JPY%3DX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -8309,7 +8325,11 @@
     },
     {
      "date": "2026-12-21",
-     "value": 161.71001
+     "value": 161.69099
+    },
+    {
+     "date": "2026-12-22",
+     "value": 161.631
     }
    ]
   },
@@ -8322,7 +8342,7 @@
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -9299,6 +9319,10 @@
     {
      "date": "2026-12-21",
      "value": 191.4819
+    },
+    {
+     "date": "2026-12-22",
+     "value": 182.8468
     }
    ]
   },
@@ -9311,7 +9335,7 @@
    "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-22",
@@ -10315,7 +10339,7 @@
     },
     {
      "date": "2026-12-21",
-     "value": 10125.61621
+     "value": 10125.62012
     }
    ]
   },
@@ -10328,7 +10352,7 @@
    "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -11381,7 +11405,7 @@
    "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -12434,11 +12458,11 @@
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2026-07-08",
-     "value": 0.39475
+     "value": 0.7171
     },
     {
      "date": "2026-07-09",
@@ -13103,6 +13127,10 @@
     {
      "date": "2026-12-21",
      "value": 0.35727
+    },
+    {
+     "date": "2026-12-22",
+     "value": -0.0905
     }
    ]
   },
@@ -13115,11 +13143,11 @@
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "available": true,
    "stale": false,
-   "last_success": "2026-12-22T08:50+09:00",
+   "last_success": "2026-12-22T15:50+09:00",
    "history": [
     {
      "date": "2026-07-08",
-     "value": 0.37605
+     "value": 0.4537
     },
     {
      "date": "2026-07-09",
@@ -13784,6 +13812,10 @@
     {
      "date": "2026-12-21",
      "value": 0.3063
+    },
+    {
+     "date": "2026-12-22",
+     "value": 0.1806
     }
    ]
   }
