@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-22-2026/",
-  "us_close": "/articles/us-close-december-21-2026/",
-  "as_of": "Dec 22, 2026, 17:00 KST (Korea Close publication)"
+  "us_close": "/articles/us-close-december-22-2026/",
+  "as_of": "Dec 22, 2026, 07:00 KST (US Close publication)"
  },
  "pulse": {
   "date": "Dec 22, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 22 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 22 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,24 +29,24 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI fell 2.21 percent to 5,173.41 after the U.S. House passed tighter chip export controls on China. Samsung Electronics and SK hynix accounted for about 107 of the 117 points lost, by RYZM's estimate, and the won weakened to 1,339.3 per dollar.",
+   "text": "In New York, chip stocks fell 4.57 percent after Congress passed tighter export controls on China. The S&P 500 lost 0.42 percent to 7,318.07, although most of its stocks rose. Brent settled 3.63 percent higher at $93.90, and the 10-year Treasury yield held at 5.02 percent.",
    "sources": [
-    "/articles/korea-close-december-22-2026/"
+    "/articles/us-close-december-22-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Two chip stocks explain most of the fall",
-    "text": "SK hynix fell 5.21 percent and Samsung Electronics 3.61 percent, while 486 KOSPI stocks rose and 377 fell. By RYZM's estimate, the remaining common stocks together fell about 0.3 percent.",
+    "head": "The selling stayed mostly in chips",
+    "text": "Nvidia fell 4.60 percent, and KLA, Lam Research and Applied Materials each lost more than 5 percent. An equal-weight S&P 500 fund slipped 0.13 percent, against 0.42 percent for the index.",
     "sources": [
-     "/articles/korea-close-december-22-2026/"
+     "/articles/us-close-december-22-2026/"
     ]
    },
    {
-    "head": "Foreigners sold for a 13th session, mostly chips",
-    "text": "Foreigners net sold 1,135.9 billion won on the KOSPI, more than double Monday's 413.7 billion won. Samsung common and preferred shares and SK hynix equal 85 percent of that. Individuals net bought 1,004.5 billion won.",
+    "head": "Korean chip shares fell in New York too",
+    "text": "SK hynix's American depositary receipts lost 4.59 percent. Part of that overlaps with Seoul, where SK hynix fell 5.21 percent and the KOSPI 2.21 percent. The won firmed to about 1,336.9 per dollar overnight from 1,339.3.",
     "sources": [
-     "/articles/korea-close-december-22-2026/"
+     "/articles/us-close-december-22-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
@@ -102,28 +102,28 @@
   ],
   "noise": [
    {
-    "tag": "Destin Power's first day",
-    "text": "The KOSDAQ newcomer reached 18,490 won and closed at 8,670 won, 44.50 percent above its 6,000 won offer price. A first-day swing in one new listing says little about the KOSDAQ, which fell 1.97 percent.",
+    "tag": "Anthropic's second loss",
+    "text": "Anthropic fell 7.17 percent to $137.85, its second straight loss since joining the Nasdaq-100. Two sessions after an index change say little about the company.",
     "sources": [
-     "/articles/korea-close-december-22-2026/"
+     "/articles/us-close-december-22-2026/"
     ]
    },
    {
-    "tag": "Hyundai Motor's small gain",
-    "text": "Hyundai Motor rose 0.64 percent to 316,000 won, a day after jumping 15.23 percent. Yonhap cited expectations for the group's robotics plans before CES 2027.",
+    "tag": "The Dow's flat finish",
+    "text": "The Dow slipped 0.04 percent to 49,781.23, which hides a wide split. Technology fell 2.06 percent while energy rose 1.51 percent.",
     "sources": [
-     "/articles/korea-close-december-22-2026/"
+     "/articles/us-close-december-22-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 22",
-    "href": "/articles/korea-close-december-22-2026/"
+    "label": "US Close, Dec 22",
+    "href": "/articles/us-close-december-22-2026/"
    },
    {
-    "label": "US Close, Dec 21",
-    "href": "/articles/us-close-december-21-2026/"
+    "label": "Korea Close, Dec 22",
+    "href": "/articles/korea-close-december-22-2026/"
    }
   ]
  },
@@ -131,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 22",
-    "kind": "Data",
-    "head": "U.S. Consumer Confidence for December, 10:00 a.m. ET",
-    "if": "If confidence improves → the 2-year Treasury yield, last at 4.86 percent, is the first place to look for a move higher; if it drops → the firmer dollar behind a 1,339.3 won close loses some support.",
-    "sources": [
-     "/articles/korea-close-december-22-2026/"
-    ]
-   },
-   {
     "when": "Dec 23",
     "kind": "Data",
     "head": "U.S. Q3 GDP third estimate and November PCE prices, 8:30 a.m. ET",
-    "if": "If PCE prices come in hot → the 10-year Treasury yield at 5.02 percent and the won at 1,339.3 per dollar come under pressure; if they come in soft → Seoul bonds, with the KTB 10-year at 3.651 percent, face less pressure from abroad.",
+    "if": "If core PCE prices rise more than the expected 0.2 percent → the 10-year Treasury yield at 5.02 percent and the won near 1,336.9 per dollar come under pressure; if they rise less → the case for a January Fed increase, priced at about 85 percent, weakens.",
     "sources": [
-     "/articles/korea-close-december-22-2026/"
+     "/articles/us-close-december-22-2026/"
+    ]
+   },
+   {
+    "when": "Dec 24",
+    "kind": "Data",
+    "head": "U.S. weekly jobless claims; NYSE closes early at 1:00 p.m. ET",
+    "if": "If claims rise → they would fit the perception of weaker job growth behind December's drop in consumer confidence to 92.2; if they fall → the 2-year Treasury yield at 4.85 percent has less reason to move lower.",
+    "sources": [
+     "/articles/us-close-december-22-2026/"
     ]
    },
    {
     "when": "Dec 28",
     "kind": "Calendar",
     "head": "Last KRX purchase date for December-end dividends",
-    "if": "If foreigners are still net sellers by then → dividend buying would have to come from local investors; if they turn net buyers → a selling run that reached 13 sessions on Tuesday ends before the December 29 ex-dividend date.",
+    "if": "If chip shares are still falling by then → dividend buying has more selling to absorb on the KOSPI, last at 5,173.41; if they steady → the dividend date is easier to read on its own.",
     "sources": [
-     "/articles/korea-close-december-22-2026/"
+     "/articles/us-close-december-22-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 22. Scenarios, not forecasts."
+  "note": "Dates: US Close, Dec 22. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
