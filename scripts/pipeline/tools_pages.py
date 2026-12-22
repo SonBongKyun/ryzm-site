@@ -969,6 +969,7 @@ def build_priced_in_map(state):
     <div class="tool-nav">
       <a href="/data/dashboard_state.json">Public JSON</a>
     </div>
+    <img class="ryzm-art" src="/assets/img/brand/ryzm-tulip.webp" width="1000" height="702" decoding="async" alt="RYZM, an illustrated character, reaches out to a tulip inside a soap bubble">
   </header>
 
   <section class="ryzm-dash tool-map has-ssr" id="cockpit" data-theme="paper" aria-labelledby="ck-title">

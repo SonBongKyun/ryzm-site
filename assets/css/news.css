@@ -63,7 +63,7 @@ div.n-line { cursor: default; }
 .n-line strong { color: var(--text); font: 600 16.5px/1.45 var(--sans); text-wrap: pretty; overflow-wrap: anywhere; }
 .n-line .n-src { max-width: 180px; text-align: right; }
 .n-open { display: inline-flex; align-items: center; gap: 7px; padding: 0 13px 0 5px; border: 1px solid var(--line-2); border-radius: 99px; color: var(--text-2); font: 600 13px/32px var(--sans); white-space: nowrap; }
-.n-open::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: #921308 url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
+.n-open::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: #d9a27c url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
 .n-line:hover .n-open { border-color: rgba(214,179,106,.5); color: var(--gold-2); }
 details[open] > .n-line .n-open { gap: 0; padding-left: 13px; font-size: 0; }
 details[open] > .n-line .n-open::before { display: none; }
@@ -71,7 +71,7 @@ details[open] > .n-line .n-open::after { content: "Close"; font-size: 13px; }
 .n-body { max-width: 900px; padding: 0 20px 20px 202px; }
 .n-body > p { max-width: 70ch; margin: 0 0 12px; color: var(--text-2); font: 400 16px/1.65 var(--sans); }
 .n-body > .b-view { position: relative; min-height: 48px; margin: 18px 0 0 !important; padding: 0 0 0 64px !important; border: 0 !important; background: none !important; color: var(--text) !important; font-size: 16px !important; }
-.n-body > .b-view::before { content: ""; position: absolute; left: 0; top: 2px; width: 48px; height: 48px; border-radius: 50%; background: #921308 url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
+.n-body > .b-view::before { content: ""; position: absolute; left: 0; top: 2px; width: 48px; height: 48px; border-radius: 50%; background: #d9a27c url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
 .n-body .rv-label { display: block; margin: 0; padding: 0; border: 0; background: none; color: var(--gold-2); font: 700 14px/1.5 var(--sans); text-transform: none; }
 .n-body .b-fig { margin: 14px 0; max-width: 560px; }
 .n-body .b-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
@@ -90,7 +90,7 @@ details[open] > .n-line .n-open::after { content: "Close"; font-size: 13px; }
 .side-dial span { display: block; color: var(--text-muted); font: 400 13px/1.4 var(--sans); }
 .side-dial strong { display: block; margin: 3px 0 6px; color: var(--text); font: 400 25px/1.15 var(--display); }
 .n-side em { color: var(--gold-2); font: 600 14px/1.4 var(--sans); }
-.side-ryzm { background: #921308; border-color: transparent; }
+.side-ryzm { background: #7c1b1f; border-color: transparent; }
 .side-ryzm img { display: block; width: 100%; height: auto; }
 .side-ryzm > span { display: block; padding: 14px 18px 16px; background: #131518; }
 .side-ryzm strong { display: block; margin-bottom: 6px; color: var(--text); font: 400 22px/1.15 var(--display); }

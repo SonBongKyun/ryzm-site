@@ -76,6 +76,7 @@ def body(form):
     <h2>Meet RYZM</h2>
     %s
     <p><a href="/about/">More about RYZM</a></p>
+    <img class="ryzm-art" src="/assets/img/brand/ryzm-cafe.webp" width="1200" height="675" loading="lazy" decoding="async" alt="RYZM, an illustrated character, at a cafe table by a window on a winter afternoon">
   </section>
   <h2 id="frameworks">Five frameworks to start with</h2>
   <ol class="dispatch-cards start-frames">

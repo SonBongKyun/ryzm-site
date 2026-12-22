@@ -1873,7 +1873,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
   position: relative; max-width: 76ch; min-height: 48px; margin: 16px 0 0 !important; padding: 0 0 0 64px !important; border: 0 !important; background: none !important;
   color: var(--text) !important; font: 400 16px/1.65 var(--sans) !important;
 }
-#feed .card .ryzm-view::before { content: "" !important; position: absolute; left: 0; top: 2px; width: 48px; height: 48px; border-radius: 50%; background: #921308 url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
+#feed .card .ryzm-view::before { content: "" !important; position: absolute; left: 0; top: 2px; width: 48px; height: 48px; border-radius: 50%; background: #d9a27c url("/assets/img/brand/ryzm-face.webp") center / cover no-repeat; }
 #feed .card .ryzm-view .rv-label { display: block; margin: 0; padding: 0; border: 0; background: none; color: var(--gold-2) !important; font: 700 14px/1.5 var(--sans) !important; letter-spacing: 0; text-transform: none; }
 .feed-filters .filter-btn { min-height: 40px; padding: 0 16px !important; font: 500 15px/1 var(--sans) !important; border-radius: 99px !important; }
 
@@ -1896,12 +1896,12 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 /* The RYZM illustration beside the email form at the end of every page */
 .subscribe .subscribe-inner { position: relative; overflow: hidden; background: #131518 !important; border: 1px solid var(--line) !important; border-radius: 18px !important; }
 @media (min-width: 861px) {
-  .subscribe .subscribe-inner { min-height: 220px; padding-left: 268px !important; }
-  .subscribe .subscribe-inner::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 232px; background: #921308 url("/assets/img/brand/ryzm-portrait.webp") 50% 22% / cover no-repeat; }
+  .subscribe .subscribe-inner { min-height: 240px; padding-left: 336px !important; }
+  .subscribe .subscribe-inner::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 300px; background: #2a2030 url("/assets/img/brand/ryzm-portrait.webp") 40% 30% / cover no-repeat; }
 }
 @media (max-width: 860px) {
   .subscribe .subscribe-inner { padding-top: 226px !important; }
-  .subscribe .subscribe-inner::before { content: ""; position: absolute; inset: 0 0 auto 0; width: auto; height: 200px; background: #921308 url("/assets/img/brand/ryzm-portrait.webp") 50% 34% / cover no-repeat; }
+  .subscribe .subscribe-inner::before { content: ""; position: absolute; inset: 0 0 auto 0; width: auto; height: 200px; background: #2a2030 url("/assets/img/brand/ryzm-portrait.webp") 50% 26% / cover no-repeat; }
 }
 .moved ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .moved + .lib-tools { margin-top: 0; }
@@ -2137,3 +2137,19 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
   .be-map-svg:not(.be-narrow) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .be-map-svg.be-narrow { position: static; width: auto; height: auto; clip-path: none; }
 }
+
+/* ---------- RYZM illustrations (2026-12-22): About, Start here, Subscribe, Priced-In Map ---------- */
+.ryzm-art { display: block; width: 100%; height: auto; border-radius: 18px; background: #2a2030; }
+.ryzm-art-wide { margin: 28px 0 8px; }
+.about-ryzm:has(> .ryzm-art) { max-width: none; padding-top: 32px; }
+.about-ryzm:has(> .ryzm-art) h2 { margin-top: 0; }
+.about-ryzm > .ryzm-art { margin: 18px 0 28px; }
+@media (min-width: 861px) {
+  .about-ryzm:has(> .ryzm-art) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 48%); grid-auto-rows: max-content; align-content: center; column-gap: clamp(20px, 3vw, 42px); }
+  .about-ryzm:has(> .ryzm-art) > * { grid-column: 1; }
+  .about-ryzm > .ryzm-art { grid-column: 2 !important; grid-row: 1 / span 4; align-self: center; margin: 0; }
+  .ryzm-art-wide { aspect-ratio: 5 / 2; object-fit: cover; object-position: 50% 40%; }
+  .tool-head:has(> .ryzm-art) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-auto-rows: max-content; column-gap: 32px; }
+  .tool-head > .ryzm-art { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+}
+@media (max-width: 860px) { .tool-head > .ryzm-art { margin-top: 16px; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; } }
