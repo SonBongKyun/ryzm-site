@@ -1,10 +1,10 @@
 {
- "run_id": "20261223T0850",
+ "run_id": "20261223T1551",
  "verdicts": [
   {
-   "claim_id": "0591268a68d8",
+   "claim_id": "4d0faef6f2a2",
    "verdict": "keep",
-   "reason": "Yonhap Dec 22: KOSPI fell 116.93 points, 2.21%, to 5,173.41; foreigners sold a net 1.13 trillion won."
+   "reason": "Yonhap Dec 23: KOSPI rose 50.03 points, 0.97%, to 5,223.44; institutions bought a net 959.55 billion won."
   },
   {
    "claim_id": "8ae7b484221d",
@@ -17,19 +17,19 @@
    "reason": "Seoul Economic Daily Dec 21: chip exports up 237.3% to $39.279 billion, 49.8% of total exports."
   },
   {
-   "claim_id": "bd49742b2ee6",
+   "claim_id": "d5ea93476b45",
    "verdict": "keep",
-   "reason": "Bitget API: 0.00003 at 2026-12-22 16:00 UTC, 0.000029 at 08:00 UTC."
+   "reason": "Bitget API: 0.0001 at 2026-12-23 00:00 UTC, 0.00003 at Dec 22 16:00 UTC."
   },
   {
-   "claim_id": "66bc339e864e",
+   "claim_id": "c1d967cef0c3",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000008 at 2026-12-22 16:00 UTC, 0.00003 at 08:00 UTC."
+   "reason": "Bitget API: 0.000043 at 2026-12-23 00:00 UTC, 0.000008 at Dec 22 16:00 UTC."
   },
   {
-   "claim_id": "a2c66eb02617",
+   "claim_id": "490710377a3d",
    "verdict": "keep",
-   "reason": "TokenPost Dec 22: $216.6M net outflows on Dec 21 after a $12.6M inflow on Dec 18; fund figures sum to the total."
+   "reason": "TokenPost Dec 23, citing SoSoValue: $77.38M net outflows on Dec 22, second straight session."
   },
   {
    "claim_id": "e415b738d621",
