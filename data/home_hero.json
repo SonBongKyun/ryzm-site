@@ -51,7 +51,6 @@
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      5006.03,
       4697.51,
       4711.21,
       4915.68,
@@ -71,10 +70,10 @@
       5153.66,
       5150.48,
       5290.34,
+      5173.41,
       5223.44
      ],
      "dates": [
-      "2026-11-24",
       "2026-11-25",
       "2026-11-26",
       "2026-11-27",
@@ -94,9 +93,10 @@
       "2026-12-17",
       "2026-12-18",
       "2026-12-21",
+      "2026-12-22",
       "2026-12-23"
      ],
-     "source_note": "20 sessions to Dec 21 from data/pipeline/history_full.json; Dec 23 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 22 from data/pipeline/history_full.json; Dec 23 is the final close from the Korea Close."
     }
    }
   ],

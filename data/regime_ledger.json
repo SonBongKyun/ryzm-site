@@ -2165,14 +2165,14 @@
   {
    "date": "2026-12-23",
    "snapshot_stamp": "Dec 23 15:40 KST",
-   "recorded_at": "2026-12-23T15:52+09:00",
+   "recorded_at": "2026-12-23T18:52+09:00",
    "regime": "Stagflation Defense",
    "quadrant": "stagflation_defense",
-   "x": -25.9,
+   "x": -31.0,
    "y": 28.0,
    "stale": false,
    "drivers": [
-    "DXY +1.9% in 20 sessions: tighter dollar liquidity.",
+    "DXY +2.4% in 20 sessions: tighter dollar liquidity.",
     "US 2Y +22 bp in 20 sessions: more rate pressure.",
     "SOFR +25 bp in 20 sessions: more rate pressure."
    ],
@@ -2188,18 +2188,18 @@
     {
      "label": "US semiconductors (SOX)",
      "short": "US Semis",
-     "tension": 52,
-     "priced_in": 40,
-     "flow": 30,
-     "delta": "+20.4% (20 sessions)"
+     "tension": 48,
+     "priced_in": 34,
+     "flow": 1,
+     "delta": "+0.8% (20 sessions)"
     },
     {
-     "label": "BTC leverage (perp funding)",
-     "short": "BTC Lev",
+     "label": "KOSPI",
+     "short": "KOSPI",
      "tension": 45,
-     "priced_in": 100,
-     "flow": 36,
-     "delta": "+0.75 bp/8h (20 sessions)"
+     "priced_in": 22,
+     "flow": 17,
+     "delta": "+11.1% (20 sessions)"
     }
    ],
    "note": {

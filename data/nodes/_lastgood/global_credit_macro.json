@@ -1,7 +1,7 @@
 {
  "node_id": "global_credit_macro",
- "run_id": "20261223T1551",
- "generated_at": "2026-12-23T15:51+09:00",
+ "run_id": "20261223T1852",
+ "generated_at": "2026-12-23T18:52+09:00",
  "producer": "code",
  "status": "ok",
  "items": [
@@ -23,6 +23,8 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "FRED (BAMLH0A0HYM2, ICE BofA)",
+   "lagging": false,
+   "held": false,
    "z20": -0.25,
    "z5": -2.1,
    "delta_value": -6.0,
@@ -56,6 +58,8 @@
    "score_method": "deterministic",
    "stale": false,
    "source": "FRED (BAMLC0A0CM, ICE BofA)",
+   "lagging": false,
+   "held": false,
    "z20": -0.18,
    "z5": -1.61,
    "delta_value": -1.0,

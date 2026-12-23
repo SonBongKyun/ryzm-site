@@ -1,7 +1,7 @@
 {
  "version": 3,
- "generated_at": "2026-12-23T15:52+09:00",
- "run_id": "20261223T1551",
+ "generated_at": "2026-12-23T18:52+09:00",
+ "run_id": "20261223T1852",
  "as_of": "Dec 23 15:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -25.9,
+  "x": -31.0,
   "y": 28.0,
   "rate_pressure": 28.0,
-  "liquidity_flow": -25.9,
-  "angle": 132.8,
-  "magnitude": 38.2,
+  "liquidity_flow": -31.0,
+  "angle": 137.9,
+  "magnitude": 41.8,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-23",
@@ -112,12 +112,12 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 1.917,
+    "change": 2.418,
     "unit": "pct",
     "end": 106.32,
     "end_date": "2026-12-23",
-    "base": 104.32,
-    "base_date": "2026-11-23",
+    "base": 103.81,
+    "base_date": "2026-11-24",
     "end_from_snapshot": true
    }
   },
@@ -125,7 +125,7 @@
    "US2Y": 0.3667,
    "US10Y": 0.1,
    "SOFR": 0.1667,
-   "DXY": -0.5751,
+   "DXY": -0.7254,
    "ONRRP": 0.0007
   },
   "snapshot_stamp": "Dec 23 15:40 KST",
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 1.917,
+    "change": 2.418,
     "unit": "pct",
-    "from_date": "2026-11-23",
+    "from_date": "2026-11-24",
     "to_date": "2026-12-23",
-    "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.4% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US2Y",
@@ -226,6 +226,8 @@
     "published_at": "2026-12-23",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": 0.3,
@@ -243,17 +245,17 @@
     "group": "Korea",
     "node_id": "asia_early_signal",
     "metric_value": "5,217.45",
-    "delta": "+4.2% (20 sessions)",
+    "delta": "+11.1% (20 sessions)",
     "range_label": "1-year",
     "priced_in": 22.2,
-    "flow": 6.8,
-    "tension": 41.0,
+    "flow": 17.2,
+    "tension": 45.0,
     "priced_in_score": 22.2,
-    "momentum_score": 6.8,
-    "tension_score": 41.0,
-    "concentration": 41.0,
-    "disagreement": 41.0,
-    "claim": "KOSPI at 5,217.45 on Dec 23; +4.2% over 20 sessions; 22% of its 1-year range.",
+    "momentum_score": 17.2,
+    "tension_score": 45.0,
+    "concentration": 45.0,
+    "disagreement": 45.0,
+    "claim": "KOSPI at 5,217.45 on Dec 23; +11.1% over 20 sessions; 22% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
     "notes": [
      {
@@ -267,6 +269,8 @@
     "published_at": "2026-12-23",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": 0.35,
@@ -308,6 +312,8 @@
     "published_at": "2026-12-23",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": 0.3,
@@ -349,6 +355,8 @@
     "published_at": "2026-12-21",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": 0.25,
@@ -365,25 +373,27 @@
     "short": "US Semis",
     "group": "Equities",
     "node_id": "asia_early_signal",
-    "metric_value": "10,125.62",
-    "delta": "+20.4% (20 sessions)",
+    "metric_value": "9,662.64",
+    "delta": "+0.8% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 40.3,
-    "flow": 30.3,
-    "tension": 52.5,
-    "priced_in_score": 40.3,
-    "momentum_score": 30.3,
-    "tension_score": 52.5,
-    "concentration": 52.5,
-    "disagreement": 52.5,
-    "claim": "PHLX Semiconductor at 10,125.62 on Dec 21; +20.4% over 20 sessions; 40% of its 1-year range.",
+    "priced_in": 34.2,
+    "flow": 1.3,
+    "tension": 48.5,
+    "priced_in_score": 34.2,
+    "momentum_score": 1.3,
+    "tension_score": 48.5,
+    "concentration": 48.5,
+    "disagreement": 48.5,
+    "claim": "PHLX Semiconductor at 9,662.64 on Dec 22; +0.8% over 20 sessions; 34% of its 1-year range.",
     "read": "The funding-sensitive end of US tech. It leads Korean chip flows.",
     "notes": [],
     "source": "Yahoo Finance (^SOX)",
     "source_url": "https://finance.yahoo.com/quote/%5ESOX/",
-    "published_at": "2026-12-21",
+    "published_at": "2026-12-22",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": 0.3,
@@ -425,6 +435,8 @@
     "published_at": "2026-12-23",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": 0.35,
@@ -460,6 +472,8 @@
     "published_at": "2026-12-22",
     "score_method": "deterministic",
     "stale": false,
+    "held": false,
+    "lagging": false,
     "example": false,
     "sens": {
      "priced_in_x": -0.1,
@@ -475,9 +489,9 @@
  "top_tension": [
   "hy",
   "sox",
+  "kospi",
   "btc_lev",
   "us10y",
-  "kospi",
   "memory",
   "krw"
  ],
@@ -515,7 +529,7 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -25.9,
+   "x": -31.0,
    "y": 28.0,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -551,29 +565,32 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-23T15:51+09:00",
+    "generated_at": "2026-12-23T18:52+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-23T15:51+09:00",
+    "generated_at": "2026-12-23T18:52+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-23T15:51+09:00",
+    "generated_at": "2026-12-23T18:52+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-23T15:51+09:00",
+    "generated_at": "2026-12-23T18:52+09:00",
     "items": 2
    }
   },
-  "warnings": [],
+  "warnings": [
+   "WARNING series DXY: source has no value for 2026-12-22; kept the stored reading",
+   "WARNING series KOSPI: source has no value for 2026-12-22; kept the stored reading"
+  ],
   "claims_kept": 12,
   "claims_dropped": 0,
   "claims_rejected": 0,
