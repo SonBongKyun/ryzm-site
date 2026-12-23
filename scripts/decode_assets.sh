@@ -22,6 +22,8 @@ if command -v python3 >/dev/null 2>&1; then
   python3 scripts/trim_breaking.py index.html --limit 60
   # Build the news-first home, /updates/ and /tools/ only in this deployment copy.
   python3 scripts/build_home.py
+  # A close told in pictures, on its page and on the home page. Never blocks a deploy.
+  python3 scripts/story_cards.py || echo "warning: story cards not added" >&2
   # Search-result titles for close pages (scripts/serp_titles.py). Never blocks a deploy.
   python3 scripts/serp_titles.py || echo "warning: search titles not updated" >&2
 else
