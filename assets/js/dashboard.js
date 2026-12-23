@@ -593,9 +593,9 @@
       src.textContent = '';
       if (n.b.metric_value != null) {
         var nb = function (t) { return String(t).replace(/ /g, '\u00a0'); };
-        src.appendChild(document.createTextNode(nb(n.b.metric_value) + (n.b.delta ? ' \u00b7 ' + nb(n.b.delta) : '') + (n.b.published_at ? ' \u00b7 ' + nb(md(n.b.published_at)) : '') +
+        src.appendChild(document.createTextNode(nb(n.b.metric_value) + (n.b.delta ? ' \u00b7 ' + nb(n.b.delta) : '') + (n.b.published_at ? ' \u00b7 ' + nb(md(n.b.published_at)) : '') + ((n.b.lagging == null ? n.b.stale : n.b.lagging) ? ' \u00b7 ' + nb('older reading') : '') +
           (n.b.range_label && n.b.range_label !== '1-year' ? ' \u00b7 ' + nb(n.b.range_label + ' range') : '') + '\u00a0\u00b7 '));
-        if (n.b.source_url) { var a = document.createElement('a'); a.href = n.b.source_url; a.rel = 'noopener'; a.target = '_blank'; a.textContent = n.b.stale ? 'source (cached)' : 'source'; src.appendChild(a); }
+        if (n.b.source_url) { var a = document.createElement('a'); a.href = n.b.source_url; a.rel = 'noopener'; a.target = '_blank'; a.textContent = (n.b.held == null ? n.b.stale : n.b.held) ? 'source (cached)' : 'source'; src.appendChild(a); }
         if (n.b.id === 'krw') { var o = document.createElement('a'); o.href = '/tools/#usd-krw'; o.textContent = 'other USD/KRW prices'; src.appendChild(document.createTextNode(' \u00b7 ')); src.appendChild(o); }
       }
     }

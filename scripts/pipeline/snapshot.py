@@ -9,6 +9,9 @@
 
 If a source fails, its series keeps the last good history from
 history_full.json and is marked "stale": true. Nothing is ever blanked.
+If a source answers with an older last day than the one stored, the newer reading is kept
+and its date is listed in "held" (rules in sessions.py). A series that trails its own trading
+calendar is marked "lagging": true. Both add a line to "date_warnings".
 
 Run:  python3 -m scripts.pipeline.snapshot  (from the repo root)
       or via scripts/update_ticker.py --json / --json-only
@@ -19,8 +22,10 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from pipeline import common as c  # noqa: E402
+    from pipeline import sessions  # noqa: E402
 else:
     from . import common as c
+    from . import sessions
 
 BROWSER_KEEP = 60
 
@@ -80,25 +85,31 @@ def refresh(fetch=True):
     old = c.history_rows(os.path.join(c.PIPE, "history_full.json"), "series")
     prev = {s["key"]: s for s in old}
     got, errors = fetch_all() if fetch else ({}, ["fetch disabled"])
-    series, stale = [], []
+    series, stale, notes = [], [], []
     for key, label, unit, src, url, node in SERIES:
-        s = got.get(key)
+        stored = [(h["date"], h["value"]) for h in (prev.get(key) or {}).get("history", [])]
+        s, held = sessions.settle(key, got.get(key) or [], stored)
         is_stale = False
         if not s:
-            p = prev.get(key) or {}
-            s = [(h["date"], h["value"]) for h in p.get("history", [])]
+            s = stored
             is_stale = True
             if s:
                 stale.append(key)
+        recent = [d for d in held if d >= s[-c.WEEK:][0][0]]   # an old gap stays filled without a warning on every run
+        if recent:
+            notes.append("WARNING series %s: source has no value for %s; kept the stored reading" % (key, ", ".join(recent)))
+        lags = bool(s) and sessions.lagging(key, s[-1][0])
+        if lags:
+            notes.append("WARNING series %s: last reading %s is %d sessions behind" % (key, s[-1][0], sessions.overdue(key, s[-1][0])))
         series.append({"key": key, "label": label, "unit": unit, "node_id": node,
-                       "source": src, "source_url": url, "available": bool(s), "stale": is_stale,
+                       "source": src, "source_url": url, "available": bool(s), "stale": is_stale, "lagging": lags, "held": held,
                        "last_success": (prev.get(key) or {}).get("last_success") if is_stale else c.iso_now(),
                        "history": [{"date": d, "value": round(v, 5)} for d, v in s[-c.KEEP:]]})
     ticker, stamp = c.read_ticker()
     if not ticker or not stamp:
         return {"ok": False, "errors": ["Missing ticker or timestamp"]}
     full = {"version": 1, "generated_at": c.iso_now(), "snapshot_stamp": stamp,
-            "errors": errors, "stale_series": stale, "series": series}
+            "errors": errors, "stale_series": stale, "date_warnings": notes, "series": series}
     if not any(s["available"] for s in series):
         return {"ok": False, "errors": errors}
     c.write_json(os.path.join(c.PIPE, "history_full.json"), full)
@@ -106,7 +117,7 @@ def refresh(fetch=True):
     small["series"] = [dict(s, history=s["history"][-BROWSER_KEEP:]) for s in series if s["key"] in SNAPSHOT_KEYS]
     c.write_json(os.path.join(c.DATA, "snapshot_history.json"), small)
     write_snapshot(ticker, stamp, series)
-    return {"ok": True, "errors": errors, "stale": stale}
+    return {"ok": True, "errors": errors, "stale": stale, "warnings": notes}
 
 
 def write_snapshot(ticker=None, stamp=None, series=None):
@@ -140,5 +151,7 @@ if __name__ == "__main__":
     r = refresh(fetch="--no-fetch" not in sys.argv)
     for e in r.get("errors", []):
         print("source error:", e, file=sys.stderr)
+    for w in r.get("warnings", []):
+        print(w, file=sys.stderr)
     print("SNAPSHOT_OK" if r["ok"] else "SNAPSHOT_FAILED", ",".join(r.get("stale") or []))
     sys.exit(0 if r["ok"] else 1)

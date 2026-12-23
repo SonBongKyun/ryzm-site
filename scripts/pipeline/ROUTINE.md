@@ -22,6 +22,9 @@ python3 scripts/update_ticker.py --json
   `python3 scripts/update_ticker.py --json-only` (no ticker fetch; JSON is
   rebuilt from the ticker already in `index.html`).
 * A failing source keeps its last good history (`"stale": true`). Nothing is blanked.
+* A source that answers with an older last day never replaces a newer reading. The newer one is
+  kept, its date goes in `"held"`, and a series behind its own trading calendar gets
+  `"lagging": true` (rules per series in `sessions.py`). Read the `WARNING series` lines on stderr.
 
 ## 1. Step A, code half (code)
 
@@ -107,8 +110,9 @@ python3 scripts/pipeline/aggregate.py
 ```
 
 * `returned_nodes` must be 4. A failed, invalid or stale node logs
-  `WARNING node <id> not returned` and is replaced by
-  `data/nodes/_lastgood/<id>.json`; a healthy node becomes the new last-good copy.
+  `WARNING node <id> not returned` and uses
+  `data/nodes/_lastgood/<id>.json` for every asset that has no newer reading. The last-good copy
+  always keeps the newest reading per asset, so an older one cannot come back later.
 * Deduplicates by source_url and topic; picks at most 7 bubbles (USD/KRW, KOSPI
   and memory chips pinned; then the highest tension per group).
 * Computes the compass (formula in `scoring.py`) from the snapshot values and
@@ -122,8 +126,11 @@ python3 scripts/pipeline/aggregate.py
 python3 scripts/pipeline/render.py
 python3 scripts/validate_home.py index.html
 PYTHONPATH=scripts python3 -m unittest discover -s scripts/tests
+python3 scripts/pipeline/check.py dates
 ```
 
+* `check.py dates` compares every reading with the last commit and also reports a missing one. On `DATES_WENT_BACK` do not
+  commit or deploy; report the lines it prints.
 * Writes `data/dashboard_state.json`, appends `data/compass_history.json`,
   rewrites only the `<!-- regime-summary -->` and `<!-- market-read -->` blocks in
   `index.html` (regime label, 3 drivers, 1 note, JSON-LD; the five-line "Today's
@@ -158,8 +165,11 @@ commit (production only after the user has approved the dashboard).
 
 | Failure | Result |
 | --- | --- |
-| A ticker source fails | Ticker keeps the item from the last run; history marked stale |
-| A node fails | WARNING; last valid node cache is used; stamp says "on cached data" |
+| A ticker source fails or returns an older or non-trading day | Ticker keeps the item from the last run |
+| A history source fails | The stored history stays, marked stale; asset panel says "source (cached)" |
+| A source drops or empties its latest day | The stored reading stays; WARNING; asset panel says "source (cached)" |
+| A series trails its trading calendar | WARNING; the asset is marked stale; asset panel says "older reading" |
+| A node fails | WARNING; each asset uses its newest reading, fresh or cached; stamp says "on cached data" |
 | Claims invalid twice | Claims for that node are skipped; code items still render |
 | Compass inputs missing | Last published compass is kept (`compass.stale: true`) |
 | JSON fails to load in the browser | localStorage copy; else the static HTML summary stays |
