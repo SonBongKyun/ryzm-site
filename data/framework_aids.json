@@ -1,6 +1,15 @@
 {
  "note": "Short summary and path for each framework. scripts/reading_aids.py puts them above the text at deploy time. Every number must also be in the article.",
  "items": {
+  "how-global-liquidity-affects-semiconductor-stocks": {
+   "points": [
+    "Fed net liquidity and chip stocks showed almost no weekly link over 623 weeks. The correlation was 0.02.",
+    "High-yield credit spreads were a closer match, at -0.45 over 155 weeks. Most of that link comes from the wider stock market.",
+    "SOX fell 42.5% from June 22 to November 20, 2026. Credit spreads widened in the second part of the fall far more than in the first."
+   ],
+   "label": "How it travels",
+   "path": ["Fed cash, real yields and the dollar", "Credit for chip buyers", "Leveraged shareholders", "SK hynix and the KOSPI next session"]
+  },
   "how-the-yield-curve-shapes-global-risk-appetite": {
    "points": [
     "Watch which end of the curve moves, and in which direction. The same slope can come from four different moves.",
