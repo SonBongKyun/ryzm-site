@@ -3,8 +3,27 @@
  "site": "https://ryzm.app",
  "name": "RYZM framework notes",
  "description": "Framework notes on how US rates, dollar funding and FX reach Korean markets. Not forecasts.",
- "count": 11,
+ "count": 12,
  "items": [
+  {
+   "slug": "how-global-liquidity-affects-semiconductor-stocks",
+   "title": "How Global Liquidity Affects Semiconductor Stocks",
+   "summary": "Across 623 weeks, Fed net liquidity and chip stocks had a correlation of 0.02. High-yield spreads showed a stronger link over 155 weeks.",
+   "url": "https://ryzm.app/articles/how-global-liquidity-affects-semiconductor-stocks/",
+   "path": "/articles/how-global-liquidity-affects-semiconductor-stocks/",
+   "date": "2026-12-23T09:00:00+09:00",
+   "modified": "2026-12-23T09:00:00+09:00",
+   "tags": [
+    "Equities",
+    "Credit",
+    "Funding",
+    "Korea"
+   ],
+   "topics": [
+    "Funding"
+   ],
+   "type": "Framework"
+  },
   {
    "slug": "how-the-yield-curve-shapes-global-risk-appetite",
    "title": "How the Yield Curve Shapes Global Risk Appetite",

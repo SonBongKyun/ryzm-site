@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "how-global-liquidity-affects-semiconductor-stocks",
   "us-close-december-22-2026",
   "korea-close-december-22-2026",
   "us-close-december-21-2026",
@@ -85,6 +86,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "how-global-liquidity-affects-semiconductor-stocks",
+   "path": "/articles/how-global-liquidity-affects-semiconductor-stocks/",
+   "title": "How Global Liquidity Affects Semiconductor Stocks",
+   "date": "2026-12-23T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Funding"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-22-2026",
    "path": "/articles/us-close-december-22-2026/",
