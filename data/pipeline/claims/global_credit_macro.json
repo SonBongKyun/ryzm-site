@@ -1,6 +1,6 @@
 {
   "node_id": "global_credit_macro",
-  "generated_at": "2026-12-23T15:55+09:00",
+  "generated_at": "2026-12-23T22:54+09:00",
   "items": [
     {
       "node_id": "global_credit_macro",
@@ -28,15 +28,15 @@
     },
     {
       "node_id": "global_credit_macro",
-      "asset_or_theme": "US jobless claims",
-      "metric_value": "181,000",
-      "delta": "week ending Dec 12",
+      "asset_or_theme": "US PCE inflation",
+      "metric_value": "3.8% y/y",
+      "delta": "+0.1% m/m",
       "priced_in_score": 55,
-      "momentum_score": 5,
-      "tension_score": 40,
-      "claim": "US initial jobless claims were a seasonally adjusted 181,000 in the week ending December 12, 2026, according to Labor Department data published by FRED on December 17.",
-      "source_url": "https://fred.stlouisfed.org/series/ICSA",
-      "published_at": "2026-12-17"
+      "momentum_score": 0,
+      "tension_score": 50,
+      "claim": "The US PCE price index rose 0.1% in November 2026 from October and 3.8% from a year earlier, while the index excluding food and energy rose 3.4% from a year earlier, the Bureau of Economic Analysis reported.",
+      "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "published_at": "2026-12-23"
     }
   ]
 }

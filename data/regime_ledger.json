@@ -2206,6 +2206,51 @@
     "text": "The KOSPI rose 50.03 points, or 0.97%, to close at 5,223.44 on December 23, 2026, as institutional investors bought a net 959.55 billion won of stocks, Yonhap reported.",
     "source_url": "https://en.yna.co.kr/view/AEN20261223005600320"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "snapshot_stamp": "Dec 23 22:40 KST",
+   "recorded_at": "2026-12-23T22:52+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -31.1,
+   "y": 28.0,
+   "stale": false,
+   "drivers": [
+    "DXY +2.4% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +22 bp in 20 sessions: more rate pressure.",
+    "SOFR +25 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 64,
+     "priced_in": 26,
+     "flow": 6,
+     "delta": "-6 bp (20 sessions)"
+    },
+    {
+     "label": "US semiconductors (SOX)",
+     "short": "US Semis",
+     "tension": 48,
+     "priced_in": 34,
+     "flow": 1,
+     "delta": "+0.8% (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 45,
+     "priced_in": 22,
+     "flow": 17,
+     "delta": "+11.2% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI rose 50.03 points, or 0.97%, to close at 5,223.44 on December 23, 2026, as institutional investors bought a net 959.55 billion won of stocks, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261223005600320"
+   }
   }
  ]
 }

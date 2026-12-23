@@ -1,8 +1,8 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 23 15:40 KST
+Snapshot: Dec 23 22:40 KST
 
-**Stagflation Defense.** Rate pressure +28.0, liquidity flow −31.0.
+**Stagflation Defense.** Rate pressure +28.0, liquidity flow −31.1.
 
 - DXY +2.4% in 20 sessions: tighter dollar liquidity.
 - US 2Y +22 bp in 20 sessions: more rate pressure.
