@@ -1,12 +1,13 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T22:50+09:00",
- "snapshot_stamp": "Dec 23 22:40 KST",
+ "generated_at": "2026-12-24T08:51+09:00",
+ "snapshot_stamp": "Dec 24 08:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [
   "WARNING series DXY: source has no value for 2026-12-22; kept the stored reading",
-  "WARNING series KOSPI: source has no value for 2026-12-22; kept the stored reading"
+  "WARNING series KOSPI: source has no value for 2026-12-22; kept the stored reading",
+  "WARNING series SOX: source has no value for 2026-12-22; kept the stored reading"
  ],
  "series": [
   {
@@ -20,12 +21,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2025-12-09",
-     "value": 3.61
-    },
     {
      "date": "2025-12-10",
      "value": 3.54
@@ -1061,6 +1058,10 @@
     {
      "date": "2026-12-22",
      "value": 4.85
+    },
+    {
+     "date": "2026-12-23",
+     "value": 4.86
     }
    ]
   },
@@ -1075,12 +1076,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2025-12-09",
-     "value": 4.18
-    },
     {
      "date": "2025-12-10",
      "value": 4.13
@@ -2116,6 +2113,10 @@
     {
      "date": "2026-12-22",
      "value": 5.02
+    },
+    {
+     "date": "2026-12-23",
+     "value": 5.03
     }
    ]
   },
@@ -2130,7 +2131,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-08",
@@ -3185,12 +3186,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2025-12-08",
-     "value": 1.703
-    },
     {
      "date": "2025-12-09",
      "value": 3.211
@@ -4226,6 +4223,10 @@
     {
      "date": "2026-12-22",
      "value": 0.262
+    },
+    {
+     "date": "2026-12-23",
+     "value": 1.415
     }
    ]
   },
@@ -4242,7 +4243,7 @@
    "held": [
     "2026-12-22"
    ],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -5250,7 +5251,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 106.359
+     "value": 106.352
     }
    ]
   },
@@ -5265,7 +5266,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -6305,7 +6306,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 1338.82996
+     "value": 1337.07996
     }
    ]
   },
@@ -6322,7 +6323,7 @@
    "held": [
     "2026-12-22"
    ],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -7302,7 +7303,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 5223.43994
+     "value": 5223.44
     }
    ]
   },
@@ -7317,7 +7318,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -8357,7 +8358,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 161.832
+     "value": 161.828
     }
    ]
   },
@@ -8372,7 +8373,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -9366,8 +9367,10 @@
    "available": true,
    "stale": false,
    "lagging": false,
-   "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "held": [
+    "2026-12-22"
+   ],
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -10372,6 +10375,10 @@
     {
      "date": "2026-12-22",
      "value": 9662.635
+    },
+    {
+     "date": "2026-12-23",
+     "value": 9831.26465
     }
    ]
   },
@@ -10386,12 +10393,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2025-12-24",
-     "value": 2.84
-    },
     {
      "date": "2025-12-26",
      "value": 2.86
@@ -11427,6 +11430,10 @@
     {
      "date": "2026-12-21",
      "value": 3.57
+    },
+    {
+     "date": "2026-12-22",
+     "value": 3.58
     }
    ]
   },
@@ -11441,12 +11448,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2025-12-24",
-     "value": 0.79
-    },
     {
      "date": "2025-12-26",
      "value": 0.79
@@ -12482,6 +12485,10 @@
     {
      "date": "2026-12-21",
      "value": 0.96
+    },
+    {
+     "date": "2026-12-22",
+     "value": 0.97
     }
    ]
   },
@@ -12496,7 +12503,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -12504,7 +12511,7 @@
     },
     {
      "date": "2026-07-10",
-     "value": 0.86043
+     "value": 0.83775
     },
     {
      "date": "2026-07-11",
@@ -13183,7 +13190,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13191,7 +13198,7 @@
     },
     {
      "date": "2026-07-10",
-     "value": 0.35333
+     "value": 0.39935
     },
     {
      "date": "2026-07-11",
@@ -13855,7 +13862,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 0.4505
+     "value": 0.45407
     }
    ]
   }

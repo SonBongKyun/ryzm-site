@@ -1,41 +1,29 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2026-12-23T22:54+09:00",
+  "generated_at": "2026-12-24T08:53+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.0087%/8h",
-      "delta": "-0.0013 pp vs prior",
-      "priced_in_score": 50,
-      "momentum_score": 5,
-      "tension_score": 30,
-      "claim": "Bitget's BTCUSDT perpetual funding rate settled at 0.0087% per eight hours at 08:00 UTC on December 23, 2026, down from 0.0100% at 00:00 UTC.",
-      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=BTCUSDT&productType=usdt-futures&pageSize=4",
+      "metric_value": "0.0100%/8h",
+      "delta": "Unchanged across three settlements",
+      "priced_in_score": 100.0,
+      "momentum_score": 36.1,
+      "tension_score": 44.9,
+      "claim": "Binance recorded a 0.0100% funding rate at all three BTCUSDT perpetual settlements on December 23, 2026, UTC.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1797984000000&endTime=1798070399999",
       "published_at": "2026-12-23"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
-      "metric_value": "0.0017%/8h",
-      "delta": "-0.0026 pp vs prior",
-      "priced_in_score": 50,
-      "momentum_score": -3,
-      "tension_score": 35,
-      "claim": "Bitget's ETHUSDT perpetual funding rate settled at 0.0017% per eight hours at 08:00 UTC on December 23, 2026, down from 0.0043% at 00:00 UTC.",
-      "source_url": "https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ETHUSDT&productType=usdt-futures&pageSize=4",
-      "published_at": "2026-12-23"
-    },
-    {
-      "node_id": "crypto_leverage",
-      "asset_or_theme": "US spot bitcoin ETF flows",
-      "metric_value": "-$77.38M",
-      "delta": "second day of outflows",
-      "priced_in_score": 50,
-      "momentum_score": -5,
-      "tension_score": 45,
-      "claim": "US spot bitcoin exchange-traded funds recorded $77.38 million in net outflows on December 22, 2026, a second consecutive trading day of outflows, according to SoSoValue data reported by TokenPost.",
-      "source_url": "https://www.tokenpost.com/news/investing/80994",
+      "metric_value": "0.004612%/8h",
+      "delta": "+0.004877 percentage points",
+      "priced_in_score": 71.7,
+      "momentum_score": 0.8,
+      "tension_score": 1.5,
+      "claim": "Binance’s ETHUSDT perpetual funding rate rose from -0.000265% at 08:00 UTC to 0.004612% at 16:00 UTC on December 23, 2026.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1797984000000&endTime=1798070399999",
       "published_at": "2026-12-23"
     }
   ]

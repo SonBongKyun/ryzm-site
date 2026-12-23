@@ -1,42 +1,30 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-23T22:54+09:00",
+  "generated_at": "2026-12-24T08:53+09:00",
   "items": [
     {
       "node_id": "rates_funding",
       "asset_or_theme": "US 2Y Treasury",
-      "metric_value": 4.85,
-      "delta": "-1 bp d/d",
-      "priced_in_score": 65,
-      "momentum_score": 0,
-      "tension_score": 55,
-      "claim": "The 2-year Treasury par yield slipped to 4.85% on December 22, 2026 from 4.86% on December 21, while the 10-year yield was unchanged at 5.02%.",
+      "metric_value": "4.86%",
+      "delta": "+1 bp d/d",
+      "priced_in_score": 3.9,
+      "momentum_score": -26.4,
+      "tension_score": 36.6,
+      "claim": "The two-year and 10-year US Treasury par yields each rose one basis point on December 23, 2026, to 4.86% and 5.03%, respectively.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-      "published_at": "2026-12-22"
-    },
-    {
-      "node_id": "rates_funding",
-      "asset_or_theme": "SOFR funding rate",
-      "metric_value": 4.17,
-      "delta": "unchanged d/d",
-      "priced_in_score": 65,
-      "momentum_score": 0,
-      "tension_score": 50,
-      "claim": "The Secured Overnight Financing Rate was 4.17% on December 22, 2026, unchanged from December 21, on $3,255 billion of volume.",
-      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/3.json",
       "published_at": "2026-12-23"
     },
     {
       "node_id": "rates_funding",
-      "asset_or_theme": "Fed policy rate",
-      "metric_value": 4.14,
-      "delta": "unchanged d/d",
-      "priced_in_score": 80,
+      "asset_or_theme": "SOFR funding rate",
+      "metric_value": "4.17%",
+      "delta": "Unchanged d/d",
+      "priced_in_score": 65,
       "momentum_score": 0,
       "tension_score": 50,
-      "claim": "The effective federal funds rate was 4.14% on December 21, 2026, unchanged from December 18 and within the 4.00% to 4.25% target range.",
-      "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json",
-      "published_at": "2026-12-22"
+      "claim": "The Secured Overnight Financing Rate held at 4.17% on December 22, 2026, as transaction volume rose to $3.255 trillion from $3.234 trillion the previous day.",
+      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-21&endDate=2026-12-22",
+      "published_at": "2026-12-23"
     }
   ]
 }

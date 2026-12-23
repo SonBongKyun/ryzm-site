@@ -1,12 +1,13 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T22:50+09:00",
- "snapshot_stamp": "Dec 23 22:40 KST",
+ "generated_at": "2026-12-24T08:51+09:00",
+ "snapshot_stamp": "Dec 24 08:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [
   "WARNING series DXY: source has no value for 2026-12-22; kept the stored reading",
-  "WARNING series KOSPI: source has no value for 2026-12-22; kept the stored reading"
+  "WARNING series KOSPI: source has no value for 2026-12-22; kept the stored reading",
+  "WARNING series SOX: source has no value for 2026-12-22; kept the stored reading"
  ],
  "series": [
   {
@@ -20,12 +21,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2026-09-25",
-     "value": 4.81
-    },
     {
      "date": "2026-09-28",
      "value": 4.92
@@ -261,6 +258,10 @@
     {
      "date": "2026-12-22",
      "value": 4.85
+    },
+    {
+     "date": "2026-12-23",
+     "value": 4.86
     }
    ]
   },
@@ -275,12 +276,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2026-09-25",
-     "value": 5.17
-    },
     {
      "date": "2026-09-28",
      "value": 5.24
@@ -516,6 +513,10 @@
     {
      "date": "2026-12-22",
      "value": 5.02
+    },
+    {
+     "date": "2026-12-23",
+     "value": 5.03
     }
    ]
   },
@@ -530,7 +531,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2026-09-25",
@@ -785,12 +786,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
-    {
-     "date": "2026-09-25",
-     "value": 0.576
-    },
     {
      "date": "2026-09-28",
      "value": 0.851
@@ -1026,6 +1023,10 @@
     {
      "date": "2026-12-22",
      "value": 0.262
+    },
+    {
+     "date": "2026-12-23",
+     "value": 1.415
     }
    ]
   },
@@ -1042,7 +1043,7 @@
    "held": [
     "2026-12-22"
    ],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2026-09-30",
@@ -1282,7 +1283,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 106.359
+     "value": 106.352
     }
    ]
   },
@@ -1297,7 +1298,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2026-10-01",
@@ -1537,7 +1538,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 1338.82996
+     "value": 1337.07996
     }
    ]
   },
@@ -1554,7 +1555,7 @@
    "held": [
     "2026-12-22"
    ],
-   "last_success": "2026-12-23T22:50+09:00",
+   "last_success": "2026-12-24T08:51+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -1794,7 +1795,7 @@
     },
     {
      "date": "2026-12-23",
-     "value": 5223.43994
+     "value": 5223.44
     }
    ]
   }

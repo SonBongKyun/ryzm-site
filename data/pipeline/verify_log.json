@@ -1,65 +1,45 @@
 {
- "run_id": "20261223T2250",
+ "run_id": "20261224T0851",
  "verdicts": [
   {
-   "claim_id": "4d0faef6f2a2",
+   "claim_id": "eebef70639d0",
    "verdict": "keep",
-   "reason": "Yonhap Dec 23: KOSPI rose 50.03 points, 0.97%, to 5,223.44; institutions bought a net 959.55 billion won."
+   "reason": "Korea Customs reported a Dec 1-20 record of $39.3 billion in chip exports out of $78.9 billion overall, about 49.8%, on Dec 21."
   },
   {
-   "claim_id": "8ae7b484221d",
+   "claim_id": "a0d71d64b088",
    "verdict": "keep",
-   "reason": "BOJ Dec 18 statement: 7-2 vote, call rate around 1.5%, basic loan rate 1.75%, effective Dec 21."
+   "reason": "The Dec 18 Bank of Japan statement and footnote 1 confirm a 7-2 vote for an overnight call rate around 1.5% effective Dec 21."
   },
   {
-   "claim_id": "8a88bb01e074",
+   "claim_id": "b35c5a772547",
    "verdict": "keep",
-   "reason": "Seoul Economic Daily Dec 21: chip exports up 237.3% to $39.279 billion, 49.8% of total exports."
+   "reason": "Binance reported BTCUSDT funding of 0.0100% at 00:00, 08:00 and 16:00 UTC on Dec 23."
   },
   {
-   "claim_id": "13296ab7b0f3",
+   "claim_id": "e3d53690692e",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000087 at 2026-12-23 08:00 UTC, 0.0001 at 00:00 UTC."
+   "reason": "Binance reported ETHUSDT funding of -0.000265% at 08:00 UTC and 0.004612% at 16:00 UTC on Dec 23."
   },
   {
-   "claim_id": "34746111142c",
+   "claim_id": "151f9827819e",
    "verdict": "keep",
-   "reason": "Bitget API: 0.000017 at 2026-12-23 08:00 UTC, 0.000043 at 00:00 UTC."
+   "reason": "The Dec 23 FRED update shows 3.65% on Dec 18, 3.57% on Dec 21 and 3.58% on Dec 22."
   },
   {
-   "claim_id": "490710377a3d",
+   "claim_id": "bf4a8bc81b4e",
    "verdict": "keep",
-   "reason": "TokenPost Dec 23, citing SoSoValue: $77.38M net outflows on Dec 22, second straight session."
+   "reason": "Page 2 of the Dec 23 BEA release reports November PCE inflation of 0.1% monthly and 3.8% annually, with core inflation at 3.4% annually."
   },
   {
-   "claim_id": "e415b738d621",
+   "claim_id": "0f184eabe439",
    "verdict": "keep",
-   "reason": "FRED: 3.57 on Dec 21, 3.65 on Dec 18, 3.71 on Dec 17."
+   "reason": "The Treasury table shows the two-year yield rose from 4.85% to 4.86% and the 10-year from 5.02% to 5.03% between Dec 22 and 23."
   },
   {
-   "claim_id": "c8dcf4dee3df",
+   "claim_id": "51d355357f8d",
    "verdict": "keep",
-   "reason": "FRED: 0.96 on Dec 21, 0.97 on Dec 18."
-  },
-  {
-   "claim_id": "51c260c9e170",
-   "verdict": "keep",
-   "reason": "BEA Dec 23 release: PCE price index +0.1% m/m, +3.8% y/y; excluding food and energy +3.4% y/y."
-  },
-  {
-   "claim_id": "17377592d7c8",
-   "verdict": "keep",
-   "reason": "Treasury CSV: 2Y 4.85 vs 4.86, 10Y 5.02 vs 5.02 on 12/22 and 12/21."
-  },
-  {
-   "claim_id": "1016c3a41678",
-   "verdict": "keep",
-   "reason": "NY Fed API: SOFR 4.17% on Dec 22 and Dec 21, volume $3,255bn."
-  },
-  {
-   "claim_id": "2d61f3711869",
-   "verdict": "keep",
-   "reason": "NY Fed API: EFFR 4.14% on Dec 21 and Dec 18, target range 4.00-4.25."
+   "reason": "The New York Fed reported SOFR of 4.17% on both Dec 21 and Dec 22, with volume rising from $3,234 billion to $3,255 billion."
   }
  ]
 }
