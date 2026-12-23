@@ -1,6 +1,8 @@
 import os
 import sys
 import unittest
+from datetime import datetime
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import update_ticker as ut  # noqa: E402
@@ -13,6 +15,17 @@ OLD = ("<!-- ticker -->" + ut.render(
 
 
 class CarryOver(unittest.TestCase):
+    def setUp(self):   # the labels have no year, so the run date is fixed
+        now = datetime(2026, 12, 9, 22, 40, tzinfo=ut.KST)
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return now.astimezone(tz)
+        for p in (patch.object(ut, "datetime", Clock), patch.object(ut.common, "now_kst", return_value=now)):
+            p.start()
+            self.addCleanup(p.stop)
+
     def test_failed_source_keeps_previous_item_in_place(self):
         fresh = [("US2Y", "4.90%", "Dec 9"), ("KOSPI", "5,400.00 +0.5%", "Dec 9", "close"),
                  ("DXY", "98.80", "Dec 9", "delayed")]

@@ -18,6 +18,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import common as c  # noqa: E402
 from pipeline import scoring  # noqa: E402
+from pipeline import sessions  # noqa: E402
 from pipeline import snapshot as snap  # noqa: E402
 
 # id, series key, label, group, orientation, scenario sensitivities
@@ -119,7 +120,7 @@ def code_items(full, snapshot):
         hist = [(h["date"], h["value"]) for h in s["history"]]
         snap_item = (snapshot.get("items") or {}).get(key)
         last_v, last_d = hist[-1][1], hist[-1][0]
-        if key == "USDKRW" and snap_item and c.is_weekend(snap_item.get("date")):
+        if snap_item and not sessions.valid_day(key, snap_item.get("date")):
             snap_item = None                            # a quote from a closed market is not a price
         if snap_item and snap_item.get("date") and snap_item["date"] >= last_d:
             if is_new_session(snap_item, last_d, last_v):
@@ -147,7 +148,8 @@ def code_items(full, snapshot):
             "source_url": s["source_url"], "published_at": last_d,
             # extras (allowed by the schema)
             "id": bid, "series_key": key, "group": group, "orientation": orient,
-            "score_method": "deterministic", "stale": bool(s.get("stale")), "source": s["source"],
+            "score_method": "deterministic", "stale": bool(s.get("stale")) or sessions.lagging(key, last_d), "source": s["source"],
+            "lagging": sessions.lagging(key, last_d), "held": bool(s.get("stale")) or last_d in (s.get("held") or []),
             "z20": sc["z20"], "z5": sc["z5"], "delta_value": sc["change_20"], "delta_unit": unit,
             "sens": {"priced_in_x": sens[0], "priced_in_y": sens[1], "flow_x": sens[2], "flow_y": sens[3]},
             "read": read, "short": SHORT.get(bid, label), "range_pct": range_pct, "range_label": rlabel,
@@ -171,6 +173,8 @@ def main():
         r = snap.refresh(fetch=True)
         for e in r.get("errors", []):
             print("source error:", e, file=sys.stderr)
+        for w in r.get("warnings", []):
+            print(w, file=sys.stderr)
     full = c.read_json(os.path.join(c.PIPE, "history_full.json"), {}) or {}
     snapshot = c.read_json(os.path.join(c.DATA, "snapshot.json"), {}) or {}
     items = code_items(full, snapshot)

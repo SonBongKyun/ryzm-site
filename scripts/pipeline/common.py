@@ -315,15 +315,39 @@ def last_trade(symbol, shut):
     return float(max(bars)[1])
 
 
+class Rows(list):
+    """[(date, value)] plus `gaps`: days the source lists without a value."""
+
+    def __init__(self, rows=(), gaps=()):
+        super().__init__(rows)
+        self.gaps = frozenset(gaps)
+
+
+def final_quote(meta, day, off):
+    """The quote of `day` once that session is over, else None. An intraday price never stands in for a close."""
+    try:
+        at, session = int(meta["regularMarketTime"]), meta["currentTradingPeriod"]["regular"]
+        local = lambda ts: datetime.fromtimestamp(int(ts), off).strftime("%Y-%m-%d")  # noqa: E731
+        # Half an hour of room: Yahoo ends the Seoul session at 15:00, before the closing auction.
+        over = at >= int(session["end"]) + 1800 or day < local(session["start"])
+        return float(meta["regularMarketPrice"]) if over and local(at) == day else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def yahoo(symbol):
     data = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1y&interval=1d" % symbol,
                           ua={"User-Agent": "Mozilla/5.0 (compatible; ryzm-pipeline/1.0)"}))
     res = data["chart"]["result"][0]
     closes = res["indicators"]["quote"][0]["close"]
     off = timezone(timedelta(seconds=res["meta"].get("gmtoffset", 0)))
-    out = {}
+    meta = res["meta"]
+    out, gaps = {}, set()
     for ts, c in zip(res["timestamp"], closes):
-        day = datetime.fromtimestamp(int(ts), off).strftime("%Y-%m-%d")
+        local = datetime.fromtimestamp(int(ts), off)
+        if local.hour == 23 and ts != res["timestamp"][-1]:
+            local += timedelta(hours=1)   # a midnight bar from summer time, read with the winter offset
+        day = local.strftime("%Y-%m-%d")
         if ts == res["timestamp"][-1] and symbol.endswith("%3DX"):  # the live quote
             day, shut = fx_day(ts, res["meta"].get("gmtoffset")), fx_shut(ts)
             if shut:  # the price the ticker shows, so the map and the ticker agree over a weekend
@@ -333,9 +357,13 @@ def yahoo(symbol):
                     if day not in out:  # the caller keeps the history it has
                         raise
                 continue
+        if c is None and ts == res["timestamp"][-1]:
+            c = final_quote(meta, day, off)   # for hours after a session the daily close can be empty while the quote has it
         if c is not None:
             out[day] = float(c)
-    return sorted(out.items())
+        else:
+            gaps.add(day)
+    return Rows(sorted(out.items()), gaps - set(out))
 
 
 def fred(series_id):
@@ -370,7 +398,8 @@ def basket(*series):
     if not common:
         return []
     first = common[0]
-    return [(d, round(100 * sum(m[d] / m[first] for m in maps) / len(maps), 4)) for d in common]
+    gaps = set().union(*[getattr(s, "gaps", ()) for s in series]) - set(common)
+    return Rows([(d, round(100 * sum(m[d] / m[first] for m in maps) / len(maps), 4)) for d in common], gaps)
 
 
 # ---------------------------------------------------------------- math

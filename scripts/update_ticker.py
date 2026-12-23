@@ -39,7 +39,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pipeline import common  # noqa: E402
+from pipeline import common, sessions  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
@@ -64,6 +64,9 @@ def treasury():
     # the date shown is the source's own date for that row.
     iso, two, ten = common.treasury_latest()
     d = datetime.strptime(iso, "%Y-%m-%d")
+    # The label has no year, so last year's archive alone must not pass for today's yield.
+    if (datetime.now(KST).replace(tzinfo=None) - d).days > 30:
+        raise ValueError("US Treasury yields end on %s" % iso)
     return [("US2Y", "%.2f%%" % two, md(d)),
             ("US10Y", "%.2f%%" % ten, md(d))]
 
@@ -149,8 +152,13 @@ ITEM_RE = re.compile(r'<span class="ticker-item"><strong>(.*?)</strong> (.*?) <e
 def carry_over(items, raw):
     """Merge fresh items with the ticker already in index.html.
 
-    Keeps the old item order. A label that is missing from the fresh fetch keeps its
-    previous value, date and basis. Returns (merged, kept_labels)."""
+    Keeps the old item order. A label that is missing from the fresh fetch, or comes back with
+    an older day or one its market does not trade, keeps its previous value, date and basis. Returns (merged, kept_labels)."""
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+
+    def older(label, new, old):   # or a day this market does not trade, while the shown day is a real one
+        key, new, old = common.TICKER_KEYS.get(label), common.label_to_iso(new, today), common.label_to_iso(old, today)
+        return sessions.is_older(key, new, old) or (sessions.valid_day(key, old) and not sessions.valid_day(key, new))
     m = BLOCK_RE.search(raw)
     old = [g for g in ITEM_RE.findall(m.group(2))] if m else []
     fresh = {i[0]: i for i in items}
@@ -159,7 +167,7 @@ def carry_over(items, raw):
         if label in seen:
             continue
         seen.add(label)
-        if label in fresh:
+        if label in fresh and not older(label, fresh[label][2], d):
             merged.append(fresh[label])
         else:
             merged.append((label, val, d, basis) if basis else (label, val, d))
@@ -192,6 +200,8 @@ def write_json_snapshot():
         r = snapshot.refresh(fetch=True)
         for e in r.get("errors", []):
             print("history source error:", e, file=sys.stderr)
+        for w in r.get("warnings", []):
+            print(w, file=sys.stderr)
         print("SNAPSHOT_JSON_%s" % ("OK" if r["ok"] else "FAILED"))
     except Exception as e:  # the ticker must never fail because of the JSON step
         print("SNAPSHOT_JSON_FAILED", str(e)[:160], file=sys.stderr)
@@ -219,7 +229,7 @@ def main():
         return 1
     items, kept = carry_over(items, raw)
     for label in kept:
-        print("source failed, kept previous value:", label, file=sys.stderr)
+        print("source failed or older, kept previous value:", label, file=sys.stderr)
     block = render(items, nl)
     if dry:
         print(block)

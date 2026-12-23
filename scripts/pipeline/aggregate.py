@@ -13,6 +13,8 @@ Rules
   * returned_nodes must equal 4. A node that is missing, invalid, failed or stale
     raises a WARNING and is replaced by data/nodes/_lastgood/<node>.json.
   * A node that passes becomes the new _lastgood copy.
+  * Per asset, the reading with the later trading day wins in both directions: an older
+    current item never replaces the _lastgood one, and an old cache never replaces a newer item.
   * Bubble map: at most 7. USD/KRW, KOSPI and memory chips are pinned; the rest
     are the highest-tension item per group, then the next-highest tension.
   * Items are deduplicated by source_url and by normalized topic.
@@ -27,12 +29,39 @@ from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import common as c  # noqa: E402
 from pipeline import scoring  # noqa: E402
+from pipeline import sessions  # noqa: E402
 from pipeline.check import check_claims, claim_id  # noqa: E402
 from pipeline.prepare import MAX_BUBBLES, PINNED  # noqa: E402
 
 
 def topic(s):
     return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def keep_newest(items, cached, warnings, whole=False):
+    """Per asset, the reading with the later valid trading day. A cached one is marked stale and held.
+
+    An asset that is missing from `items` stays from the cache. whole=True (the node failed) also keeps
+    cached rows that are not price series."""
+    def keep(was):
+        key = was.get("series_key")
+        return dict(was, stale=True, held=True, lagging=bool(key) and sessions.lagging(key, was["published_at"]))
+    old = {it["id"]: it for it in cached if it.get("id") and (whole or it.get("series_key") in sessions.RULES)}
+    out, seen = [], set()
+    for it in items:
+        was = old.get(it.get("id"))
+        seen.add(it.get("id"))
+        if was and sessions.is_older(was.get("series_key"), it["published_at"], was["published_at"]):
+            warnings.append("WARNING %s went back from %s to %s; kept %s" % (
+                was.get("series_key") or was["id"], was["published_at"], it["published_at"], was["published_at"]))
+            it = keep(was)
+        out.append(it)
+    for bid, was in old.items():
+        if bid not in seen:
+            if not whole:
+                warnings.append("WARNING %s is missing; kept %s" % (was["series_key"], was["published_at"]))
+            out.append(keep(was))
+    return out + ([keep(it) for it in cached if not it.get("id")] if whole else [])
 
 
 def load_nodes(warnings):
@@ -42,18 +71,27 @@ def load_nodes(warnings):
         doc = c.read_json(path)
         problems = c.validate_node(doc, node) if doc is not None else ["missing"]
         ok = not problems and doc.get("status") == "ok"
+        lg = c.read_json(os.path.join(c.LASTGOOD, node + ".json"))
+        if lg and c.validate_node(lg, node):
+            lg = None
         if ok:
             returned += 1
+            doc = dict(doc, items=keep_newest(doc["items"], (lg or {}).get("items", []), warnings))
             c.write_json(os.path.join(c.LASTGOOD, node + ".json"), doc)
             used[node] = {"status": "ok", "source": "current", "generated_at": doc.get("generated_at"), "items": len(doc["items"])}
             items += [dict(it, stale=bool(it.get("stale"))) for it in doc["items"]]
             continue
         reason = (doc or {}).get("status") if not problems else "; ".join(problems[:3])
         warnings.append("WARNING node %s not returned (%s); using last valid cache" % (node, reason))
-        lg = c.read_json(os.path.join(c.LASTGOOD, node + ".json"))
-        if lg and not c.validate_node(lg, node):
+        if lg:
             used[node] = {"status": "fallback", "source": "lastgood", "generated_at": lg.get("generated_at"), "items": len(lg["items"])}
-            items += [dict(it, stale=True) for it in lg["items"]]
+            # One failed source must not take the whole node back: every asset keeps its newest reading.
+            now = doc["items"] if doc and not problems else []
+            merged = keep_newest(now, lg["items"], warnings, whole=True)
+            if now:
+                c.write_json(os.path.join(c.LASTGOOD, node + ".json"), dict(lg, items=merged))
+            used[node]["items"] = len(merged)
+            items += [dict(it, stale=bool(it.get("stale"))) for it in merged]
         elif doc and isinstance(doc.get("items"), list) and not problems:
             used[node] = {"status": "stale", "source": "current-stale", "generated_at": doc.get("generated_at"), "items": len(doc["items"])}
             items += [dict(it, stale=True) for it in doc["items"]]
@@ -159,8 +197,8 @@ def drivers(now):
 
 
 def main():
-    warnings = []
     full = c.read_json(os.path.join(c.PIPE, "history_full.json"), {}) or {}
+    warnings = list(full.get("date_warnings", []))
     snapshot = c.read_json(os.path.join(c.DATA, "snapshot.json"), {}) or {}
     history = {s["key"]: [(h["date"], h["value"]) for h in s.get("history", [])] for s in full.get("series", [])}
     used, code, returned = load_nodes(warnings)

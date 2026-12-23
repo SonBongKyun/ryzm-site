@@ -59,7 +59,7 @@ def bubble_out(b):
         "concentration": b["tension_score"], "disagreement": b["tension_score"],
         "claim": b["claim"], "read": b.get("read") or b["claim"], "notes": b.get("notes", []),
         "source": b.get("source"), "source_url": b["source_url"], "published_at": b["published_at"],
-        "score_method": b.get("score_method", "deterministic"), "stale": bool(b.get("stale")),
+        "score_method": b.get("score_method", "deterministic"), "stale": bool(b.get("stale")), "held": bool(b.get("held")), "lagging": bool(b.get("lagging")),
         "example": False, "sens": b.get("sens") or {}, "slot": "analysis:%s" % b.get("id"), "detail_url": None,
     }
 
