@@ -2341,6 +2341,51 @@
     "text": "South Korea exported a record $39.3 billion in semiconductors in the first 20 days of December 2026, nearly half of its $78.9 billion in total exports, according to preliminary customs data.",
     "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794646"
    }
+  },
+  {
+   "date": "2026-12-24",
+   "snapshot_stamp": "Dec 24 22:40 KST",
+   "recorded_at": "2026-12-24T22:51+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -31.3,
+   "y": 29.2,
+   "stale": false,
+   "drivers": [
+    "DXY +2.4% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +23 bp in 20 sessions: more rate pressure.",
+    "SOFR +25 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 68,
+     "priced_in": 25,
+     "flow": 14,
+     "delta": "-14 bp (20 sessions)"
+    },
+    {
+     "label": "KOSPI",
+     "short": "KOSPI",
+     "tension": 45,
+     "priced_in": 23,
+     "flow": 18,
+     "delta": "+11.4% (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 39,
+     "priced_in": 96,
+     "flow": 33,
+     "delta": "+2.4% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "The KOSPI rose 22.99 points, or 0.44%, to close at 5,246.43 on December 24, 2026, as institutional investors bought a net 1.54 trillion won of stocks, Yonhap reported.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261224005652320"
+   }
   }
  ]
 }

@@ -1,15 +1,27 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-24T16:09+09:00",
+  "generated_at": "2026-12-24T22:53+09:00",
   "items": [
+    {
+      "node_id": "asia_early_signal",
+      "asset_or_theme": "KOSPI",
+      "metric_value": "5,246.43",
+      "delta": "+0.44% d/d",
+      "priced_in_score": 22.7,
+      "momentum_score": 17.6,
+      "tension_score": 45.1,
+      "claim": "The KOSPI rose 22.99 points, or 0.44%, to close at 5,246.43 on December 24, 2026, as institutional investors bought a net 1.54 trillion won of stocks, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261224005652320",
+      "published_at": "2026-12-24"
+    },
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
       "metric_value": "$39.3 billion",
       "delta": "Record for Dec 1-20",
-      "priced_in_score": 26.4,
-      "momentum_score": 10.5,
-      "tension_score": 33.7,
+      "priced_in_score": 26.8,
+      "momentum_score": 9.9,
+      "tension_score": 32.6,
       "claim": "South Korea exported a record $39.3 billion in semiconductors in the first 20 days of December 2026, nearly half of its $78.9 billion in total exports, according to preliminary customs data.",
       "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794646",
       "published_at": "2026-12-21"
@@ -19,9 +31,9 @@
       "asset_or_theme": "Yen carry (USD/JPY)",
       "metric_value": "1.5%",
       "delta": "Effective Dec 21",
-      "priced_in_score": 82.2,
-      "momentum_score": 22.1,
-      "tension_score": 28.1,
+      "priced_in_score": 83.3,
+      "momentum_score": 23.4,
+      "tension_score": 29.5,
       "claim": "The Bank of Japan voted 7-2 on December 18, 2026, to target an overnight call rate of around 1.5% starting December 21.",
       "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
       "published_at": "2026-12-18"

@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-24T16:10+09:00",
- "run_id": "20261224T1609",
- "as_of": "Dec 24 15:40 KST",
+ "generated_at": "2026-12-24T22:51+09:00",
+ "run_id": "20261224T2250",
+ "as_of": "Dec 24 22:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -31.8,
+  "x": -31.3,
   "y": 29.2,
   "rate_pressure": 29.2,
-  "liquidity_flow": -31.8,
-  "angle": 137.4,
-  "magnitude": 43.2,
+  "liquidity_flow": -31.3,
+  "angle": 137.0,
+  "magnitude": 42.8,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-24",
@@ -96,10 +96,10 @@
    "SOFR": {
     "change": 25.0,
     "unit": "bp",
-    "end": 4.17,
-    "end_date": "2026-12-22",
-    "base": 3.92,
-    "base_date": "2026-11-23",
+    "end": 4.19,
+    "end_date": "2026-12-23",
+    "base": 3.94,
+    "base_date": "2026-11-24",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.479,
+    "change": 2.421,
     "unit": "pct",
-    "end": 106.24,
+    "end": 106.18,
     "end_date": "2026-12-24",
     "base": 103.67,
     "base_date": "2026-11-25",
@@ -125,10 +125,10 @@
    "US2Y": 0.3833,
    "US10Y": 0.12,
    "SOFR": 0.1667,
-   "DXY": -0.7437,
+   "DXY": -0.7263,
    "ONRRP": -0.009
   },
-  "snapshot_stamp": "Dec 24 15:40 KST",
+  "snapshot_stamp": "Dec 24 22:40 KST",
   "prev_needle": {
    "x": -31.3,
    "y": 10.0,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.479,
+    "change": 2.421,
     "unit": "pct",
     "from_date": "2026-11-25",
     "to_date": "2026-12-24",
-    "text": "DXY +2.5% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.4% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US2Y",
@@ -177,14 +177,14 @@
     "axis": "rate pressure",
     "change": 25.0,
     "unit": "bp",
-    "from_date": "2026-11-23",
-    "to_date": "2026-12-22",
+    "from_date": "2026-11-24",
+    "to_date": "2026-12-23",
     "text": "SOFR +25 bp in 20 sessions: more rate pressure."
    }
   ],
   "note": {
-   "text": "South Korea exported a record $39.3 billion in semiconductors in the first 20 days of December 2026, nearly half of its $78.9 billion in total exports, according to preliminary customs data.",
-   "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794646",
+   "text": "The KOSPI rose 22.99 points, or 0.44%, to close at 5,246.43 on December 24, 2026, as institutional investors bought a net 1.54 trillion won of stocks, Yonhap reported.",
+   "source_url": "https://en.yna.co.kr/view/AEN20261224005652320",
    "kind": "verified_claim"
   }
  },
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,335.40",
-    "delta": "-0.6% (20 sessions)",
+    "metric_value": "1,334.00",
+    "delta": "-0.7% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 90.2,
-    "flow": 5.1,
-    "tension": 28.1,
-    "priced_in_score": 90.2,
-    "momentum_score": 5.1,
-    "tension_score": 28.1,
-    "concentration": 28.1,
-    "disagreement": 28.1,
-    "claim": "USD/KRW at 1,335.40 on Dec 24; -0.6% over 20 sessions; 10% of its 1-year range.",
+    "priced_in": 90.8,
+    "flow": 6.0,
+    "tension": 29.7,
+    "priced_in_score": 90.8,
+    "momentum_score": 6.0,
+    "tension_score": 29.7,
+    "concentration": 29.7,
+    "disagreement": 29.7,
+    "claim": "USD/KRW at 1,334.00 on Dec 24; -0.7% over 20 sessions; 9% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [],
     "source": "Yahoo Finance (KRW=X)",
@@ -244,20 +244,26 @@
     "short": "KOSPI",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "5,262.37",
-    "delta": "+11.7% (20 sessions)",
+    "metric_value": "5,246.43",
+    "delta": "+11.4% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 23.0,
-    "flow": 18.1,
-    "tension": 45.3,
-    "priced_in_score": 23.0,
-    "momentum_score": 18.1,
-    "tension_score": 45.3,
-    "concentration": 45.3,
-    "disagreement": 45.3,
-    "claim": "KOSPI at 5,262.37 on Dec 24; +11.7% over 20 sessions; 23% of its 1-year range.",
+    "priced_in": 22.7,
+    "flow": 17.6,
+    "tension": 45.1,
+    "priced_in_score": 22.7,
+    "momentum_score": 17.6,
+    "tension_score": 45.1,
+    "concentration": 45.1,
+    "disagreement": 45.1,
+    "claim": "KOSPI at 5,246.43 on Dec 24; +11.4% over 20 sessions; 23% of its 1-year range.",
     "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
-    "notes": [],
+    "notes": [
+     {
+      "claim": "The KOSPI rose 22.99 points, or 0.44%, to close at 5,246.43 on December 24, 2026, as institutional investors bought a net 1.54 trillion won of stocks, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261224005652320",
+      "published_at": "2026-12-24"
+     }
+    ],
     "source": "Yahoo Finance (^KS11)",
     "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
     "published_at": "2026-12-24",
@@ -367,18 +373,18 @@
     "short": "DXY",
     "group": "FX",
     "node_id": "rates_funding",
-    "metric_value": "106.24",
-    "delta": "+2.5% (20 sessions)",
+    "metric_value": "106.18",
+    "delta": "+2.4% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 96.3,
-    "flow": 33.2,
-    "tension": 39.4,
-    "priced_in_score": 96.3,
-    "momentum_score": 33.2,
-    "tension_score": 39.4,
-    "concentration": 39.4,
-    "disagreement": 39.4,
-    "claim": "DXY at 106.24 on Dec 24; +2.5% over 20 sessions; 96% of its 1-year range.",
+    "priced_in": 95.8,
+    "flow": 32.7,
+    "tension": 38.9,
+    "priced_in_score": 95.8,
+    "momentum_score": 32.7,
+    "tension_score": 38.9,
+    "concentration": 38.9,
+    "disagreement": 38.9,
+    "claim": "DXY at 106.18 on Dec 24; +2.4% over 20 sessions; 96% of its 1-year range.",
     "read": "A firm dollar tightens global funding and reaches Korea through the won.",
     "notes": [],
     "source": "Yahoo Finance (DX-Y.NYB)",
@@ -492,9 +498,9 @@
  "editorial_items": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate held at 4.17% on December 22, 2026, as transaction volume rose to $3.255 trillion from $3.234 trillion the previous day.",
-   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-21&endDate=2026-12-22",
-   "published_at": "2026-12-23",
+   "claim": "The Secured Overnight Financing Rate rose two basis points to 4.19% on December 23, 2026, as transaction volume fell to $3.241 trillion from $3.255 trillion the previous day.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-22&endDate=2026-12-23",
+   "published_at": "2026-12-24",
    "score_method": "llm"
   },
   {
@@ -509,7 +515,7 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -31.8,
+   "x": -31.3,
    "y": 29.2,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -545,30 +551,30 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-24T16:09+09:00",
+    "generated_at": "2026-12-24T22:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-24T16:09+09:00",
+    "generated_at": "2026-12-24T22:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-24T16:09+09:00",
+    "generated_at": "2026-12-24T22:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-24T16:09+09:00",
+    "generated_at": "2026-12-24T22:50+09:00",
     "items": 2
    }
   },
   "warnings": [],
-  "claims_kept": 8,
+  "claims_kept": 9,
   "claims_dropped": 0,
   "claims_rejected": 0,
   "stale_series": []

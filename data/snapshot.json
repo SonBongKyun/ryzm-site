@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T16:09+09:00",
- "snapshot_stamp": "Dec 24 15:40 KST",
+ "generated_at": "2026-12-24T22:50+09:00",
+ "snapshot_stamp": "Dec 24 22:40 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -26,11 +26,11 @@
   },
   "SOFR": {
    "label": "SOFR",
-   "display": "4.17%",
-   "value": 4.17,
+   "display": "4.19%",
+   "value": 4.19,
    "unit": "percent",
-   "date_label": "Dec 22",
-   "date": "2026-12-22",
+   "date_label": "Dec 23",
+   "date": "2026-12-23",
    "source": "Federal Reserve Bank of New York",
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
   },
@@ -46,8 +46,8 @@
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,335.4",
-   "value": 1335.4,
+   "display": "1,334.0",
+   "value": 1334.0,
    "unit": "index",
    "date_label": "Dec 24",
    "date": "2026-12-24",
@@ -56,8 +56,8 @@
   },
   "KOSPI": {
    "label": "KOSPI",
-   "display": "5,262.37 +0.7%",
-   "value": 5262.37,
+   "display": "5,246.43 +0.4%",
+   "value": 5246.43,
    "unit": "index",
    "date_label": "Dec 24",
    "date": "2026-12-24",
@@ -66,8 +66,8 @@
   },
   "DXY": {
    "label": "DXY",
-   "display": "106.24",
-   "value": 106.24,
+   "display": "106.18",
+   "value": 106.18,
    "unit": "index",
    "date_label": "Dec 24",
    "date": "2026-12-24",

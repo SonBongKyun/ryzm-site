@@ -1,45 +1,50 @@
 {
- "run_id": "20261224T1609",
+ "run_id": "20261224T2250",
  "verdicts": [
+  {
+   "claim_id": "9ea060ef72c5",
+   "verdict": "keep",
+   "reason": "Yonhap Dec 24: KOSPI closed up 22.99 points, 0.44 percent, at 5,246.43; institutions bought a net 1.54 trillion won."
+  },
   {
    "claim_id": "eebef70639d0",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. Korea Customs reported a Dec 1-20 record of $39.3 billion in chip exports out of $78.9 billion overall, about 49.8%, on Dec 21."
+   "reason": "Korea Customs reported a Dec 1-20 record of $39.3 billion in chip exports out of $78.9 billion overall, about 49.8%, on Dec 21."
   },
   {
    "claim_id": "a0d71d64b088",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. The Dec 18 Bank of Japan statement and footnote 1 confirm a 7-2 vote for an overnight call rate around 1.5% effective Dec 21."
+   "reason": "The Dec 18 Bank of Japan statement confirms a 7-2 vote for an overnight call rate around 1.5% effective Dec 21."
   },
   {
-   "claim_id": "b35c5a772547",
+   "claim_id": "5c6547a93839",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. Binance reported BTCUSDT funding of 0.0100% at 00:00, 08:00 and 16:00 UTC on Dec 23."
+   "reason": "Binance reported BTCUSDT funding of 0.0100% at 00:00 UTC and 0.00956% at 08:00 UTC on Dec 24."
   },
   {
-   "claim_id": "e3d53690692e",
+   "claim_id": "9363224ac1f1",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. Binance reported ETHUSDT funding of -0.000265% at 08:00 UTC and 0.004612% at 16:00 UTC on Dec 23."
+   "reason": "Binance reported ETHUSDT funding of 0.004612% at 16:00 UTC on Dec 23 and 0.0100% at 00:00 and 08:00 UTC on Dec 24."
   },
   {
    "claim_id": "151f9827819e",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. The Dec 23 FRED update shows 3.65% on Dec 18, 3.57% on Dec 21 and 3.58% on Dec 22."
+   "reason": "The Dec 23 FRED update shows 3.65% on Dec 18, 3.57% on Dec 21 and 3.58% on Dec 22."
   },
   {
    "claim_id": "bf4a8bc81b4e",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. Page 2 of the Dec 23 BEA release reports November PCE inflation of 0.1% monthly and 3.8% annually, with core inflation at 3.4% annually."
+   "reason": "The Dec 23 BEA release reports November PCE inflation of 0.1% monthly and 3.8% annually, with 3.4% excluding food and energy."
   },
   {
    "claim_id": "0f184eabe439",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. The Treasury table shows the two-year yield rose from 4.85% to 4.86% and the 10-year from 5.02% to 5.03% between Dec 22 and 23."
+   "reason": "The Treasury table shows the two-year yield rose from 4.85% to 4.86% and the 10-year from 5.02% to 5.03% between Dec 22 and 23."
   },
   {
-   "claim_id": "51d355357f8d",
+   "claim_id": "55c74ce5e36a",
    "verdict": "keep",
-   "reason": "Same claim as the 08:51 run; source read again at 16:10 KST on Dec 24, figures unchanged. The New York Fed reported SOFR of 4.17% on both Dec 21 and Dec 22, with volume rising from $3,234 billion to $3,255 billion."
+   "reason": "The New York Fed reported SOFR of 4.19% on Dec 23 against 4.17% on Dec 22, with volume of $3,241 billion against $3,255 billion."
   }
  ]
 }

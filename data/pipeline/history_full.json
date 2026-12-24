@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T16:09+09:00",
- "snapshot_stamp": "Dec 24 15:40 KST",
+ "generated_at": "2026-12-24T22:50+09:00",
+ "snapshot_stamp": "Dec 24 22:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [],
@@ -17,7 +17,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-10",
@@ -1072,7 +1072,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-10",
@@ -2127,12 +2127,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
-    {
-     "date": "2025-12-08",
-     "value": 3.95
-    },
     {
      "date": "2025-12-09",
      "value": 3.93
@@ -3168,6 +3164,10 @@
     {
      "date": "2026-12-22",
      "value": 4.17
+    },
+    {
+     "date": "2026-12-23",
+     "value": 4.19
     }
    ]
   },
@@ -3182,7 +3182,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-09",
@@ -4237,7 +4237,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -5249,7 +5249,7 @@
     },
     {
      "date": "2026-12-24",
-     "value": 106.248
+     "value": 106.178
     }
    ]
   },
@@ -5264,7 +5264,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-24",
@@ -6304,7 +6304,7 @@
     },
     {
      "date": "2026-12-24",
-     "value": 1336.09998
+     "value": 1333.43005
     }
    ]
   },
@@ -6319,7 +6319,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -7318,7 +7318,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-24",
@@ -8358,7 +8358,7 @@
     },
     {
      "date": "2026-12-24",
-     "value": 161.90401
+     "value": 161.95799
     }
    ]
   },
@@ -8373,7 +8373,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-24",
@@ -9368,7 +9368,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -10391,7 +10391,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-26",
@@ -11446,7 +11446,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2025-12-26",
@@ -12501,7 +12501,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13177,7 +13177,7 @@
     },
     {
      "date": "2026-12-24",
-     "value": 1.0
+     "value": 0.978
     }
    ]
   },
@@ -13192,7 +13192,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-24T16:09+09:00",
+   "last_success": "2026-12-24T22:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
