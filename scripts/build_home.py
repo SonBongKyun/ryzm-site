@@ -303,6 +303,7 @@ def build(root):
     reading_aids.apply(root, state)
     page_guides.apply(root)
     close_ending.count_visits(root)
+    news = reading_aids.BAR.sub(rb'\1#f9f4ea"', news.encode("utf-8")).decode("utf-8")
     page.write_text(news.replace(close_ending.COUNTER, close_ending.VISITS + "\n" + close_ending.COUNTER), encoding="utf-8", newline="\n")
 
 

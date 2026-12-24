@@ -1,41 +1,37 @@
-"""Text on the sky backdrop stays readable wherever the picture is brightest."""
-import base64
-import io
+"""Every text color of the cream theme stays readable on every paper color."""
 from pathlib import Path
 import re
 import unittest
+from xml.etree import ElementTree
 
-try:
-    from PIL import Image
-except ImportError:  # the hourly publishers run the suite without Pillow and never touch the pictures
-    Image = None
+import reading_aids
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def light(rgb):
-    parts = [c / 255 for c in rgb]
+def light(color):
+    parts = [int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     parts = [p / 12.92 if p <= .04045 else ((p + .055) / 1.055) ** 2.4 for p in parts]
     return .2126 * parts[0] + .7152 * parts[1] + .0722 * parts[2]
 
 
-class Backdrop(unittest.TestCase):
-    @unittest.skipUnless(Image, "Pillow is required to measure the pictures")
-    def test_text_on_the_brightest_cloud_keeps_its_contrast(self):
+class Paper(unittest.TestCase):
+    def test_text_keeps_its_contrast_on_every_paper_color(self):
         css = (ROOT / "assets/css/palette.css").read_text(encoding="utf-8")
-        css = css[css.index("v16 backdrop"):]
-        sky = max(float(v) for v in re.findall(r"--sky: (\.\d+)", css))
-        muted = re.search(r"--text-muted: #(\w{6})", css)[1]
-        muted = [int(muted[i:i + 2], 16) for i in (0, 2, 4)]
-        names = set(re.findall(r"brand/(sky[\w-]*)\.webp", css))
-        self.assertEqual(len(names), 3)
-        for name in names:
-            data = base64.b64decode((ROOT / "assets/img/brand" / (name + ".webp.b64")).read_bytes())
-            self.assertLess(len(data), 40000, name)
-            picture = Image.open(io.BytesIO(data)).convert("RGB").resize((240, 135))
-            brightest = max((picture.getpixel((x, y)) for x in range(240) for y in range(135)), key=light)
-            behind = [c * sky + b * (1 - sky) for c, b in zip(brightest, (11, 12, 14))]
-            self.assertGreaterEqual((light(muted) + .05) / (light(behind) + .05), 4.5, name)
+        css = css[css.index("Cream paper (2026-12-24"):]
+        tokens = dict(re.findall(r"--([\w-]+): #([0-9a-f]{6});", css.split("{", 1)[1].split("}", 1)[0]))
+        for paper in ("bg", "surface", "surface-2", "paper", "chip", "field"):
+            for text in ("text", "text-2", "text-muted", "body", "gold-2", "accent", "brick", "green", "red", "amber", "blue", "purple"):
+                ratio = (light(tokens[paper]) + .05) / (light(tokens[text]) + .05)
+                self.assertGreaterEqual(ratio, 4.5, f"{text} on {paper}")
+
+    def test_nothing_switches_to_dark_on_a_dark_mode_phone(self):
+        metas = b'<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">'
+        self.assertEqual(reading_aids.BAR.sub(rb'\1#f9f4ea"', metas).count(b"#f9f4ea"), 2)
+        for chart in (ROOT / "assets/breaking").glob("*.svg"):
+            light_only = reading_aids.DARK.sub(b"", chart.read_bytes())
+            self.assertNotIn(b"prefers-color-scheme: dark", light_only, chart.name)
+            ElementTree.fromstring(light_only)
 
 
 if __name__ == "__main__":
