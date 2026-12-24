@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "ts-lombard-2027-outlook-us-recession-2028-korea",
   "korea-close-december-24-2026",
   "us-close-december-23-2026",
   "korea-close-december-23-2026",
@@ -89,6 +90,24 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "ts-lombard-2027-outlook-us-recession-2028-korea",
+   "path": "/articles/ts-lombard-2027-outlook-us-recession-2028-korea/",
+   "title": "TS Lombard Sees a Faster 2027, Then a US Recession in 2028",
+   "date": "2026-12-24T20:40:00+09:00",
+   "type": "Research Summary",
+   "category": "Rates",
+   "categories": [
+    "Rates",
+    "Korea"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Rates & Bonds",
+    "Korea Bridge"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-close-december-24-2026",
    "path": "/articles/korea-close-december-24-2026/",
