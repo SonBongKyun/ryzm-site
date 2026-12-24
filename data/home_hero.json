@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-23-2026/",
+  "korea_close": "/articles/korea-close-december-24-2026/",
   "us_close": "/articles/us-close-december-23-2026/",
-  "as_of": "Dec 23, 2026, 07:00 KST (US Close publication)"
+  "as_of": "Dec 24, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 23, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 23 16:00 ET · data delayed"
+  "date": "Dec 24, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 24 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,30 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Nvidia rebounded 4.36 percent, and all 11 sectors of the S&P 500 rose. The index gained 0.82 percent to 7,378.44 as a U.S.-China trade truce extension added to the afternoon rally. February Brent fell 3.46 percent to $90.65.",
+   "text": "Samsung Electronics supplied about 21 of the 23 points the KOSPI gained, by RYZM's estimate. The index closed up 0.44 percent at 5,246.43, after opening 1.34 percent higher once Washington and Beijing had extended their trade truce. The won firmed to 1,335.4 per dollar.",
    "sources": [
-    "/articles/us-close-december-23-2026/"
+    "/articles/korea-close-december-24-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Rate expectations barely budged",
-    "text": "Annual core PCE inflation rose in November to 3.4 percent. By 2:00 p.m. ET, futures put the odds of a January rate increase at about 85 percent, up from about 83 percent before the report. The 10-year Treasury par yield rose 1 basis point to 5.03 percent.",
+    "head": "Outside Samsung, the KOSPI barely moved",
+    "text": "All other common stocks together rose 0.04 percent, by RYZM's estimate. On the KOSPI, 490 issues fell and 368 rose. The KOSDAQ lost 0.45 percent to 737.23, its third straight decline.",
     "sources": [
-     "/articles/us-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ]
    },
    {
-    "head": "The truce news came after Seoul closed",
-    "text": "SK hynix fell 0.42 percent in Seoul, where the KOSPI gained 0.97 percent to 5,223.44. Its U.S. depositary receipts rose 1.72 percent in New York. The won strengthened to about 1,337.1 per dollar overnight.",
+    "head": "Two chipmakers drew most of the institutional buying",
+    "text": "Institutions net bought 1,544.2 billion won. Samsung Electronics and SK hynix made up about two thirds of that, up from about 44 percent on Wednesday. Foreigners net sold 393.0 billion won.",
     "sources": [
-     "/articles/us-close-december-23-2026/",
-     "/articles/korea-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      4697.51,
       4711.21,
       4915.68,
       5221.17,
@@ -72,10 +70,10 @@
       5150.48,
       5290.34,
       5173.41,
-      5223.44
+      5223.44,
+      5246.43
      ],
      "dates": [
-      "2026-11-25",
       "2026-11-26",
       "2026-11-27",
       "2026-11-30",
@@ -95,36 +93,37 @@
       "2026-12-18",
       "2026-12-21",
       "2026-12-22",
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-24"
      ],
-     "source_note": "20 sessions to Dec 22 from data/pipeline/history_full.json; Dec 23 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 23 from data/pipeline/history_full.json; Dec 24 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "The Dow above 50,000",
-    "text": "The Dow gained 0.65 percent. A better gauge of how far the rally spread was the equal-weight S&P 500 fund. It rose 0.72 percent, close to the index's 0.82 percent gain.",
+    "tag": "The higher open",
+    "text": "The KOSPI set its high in the first minute, then gave back most of the gain. Neither Washington nor Beijing disclosed truce terms on chip export controls or rare earths.",
     "sources": [
-     "/articles/us-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ]
    },
    {
-    "tag": "The fate of the chip bill",
-    "text": "Trump criticized the export bill and Nvidia recovered most of Tuesday's loss. By the close, he still had not said whether he would sign or veto the bill.",
+    "tag": "Credit for the new state fund",
+    "text": "Yonhap Infomax tied the day's gain to the Future Response Fund. RYZM found no official figure for the fund's share purchases, so its part in the buying is not known.",
     "sources": [
-     "/articles/us-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 23",
-    "href": "/articles/us-close-december-23-2026/"
+    "label": "Korea Close, Dec 24",
+    "href": "/articles/korea-close-december-24-2026/"
    },
    {
-    "label": "Korea Close, Dec 23",
-    "href": "/articles/korea-close-december-23-2026/"
+    "label": "US Close, Dec 23",
+    "href": "/articles/us-close-december-23-2026/"
    }
   ]
  },
@@ -134,32 +133,32 @@
    {
     "when": "Dec 24",
     "kind": "Calendar",
-    "head": "NYSE closes early at 1:00 p.m. ET",
-    "if": "If chip stocks gain again in the short session → compare the equal-weight fund with the S&P 500 to see whether the rest of the market keeps up.",
+    "head": "NYSE closes early at 1:00 p.m. ET, then shuts for Christmas",
+    "if": "If U.S. chip shares move sharply in the short session → Seoul cannot respond until December 28, because Korean stocks are also closed on December 25.",
     "sources": [
-     "/articles/us-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ]
    },
    {
     "when": "Dec 28",
     "kind": "Calendar",
-    "head": "Last day for dividend rights on KRX stocks with year-end record dates",
-    "if": "If the KOSPI falls on December 29 → check how much of the decline comes from stocks going ex-dividend before drawing conclusions about demand.",
+    "head": "Last KRX session to qualify for December-end dividends",
+    "if": "If institutions are still net buyers → check whether the money reaches beyond Samsung Electronics and SK hynix, which took about two thirds of Thursday's net total.",
     "sources": [
-     "/articles/us-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ]
    },
    {
-    "when": "Dec 30",
-    "kind": "Fed",
-    "head": "Minutes of the December 8-9 Fed meeting, 2:00 p.m. ET",
-    "if": "If officials discussed further rate increases → look for the inflation data they wanted to see before acting. The November PCE report came after the meeting.",
+    "when": "Dec 31",
+    "kind": "Data",
+    "head": "South Korea's December consumer prices, first monthly release on the 2025 base year",
+    "if": "If prices come in hot → the KTB 3-year yield, 3.456 percent on Thursday, comes under upward pressure; if they come in soft → that pressure eases.",
     "sources": [
-     "/articles/us-close-december-23-2026/"
+     "/articles/korea-close-december-24-2026/"
     ]
    }
   ],
-  "note": "The December 23 US Close lists these events. Times are U.S. Eastern."
+  "note": "Dates: Korea Close, Dec 24. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {

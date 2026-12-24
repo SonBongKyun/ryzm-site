@@ -49,13 +49,13 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 23 22:40 KST (data through 2026-12-23)
+Snapshot: Dec 24 15:40 KST (data through 2026-12-24)
 
-Stagflation Defense: Rate pressure stands at +28.0 and liquidity flow stands at -31.1 on a -50 to +50 scale (1W ago: rates +5.5, liquidity -32.8).
+Stagflation Defense: Rate pressure stands at +29.2 and liquidity flow stands at -31.8 on a -50 to +50 scale (1W ago: rates +10.0, liquidity -31.3).
 
-Primary 20-session drivers: DXY +2.4% in 20 sessions: tighter dollar liquidity. US 2Y +22 bp in 20 sessions: more rate pressure. SOFR +25 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +2.5% in 20 sessions: tighter dollar liquidity. US 2Y +23 bp in 20 sessions: more rate pressure. SOFR +25 bp in 20 sessions: more rate pressure.
 
-Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. The KOSPI rose 50.03 points, or 0.97%, to close at 5,223.44 on December 23, 2026, as institutional investors bought a net 959.55 billion won of stocks, Yonhap reported.
+Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. South Korea exported a record $39.3 billion in semiconductors in the first 20 days of December 2026, nearly half of its $78.9 billion in total exports, according to preliminary customs data.
 
 In plain words: Rates are rising while dollar liquidity is getting tighter. Markets play defense, and the pressure tends to show up in USD/KRW.
 
@@ -115,17 +115,17 @@ No. Inflation Re-acceleration Shock, Yen Carry Unwind / Liquidity Crunch, and Ra
 
 URL: https://ryzm.app/priced-in-map/
 Type: Tool
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 23 22:40 KST (data through 2026-12-23) · Backdrop: Stagflation Defense
+Snapshot: Dec 24 15:40 KST (data through 2026-12-24) · Backdrop: Stagflation Defense
 
-Highest tension signals: HY Credit (tension 65, priced-in 26%, flow +6), US Semis (tension 49, priced-in 34%, flow +1), KOSPI (tension 45, priced-in 22%, flow +17).
+Highest tension signals: HY Credit (tension 68, priced-in 25%, flow +14), KOSPI (tension 45, priced-in 23%, flow +18), DXY (tension 39, priced-in 96%, flow +33).
 
-Signals in the 75+ Crowded Zone: BTC Lev (100%), KRW (89%).
+Signals in the 75+ Crowded Zone: DXY (96%), KRW (90%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +28.0, liquidity -31.1).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +29.2, liquidity -31.8).
 
 ### What the Priced-In Bubble Map reads
 
