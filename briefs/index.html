@@ -599,7 +599,7 @@
   .be-title { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text); margin: 2px 0 0; }
   .be-links { font-size: 12.5px; display: flex; gap: 12px; }
   .be-links a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
-  .be-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .be-grid { display: grid; grid-template-columns: 324px minmax(0, 1fr); gap: 18px; align-items: center; }
   .be-grid svg { width: 100%; height: auto; display: block; }
   .be-map-svg svg { width: 100%; height: auto; display: block; }
   .be-stats { font-size: 14px; line-height: 1.55; color: var(--text-2); }
@@ -630,7 +630,7 @@
   @media (max-width: 720px) {
     .briefs-wrap { padding: 8px 16px 48px; }
     .be-grid { grid-template-columns: minmax(0, 1fr); }
-    .be-grid svg { max-width: 240px; margin: 0 auto; }
+    .be-grid svg { max-width: 348px; margin: 0 auto; }
   }
 </style>
 </head>
@@ -647,7 +647,7 @@
       <a href="/tools/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></svg><span>Tools</span></a>
     </nav>
     <div class="header-foot">
-      <a class="header-cta" href="/subscribe/">Subscribe<span class="hc-free"> free</span></a>
+      <a class="header-cta" href="/subscribe/">Subscribe<span class="hc-free"> free</span><span class="hc-on"> on Substack</span></a>
       <a class="header-x" href="https://x.com/ryzm6121" target="_blank" rel="noopener" aria-label="RYZM on X (opens in a new tab)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L6.6 3.8H4.8l13 16.3Z"/></svg></a>
     </div>
   </div>
@@ -668,7 +668,7 @@
       <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
       <label class="sr-only" for="sub-email-briefs-top">Email address</label>
       <input type="email" id="sub-email-briefs-top" name="email" placeholder="you@example.com" autocomplete="email" required>
-      <button type="submit">Subscribe free</button>
+      <button type="submit">Subscribe free on Substack</button>
     </form>
     <p class="sub-status">Free via Substack. Unsubscribe anytime.</p>
     </section>
@@ -688,7 +688,7 @@
       <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
         <label class="sr-only" for="sub-email-briefs-idx">Email address</label>
         <input type="email" id="sub-email-briefs-idx" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Get the free market brief</button>
+        <button type="submit">Subscribe free on Substack</button>
       </form>
       <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
     </div>

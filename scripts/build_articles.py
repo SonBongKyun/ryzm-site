@@ -964,7 +964,7 @@ SUBSCRIBE_METHOD = "get"
 
 
 def subscribe_form(uid, big=False, *, placeholder="you@example.com",
-                   button="Get the free market brief", note="Sent by email via Substack. Free, unsubscribe any time."):
+                   button=site_chrome.SUBSCRIBE, note="Sent by email via Substack. Free, unsubscribe any time."):
     live = bool(SUBSCRIBE_ACTION)
     attrs = (' action="%s" method="%s" target="_blank"' % (esc(SUBSCRIBE_ACTION), esc(SUBSCRIBE_METHOD))) if live else ""
     dis = "" if live else " disabled"
@@ -1382,7 +1382,7 @@ def render_about(pg, url_map):
     })
     # Keep the original editorial text in its own article for offline rebuilds
     # and build_llms_full. The reader guide must never become its own source.
-    form = subscribe_form("sub-email", button="Subscribe free via Substack",
+    form = subscribe_form("sub-email", button=site_chrome.SUBSCRIBE,
                           note="Get briefs, market closes and frameworks as we publish them. Unsubscribe anytime.")
     body = """<main>
 <link rel="stylesheet" href="/assets/css/dispatch.css">
@@ -1401,6 +1401,7 @@ def render_about(pg, url_map):
   <section class="about-ryzm" id="meet-ryzm">
     <h2>Meet RYZM</h2>
     <p>RYZM is an illustrated character, not a real person. She is the voice of this publication: a Korean unni (언니, an older sister) who explains how rates, dollar funding and FX move through markets, with Korea as the early signal. She makes no forecasts and has no trading résumé to sell you. Judge her by the sources and the record on this site.</p>
+    <p><strong>Who is speaking.</strong> "I" is RYZM, in the RYZM view under a headline. "We" is the publication: sources, methods and corrections. "She" is how the site describes the character.</p>
     <img class="ryzm-art" src="/assets/img/brand/ryzm-evening.webp" width="1200" height="675" loading="lazy" decoding="async" alt="RYZM, an illustrated character, looks out at the Han River and Namsan in Seoul at dusk">
   </section>
   <h2>Three ways to use RYZM</h2>
@@ -1948,7 +1949,7 @@ def write_subscribe():
   <div class="dispatch-links"><a href="/briefs/">Korea Bridge briefs</a><a href="/closes/">Market Closes</a><a href="/notes/">Daily Briefs</a><a href="/rss.xml">RSS feed</a></div>
 </div>
 </main>""" % subscribe_form("sub-email-page", big=True, placeholder="you@example.com",
-                            button="Subscribe free on Substack",
+                            button=site_chrome.SUBSCRIBE,
                             note="We email briefs, market closes and frameworks via Substack as we publish them. Unsubscribe anytime.")
     out_dir = os.path.join(ROOT, "subscribe")
     os.makedirs(out_dir, exist_ok=True)
@@ -2473,7 +2474,7 @@ def write_membership():
         <li>The live Regime Dial, bubble map and Regime Ledger</li>
         <li>Daily briefs, market closes and framework notes</li>
       </ul>
-      <a class="tier-cta" href="/subscribe/">Get the free brief</a>
+      <a class="tier-cta" href="/subscribe/">Subscribe free on Substack</a>
     </section>
     <section class="tier tier-pro" aria-labelledby="tier-pro">
       <div class="tier-name" id="tier-pro">Pro <span class="tier-tag">Planned</span></div>

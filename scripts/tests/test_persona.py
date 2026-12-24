@@ -25,7 +25,8 @@ class Persona(unittest.TestCase):
         self.assertLessEqual(names, set(glossary.TERM))
         shown = news_home.quote_basis(ticker)
         self.assertEqual(shown.count('class="tk-term" title='), len(names & set(glossary.TERM)))
-        self.assertIn('href="/start/#terms"', shown)
+        self.assertIn('href="/start/#terms"', news_home.PRICE_LINKS)
+        self.assertIn('id="terms"', (ROOT / "start/index.html").read_text(encoding="utf-8"))
 
     def test_start_page_links_exist(self):
         for _title, _desc, href in start_page.FRAMEWORKS:

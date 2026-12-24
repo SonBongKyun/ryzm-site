@@ -172,7 +172,7 @@ def build_page():
     <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
       <label class="sr-only" for="sub-email-regime">Email address</label>
       <input type="email" id="sub-email-regime" name="email" placeholder="you@example.com" autocomplete="email" required>
-      <button type="submit">Get the free market brief</button>
+      <button type="submit">Subscribe free on Substack</button>
     </form>
     <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
     </div>

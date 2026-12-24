@@ -181,7 +181,7 @@ def sources_table(home, root, state=None):
 %s
 </tbody></table></div>
 %s</section>
-""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown.</p>\n' % read if read else "", "\n".join(rows), won_prices(ticker, read, state, root))
+""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown. Changes in the price row of the news page have one decimal; a Market Close keeps the digits of its source. SOFR comes out on the next business day, so its date is often one day behind.</p>\n' % read if read else "", "\n".join(rows), won_prices(ticker, read, state, root))
 
 
 def tools_main(home, state, root):

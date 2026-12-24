@@ -92,7 +92,7 @@ class MapTable(unittest.TestCase):
         self.assertLess(html.index("B &lt;x&gt;"), html.index(">A<"))
         self.assertNotIn("Old", html)
         self.assertIn("+33, inflow", html)
-        self.assertIn("Dec 19, 1-year range", html)
+        self.assertIn("Dec 19, 1-year range", re.sub("<[^>]+>", "", html))
         self.assertEqual(aids.map_table({}), "")
 
 
@@ -137,7 +137,36 @@ class NumbersWithSources(unittest.TestCase):
     def test_every_ticker_number_has_a_basis(self):
         ticker = news_home.quote_basis(news_home.between(self.HOME, "<!-- ticker -->", "<!-- /ticker -->"))
         self.assertEqual(ticker.count("tk-basis"), len(update_ticker.ITEM_RE.findall(ticker)))
-        self.assertIn('href="/tools/#sources"', ticker)
+        self.assertNotIn("<a ", ticker)  # a link inside the scrolling row covered the numbers behind it
+        self.assertIn('href="/tools/#sources"', news_home.PRICE_LINKS)
+
+    def test_time_of_the_last_check_moves_to_the_note(self):
+        row = '<span class="ticker-item"><strong>DXY</strong> 1 <em>Dec 2</em></span>\n      <span class="ticker-item ticker-stamp">Prices updated Dec 2 16:51 KST</span>'
+        self.assertNotIn("Prices updated", news_home.quote_basis(row))
+        self.assertIn("<p>Prices updated Dec 2 16:51 KST</p>", news_home.price_links(row))
+        self.assertNotRegex(news_home.price_links(""), "@|<p></p>|USD/KRW")
+
+    def test_the_note_names_the_kind_of_won_price_on_the_row(self):
+        for basis, words in (("delayed", "delayed quote"), ("weekend", "before the weekend"), ("Seoul close", "This is the 15:30 Seoul price")):
+            row = '<span class="ticker-item"><strong>USD/KRW</strong> 1,337.1 <em>Dec 23</em> <small class="tk-basis">%s</small></span>' % basis
+            self.assertIn(words, news_home.price_links(row))
+        stamp = 1766534400  # a Wednesday
+        self.assertLessEqual({update_ticker.yahoo_basis("USD/KRW", stamp + h * 3600, 0) for h in range(24 * 7)}, set(news_home.WON))
+
+    def test_no_prices_leave_no_empty_row(self):
+        for left in ("", '<span class="ticker-label">Market</span><span class="ticker-item ticker-stamp">Prices updated Dec 2 16:51 KST</span>'):
+            page = re.sub(r"<!-- ticker -->.*?<!-- /ticker -->", "<!-- ticker -->%s<!-- /ticker -->" % left, self.HOME, flags=re.S)
+            html = news_home.render(page, {}, [], 1)
+            self.assertNotIn("n-ticker", html)
+            self.assertIn('id="n-q"', html)
+
+    def test_a_card_shows_whole_sentences(self):
+        cut = news_home.whole_sentences
+        self.assertEqual(cut("Nvidia rose 4.36 percent. The U.S. Treasury sold bonds vs. Japan. " + "Oil fell by a lot today " * 8 + "."), "Nvidia rose 4.36 percent. The U.S. Treasury sold bonds vs. Japan.")
+        self.assertEqual(cut("The S&amp;P 500 rose. It ended Dec. 23 higher."), "The S&amp;P 500 rose. It ended Dec. 23 higher.")
+        long = "One long sentence " * 20 + "ends here."
+        self.assertEqual(cut(long + " Then more."), long)
+        self.assertEqual(cut(""), "")
 
     def test_framework_cards_lead_to_pages_that_exist(self):
         notes = news_home.framework_notes(self.HOME)

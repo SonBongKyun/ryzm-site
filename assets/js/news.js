@@ -101,6 +101,34 @@
   list.querySelectorAll('[data-day]').forEach(function (heading) {
     if (names[heading.dataset.day]) heading.textContent = names[heading.dataset.day] + ' · ' + heading.dataset.day;
   });
+  // A short note closes on a click elsewhere or on Escape.
+  function closeNotes(e) {
+    document.querySelectorAll('.info[open]').forEach(function (d) {
+      if (e.key === 'Escape' || (e.type === 'click' && !d.contains(e.target))) d.open = false;
+    });
+  }
+  document.addEventListener('click', closeNotes);
+  document.addEventListener('keydown', closeNotes);
+
+  // Prices that do not fit: a button beside them moves the row, and turns back at the end.
+  var prices = document.getElementById('n-ticker'), next = document.getElementById('tk-more');
+  function priceEnd(measure) {
+    if (measure) next.hidden = true;
+    var rest = prices.scrollWidth - prices.clientWidth, back = prices.scrollLeft > rest - 8;
+    if (measure) next.hidden = rest < 8;  // measured again on load and on a new width, not while the row moves
+    next.classList.toggle('back', back);
+    next.setAttribute('aria-label', back ? 'Back to the first price' : 'Show more prices');
+  }
+  if (prices && next) {
+    next.addEventListener('click', function () {
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      prices.scrollTo({ left: next.classList.contains('back') ? 0 : prices.scrollLeft + prices.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' });
+    });
+    prices.addEventListener('scroll', function () { priceEnd(false); }, { passive: true });
+    window.addEventListener('resize', function () { priceEnd(true); });
+    window.addEventListener('load', function () { priceEnd(true); });
+    priceEnd(true);
+  }
   readAddress();
   apply();
   openRow();

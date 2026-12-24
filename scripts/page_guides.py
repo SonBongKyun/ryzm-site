@@ -148,6 +148,7 @@ def close_table(page):
 </tbody></table></div>
 <details class="close-notes"><summary>Sources and quote times for these numbers</summary>
 %s
+<p>The price row on the news page rounds changes to one decimal, so +0.97%% here is +1.0%% there. Its USD/KRW can be from a later moment.</p>
 </details>
 %s
 """ % (body, "\n".join(folded), "\n\n".join(kept))

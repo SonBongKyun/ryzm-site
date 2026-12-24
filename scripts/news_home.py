@@ -183,6 +183,17 @@ def day_list(rows):
     return "\n".join(out)
 
 
+STAMP_RE = re.compile(r'\s*<span class="ticker-item ticker-stamp">([^<]*)</span>')
+
+
+def whole_sentences(text, limit=150):
+    """The first whole sentences of a text that fit in a card, at least one: a card never cuts a sentence with dots."""
+    ends = [m.end(1) for m in re.finditer(r"([.!?])\s+(?=[A-Z0-9$&])", text)
+            if not re.search(r"(?:\b[A-Z]|\b(?:vs|No|St|Mr|Ms|Dr|Inc|Corp|Co|Ltd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec))\.$", text[:m.end(1)])]
+    fit = [end for end in ends + [len(text)] if len(html.unescape(text[:end])) <= limit]
+    return text[:fit[-1] if fit else (ends + [len(text)])[0]]
+
+
 def ryzm_strip(home):
     """Yesterday's close and the newest brief, one line each."""
     links = []
@@ -190,7 +201,7 @@ def ryzm_strip(home):
     take = one(r'<p class="hh-take">(.*?)</p>', hero)
     close = one(r'<p class="hh-src">Sources: <a href="([^"]+)"', hero)
     if take and close:
-        links.append(("Market recap", close, take))
+        links.append(("Market recap", close, whole_sentences(take)))
     brief = between(home, "<!-- home-latest-brief -->", "<!-- /home-latest-brief -->")
     href, head = one(r'class="panel-feature" href="([^"]+)"', brief), one(r"<h2>(.*?)</h2>", brief)
     if href and head:
@@ -201,21 +212,49 @@ def ryzm_strip(home):
         '<a href="%s"><span>%s</span><strong>%s</strong></a>' % (href, label, text) for label, href, text in links)
 
 
+# The fixed place beside the prices: it never covers a number. What the dates and the rounding mean opens under it.
+PRICE_ROW = """<div class="n-prices">
+<div class="n-ticker" id="n-ticker" role="region" tabindex="0" aria-label="Market snapshot">%s</div>
+<button type="button" class="tk-more" id="tk-more" aria-label="Show more prices" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+%s
+</div>
+"""
+PRICE_LINKS = """<div class="tk-links"><details class="info"><summary aria-label="About dates and rounding">i</summary><div class="info-pop">
+@when@<p><strong>Dates.</strong> SOFR comes out on the next business day, so its date is often one day behind the other official numbers.</p>
+<p><strong>Rounding.</strong> Changes here have one decimal. A Market Close keeps the digits of its source, so +0.97% there is +1.0% here.</p>
+@won@<p class="tk-in"><a href="/start/#terms">Glossary</a> <a href="/tools/#sources">Sources</a></p>
+</div></details><p><a href="/start/#terms">Glossary</a><a href="/tools/#sources">Sources</a></p></div>"""
+
+
+# update_ticker.yahoo_basis writes one of these three words behind the USD/KRW price
+WON = {"delayed": "This is a delayed quote. A Korea Close uses the 15:30 Seoul price.",
+       "weekend": "This is the last price before the weekend. A Korea Close uses the 15:30 Seoul price.",
+       "Seoul close": "This is the 15:30 Seoul price, the same moment a Korea Close uses."}
+
+
+def price_links(ticker):
+    when, won = STAMP_RE.search(ticker), re.search(r'<strong>USD/KRW</strong>.*?class="tk-basis">([^<]+)<', ticker)
+    won = WON.get(won[1]) if won else None
+    return PRICE_LINKS.replace("@when@", "<p>%s</p>\n" % when[1] if when else "").replace(
+        "@won@", '<p><strong>USD/KRW.</strong> %s <a href="/tools/#usd-krw">See each USD/KRW price</a></p>\n' % won if won else "")
+
+
 def quote_basis(ticker):
-    """Every number says what it is: an official daily figure, a close or a delayed quote. The link opens the source table."""
+    """Every number says what it is: an official daily figure, a close or a delayed quote. The time of the last check is in the note."""
+    ticker = STAMP_RE.sub("", ticker)
     ticker = re.sub(r'(<span class="ticker-item"><strong>(?:US\w+|SOFR|ON RRP)</strong>[^<]*<em>[^<]*</em>)(</span>)',
                     r'\1 <small class="tk-basis">official</small>\2', ticker)
     ticker = re.sub(r'<span class="ticker-item"><strong>([^<]+)</strong>',
                     lambda m: '<span class="ticker-item"><strong><span class="tk-term" title="%s">%s</span></strong>' % (html.escape(glossary.TERM[m[1]]), m[1])
                     if m[1] in glossary.TERM else m[0], ticker)
-    return (ticker + '<a class="tk-terms" href="/start/#terms">Terms</a>'
-            '<a class="tk-sources" href="/tools/#sources">Sources</a>') if ticker else ""
+    return ticker
 
 
 def render(home, state, picks, total):
     rows = rows_of(home)
     newest = rows[0]
-    ticker = quote_basis(between(home, "<!-- ticker -->", "<!-- /ticker -->"))
+    raw = between(home, "<!-- ticker -->", "<!-- /ticker -->")
+    ticker = quote_basis(raw)
     used = {r["tag"] for r in rows}
     chips = '<button type="button" class="chip" data-cat="All" aria-pressed="true">All</button>' + "".join(
         '<button type="button" class="chip" data-cat="%s" aria-pressed="false">%s</button>' % (c, c)
@@ -229,12 +268,11 @@ def render(home, state, picks, total):
             if len(rows) > FIRST else "")
     return """<h1 class="sr-only">%s</h1>
 <noscript><style>.n-search,.n-chips{display:none}</style></noscript>
-<div class="n-bar">
+%s<div class="n-bar">
+<div class="n-chips" role="group" aria-label="Filter headlines by topic">%s</div>
 <label class="n-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
 <span class="sr-only">Search headlines</span><input type="search" id="n-q" placeholder="Search headlines" autocomplete="off"></label>
-<div class="n-ticker" role="region" tabindex="0" aria-label="Market snapshot">%s</div>
 </div>
-<div class="n-chips" role="group" aria-label="Filter headlines by topic">%s</div>
 <section class="n-keys" aria-labelledby="key-title">
 <div class="n-head"><h2 id="key-title">Key news</h2><p>Updated %s</p></div>
 <div class="keys">
@@ -251,7 +289,7 @@ def render(home, state, picks, total):
 </ul>
 <p class="n-none" id="n-none" role="status" hidden></p>
 <div class="n-foot">%s<a href="/updates/">All %d updates</a></div>
-</section>""" % (TITLE, ticker, chips, newest["stamp"], cards, ryzm_strip(home), dial_card,
+</section>""" % (TITLE, PRICE_ROW % (ticker, price_links(raw)) if 'class="ticker-item"><strong>' in ticker else "", chips, newest["stamp"], cards, ryzm_strip(home), dial_card,
                   day_list(rows), more, total)
 
 
