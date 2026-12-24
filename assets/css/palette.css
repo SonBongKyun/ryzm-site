@@ -1329,7 +1329,7 @@ body:has(> section.market-read) > .ticker-bar .ticker-label {
 body:has(> section.market-read) > .ticker-bar .ticker-item {
   display: flex !important; flex-direction: column; align-items: flex-start; gap: 6px; position: relative;
   padding: 16px 18px 14px !important; border-radius: 14px; min-width: 0;
-  font-family: var(--display) !important; font-size: clamp(26px, 2.5vw, 34px) !important; line-height: 1.05 !important; color: var(--text) !important;
+  font-family: var(--sans) !important; font-size: clamp(26px, 2.5vw, 34px) !important; line-height: 1.05 !important; color: var(--text) !important;
   font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em;
   border: 1px solid transparent !important;
   background: linear-gradient(var(--glass), var(--glass)) padding-box, var(--edge) border-box !important;
@@ -2221,7 +2221,7 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
   font-family: "RYZM Hand"; src: url("/assets/fonts/ryzm-hand.woff2") format("woff2");
   font-weight: 400 800; font-style: normal; font-display: swap;
 }
-:is(h1, h2, h3, h4, strong, .hh-q, .rel-title, .tool-title, .ck-title, .rg-name, .ap-name) { font-synthesis: none; }
+:is(h1, h2, h3, h4, .hh-q, .rel-title, .tool-title, .ck-title, .rg-name, .ap-name) { font-synthesis: none; }
 
 /* short titles: the brush */
 h1.page-title, .dispatch-head h1, .dispatch-head h1.title, .dispatch-head h1.brief-title, .mv-head h2, .mkt-rail .mkr-title, .related h2, .subscribe h2, .home-panel h2, .tool-title, .ryzm-dash .ck-title, .ryzm-dash .rg-name, .hh-q {
