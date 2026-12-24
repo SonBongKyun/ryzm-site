@@ -941,8 +941,6 @@ FOOTER = """<footer>
       <div class="footer-h">Site</div>
       <a href="/about/">About</a>
       <a href="/subscribe/">Free market brief</a>
-      <a href="/membership/">Membership</a>
-      <a href="/community-guidelines/">Community guidelines</a>
       <a href="/search/">Search</a>
       <a href="/rss.xml">RSS</a>
       <a href="/data/frameworks.json">Frameworks API</a>
@@ -1939,10 +1937,9 @@ def write_subscribe():
       <p>No price targets, trade calls or buy/sell alerts. There is no fixed email schedule.</p>
     </section>
     <section>
-      <h2>Free and planned access</h2>
+      <h2>Free access</h2>
       <dl>
         <dt>Free</dt><dd>Email research, <a href="/regime-dial/">Regime Dial</a> and <a href="/priced-in-map/">Priced-In Map</a>.</dd>
-        <dt>Pro</dt><dd>Dashboard history and deeper notes are <a href="/membership/">planned</a>. Pro is not available yet.</dd>
       </dl>
     </section>
   </div>
@@ -2394,7 +2391,13 @@ COMMENT_CATEGORIES = [
 ]
 
 
+# While discussion is closed, pages show nothing about it. Set to True to bring the block back.
+DISCUSSION_OPEN = False
+
+
 def discussion_block(slug, kind=""):
+    if not DISCUSSION_OPEN:
+        return ""
     cats = "\n".join('          <li data-category="%s"><strong>%s.</strong> %s</li>' % (c, esc(n), esc(d))
                      for c, n, d in COMMENT_CATEGORIES)
     return """  <section class="discussion" id="discussion" aria-labelledby="discussion-title" data-thread="%s" data-status="closed">
@@ -2464,7 +2467,7 @@ def write_community_guidelines():
 
 
 def write_membership():
-    inner = """  <style>.tiers, .tiers-note { max-width: 920px; padding: 0; }</style>
+    inner = """  <style>.tiers, .tiers-note { max-width: 920px; padding: 0; } .tiers { grid-template-columns: minmax(0, 460px); }</style>
   <div class="tiers">
     <section class="tier" aria-labelledby="tier-free">
       <div class="tier-name" id="tier-free">Free</div>
@@ -2476,21 +2479,11 @@ def write_membership():
       </ul>
       <a class="tier-cta" href="/subscribe/">Subscribe free on Substack</a>
     </section>
-    <section class="tier tier-pro" aria-labelledby="tier-pro">
-      <div class="tier-name" id="tier-pro">Pro <span class="tier-tag">Planned</span></div>
-      <div class="tier-price soon">Pricing coming soon</div>
-      <ul>
-        <li>Dashboard history: past compass readings and bubble maps</li>
-        <li>Deep notes: longer framework work on rates, funding and Korea</li>
-        <li>Alerts when the compass changes regime or tension spikes</li>
-      </ul>
-      <span class="tier-cta disabled" aria-disabled="true">Not available yet</span>
-    </section>
   </div>
-  <p class="page-lead small tiers-note">No payment is taken on this site yet. Pro is planned; nothing here is a forecast, signal or investment advice.</p>"""
-    _simple_page("membership", "Membership · RYZM",
-                 "RYZM Free and planned Pro membership: free market brief, dashboard history, deep notes and alerts. Pricing coming soon.",
-                 "Free now, Pro planned", "Start with the free market brief. Pro adds dashboard history, deep notes and alerts once it opens.",
+  <p class="page-lead small tiers-note">No payment is taken on this site. Nothing here is a forecast, signal or investment advice.</p>"""
+    _simple_page("membership", "RYZM is free",
+                 "RYZM is free: market reads by email, the live Regime Dial, bubble map and Regime Ledger, daily briefs, market closes and framework notes.",
+                 "RYZM is free", "Briefs, market closes, framework notes and the live dashboard are free to read. So is the email.",
                  inner, "Membership")
 
 
