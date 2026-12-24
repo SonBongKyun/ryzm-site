@@ -27,6 +27,8 @@ import update_ticker
 FEED = '<div class="feed">'
 END = '<p id="feed-status"'
 CSS = '<link rel="stylesheet" href="/assets/css/home.css">'
+# the two title fonts load with the page, so the headlines do not change shape while someone reads
+FONTS = "\n".join('<link rel="preload" href="/assets/fonts/%s.woff2" as="font" type="font/woff2" crossorigin>' % f for f in ("ryzm-hand", "ryzm-script"))
 UPDATES = "/updates/"
 SITE = "https://ryzm.app"
 URL = SITE + UPDATES
@@ -330,6 +332,7 @@ def landing(before, after, main, bottom):
         bottom = bottom.replace(search_link, book_link + "\n      " + search_link, 1)
 
     return f"""{head.rstrip()}
+{FONTS}
 <link rel="stylesheet" href="/assets/css/news.css">
 <script src="/assets/js/news.js" defer></script>
 </head>

@@ -1252,15 +1252,16 @@ body:has(> section.market-read) > .ryzm-dash { --rd-hair: rgba(236,229,214,.10);
    prefers-reduced-motion.
    ========================================================================== */
 :root, :root[data-x] {
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --script: "RYZM Script", "RYZM Hand", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --hand: "RYZM Hand", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--hand);
+  --display: var(--script);
   --gold-grad: linear-gradient(100deg, #b8924a 0%, #f1dca6 28%, #d6b36a 52%, #fff1c9 70%, #c9a35a 100%);
   --edge: linear-gradient(140deg, rgba(232,207,149,.55), rgba(232,207,149,.06) 38%, rgba(232,207,149,.04) 62%, rgba(232,207,149,.35));
   --glass: rgba(19,21,24,.72);
 }
-.ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"] { --rd-serif: "Instrument Serif", Georgia, serif; }
+.ryzm-dash, .ryzm-dash[data-theme], .ryzm-dash[data-theme="paper"] { --rd-serif: var(--script); }
 
-/* Instrument Serif has one weight: never fake-bold it */
 .intro h1, .hh-q, h1.title, h1.page-title, .brief-title, .prose h2, .prose h3, .home-panel h2, .home-panel h3,
 .item h3, .item h2, .brief-card h2, .rel-title, .related h2, .subscribe h2, .fw-card h3, .tool-title,
 .ryzm-dash .ck-title, .ryzm-dash .rg-name, .ryzm-dash .ap-name {
@@ -1328,7 +1329,7 @@ body:has(> section.market-read) > .ticker-bar .ticker-label {
 body:has(> section.market-read) > .ticker-bar .ticker-item {
   display: flex !important; flex-direction: column; align-items: flex-start; gap: 6px; position: relative;
   padding: 16px 18px 14px !important; border-radius: 14px; min-width: 0;
-  font-family: var(--display) !important; font-size: clamp(26px, 2.5vw, 34px) !important; line-height: 1.05 !important; color: var(--text) !important;
+  font-family: var(--sans) !important; font-size: clamp(26px, 2.5vw, 34px) !important; line-height: 1.05 !important; color: var(--text) !important;
   font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em;
   border: 1px solid transparent !important;
   background: linear-gradient(var(--glass), var(--glass)) padding-box, var(--edge) border-box !important;
@@ -1699,7 +1700,7 @@ body.tab-mode:has(> section.market-read) #breaking.tab-active {
 :root { --card-art: url("/assets/img/cards/rings.svg"); }
 :is(.item, .brief-card, .rel-item, .feat-item, .panel-feature)::before, .fw-card::after {
   content: var(--tk, "RYZM"); box-sizing: border-box; display: flex; align-items: flex-end; overflow: hidden;
-  white-space: pre-line; text-align: left; font: 400 27px/.98 var(--display); letter-spacing: -.01em; color: #efe8da;
+  white-space: pre-line; text-align: left; font: 600 26px/1.02 var(--display); letter-spacing: -.01em; color: #efe8da;
   padding: 14px 15px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(236,229,214,.07); filter: none !important;
   background: var(--thumb, var(--ta, var(--card-art))) center / cover no-repeat var(--tb, #16181b);
 }
@@ -1851,7 +1852,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
   margin: 0 0 9px !important; padding: 14px 20px 14px 14px !important; border: 1px solid var(--line) !important; border-radius: 14px !important; background: var(--surface) !important;
 }
 :is(#lib-list, #close-list, .list) > .item:hover { border-color: rgba(214,179,106,.45) !important; background: var(--surface) !important; }
-:is(.item h3, .item h2, .brief-card h2, .rel-title, #feed .card h3) { font: 600 18px/1.42 var(--sans) !important; letter-spacing: -.005em !important; color: var(--text) !important; text-wrap: pretty; }
+:is(.item h3, .item h2, .brief-card h2, .rel-title, #feed .card h3) { font: 600 18px/1.42 var(--hand) !important; letter-spacing: -.005em !important; color: var(--text) !important; text-wrap: pretty; }
 :is(.item, .brief-card, .card) :is(p, .summary) { font-family: var(--sans); font-size: 15.5px !important; line-height: 1.6 !important; }
 :is(.item, .brief-card, #feed .card) :is(.meta, .brief-card-meta, .card-meta) { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
 :is(.item, .brief-card, #feed .card) :is(.meta > time, .brief-card-meta > span:not(.brief-card-cat), .card-meta .time) { color: var(--gold-2) !important; font: 600 14px/1.4 var(--sans) !important; letter-spacing: 0 !important; }
@@ -1889,7 +1890,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 .moved ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .moved li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .moved li > span { display: inline-flex; align-items: center; height: 24px; margin-bottom: 9px; padding: 0 10px; border-radius: 99px; background: #22262b; color: var(--gold-2); font: 600 12.5px/1 var(--sans); }
-.moved li > strong { display: block; margin-bottom: 6px; color: var(--text); font: 600 16.5px/1.4 var(--sans); }
+.moved li > strong { display: block; margin-bottom: 6px; color: var(--text); font: 600 16.5px/1.4 var(--hand); }
 .moved li > p { margin: 0; color: var(--text-2); font: 400 15px/1.6 var(--sans); }
 .tools-hub .moved { margin-top: 34px; }
 #markets .mkt-rail { width: 100%; max-width: none; margin: 40px 0 0; }
@@ -1908,7 +1909,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 .moved + .lib-tools { margin-top: 0; }
 .page-head + .moved { width: min(100%, var(--lists, 920px)); margin-left: auto; margin-right: auto; }
 .brief-card { background: var(--surface) !important; border-radius: 14px !important; }
-.tools-hub h2 { font: 700 19px/1.3 var(--sans) !important; margin: 40px 0 12px; }
+.tools-hub h2 { font: 600 24px/1.2 var(--script) !important; margin: 40px 0 12px; }
 .tools-hub .mv-head h2 { margin: 0 !important; }
 .tools-hub .calendar-card { background: var(--surface) !important; }
 #markets .mkt-rail { display: block; box-sizing: border-box; width: 100% !important; max-width: none !important; margin: 40px 0 0 !important; padding: 20px !important; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -1921,7 +1922,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 }
 
 /* ---------- color cards (scripts/color_cards.py): one fixed color per news topic and per page card ---------- */
-.n-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; background: #22262b; color: var(--text-2); font: 600 12.5px/1 var(--sans); white-space: nowrap; }
+.n-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; background: #22262b; color: var(--text-2); font: 600 13px/1 var(--hand); white-space: nowrap; }
 .n-src { color: var(--text-muted); font: 400 13.5px/1.4 var(--sans); }
 .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .keys .key { --fill: #3d4450; --ink: #fff8ea; display: flex; flex-direction: column; gap: 16px; min-height: 250px; padding: 24px; border-radius: 26px; background: var(--fill); color: var(--ink); text-decoration: none; transition: filter .15s ease; }
@@ -1945,16 +1946,16 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
 .key-top { display: flex; align-items: center; gap: 8px; }
 .key .n-tag { height: 28px; padding: 0 12px; background: rgba(0,0,0,.14); color: var(--ink); }
 .keys .key time { margin-left: auto; color: var(--ink); font: 500 14px/1.4 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.keys .key strong { color: var(--ink); font: 400 clamp(25px, 2vw, 29px)/1.14 var(--display); text-wrap: pretty; overflow-wrap: anywhere; }
+.keys .key strong { color: var(--ink); font: 600 clamp(20px, 1.6vw, 23.5px)/1.26 var(--hand); text-wrap: pretty; overflow-wrap: anywhere; }
 .keys .key .n-src { margin-top: auto; color: var(--ink); font-size: 14px; }
 .key-art { display: block; width: 100%; height: auto; margin: 4px 0 2px; color: var(--ink); overflow: visible; }
-.tool-cards .key strong { font-size: 32px; }
+.tool-cards .key strong { font: 600 32px/1.14 var(--script); }
 .page-keys .key-top, .tool-cards .key-top { flex-wrap: wrap; }
 .page-keys { margin: 0 0 36px; }
 @media (max-width: 720px) {
   .keys { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .keys .key { min-height: 0; padding: 18px 20px; gap: 12px; border-radius: 22px; }
-  .keys .key strong { font-size: 25px; }
+  .keys .key strong { font-size: 22px; }
   .tool-cards .key strong { font-size: 28px; }
   .key-art { max-width: 300px; }
 }
@@ -1987,12 +1988,12 @@ body > footer { background: none !important; }
 
 /* ---------- the end of a Close: next read and email form before the sources (scripts/close_ending.py) ---------- */
 .close-next { margin: 44px 0 0; }
-.close-next > h2 { margin: 0 0 14px; color: var(--text); font: 700 22px/1.3 var(--sans); letter-spacing: 0; }
+.close-next > h2 { margin: 0 0 14px; color: var(--text); font: 600 27px/1.2 var(--script); letter-spacing: 0; }
 .close-next .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .close-next .keys .key { min-height: 190px; padding: 20px 22px; gap: 12px; border-radius: 22px; }
 .close-next .keys .key:first-child { grid-column: 1 / -1; min-height: 0; }
-.close-next .keys .key strong { font-size: 21px; line-height: 1.2; }
-.close-next .keys .key:first-child strong { font-size: 27px; }
+.close-next .keys .key strong { font-size: 18.5px; line-height: 1.26; }
+.close-next .keys .key:first-child strong { font-size: 23.5px; }
 .article-wrap article > .subscribe { max-width: none; margin: 14px 0 0 !important; }
 .article-wrap article > .subscribe .subscribe-inner { min-height: 0; padding: 24px !important; }
 .article-wrap article > .subscribe .subscribe-inner::before { content: none; }
@@ -2001,7 +2002,7 @@ body > footer { background: none !important; }
 @media (max-width: 720px) {
   .close-next .keys { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .close-next .keys .key { min-height: 0; padding: 18px 20px; }
-  .close-next .keys .key:first-child strong { font-size: 24px; }
+  .close-next .keys .key:first-child strong { font-size: 21px; }
 }
 /* these two lines of the email form were dark text on a dark box */
 html body .subscribe .sub-kicker { color: var(--gold-2) !important; }
@@ -2202,3 +2203,57 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
   .brief-embed .map-table .tbl table { font-size: 14px; }
   .brief-embed .map-table .tbl :is(th, td) { padding-left: 7px; padding-right: 7px; }
 }
+
+/* ==========================================================================
+   Card type (2026-12-24): the site speaks in the letters of its picture cards.
+   --script (brush): short fixed titles and RYZM's own lines.
+   --hand (round handwriting): headlines, which are sentences, and category tabs.
+   Long text, prices, tables and the menu stay in Inter.
+   The brush font has no digits, so numbers in a title come from --hand, as on the cards.
+   Files: assets/fonts (scripts/fonts/make_web_fonts.py). Licence: OFL, in the same folder.
+   ========================================================================== */
+@font-face {
+  font-family: "RYZM Script"; src: url("/assets/fonts/ryzm-script.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+20-23, U+26-2A, U+2C-2F, U+3A-FF, U+131, U+152-153, U+160-161, U+178, U+17D-17E, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "RYZM Hand"; src: url("/assets/fonts/ryzm-hand.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+:is(h1, h2, h3, h4, .hh-q, .rel-title, .tool-title, .ck-title, .rg-name, .ap-name) { font-synthesis: none; }
+
+/* short titles: the brush */
+h1.page-title, .dispatch-head h1, .dispatch-head h1.title, .dispatch-head h1.brief-title, .mv-head h2, .mkt-rail .mkr-title, .related h2, .subscribe h2, .home-panel h2, .tool-title, .ryzm-dash .ck-title, .ryzm-dash .rg-name, .hh-q {
+  font-family: var(--script) !important; font-weight: 600 !important; letter-spacing: 0 !important; line-height: 1.16 !important;
+}
+/* headlines: round handwriting, a step smaller because the letters are wider */
+h1.title, .brief-title, .prose h2, .prose h3, .home-panel h3, .item h2, .item h3, .brief-card h2, .rel-title, .fw-card h3, .ryzm-dash .ap-name,
+.article-wrap > article h1.title, .briefs-wrap > article .brief-title,
+.article-wrap > article > .prose h2, .briefs-wrap > article > .brief-body > h2,
+.article-wrap > article > .prose h3, .briefs-wrap > article > .brief-body > h3 {
+  font-family: var(--hand) !important; font-weight: 600 !important; letter-spacing: 0 !important; line-height: 1.24 !important;
+}
+h1.title, .brief-title, .article-wrap > article h1.title, .briefs-wrap > article .brief-title { font-size: clamp(30px, 3.4vw, 47px) !important; line-height: 1.16 !important; }
+.article-wrap > article > .prose h2, .briefs-wrap > article > .brief-body > h2, .prose h2 { font-size: 27px !important; }
+.article-wrap > article > .prose h3, .briefs-wrap > article > .brief-body > h3, .prose h3 { font-size: 21.5px !important; }
+.fw-card h3 { font-size: 20.5px !important; }
+.home-panel h3 { font-size: 18.5px !important; }
+.dispatch-cards h3 { font: 600 21px/1.24 var(--hand) !important; }
+@media (max-width: 720px) {
+  .article-wrap > article > .prose h2, .briefs-wrap > article > .brief-body > h2, .prose h2 { font-size: 24px !important; }
+  .article-wrap > article > .prose h3, .briefs-wrap > article > .brief-body > h3, .prose h3 { font-size: 20px !important; }
+}
+.dispatch-head :is(h1, h1.title, h1.brief-title) { font-family: var(--script) !important; font-size: clamp(36px, 4vw, 52px) !important; }
+.mv-head h2, .mkt-rail .mkr-title { font-size: 24px !important; }
+.rel-item h3, .faq-item h3, .tools-hub section > h3 { font-family: var(--hand) !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+/* category tabs */
+.pill, .feed-filters .filter-btn, .sec-tabs a { font-family: var(--hand) !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.feed-filters .filter-btn { font-size: 15px !important; padding: 0 13px !important; }
+.sec-tabs { letter-spacing: 0; text-transform: none; font-size: 15px; }
+@media (max-width: 720px) {
+  .sec-tabs { gap: 4px 15px; font-size: 14px; }
+  .sec-tabs[aria-label^="Tools"] { gap: 4px 10px; letter-spacing: 0; font-size: 13.5px; }
+}
+:is(.item, .brief-card, #feed .card) :is(.tag, .cat-label, .brief-card-cat) { font-family: var(--hand) !important; }
+:is(#lib-list, #close-list, .list) > .month { font: 600 23px/1.2 var(--script) !important; }
