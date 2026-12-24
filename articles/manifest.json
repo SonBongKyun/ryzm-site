@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "us-close-december-24-2026",
   "ts-lombard-2027-outlook-us-recession-2028-korea",
   "korea-close-december-24-2026",
   "us-close-december-23-2026",
@@ -90,6 +91,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "us-close-december-24-2026",
+   "path": "/articles/us-close-december-24-2026/",
+   "title": "US Close | December 24, 2026",
+   "date": "2026-12-25T07:00:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "ts-lombard-2027-outlook-us-recession-2028-korea",
    "path": "/articles/ts-lombard-2027-outlook-us-recession-2028-korea/",
