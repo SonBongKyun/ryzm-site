@@ -72,6 +72,19 @@ class RegressionProperties(unittest.TestCase):
         for phrase in ("coming later", "coming soon", "not open yet", "lorem ipsum"):
             self.assertNotIn(phrase, text, f"home shows placeholder '{phrase}'")
 
+    def test_home_never_says_the_source_text_was_cut_off(self):
+        # A missing detail is left out, not explained. "us" is matched in lower case only,
+        # so "available to US companies" is fine.
+        text = visible_text(self.home)
+        self.assertNotRegex(text, r"\bavailable to us\b", "home says the text was 'available to us'")
+        self.assertNotRegex(text, r"(?i)\bcuts off before\b", "home says the text 'cuts off before'")
+
+    def test_no_page_shows_an_unfinished_feature(self):
+        for p in html_pages():
+            text = " ".join(html.unescape(p.read_text(encoding="utf-8")).lower().split())
+            for phrase in ("discussion opens soon", "pricing coming soon"):
+                self.assertNotIn(phrase, text, f"{p.relative_to(ROOT)}: shows '{phrase}'")
+
     def test_home_latest_brief_is_newest_korea_brief(self):
         manifest = ROOT / "briefs" / "manifest.json"
         items = json.loads(manifest.read_text(encoding="utf-8")).get("items") or []
