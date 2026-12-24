@@ -42,9 +42,9 @@ READ = (
 
 
 def meet_ryzm():
-    """The character paragraph, taken from the About page so the two never drift apart."""
+    """The character paragraph and who says "I" and "we", taken from the About page so the two never drift apart."""
     about = open(os.path.join(ROOT, "about", "index.html"), encoding="utf-8").read()
-    m = re.search(r'<section class="about-ryzm" id="meet-ryzm">\s*<h2>Meet RYZM</h2>\s*(<p>.*?</p>)', about, re.S)
+    m = re.search(r'<section class="about-ryzm" id="meet-ryzm">\s*<h2>Meet RYZM</h2>\s*(<p>.*?</p>(?:\s*<p><strong>.*?</p>)?)', about, re.S)
     if not m:
         raise SystemExit("about/index.html has no Meet RYZM section")
     return m[1]
@@ -86,7 +86,7 @@ def body(form):
   <ul class="start-read">
 %s
   </ul>
-  <h2 id="terms">Terms in the market snapshot</h2>
+  <h2 id="terms">Glossary: terms in the market snapshot</h2>
   <dl class="start-terms">
 %s
   </dl>

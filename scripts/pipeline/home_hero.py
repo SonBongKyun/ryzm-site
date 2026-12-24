@@ -201,7 +201,7 @@ def block_html(d):
         e(r["title"]), e(r["question"]), e(r["take"]["text"]),
         "\n".join(signal), "\n".join(noise), srcs,
         e(wt["title"]), "\n".join(items), e(wt["note"]),
-        _link(cta["href"], "Subscribe free", "hh-cta"), e(cta["note"]),
+        _link(cta["href"], "Subscribe free on Substack", "hh-cta"), e(cta["note"]),
         _link(book["href"], book["label"], "hh-book") if book.get("href") else _soon(book["label"], book.get("note") or "Coming soon", "hh-soon hh-book"))
 
 

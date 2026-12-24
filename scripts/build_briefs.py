@@ -98,7 +98,7 @@ BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
   .be-title { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text); margin: 2px 0 0; }
   .be-links { font-size: 12.5px; display: flex; gap: 12px; }
   .be-links a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
-  .be-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .be-grid { display: grid; grid-template-columns: 324px minmax(0, 1fr); gap: 18px; align-items: center; }
   .be-grid svg { width: 100%; height: auto; display: block; }
   .be-map-svg svg { width: 100%; height: auto; display: block; }
   .be-stats { font-size: 14px; line-height: 1.55; color: var(--text-2); }
@@ -129,7 +129,7 @@ BRIEF_CSS = """<link rel="stylesheet" href="/assets/css/dashboard.css">
   @media (max-width: 720px) {
     .briefs-wrap { padding: 8px 16px 48px; }
     .be-grid { grid-template-columns: minmax(0, 1fr); }
-    .be-grid svg { max-width: 240px; margin: 0 auto; }
+    .be-grid svg { max-width: 348px; margin: 0 auto; }
   }
 </style>"""
 
@@ -250,7 +250,7 @@ def _render_embed(kind, state, idx, kept=None):
     <div>%s</div>
     <div class="be-stats">
       <div class="be-regime">%s</div>
-      <div class="be-nums">Rate pressure %s &middot; Liquidity flow %s</div>
+      <div class="be-nums"><span class="nowrap">Rate pressure %s &middot;</span> <span class="nowrap">Liquidity flow %s</span></div>
       <ul class="be-drivers">%s</ul>
     </div>
   </div>""" % (tools_pages.render_compass_svg(shown, svg_id="embed-compass-%d" % idx), html.escape(rg.get("label") or ""),
@@ -448,7 +448,7 @@ def _subscribe_block(uid):
       <form class="sub-form" data-provider="substack" action="%s" method="get" target="_blank">
         <label class="sr-only" for="%s">Email address</label>
         <input type="email" id="%s" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Get the free market brief</button>
+        <button type="submit">Subscribe free on Substack</button>
       </form>
       <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
     </div>
@@ -997,7 +997,7 @@ def write_index(briefs):
 <script type="application/ld+json">%s</script>
 </main>""" % (
         site_chrome.tabs_for(idx_url),
-        subscribe_form("sub-email-briefs-top", placeholder="you@example.com", button="Subscribe free",
+        subscribe_form("sub-email-briefs-top", placeholder="you@example.com", button=site_chrome.SUBSCRIBE,
                        note="Free via Substack. Unsubscribe anytime."),
         list_html,
         _subscribe_block("sub-email-briefs-idx"),

@@ -41,7 +41,7 @@ class MarketReadProperties(unittest.TestCase):
         self.assertEqual(actions, ["https://ryzm6121.substack.com/subscribe"] * 2)
         self.assertIn('method="get"', intro)
         self.assertIn('type="email" id="intro-email" name="email"', intro)
-        self.assertIn('type="submit">Subscribe free</button>', intro)
+        self.assertIn('type="submit">Subscribe free on Substack</button>', intro)
         self.assertIn('class="live-proof"', intro)
         for slug in ("regime-dial", "priced-in-map", "briefs"):
             self.assertIn('href="/%s/"' % slug, intro)

@@ -1,7 +1,9 @@
 """Deployment invariants and dial geometry, without a network or a browser."""
 import html
 import json
+import math
 from pathlib import Path
+import random
 import re
 import shutil
 import tempfile
@@ -17,7 +19,8 @@ import topics
 import color_cards
 import news_home
 from build_home import build
-from pipeline.tools_pages import render_compass_svg
+from pipeline import scoring, tools_pages
+from pipeline.tools_pages import render_bubble_svg, render_compass_svg
 from validate_home import validate_document
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -292,19 +295,98 @@ class HomeBuild(unittest.TestCase):
 
 
 class Dial(unittest.TestCase):
-    def test_previous_week_label_fits_at_both_rims_and_inside(self):
-        # Allow 60 SVG units for six tracked monospace glyphs plus a halo.
-        points = [(x, y) for x in range(-50, 51, 5) for y in range(-50, 51, 5)]
-        for x, y in points + [(-38.2, 20.4), (38.2, 20.4)]:
-            with self.subTest(x=x, y=y):
-                svg = render_compass_svg({"compass": {"prev_needle": {"x": x, "y": y}}})
-                node = ElementTree.fromstring(svg).find(".//text[@class='cmp-ghost-t']")
-                self.assertEqual(node.text, "1W AGO")
-                left = float(node.get("x")) - {"start": 0, "middle": 30, "end": 60}[node.get("text-anchor")]
-                self.assertGreaterEqual(left, 4)
-                self.assertLessEqual(left + 60, 296)
-                self.assertTrue(16 <= float(node.get("y")) <= 290)
+    @staticmethod
+    def xy(x, y):
+        k = 2.6 * min(1.0, 50.0 / (math.hypot(x, y) or 1))
+        return 150 + x * k, 150 - y * k
 
+    def test_no_word_meets_the_needle_the_dots_or_another_word(self):
+        # Every place a needle can point to, each with last week's dot near, far and on the other side.
+        overlap = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]  # noqa: E731
+        rim = [(50 * math.cos(math.radians(a)), 50 * math.sin(math.radians(a))) for a in range(0, 360, 12)]
+        points = [(x, y) for x in range(-36, 37, 12) for y in range(-36, 37, 12)] + rim + [(-38.2, 20.4), (38.2, 20.4)]
+        for x, y in points:
+            for gx, gy in ((x * .9 + 3, y * .9 - 2), (x - 14, y + 9), (-x, -y), (y, x), (x, y)):
+                tip, ago = self.xy(x, y), self.xy(gx, gy)
+                words, at = tools_pages.dial_layout(tip, ago)
+                boxes = [tools_pages._word_box(p[0], p[1], w[1]) for p, w in zip(words, tools_pages.DIAL_WORDS)]
+                boxes.append(tools_pages._word_box(at[0], at[1], tools_pages.AGO_WIDTH))
+                where = (x, y, gx, gy)
+                for i, box in enumerate(boxes):
+                    self.assertFalse(tools_pages._near(box, tip, 10), (where, i))
+                    self.assertFalse(tools_pages._near(box, ago, 4), (where, i))
+                    self.assertTrue(-24 <= box[0] and box[2] <= 324 and 0 <= box[1] and box[3] <= 300, (where, i, box))
+                    self.assertFalse(any(overlap(box, o) for o in boxes[:i]), (where, i))
+
+    def test_zone_names_stand_outside_the_rim_and_inside_the_picture(self):
+        state = {"quadrants": [{"id": q["id"], "label": q["label"]} for q in scoring.QUADRANTS], "compass": {"x": -38.2, "y": 20.4, "prev_needle": {"x": -30, "y": 5}}}
+        svg = ElementTree.fromstring(render_compass_svg(state))
+        self.assertEqual(svg.get("viewBox"), "-24 0 348 300")
+        self.assertEqual(svg.find(".//text[@class='cmp-ghost-t']").text, "1W ago")
+        names = [t for t in svg.iter("text") if t.get("class", "").startswith("cmp-ql")]
+        self.assertEqual(len(names), 4)
+        for t in names:
+            y = float(t.get("y"))
+            for line in t:
+                y += float(line.get("dy"))
+                x, wide = float(line.get("x")), 8.2 * len(line.text)  # 15 px sans, the phone size
+                x0, x1 = (x, x + wide) if t.get("text-anchor") == "start" else (x - wide, x)
+                self.assertTrue(-24 <= x0 and x1 <= 324 and 11 <= y <= 296, line.text)
+                self.assertFalse(tools_pages._near((x0, y - 12, x1, y + 3), (150, 150), 146), line.text)
+
+    def test_script_and_page_use_the_same_places(self):
+        """The slider redraws the dial in the browser: the numbers there are the ones used here."""
+        script = (ROOT / "assets/js/dashboard.js").read_text(encoding="utf-8")
+        numbers = lambda text: [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", text)]  # noqa: E731
+        block = script[script.index("DIAL_WORDS"):]
+        block = block[:block.index(";")]
+        self.assertEqual(numbers(block), [float(n) for _name, w, spots in tools_pages.DIAL_WORDS for n in (w, *(v for s in spots for v in s))] + [tools_pages.AGO_WIDTH])
+
+
+class MapCircles(unittest.TestCase):
+    AREA = (40.0, 14.0, 508.0, 266.0)
+
+    def test_circles_never_cover_each_other_and_free_ones_stay(self):
+        rng = random.Random(7)
+        for case in range(150):
+            spots = [(rng.uniform(62, 486), rng.uniform(36, 244), rng.uniform(9, 19), "x") for _ in range(9)]
+            if case % 4 == 0:  # the hard case: four readings that are almost the same
+                spots[:4] = [(300 + rng.uniform(-4, 4), 140 + rng.uniform(-4, 4), 15, "x") for _ in range(4)]
+            at = tools_pages.spread(spots, self.AREA)
+            for i, (x, y) in enumerate(at):
+                self.assertTrue(40 <= x - spots[i][2] and x + spots[i][2] <= 508 and 14 <= y - spots[i][2] and y + spots[i][2] <= 266, case)
+                for j in range(i):
+                    self.assertGreaterEqual(math.dist(at[i], at[j]), spots[i][2] + spots[j][2], case)
+
+    def test_free_circles_keep_their_exact_spot(self):
+        spots = [(100, 60, 15, "a"), (300, 140, 15, "b"), (306, 144, 15, "c"), (460, 220, 15, "d")]
+        at = tools_pages.spread(spots, self.AREA)
+        self.assertEqual([at[0], at[3]], [(100, 60), (460, 220)])
+        self.assertEqual(tools_pages._exact_mark(spots[0][:2], (*at[0], 15)), "")
+        self.assertIn('<circle cx="300.0" cy="140.0"', tools_pages._exact_mark(spots[1][:2], (*at[1], 15)))
+
+
+class MapEdges(unittest.TestCase):
+    @staticmethod
+    def bubble(id_, x, y=0, **more):
+        return {"id": id_, "label": id_, "priced_in": x, "flow": y, "tension": 40, **more}
+
+    def test_dot_shows_the_reading_and_not_the_place_the_circle_was_moved_to(self):
+        svg = render_bubble_svg({"bubble_map": {"bubbles": [self.bubble("full", 100, 30), self.bubble("empty", 0, -30), self.bubble("free", 50)]}})
+        marks = svg.split('<g class="bm-marks">')[1].split("</g>")[0]
+        self.assertEqual([(float(x), float(y)) for x, y in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)"', marks)], [(508.0, 77.0), (40.0, 203.0)])
+
+    def test_page_without_a_fresh_reading_claims_nothing(self):
+        for map_, dial in (({"bubbles": []}, {"x": 1, "y": 2, "stale": True}), ({}, {})):
+            with tempfile.TemporaryDirectory() as tmp, patch.object(tools_pages, "ROOT", tmp), patch.object(tools_pages, "_prepare_shell", return_value=("", "")):
+                tools_pages.build_priced_in_map({"bubble_map": map_, "compass": dial})
+                page = (Path(tmp) / "priced-in-map/index.html").read_text(encoding="utf-8")
+            self.assertRegex(page, r'id="asset-panel"[^>]* hidden>')
+            self.assertNotIn("signals: .", page)
+            self.assertEqual("Last reading" in page, bool(dial.get("stale")))
+
+
+class DialColour(unittest.TestCase):
     def test_dark_dial_overrides_paper_even_when_loaded_first(self):
         css = (ROOT / "assets/css/palette.css").read_text(encoding="utf-8")
         dial = (ROOT / "regime-dial/index.html").read_text(encoding="utf-8")

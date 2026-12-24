@@ -159,9 +159,70 @@
   /* ---------------- compass ---------------- */
   var C = 150, R = 130, cmp = {};
   function toXY(x, y) { var m = Math.sqrt(x * x + y * y), k = m > 50 ? 50 / m : 1; return [C + (x * k) / 50 * R, C - (y * k) / 50 * R]; }
+  /* Where the words on the dial go. scripts/pipeline/tools_pages.py (dial_layout) has the same numbers and rules.
+     The axis words and "1W ago" pick the free one of a few places. Boxes: x is the middle of the word, y the baseline. */
+  var DIAL_ZONES = { stagflation_defense: [-22, 14, 'start'], selective_growth: [322, 14, 'end'], safe_haven: [-22, 280, 'start'], liquidity_rally: [322, 280, 'end'] };
+  var DIAL_WORDS = [
+    ['Tightening', 81, [[150, 41], [188, 58], [112, 58], [150, 64], [202, 76], [98, 76], [150, 90]]],
+    ['Easing', 51, [[150, 271], [178, 262], [122, 262], [150, 246], [196, 244], [104, 244], [150, 220]]],
+    ['Contraction', 88, [[70, 144], [70, 165], [72, 130], [72, 179], [78, 116], [78, 193]]],
+    ['Expansion', 78, [[234, 144], [234, 165], [232, 130], [232, 179], [226, 116], [226, 193]]]
+  ], AGO_WIDTH = 53;
+  function wordBox(x, y, w) { return [x - w / 2, y - 12, x + w / 2, y + 3]; }
+  function near(b, q, r) { var x = clamp(q[0], b[0], b[2]) - q[0], y = clamp(q[1], b[1], b[3]) - q[1]; return x * x + y * y < r * r; }
+  function dialLayout(tip, ago) {
+    function line(a, b) {
+      var n = Math.max(1, Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)), out = [];
+      for (var i = 0; i <= n; i++) out.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+      return out;
+    }
+    var hub = [C, C], busy = [[[tip], 17, 1000], [line(hub, tip), 5, 300]];
+    if (ago) busy.push([[ago], 7, 300], [line(hub, ago), 3, 60], [line(ago, tip), 2, 15]);
+    function taken(box) { return busy.reduce(function (t, g) { return t + (g[0].some(function (q) { return near(box, q, g[1]); }) ? g[2] : 0); }, 0); }
+    var pick = DIAL_WORDS.map(function (w) {
+      var best = 0, least = Infinity;
+      w[2].forEach(function (at, k) { var c = taken(wordBox(at[0], at[1], w[1])) + k; if (c < least) { least = c; best = k; } });
+      return best;
+    });
+    function wordsAt(ks) { return DIAL_WORDS.map(function (w, i) { return w[2][ks[i]]; }); }
+    if (!ago) return { words: wordsAt(pick), ago: null };
+    var places = [];
+    [12, 20, 30, 42, 56].forEach(function (far) {
+      [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (d) {
+        var k = far * (d[0] && d[1] ? 0.6 : 1), x = ago[0] + d[0] * (k + AGO_WIDTH / 2), y = ago[1] + d[1] * (k + 7) + 4, b = wordBox(x, y, AGO_WIDTH);
+        var cost = taken(b) + far * 2;
+        if ([b[0], b[2]].some(function (px) { return [b[1], b[3]].some(function (py) { return Math.hypot(px - C, py - C) > 127; }); })) cost += 900;
+        if (b[1] < C && C < b[3]) cost += 6; if (b[0] < C && C < b[2]) cost += 6;
+        places.push([cost, b, [x, y]]);
+      });
+    });
+    /* "1W ago" stays close to its dot: one axis word may step aside for it */
+    var tries = [[0, pick[0]]], best = null, least = Infinity;
+    DIAL_WORDS.forEach(function (w, i) { w[2].forEach(function (_at, k) { if (k !== pick[i]) tries.push([i, k]); }); });
+    tries.forEach(function (t) {
+      var ks = pick.slice(); ks[t[0]] = t[1];
+      var words = wordsAt(ks), boxes = words.map(function (at, i) { return wordBox(at[0], at[1], DIAL_WORDS[i][1]); });
+      var moved = t[1] === pick[t[0]] ? 0 : 20 + t[1] * 2 + taken(boxes[t[0]]);
+      places.forEach(function (p) {
+        var b = p[1], cost = p[0] + moved;
+        boxes.forEach(function (o) { if (b[0] < o[2] + 3 && o[0] < b[2] + 3 && b[1] < o[3] + 1 && o[1] < b[3] + 1) cost += 800; });
+        if (cost < least - 1e-9) { least = cost; best = { words: words, ago: p[2] }; }
+      });
+    });
+    return best;
+  }
+  /* place the words for the target reading; runs again only when that reading changes */
+  function layoutDial() {
+    var key = tgt.x.toFixed(1) + ' ' + tgt.y.toFixed(1); if (!cmp.words || cmp.key === key) return;
+    cmp.key = key;
+    var at = dialLayout(toXY(tgt.x, tgt.y), ghost ? toXY(ghost.x, ghost.y) : null);
+    cmp.words.forEach(function (n, i) { n.setAttribute('x', at.words[i][0].toFixed(1)); n.setAttribute('y', at.words[i][1].toFixed(1)); });
+    if (at.ago) { cmp.gt.setAttribute('x', at.ago[0].toFixed(1)); cmp.gt.setAttribute('y', at.ago[1].toFixed(1)); }
+  }
   function buildCompass() {
+    cmp.key = '';
     var svg = $('compass-svg'); if (!svg) return; svg.textContent = '';
-    svg.setAttribute('viewBox', '2 2 296 296');
+    svg.setAttribute('viewBox', '-24 0 348 300');
     var defs = el('defs', {}, svg), cp = el('clipPath', { id: 'cmp-clip' }, defs);
     el('circle', { cx: C, cy: C, r: R }, cp);
     /* bezel: outer ink ring, tick band (5 / 15 / 45 / 90 degrees), inner face ring */
@@ -182,26 +243,27 @@
                    class: 'cmp-tick' + (card ? ' card' : big ? ' big' : mid ? ' mid' : '') }, ticks);
     }
     function txt(x, y, s, cls, anchorTo) { var n = el('text', { x: x, y: y, class: cls, 'text-anchor': anchorTo || 'middle' }, svg); n.textContent = s; return n; }
-    txt(C, C - R + 17, 'TIGHTENING', 'cmp-ax'); txt(C, C + R - 10, 'EASING', 'cmp-ax');
-    txt(C - R + 9, C - 6, 'CONTRACTION', 'cmp-ax', 'start'); txt(C + R - 9, C - 6, 'EXPANSION', 'cmp-ax', 'end');
-    /* zone labels sit toward the rim (45-degree diagonals) so the needle rarely crosses them */
-    var off = 64, ql = { selective_growth: [C + off, C - off], stagflation_defense: [C - off, C - off], safe_haven: [C - off, C + off], liquidity_rally: [C + off, C + off] };
+    /* the four axis words find their place in layoutDial() */
+    cmp.words = DIAL_WORDS.map(function (w) { return txt(w[2][0][0], w[2][0][1], w[0], 'cmp-ax'); });
+    /* zone names stand in the corners outside the rim, where no reading can cover them */
     cmp.qlabel = {};
     (data.quadrants || []).forEach(function (qq) {
-      var p = ql[qq.id]; if (!p) return;
-      var w = qq.label.split(' '), lines = w.length > 1 ? [w.slice(0, Math.ceil(w.length / 2)).join(' '), w.slice(Math.ceil(w.length / 2)).join(' ')] : [qq.label];
-      var t = el('text', { x: p[0], y: p[1] - (lines.length - 1) * 7 + 4, class: 'cmp-ql q-' + qq.id, 'text-anchor': 'middle' }, svg);
-      lines.forEach(function (ln, i) { var s = el('tspan', { x: p[0], dy: i ? 14 : 0 }, t); s.textContent = ln; });
+      var p = DIAL_ZONES[qq.id]; if (!p) return;
+      var w = qq.label.split(' '), lines = [qq.label], len = Infinity;
+      for (var k = 1; k < w.length; k++) {  /* two lines, cut where the longer one is shortest */
+        var two = [w.slice(0, k).join(' '), w.slice(k).join(' ')], m = Math.max(two[0].length, two[1].length);
+        if (m < len) { len = m; lines = two; }
+      }
+      var t = el('text', { x: p[0], y: p[1], class: 'cmp-ql q-' + qq.id, 'text-anchor': p[2] }, svg);
+      lines.forEach(function (ln, i) { var s = el('tspan', { x: p[0], dy: i ? 16 : 0 }, t); s.textContent = ln; });
       cmp.qlabel[qq.id] = t;
     });
     cmp.ghost = el('g', { class: 'cmp-ghost' }, svg);
     cmp.gtrail = el('line', { x1: C, y1: C, x2: C, y2: C, class: 'cmp-trail' }, cmp.ghost);
     cmp.gn = el('path', { d: '', class: 'cmp-ghost-needle' }, cmp.ghost);
     cmp.gd = el('circle', { cx: C, cy: C, r: 4 }, cmp.ghost);
-    cmp.gt = el('text', { x: C, y: C, class: 'cmp-ghost-t', 'text-anchor': 'middle' }, cmp.ghost); cmp.gt.textContent = '1W AGO';
+    cmp.gt = el('text', { x: C, y: C, class: 'cmp-ghost-t', 'text-anchor': 'middle' }, cmp.ghost); cmp.gt.textContent = '1W ago';
     cmp.nl = el('path', { d: '', class: 'cmp-needle' }, svg);
-    /* zone labels ride above the needle shaft (with a paper halo) and below the tip */
-    for (var qk in cmp.qlabel) svg.appendChild(cmp.qlabel[qk]);
     cmp.halo = el('circle', { cx: C, cy: C, r: 10, class: 'cmp-halo' }, svg);
     cmp.tip = el('circle', { cx: C, cy: C, r: 4.5, class: 'cmp-tip' }, svg);
     el('circle', { cx: C, cy: C, r: 6, class: 'cmp-hub' }, svg);
@@ -220,6 +282,7 @@
      the zone lights up where the needle is; the readout text follows `state` (the real reading) */
   function drawCompass() {
     if (!cmp.nl) return quadrantOf(state.x, state.y);
+    layoutDial();
     var p = toXY(needle.x, needle.y);
     cmp.nl.setAttribute('d', needlePath(p[0], p[1]));
     ['tip', 'halo'].forEach(function (k) { cmp[k].setAttribute('cx', p[0].toFixed(2)); cmp[k].setAttribute('cy', p[1].toFixed(2)); });
@@ -237,24 +300,8 @@
     if (!cmp.ghost) return;
     if (!ghost) { cmp.ghost.style.display = 'none'; return; }
     cmp.ghost.style.display = '';
-    var p = toXY(ghost.x, ghost.y), dx = p[0] - C, dy = p[1] - C, L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var p = toXY(ghost.x, ghost.y);
     cmp.gn.setAttribute('d', needlePath(p[0], p[1], 4.6)); cmp.gd.setAttribute('cx', p[0]); cmp.gd.setAttribute('cy', p[1]);
-    /* label beyond the dot along its own direction; near the horizontal axis it drops below the dot,
-       clear of the CONTRACTION / EXPANSION captions that sit just above the axis */
-    var lx = p[0] + dx / L * 14, ly = p[1] + dy / L * 14 + 3.5, an = dx > 10 ? 'start' : dx < -10 ? 'end' : 'middle';
-    if (Math.abs(dy) < 14) { lx = p[0]; ly = p[1] + 17; an = 'middle'; }
-    // Leave room for all six letters, tracking and stroke inside the 2..298 viewBox.
-    // At the rim, put the label above/below the dot instead of pushing it over the dot.
-    if ((an === 'end' && lx < 66) || (an === 'start' && lx > 234)) {
-      lx = p[0]; ly = p[1] + (dy > 40 ? -10 : 18); an = 'middle';
-    }
-    // A zone label is two lines around (C +- 64, C +- 64): move to the other side of the dot.
-    if (Math.abs(Math.abs(lx - C) - 64) < 90 && Math.abs(Math.abs(ly - 4 - C) - 64) < 24) {
-      lx = p[0]; ly = p[1] + (dy > 0 ? -10 : 18); an = 'middle';
-    }
-    lx = clamp(lx, 36, 264);
-    ly = clamp(ly, 17, 290);
-    cmp.gt.setAttribute('x', lx.toFixed(1)); cmp.gt.setAttribute('y', ly.toFixed(1)); cmp.gt.setAttribute('text-anchor', an);
   }
 
   /* ---------------- bubble map ---------------- */
@@ -269,6 +316,24 @@
   }
   /* keep a bubble of radius r inside the plot so 0 and 100 never cross the axis lines */
   function bx(heat, r) { return clamp(sx(heat), sx(0) + r + 2, sx(100) - r - 2); }
+  /* Circles that would cover each other move apart: every pair by half of what is missing. A circle that stands free keeps its
+     exact spot, and a small dot marks the exact reading of one that moved. Same steps as spread() in scripts/pipeline/tools_pages.py. */
+  function spread(spots) {
+    var at = spots.map(function (s) { return [s.x, s.y]; }), n = spots.length, gap = W < 460 ? 6 : 9;
+    for (var pass = 0; pass < 80; pass++) {
+      var moved = {}, any = false;
+      for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {
+        var need = spots[i].r + spots[j].r + gap, dx = at[j][0] - at[i][0], dy = at[j][1] - at[i][1], d = Math.hypot(dx, dy), push;
+        if (d >= need - 0.05) continue;
+        if (d < 0.01) { dx = Math.cos(2.4 * (i + 1)); dy = Math.sin(2.4 * (i + 1)); d = 1; push = need / 2; } else push = (need - d) / 2;
+        at[i][0] -= dx / d * push; at[i][1] -= dy / d * push; at[j][0] += dx / d * push; at[j][1] += dy / d * push;
+        moved[i] = moved[j] = any = true;
+      }
+      if (!any) break;
+      for (var k in moved) { var r = spots[k].r + 2; at[k] = [clamp(at[k][0], sx(0) + r, sx(100) - r), clamp(at[k][1], PAD.t + r, H - PAD.b - r)]; }
+    }
+    return at;
+  }
   function model(b, px, py) {
     var dx = (px === undefined ? state.x : px) - base.x, dy = (py === undefined ? state.y : py) - base.y, s = b.sens || {}, K = 0.6;
     var heat = push(clamp(b.priced_in, 0, 100), K * ((s.priced_in_x || 0) * dx + (s.priced_in_y || 0) * dy), 0, 100);
@@ -339,6 +404,7 @@
     a4.textContent = 'FLOW MOMENTUM';
     bm.caps = [a1, a2, czt];
     bm.layer = el('g', { class: 'bm-layer' }, svg);
+    var marks = el('g', { class: 'bm-marks' }, svg);
     makeTip();
     bm.nodes = bubbles.map(function (b, i) {
       var node = el('g', { class: 'bm-b', tabindex: '0', role: 'button', 'data-id': b.id, 'aria-label': b.label + (b.example ? ' (example data)' : '') + ': show details' }, bm.layer);
@@ -346,6 +412,7 @@
       var lead = el('line', { class: 'bm-lead' }, node);
       var t = el('text', { class: 'bm-label', 'text-anchor': 'middle' }, node); t.textContent = shortOf(b);
       var nd = { b: b, g: node, c: c, ring: ring, ring2: ring2, sel: sel, t: t, lead: lead, hover: false, cls: '' };
+      nd.mark = el('g', {}, marks); nd.tie = el('line', {}, nd.mark); nd.dot = el('circle', { r: 2.4 }, nd.mark);
       /* stagger the pulse so rings do not beat in unison */
       var ph = ((i * 0.83) % 2.6).toFixed(2); node.style.setProperty('--pd', '-' + ph + 's');
       var hov = function (on, sticky) { if (on) showTip(nd, sticky); else hideTip(nd); };
@@ -363,21 +430,32 @@
   function paintBubbles() {
     if (!bm.nodes) return;
     var k = BK();
-    bm.nodes.forEach(function (n) {
-      var m = model(n.b), r = (8 + m.conc / 100 * 20) * k, x = bx(m.heat, r), y = sy(m.flow);
+    var spots = bm.nodes.map(function (n) { var m = model(n.b), r = (8 + m.conc / 100 * 20) * k; return { m: m, r: r, x: bx(m.heat, r), y: sy(m.flow), exact: sx(m.heat) }; }), at = spread(spots);
+    bm.nodes.forEach(function (n, i) {
+      var m = spots[i].m, r = spots[i].r, x = at[i][0], y = at[i][1];
       n.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
       var rs = r.toFixed(1), rr = (r + 3.5).toFixed(1);
       n.c.setAttribute('r', rs); n.sel.setAttribute('r', rr); n.ring.setAttribute('r', rr); n.ring2.setAttribute('r', rr);
       var tone = m.flow > 12 ? 'in' : m.flow < -12 ? 'out' : 'flat';
       var cls = 'bm-b n-' + nodeKey(n.b) + ' tone-' + tone + (m.heat >= 80 || m.tension >= 75 ? ' warn' : '') + (selected === n.b.id ? ' is-sel' : '') + (n.hover ? ' is-hover' : '');
       if (cls !== n.cls) { n.g.setAttribute('class', cls); n.cls = cls; }
+      markExact(n, spots[i], x, y, r);
       n.m = m; n.x = x; n.y = y; n.r = r; n.below = y + r + 13 < H - PAD.b;
     });
+  }
+  /* the dot at the exact reading of a circle that had to move, with a line when the dot is outside the circle */
+  function markExact(n, s, x, y, r) {
+    var dx = x - s.exact, dy = y - s.y, d = Math.hypot(dx, dy), reach = d - r;
+    n.mark.style.display = d > 1.5 ? '' : 'none'; if (d <= 1.5) return;
+    n.dot.setAttribute('cx', s.exact.toFixed(1)); n.dot.setAttribute('cy', s.y.toFixed(1));
+    n.tie.style.display = reach > 1 ? '' : 'none'; if (reach <= 1) return;
+    n.tie.setAttribute('x1', s.exact.toFixed(1)); n.tie.setAttribute('y1', s.y.toFixed(1));
+    n.tie.setAttribute('x2', (s.exact + dx / d * reach).toFixed(1)); n.tie.setAttribute('y2', (s.y + dy / d * reach).toFixed(1));
   }
   function drawBubbles(snap) {
     if (!bm.nodes) return;
     paintBubbles(); placeLabels(snap || reduce);
-    if (selected) renderDetail();
+    renderDetail();
   }
   /* target label placement: run declutter on the bubbles as they will be at the target reading */
   function placeLabels(snap) {
@@ -388,6 +466,7 @@
       var rr = (8 + m.conc / 100 * 20) * k;
       return { b: n.b, t: n.t, x: bx(m.heat, rr), y: sy(m.flow), r: rr, tw: 0 };
     });
+    spread(T).forEach(function (p, i) { T[i].x = p[0]; T[i].y = p[1]; });
     var win = declutter(T);
     bm.nodes.forEach(function (n, i) {
       var b = win[i], w = T[i].tw || 0;
@@ -581,6 +660,7 @@
   }
   function renderDetail() {
     if (!bm.nodes || !$('asset-panel')) return;
+    $('asset-panel').hidden = !bm.nodes.length;  /* the saved page can differ from the fresh data */
     var n = null; bm.nodes.forEach(function (x) { if (x.b.id === selected) n = x; });
     if (!n || !n.m) return;
     var m = n.m;
@@ -618,7 +698,7 @@
     put($('ro-rates'), sgn(state.y, 1)); put($('ro-liq'), sgn(state.x, 1));
     var stEl = $('regime-static'), tag = $('regime-mode'), live = !touched;
     var mode = $('ck-mode'), rs = $('ck-reset');
-    if (mode) { put(mode, live ? 'Current reading' : 'Simulation mode'); var mc = 'ck-mode ' + (live ? 'live' : 'sim'); if (mode.className !== mc) mode.className = mc; }
+    if (mode) { var old = live && data.compass && data.compass.stale; put(mode, old ? 'Last reading' : live ? 'Current reading' : 'Simulation mode'); var mc = 'ck-mode' + (old ? '' : live ? ' live' : ' sim'); if (mode.className !== mc) mode.className = mc; }
     if (rs) rs.hidden = live;
     root.classList.toggle('is-sim', !live);
     if (stEl) stEl.classList.toggle('is-sim', !live);
@@ -627,11 +707,12 @@
       else { put(tag, activeScenario === 'custom' ? 'Simulated position \u00b7 sliders' : 'Illustrative scenario'); tag.className = 'rg-mode sim'; }
     }
   }
+  function whole(v) { return (v < 0 ? -1 : 1) * Math.floor(Math.abs(v) + 0.5); }
   function syncSliders(px, py) {
     var r = $('sl-rates'), l = $('sl-liq');
     if (!r || !l) return;
-    r.value = Math.round(py); l.value = Math.round(px);
-    put($('sl-rates-v'), sgn(py)); put($('sl-liq-v'), sgn(px));
+    r.value = whole(py); l.value = whole(px);
+    put($('sl-rates-v'), sgn(py, 1)); put($('sl-liq-v'), sgn(px, 1));
     r.style.setProperty('--p', (+r.value + 50) + '%'); l.style.setProperty('--p', (+l.value + 50) + '%');
   }
   function render(snap) {
@@ -754,6 +835,9 @@
     var rt = null, lw = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { buildBubbles(); }, 120); });
     if ($('ap-room')) $('ap-room').addEventListener('click', function () { put($('ap-room-note'), 'Not open yet'); });
   }
+  /* a short note closes on a click elsewhere or on Escape */
+  function closeNotes(e) { document.querySelectorAll('.info[open]').forEach(function (d) { if (e.key === 'Escape' || (e.type === 'click' && !d.contains(e.target))) d.open = false; }); }
+  document.addEventListener('click', closeNotes); document.addEventListener('keydown', closeNotes);
   var hist = load('/data/snapshot_history.json', 'ryzm.hist.v3', validHistory).catch(function () { return null; });
   // Use the same response for the Breaking timestamp and the dial.
   function showStatus(reg) {

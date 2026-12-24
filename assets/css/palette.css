@@ -1840,6 +1840,7 @@ html body > header .header-cta:hover, html body > header .header-x:hover {
   html body > header nav a { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0 2px; font-size: 12.5px; font-weight: 600; }
 }
 @media (min-width: 700px) and (max-width: 1099px) { html body > header nav a { flex-direction: row; gap: 9px; min-height: 44px; font-size: 15px; } }
+@media (max-width: 520px) { .hc-on { display: none; } }
 @media (max-width: 340px) { .hc-free { display: none; } }
 
 /* ---------- v15 lists: one boxed row per story, bold sans headline, time and topic first ---------- */
@@ -2032,10 +2033,7 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
 .src-list li:target { border-radius: 6px; background: rgba(214,179,106,.16); box-shadow: 0 0 0 6px rgba(214,179,106,.16); }
 .mv-go { margin-top: 10px !important; }
 .n-ticker .tk-term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
-.n-ticker .tk-terms { display: inline-flex; align-items: center; align-self: stretch; margin-left: auto; padding: 0 14px; color: var(--gold-2); font: 600 13px/1 var(--sans); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
-.n-ticker .tk-terms + .tk-sources { margin-left: 0; }
-.n-ticker .tk-sources { position: sticky; right: 0; z-index: 1; display: inline-flex; align-items: center; align-self: stretch; margin-left: auto; padding: 0 14px; background: #1b1e22; border-left: 1px solid var(--line); color: var(--gold-2); font: 600 13px/1 var(--sans); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
-.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.tbl { max-width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(214,179,106,.45) transparent; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .tbl table { width: 100%; border-collapse: collapse; color: var(--text-2); font: 400 15px/1.5 var(--sans); }
 .tbl caption { padding: 14px 16px 4px; color: var(--text-muted); font-size: 14px; text-align: left; caption-side: top; }
 .tbl th, .tbl td { padding: 11px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -2153,3 +2151,54 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
   .tool-head > .ryzm-art { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
 }
 @media (max-width: 860px) { .tool-head > .ryzm-art { margin-top: 16px; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; } }
+
+/* a small "i" that opens a short note (news_home.py, tools_pages.py). The note hangs from the nearest positioned box. */
+.nowrap { white-space: nowrap; }
+.tier-tag { font-size: 12px !important; }
+.info { flex: none; }
+.info > summary { position: relative; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid rgba(214,179,106,.6); border-radius: 50%; color: var(--gold-2); font: 700 14px/1 var(--sans); cursor: pointer; list-style: none; }
+.info > summary::-webkit-details-marker { display: none; }
+.info > summary::after { content: ""; position: absolute; inset: -9px; }
+.info > summary:hover, .info[open] > summary { background: rgba(214,179,106,.18); }
+.info > summary:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+.info-pop { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: min(360px, calc(100vw - 40px)); padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: #1b1e22; box-shadow: 0 18px 40px rgba(0,0,0,.45); white-space: normal; }
+.info-pop p { display: block; margin: 0 0 9px; color: var(--text-2); font: 400 14px/1.55 var(--sans); letter-spacing: 0; }
+.info-pop p:last-child { margin: 0; }
+.ryzm-dash .info-pop p + p { margin-top: 10px !important; }
+.info-pop strong { color: var(--text); font-weight: 600; }
+.info-pop a { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+.ryzm-dash .ck-sub-row { position: relative; }
+.ryzm-dash .info-pop { left: 0; right: auto; width: min(360px, 100%); }
+
+/* dial words: the zone names stand outside the rim, the axis words and "1W ago" step aside for the needle (layoutDial in dashboard.js) */
+.ryzm-dash .cmp-ql, .ryzm-dash .cmp-ax, .ryzm-dash .cmp-ghost-t { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.ryzm-dash .cmp-ql { font-size: 14px !important; font-weight: 600 !important; opacity: 1 !important; }
+.ryzm-dash .cmp-ax { font-size: 13px !important; font-weight: 600 !important; }
+.ryzm-dash .cmp-ghost-t { font-size: 13px !important; font-weight: 600 !important; }
+/* map: the dot at the exact reading of a circle that had to move */
+.ryzm-dash .bm-marks { pointer-events: none; }
+.ryzm-dash .bm-marks line { stroke: var(--rd-ink); stroke-width: 1; stroke-dasharray: 2 2; }
+.ryzm-dash .bm-marks circle { fill: var(--rd-ink); stroke: var(--rd-surface); stroke-width: 1.2; }
+.ryzm-dash .bm-b .bm-label { font-family: var(--sans) !important; }
+.ryzm-dash .bm-legend .spot { width: 6px; height: 6px; border: 0; background: var(--rd-ink); }
+@media (max-width: 720px) { .ryzm-dash :is(.cmp-ql, .cmp-ax, .cmp-ghost-t) { font-size: 15px !important; } }
+/* the table under the map: no column gets narrower than its words. When it is wider than its box, it scrolls and the hidden side glows. */
+@media (min-width: 721px) {
+  .map-table .tbl {
+    background: linear-gradient(to right, var(--surface) 50%, transparent) left / 40px 100% no-repeat local, linear-gradient(to left, var(--surface) 50%, transparent) right / 40px 100% no-repeat local,
+      linear-gradient(to right, rgba(214,179,106,.34), transparent) left / 18px 100% no-repeat scroll, linear-gradient(to left, rgba(214,179,106,.34), transparent) right / 18px 100% no-repeat scroll, var(--surface);
+  }
+  .map-table .tbl table { min-width: 640px; }
+  .map-table .tbl :is(th, td):first-child { min-width: 104px; }
+  .map-table .tbl :is(th, td):last-child { min-width: 112px; overflow-wrap: anywhere; }
+}
+@media (min-width: 1180px) { .tool-map .map-table .tbl :is(th, td):last-child { min-width: 172px; } }
+@media (min-width: 721px) and (max-width: 1179px) {
+  .tool-map .map-table .tbl table { font-size: 14px; }
+  .tool-map .map-table .tbl :is(th, td) { padding-left: 8px; padding-right: 8px; }
+  .tool-map .map-table .tbl a.fx-why { width: auto; }
+}
+@media (min-width: 721px) {
+  .brief-embed .map-table .tbl table { font-size: 14px; }
+  .brief-embed .map-table .tbl :is(th, td) { padding-left: 7px; padding-right: 7px; }
+}

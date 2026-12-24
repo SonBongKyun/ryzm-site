@@ -220,11 +220,11 @@ def map_rows(bubbles, compare=False, caption=""):
                     "<td data-label=\"Latest\">%s%s</td><td data-label=\"As of, range\">%s</td><td data-label=\"Source\">%s</td></tr>" % (
             e(b["label"]), whole(b["priced_in"]), flow, "inflow" if b["flow"] > 12 else "outflow" if b["flow"] < -12 else "neutral",
             whole(b["tension"]), e(b.get("metric_value") or ""), COMPARE if compare and b.get("id") == "krw" else "",
-            e("%s, %s" % (reading_day(b), (b.get("range_label") or "1-year") + " range")),
+            '<span>%s, <span class="nowrap">%s</span></span>' % (e(reading_day(b)), e((b.get("range_label") or "1-year") + " range")),
             '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(b["source_url"]), e(b["source"])) if b.get("source_url") else e(b.get("source") or "")))
     if not rows:
         return ""
-    return """<div class="tbl"><table>
+    return """<div class="tbl" role="region" tabindex="0" aria-label="Map readings"><table>
 %s<thead><tr><th scope="col">Market</th><th scope="col">Priced in</th><th scope="col">Flow</th><th scope="col">Tension</th><th scope="col">Latest</th><th scope="col">As of, range</th><th scope="col">Source</th></tr></thead>
 <tbody>
 %s
@@ -238,6 +238,7 @@ MAP_HELP = """<div class="map-help">
 <li><strong>Flow (down to up):</strong> the direction and speed of the 20-session price move. It does not measure actual fund flows.</li>
 <li><strong>Tension (size):</strong> a bigger circle means a faster move, or a stretched level that has started to turn.</li>
 </ul>
+<p><strong>Close together:</strong> a circle that would cover another one, or the edge of the map, is moved. A small dot then marks its exact spot.</p>
 <p><strong>Turned around:</strong> for Treasury yields, credit spreads and USD/KRW both scales are reversed. Further right means low yields, tight spreads or a firm won, and higher means they are moving that way.</p>
 </div>
 """

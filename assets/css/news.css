@@ -7,27 +7,34 @@
 
 .news-home input::placeholder { color: var(--text-muted) !important; }
 
-/* search and prices */
-.n-bar { display: flex; gap: 12px; }
+/* prices: the numbers scroll in their own box, the links have a fixed place beside it and never cover a number */
+.n-prices { position: relative; display: flex; align-items: stretch; height: 62px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.n-ticker { flex: 1; min-width: 0; display: flex; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 12px 0 0 12px; white-space: nowrap; }
+.n-ticker::-webkit-scrollbar { display: none; }
+.news-home .ticker-label { display: none; }
+.news-home .ticker-item { flex: none; display: inline-block; padding: 0 12px !important; margin: 0; border: 0; border-right: 1px solid var(--line) !important; background: none; color: var(--text-2) !important; font: 500 14px/1.45 var(--sans) !important; font-variant-numeric: tabular-nums; }
+.news-home .ticker-item:last-child { border-right: 0 !important; }
+.news-home .ticker-item strong { padding: 0 !important; margin-right: 2px; border: 0 !important; color: var(--text) !important; font: 700 14px/1.45 var(--sans); }
+.news-home .ticker-item :is(em, small) { color: var(--text-muted); font: 400 12px/1.45 var(--sans); letter-spacing: 0; text-transform: none; }
+.news-home .ticker-item em::before { content: "\A"; white-space: pre; }
+.news-home .ticker-item .tk-basis { margin-left: 2px; }
+.tk-more { flex: none; width: 34px; display: grid; place-items: center; border-left: 1px solid var(--line); color: var(--gold-2); }
+.tk-more.back svg { transform: scaleX(-1); }
+.tk-links { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-left: 1px solid var(--line); }
+.tk-links > p { display: grid; gap: 5px; margin: 0; }
+.tk-links > p a { color: var(--gold-2); font: 600 13px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+.tk-in { display: none !important; }
+.tk-in a + a { margin-left: 18px; }
+
+/* topics and search */
+.n-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .n-search {
-  flex: none; width: 240px; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  flex: none; width: 230px; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
   border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text-muted);
 }
 .n-search:focus-within { border-color: rgba(214,179,106,.6); }
 .n-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0 !important; background: none !important; color: var(--text) !important; font: 400 16px/1 var(--sans); outline: 0 !important; }
-.n-ticker {
-  flex: 1; min-width: 0; height: 46px; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); white-space: nowrap;
-}
-.n-ticker::-webkit-scrollbar { display: none; }
-.news-home .ticker-label { display: none; }
-.news-home .ticker-item { padding: 0 15px; margin: 0; border: 0; border-right: 1px solid var(--line); background: none; color: var(--text-2); font: 500 14px/1.3 var(--sans); font-variant-numeric: tabular-nums; }
-.news-home .ticker-item strong { padding: 0; margin-right: 3px; border: 0 !important; color: var(--text) !important; font: 700 14px/1.3 var(--sans); }
-.news-home .ticker-item :is(em, small) { color: var(--text-muted); font: 400 12px/1.3 var(--sans); }
-.news-home .ticker-stamp { border: 0; color: var(--text-muted); font-weight: 400; font-size: 12.5px; }
-
-/* topics */
-.n-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.n-chips { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface);
   color: var(--text-2); font: 500 15px/1 var(--sans); white-space: nowrap; transition: border-color .15s ease, color .15s ease;
@@ -43,10 +50,10 @@
 
 /* RYZM's own recap and brief */
 .n-ours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.n-ours a { display: grid; gap: 4px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .15s ease; }
+.n-ours a { display: grid; align-content: start; gap: 4px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .15s ease; }
 .n-ours a:hover { border-color: rgba(214,179,106,.5); }
 .n-ours span { color: var(--gold-2); font: 600 13px/1.4 var(--sans); }
-.n-ours strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font: 500 15.5px/1.4 var(--sans); }
+.n-ours strong { color: var(--text); font: 500 15.5px/1.4 var(--sans); }
 
 /* headlines */
 .news-list { list-style: none; margin: 0; padding: 0; }
@@ -116,16 +123,18 @@ details[open] > .n-line .n-open::after { content: "Close"; font-size: 13px; }
 }
 @media (max-width: 720px) {
   .news-home #main { padding: 14px 14px 36px; }
-  .n-bar { flex-wrap: wrap; gap: 10px; }
-  .n-search { width: 100%; }
-  .n-ticker { flex: 0 0 100%; height: 42px; }
-  .n-chips { flex-wrap: nowrap; margin: 12px -14px 0; padding: 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .n-prices { height: 56px; margin-bottom: 10px; }
+  .tk-links { padding: 0 11px; }
+  .tk-links > p { display: none; }
+  .tk-in { display: block !important; }
+  .n-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .n-search { order: -1; width: 100%; }
+  .n-chips { flex-wrap: nowrap; margin: 0 -14px; padding: 0 14px; overflow-x: auto; scrollbar-width: none; }
   .n-chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; }
   .n-head { margin-top: 18px; }
   .n-ours, .n-side { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .n-ours, .n-side { margin-top: 10px; }
-  .n-ours strong { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .n-day { margin-top: 24px !important; }
   .n-line { grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px 10px; padding: 14px 16px; }
   .n-line strong { grid-column: 1 / -1; grid-row: 2; }

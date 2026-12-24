@@ -21,6 +21,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ryzm.app"
 X_URL = "https://x.com/ryzm6121"
+# The one wording of every subscribe button and link on the site.
+SUBSCRIBE = "Subscribe free on Substack"
+SUBSCRIBE_RE = re.compile(r'((?:<button type="submit">|<a class="(?:hh|tier)-cta" href="/subscribe/">))'
+                          r'(?:Get the free (?:market )?brief|Subscribe free(?: (?:via|on) Substack)?)(?=</)')
 
 # (section, label, href)
 MENU = (
@@ -106,7 +110,7 @@ def header(section=None, home=False):
 %s
     </nav>
     <div class="header-foot">
-      <a class="header-cta" href="/subscribe/">Subscribe<span class="hc-free"> free</span></a>
+      <a class="header-cta" href="/subscribe/">Subscribe<span class="hc-free"> free</span><span class="hc-on"> on Substack</span></a>
       <a class="header-x" href="%s" target="_blank" rel="noopener" aria-label="RYZM on X (opens in a new tab)">%s</a>
     </div>
   </div>
@@ -139,9 +143,9 @@ def tabs_for(url):
 
 
 def set_header(page, url):
-    """Put the current header, and the tabs of a list or tool page, on one page; every other byte stays."""
+    """Put the current header, the tabs of a list or tool page and the one subscribe wording on a page; every other byte stays."""
     new = header(section_for(url), home=path_of(url) == "/")
-    page = HEADER_RE.sub(lambda _m: new, page, count=1)
+    page = SUBSCRIBE_RE.sub(lambda m: m[1] + SUBSCRIBE, HEADER_RE.sub(lambda _m: new, page, count=1))
     row = tabs_for(url)
     return TABS_RE.sub(lambda _m: row, page, count=1) if row else page
 
