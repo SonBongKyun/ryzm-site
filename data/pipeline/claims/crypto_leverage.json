@@ -1,29 +1,29 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2026-12-24T22:53+09:00",
+  "generated_at": "2026-12-25T08:54+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.00956%/8h",
-      "delta": "-0.00044 percentage points",
-      "priced_in_score": 98.4,
-      "momentum_score": 24.7,
-      "tension_score": 30.8,
-      "claim": "Binance’s BTCUSDT perpetual funding rate slipped to 0.00956% at 08:00 UTC on December 24, 2026, from 0.0100% at 00:00 UTC.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798041600000&endTime=1798099259999",
+      "metric_value": "0.0100%/8h",
+      "delta": "+0.00044 percentage points",
+      "priced_in_score": 98.9,
+      "momentum_score": 24.9,
+      "tension_score": 31.1,
+      "claim": "Binance’s BTCUSDT perpetual funding rate returned to 0.0100% at 16:00 UTC on December 24, 2026, after easing to 0.00956% at 08:00 UTC.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798070400000&endTime=1798156799999",
       "published_at": "2026-12-24"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
       "metric_value": "0.0100%/8h",
-      "delta": "Unchanged from 00:00 UTC",
+      "delta": "Unchanged across three settlements",
       "priced_in_score": 100.0,
       "momentum_score": 15.0,
       "tension_score": 20.3,
-      "claim": "Binance recorded a 0.0100% ETHUSDT perpetual funding rate at both 00:00 and 08:00 UTC on December 24, 2026, up from 0.004612% at 16:00 UTC on December 23.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798041600000&endTime=1798099259999",
+      "claim": "Binance recorded a 0.0100% funding rate at all three ETHUSDT perpetual settlements on December 24, 2026, UTC.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798070400000&endTime=1798156799999",
       "published_at": "2026-12-24"
     }
   ]

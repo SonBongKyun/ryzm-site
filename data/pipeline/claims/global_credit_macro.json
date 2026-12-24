@@ -1,18 +1,18 @@
 {
   "node_id": "global_credit_macro",
-  "generated_at": "2026-12-24T22:53+09:00",
+  "generated_at": "2026-12-25T08:54+09:00",
   "items": [
     {
       "node_id": "global_credit_macro",
       "asset_or_theme": "US high-yield credit",
-      "metric_value": "3.58%",
-      "delta": "+1 bp d/d",
-      "priced_in_score": 25.2,
-      "momentum_score": 14.1,
-      "tension_score": 68.1,
-      "claim": "The ICE BofA US High Yield Index option-adjusted spread widened one basis point to 3.58% on December 22, 2026, after falling from 3.65% on December 18 to 3.57% on December 21.",
+      "metric_value": "3.55%",
+      "delta": "-3 bp d/d",
+      "priced_in_score": 27.5,
+      "momentum_score": 21.2,
+      "tension_score": 66.6,
+      "claim": "The ICE BofA US High Yield Index option-adjusted spread narrowed to 3.55% on December 23, 2026, from 3.58% the previous day and 3.65% on December 18.",
       "source_url": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
-      "published_at": "2026-12-23"
+      "published_at": "2026-12-24"
     },
     {
       "node_id": "global_credit_macro",

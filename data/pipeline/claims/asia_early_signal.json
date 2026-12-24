@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-24T22:53+09:00",
+  "generated_at": "2026-12-25T08:54+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -16,27 +16,27 @@
     },
     {
       "node_id": "asia_early_signal",
+      "asset_or_theme": "Yen carry (USD/JPY)",
+      "metric_value": "3.1% y/y",
+      "delta": "+0.3 percentage points from November",
+      "priced_in_score": 83.1,
+      "momentum_score": 23.2,
+      "tension_score": 29.3,
+      "claim": "Tokyo consumer prices excluding fresh food rose 3.1% from a year earlier in December 2026, up from 2.8% in November, preliminary Statistics Bureau of Japan data showed.",
+      "source_url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
+      "published_at": "2026-12-25"
+    },
+    {
+      "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
       "metric_value": "$39.3 billion",
       "delta": "Record for Dec 1-20",
       "priced_in_score": 26.8,
       "momentum_score": 9.9,
       "tension_score": 32.6,
-      "claim": "South Korea exported a record $39.3 billion in semiconductors in the first 20 days of December 2026, nearly half of its $78.9 billion in total exports, according to preliminary customs data.",
+      "claim": "South Korea’s semiconductor exports reached $39.3 billion in the first 20 days of December 2026, a record for that period and nearly half of the country’s $78.9 billion in total exports, according to preliminary customs data.",
       "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794646",
       "published_at": "2026-12-21"
-    },
-    {
-      "node_id": "asia_early_signal",
-      "asset_or_theme": "Yen carry (USD/JPY)",
-      "metric_value": "1.5%",
-      "delta": "Effective Dec 21",
-      "priced_in_score": 83.3,
-      "momentum_score": 23.4,
-      "tension_score": 29.5,
-      "claim": "The Bank of Japan voted 7-2 on December 18, 2026, to target an overnight call rate of around 1.5% starting December 21.",
-      "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-      "published_at": "2026-12-18"
     }
   ]
 }
