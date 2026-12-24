@@ -60,9 +60,9 @@ CARDS = json.load(open(os.path.join(ROOT, "data", "thumbs.json"), encoding="utf-
 NEUTRAL = ("rings", "cross", "gap", "curve")  # art for a title without a known topic
 ARTS = ("curve", "flow", "cross", "bridge", "gap", "bars", "dial", "rings", "session", "session-us")
 # One quiet background per kind, so a list reads at a glance.
-TINTS = {"framework": "#221c10", "brief": "#10201b", "close": "#161a20", "daily": "#17181c", "article": "#1f1815", "tool": "#141618"}
-BRIEF_TINTS = {"gap": "#234a78", "rings": "#55407d", "flow": "#1f4f49", "bars": "#8a2413", "bridge": "#6b4416",
-               "curve": "#4a561c", "cross": "#7a2f4b", "dial": "#3d4450"}  # the line art keeps its color on every brief
+TINTS = {"framework": "#f3e2b9", "brief": "#dce8dc", "close": "#f3ddca", "daily": "#e8e4da", "article": "#efe3d1", "tool": "#dde6ea"}
+BRIEF_TINTS = {"gap": "#d3e0ee", "rings": "#e2daef", "flow": "#cfe3dc", "bars": "#f3d0c4", "bridge": "#f3ddb0",
+               "curve": "#e2e6c4", "cross": "#f0d5de", "dial": "#dfe2e6"}  # pale, so the dark text and line art stay readable
 CLOSE_PATH = re.compile(r"^/articles/(korea|us)-(?:market-)?close-(?:[a-z-]+-)?([a-z]+)-(\d{1,2})-\d{4}/$")
 DAILY_PATH = re.compile(r"^/notes/ryzm-(daily|weekend)-brief-(\d{4})-(\d{2})-(\d{2})/$")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()

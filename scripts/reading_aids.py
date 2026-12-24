@@ -251,6 +251,10 @@ def map_table(state):
     return '<details class="map-table" id="readings"><summary>View readings as a table</summary>\n%s</details>\n' % rows if rows else ""
 
 
+BAR = re.compile(rb'(<meta name="theme-color" content=")#[0-9a-fA-F]{6}"')
+DARK = re.compile(rb"@media \(prefers-color-scheme: ?dark\)\{(?:[^{}]*\{[^{}]*\})*\s*\}")
+
+
 def apply(root, state):
     """Returns how many pages got a summary, a source list and the map table."""
     try:
@@ -262,8 +266,14 @@ def apply(root, state):
     old, new = '<a href="/notes/">Daily Briefs</a>', '<a href="/notes/">Daily Briefs archive</a>'
     for path in [root / "index.html", *root.glob("*/index.html"), *root.glob("*/*/index.html")]:
         data = path.read_bytes() if path.is_file() else b""
-        if old.encode() in data:                        # the same name in every footer
-            path.write_bytes(data.replace(old.encode(), new.encode()))
+        page = data.replace(old.encode(), new.encode())  # the same name in every footer
+        page = BAR.sub(rb'\1#f9f4ea"', page)              # the phone's address bar is cream like the page
+        if page != data:
+            path.write_bytes(page)
+    for path in root.glob("assets/breaking/*.svg"):     # charts stay light too when a phone is in dark mode
+        data = path.read_bytes()
+        if DARK.search(data):
+            path.write_bytes(DARK.sub(b"", data))
     for path in sorted([*root.glob("articles/*/index.html"), *root.glob("briefs/*/index.html"), *root.glob("notes/*/index.html")]):
         try:
             page = path.read_text(encoding="utf-8")

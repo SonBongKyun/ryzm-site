@@ -387,7 +387,7 @@ class MapEdges(unittest.TestCase):
 
 
 class DialColour(unittest.TestCase):
-    def test_dark_dial_overrides_paper_even_when_loaded_first(self):
+    def test_dial_text_is_readable_on_its_paper_even_when_loaded_first(self):
         css = (ROOT / "assets/css/palette.css").read_text(encoding="utf-8")
         dial = (ROOT / "regime-dial/index.html").read_text(encoding="utf-8")
         self.assertIn('class="ryzm-dash tool-dial', dial)
@@ -398,4 +398,5 @@ class DialColour(unittest.TestCase):
             linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
             return sum(c * w for c, w in zip(linear, (.2126, .7152, .0722)))
         for text in ("--rd-ink", "--rd-text", "--rd-text-2", "--rd-text-muted"):
-            self.assertGreaterEqual((luminance(text) + .05) / (luminance("--rd-bg") + .05), 4.5)
+            low, high = sorted((luminance(text), luminance("--rd-bg")))
+            self.assertGreaterEqual((high + .05) / (low + .05), 4.5)
