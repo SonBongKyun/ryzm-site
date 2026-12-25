@@ -1,6 +1,6 @@
 {
- "run_id": "20261225T1550",
- "generated_at": "2026-12-25T15:50+09:00",
+ "run_id": "20261226T0850",
+ "generated_at": "2026-12-26T08:50+09:00",
  "procedure": "scripts/pipeline/ROUTINE.md",
  "schema": "scripts/pipeline/schema/item.schema.json",
  "verify_log": "data/pipeline/verify_log.json",
@@ -62,8 +62,8 @@
    "context": [
     {
      "asset_or_theme": "Korean won (USD/KRW)",
-     "metric_value": "1,336.10",
-     "delta": "-0.6% (20 sessions)",
+     "metric_value": "1,332.80",
+     "delta": "-0.8% (20 sessions)",
      "published_at": "2026-12-25",
      "source_url": "https://finance.yahoo.com/quote/KRW%3DX/"
     },
@@ -83,7 +83,7 @@
     },
     {
      "asset_or_theme": "Yen carry (USD/JPY)",
-     "metric_value": "161.77",
+     "metric_value": "161.80",
      "delta": "+1.6% (20 sessions)",
      "published_at": "2026-12-25",
      "source_url": "https://finance.yahoo.com/quote/JPY%3DX/"
@@ -105,15 +105,15 @@
    "context": [
     {
      "asset_or_theme": "BTC leverage (perp funding)",
-     "metric_value": "0.58 bp/8h",
-     "delta": "+0.39 bp/8h (20 sessions)",
+     "metric_value": "0.86 bp/8h",
+     "delta": "+0.67 bp/8h (20 sessions)",
      "published_at": "2026-12-25",
      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history"
     },
     {
      "asset_or_theme": "ETH leverage (perp funding)",
-     "metric_value": "0.07 bp/8h",
-     "delta": "-0.13 bp/8h (20 sessions)",
+     "metric_value": "0.37 bp/8h",
+     "delta": "+0.17 bp/8h (20 sessions)",
      "published_at": "2026-12-25",
      "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history"
     }

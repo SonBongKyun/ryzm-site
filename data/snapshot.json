@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-25T15:50+09:00",
- "snapshot_stamp": "Dec 25 15:40 KST",
+ "generated_at": "2026-12-26T08:50+09:00",
+ "snapshot_stamp": "Dec 26 08:40 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -46,8 +46,8 @@
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,336.1",
-   "value": 1336.1,
+   "display": "1,332.8",
+   "value": 1332.8,
    "unit": "index",
    "date_label": "Dec 25",
    "date": "2026-12-25",

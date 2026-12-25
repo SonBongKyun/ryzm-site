@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-25T15:51+09:00",
- "snapshot_stamp": "Dec 25 15:40 KST",
+ "generated_at": "2026-12-26T08:51+09:00",
+ "snapshot_stamp": "Dec 26 08:40 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-25T15:50+09:00",
+   "generated_at": "2026-12-26T08:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-25T15:50+09:00",
+   "generated_at": "2026-12-26T08:50+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-25T15:50+09:00",
+   "generated_at": "2026-12-26T08:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-25T15:50+09:00",
+   "generated_at": "2026-12-26T08:50+09:00",
    "items": 2
   }
  },
@@ -134,12 +134,12 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,336.10",
-   "delta": "-0.6% (20 sessions)",
-   "priced_in_score": 90.0,
-   "momentum_score": 5.0,
-   "tension_score": 7.5,
-   "claim": "USD/KRW at 1,336.10 on Dec 25; -0.6% over 20 sessions; 10% of its 1-year range.",
+   "metric_value": "1,332.80",
+   "delta": "-0.8% (20 sessions)",
+   "priced_in_score": 91.3,
+   "momentum_score": 7.2,
+   "tension_score": 11.6,
+   "claim": "USD/KRW at 1,332.80 on Dec 25; -0.8% over 20 sessions; 9% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "published_at": "2026-12-25",
    "id": "krw",
@@ -151,9 +151,9 @@
    "source": "Yahoo Finance (KRW=X)",
    "lagging": false,
    "held": false,
-   "z20": -0.2,
-   "z5": -0.15,
-   "delta_value": -0.553,
+   "z20": -0.29,
+   "z5": -0.32,
+   "delta_value": -0.799,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -163,7 +163,7 @@
    },
    "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
    "short": "KRW",
-   "range_pct": 10,
+   "range_pct": 9,
    "range_label": "1-year",
    "notes": []
   },
@@ -289,17 +289,17 @@
   },
   {
    "node_id": "crypto_leverage",
-   "asset_or_theme": "ETH leverage (perp funding)",
-   "metric_value": "0.07 bp/8h",
-   "delta": "-0.13 bp/8h (20 sessions)",
-   "priced_in_score": 51.8,
-   "momentum_score": -6.5,
-   "tension_score": 43.1,
-   "claim": "ETH perp funding at 0.07 bp/8h on Dec 25; -0.13 bp/8h over 20 sessions; 52% of its 169-day range.",
+   "asset_or_theme": "BTC leverage (perp funding)",
+   "metric_value": "0.86 bp/8h",
+   "delta": "+0.67 bp/8h (20 sessions)",
+   "priced_in_score": 90.1,
+   "momentum_score": 33.4,
+   "tension_score": 39.6,
+   "claim": "BTC perp funding at 0.86 bp/8h on Dec 25; +0.67 bp/8h over 20 sessions; 90% of its 169-day range.",
    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
    "published_at": "2026-12-25",
-   "id": "eth_lev",
-   "series_key": "ETHFUND",
+   "id": "btc_lev",
+   "series_key": "BTCFUND",
    "group": "Crypto",
    "orientation": 1,
    "score_method": "deterministic",
@@ -307,9 +307,9 @@
    "source": "Binance USD-M futures funding history",
    "lagging": false,
    "held": false,
-   "z20": -0.26,
-   "z5": -1.77,
-   "delta_value": -0.13,
+   "z20": 1.62,
+   "z5": 0.87,
+   "delta_value": 0.671,
    "delta_unit": "level",
    "sens": {
     "priced_in_x": 0.35,
@@ -317,14 +317,14 @@
     "flow_x": 0.4,
     "flow_y": -0.1
    },
-   "read": "The higher-beta read on crypto leverage.",
-   "short": "ETH Lev",
-   "range_pct": 52,
+   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+   "short": "BTC Lev",
+   "range_pct": 90,
    "range_label": "169-day",
    "notes": [
     {
-     "claim": "Binance’s ETHUSDT perpetual funding rate fell to 0.000721% at 00:00 UTC on December 25, 2026, from 0.0100% at 16:00 UTC on December 24.",
-     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798128000000&endTime=1798156859999",
+     "claim": "Binance’s BTCUSDT perpetual funding rate rose from 0.005841% at 00:00 UTC on December 25, 2026, to 0.0100% at 08:00 UTC and stayed there at 16:00 UTC.",
+     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798156800000&endTime=1798243199999",
      "published_at": "2026-12-25"
     }
    ]

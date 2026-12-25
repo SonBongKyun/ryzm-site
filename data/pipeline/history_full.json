@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-25T15:50+09:00",
- "snapshot_stamp": "Dec 25 15:40 KST",
+ "generated_at": "2026-12-26T08:50+09:00",
+ "snapshot_stamp": "Dec 26 08:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [],
@@ -17,7 +17,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-11",
@@ -1072,7 +1072,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-11",
@@ -2127,7 +2127,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-09",
@@ -3182,7 +3182,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-10",
@@ -4237,7 +4237,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -5264,7 +5264,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-26",
@@ -6304,7 +6304,7 @@
     },
     {
      "date": "2026-12-25",
-     "value": 1336.08997
+     "value": 1332.78003
     }
    ]
   },
@@ -6319,7 +6319,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -7318,7 +7318,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-26",
@@ -8358,7 +8358,7 @@
     },
     {
      "date": "2026-12-25",
-     "value": 161.76801
+     "value": 161.8
     }
    ]
   },
@@ -8373,7 +8373,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-24",
@@ -9368,7 +9368,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -10395,7 +10395,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-29",
@@ -11450,7 +11450,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2025-12-29",
@@ -12505,7 +12505,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -12521,7 +12521,7 @@
     },
     {
      "date": "2026-07-12",
-     "value": 0.61813
+     "value": 0.69465
     },
     {
      "date": "2026-07-13",
@@ -13185,7 +13185,7 @@
     },
     {
      "date": "2026-12-25",
-     "value": 0.5841
+     "value": 0.86137
     }
    ]
   },
@@ -13200,7 +13200,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-25T15:50+09:00",
+   "last_success": "2026-12-26T08:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13216,7 +13216,7 @@
     },
     {
      "date": "2026-07-12",
-     "value": 0.15527
+     "value": 0.2006
     },
     {
      "date": "2026-07-13",
@@ -13880,7 +13880,7 @@
     },
     {
      "date": "2026-12-25",
-     "value": 0.0721
+     "value": 0.36967
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-25T15:53+09:00",
+  "generated_at": "2026-12-26T08:52+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -19,9 +19,9 @@
       "asset_or_theme": "Yen carry (USD/JPY)",
       "metric_value": "3.1% y/y",
       "delta": "+0.3 percentage points from November",
-      "priced_in_score": 81.6,
-      "momentum_score": 21.5,
-      "tension_score": 27.5,
+      "priced_in_score": 81.9,
+      "momentum_score": 21.7,
+      "tension_score": 27.7,
       "claim": "Tokyo consumer prices excluding fresh food rose 3.1% from a year earlier in December 2026, up from 2.8% in November, preliminary Statistics Bureau of Japan data showed.",
       "source_url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
       "published_at": "2026-12-25"
