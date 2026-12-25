@@ -1,5 +1,6 @@
 {
  "slugs": [
+  "nps-stock-ceiling-won-channel-2026-12-25",
   "nps-swap-line-expiry-won-dollar-demand-2026-12-21",
   "us-korea-yield-gap-ktb-flattening-won-2026-12-18",
   "safe-haven-crowding-korea-chip-shield-2026-12-14",
@@ -10,6 +11,23 @@
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "nps-stock-ceiling-won-channel-2026-12-25",
+   "path": "/briefs/nps-stock-ceiling-won-channel-2026-12-25/",
+   "title": "Korea's pension fund gets a 24.8% strategic stock ceiling, and a stronger won uses up room",
+   "date": "2026-12-25T09:00:00+09:00",
+   "modified": "2026-12-25T09:00:00+09:00",
+   "desc": "Korea's NPS will run a 16.8% to 24.8% strategic band for domestic stocks from January. RYZM's math shows how far the won alone moves the weight.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "National Pension Service",
+    "USD/KRW",
+    "KOSPI",
+    "FX Hedging"
+   ],
+   "og": "/assets/og/briefs/nps-stock-ceiling-won-channel-2026-12-25.png"
+  },
   {
    "slug": "nps-swap-line-expiry-won-dollar-demand-2026-12-21",
    "path": "/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21/",
