@@ -183,7 +183,7 @@ def sources_table(home, root, state=None):
 %s
 </tbody></table></div>
 %s</section>
-""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown. Changes in the price row of the news page have one decimal; a Market Close keeps the digits of its source. SOFR comes out on the next business day, so its date is often one day behind.</p>\n' % read if read else "", "\n".join(rows), won_prices(ticker, read, state, root))
+""" % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown. Percent changes in the price row of the news page have one decimal; a Market Close keeps the digits of its source. SOFR comes out on the next business day, so its date is often one day behind.</p>\n' % read if read else "", "\n".join(rows), won_prices(ticker, read, state, root))
 
 
 def tools_main(home, state, root):
@@ -292,7 +292,7 @@ def build(root):
                   site_chrome.header("tools"), tools_main(home, state, root), bottom,
                   scripts='<script src="/assets/js/rail.js" defer></script>')
     news = landing(before, after, news_home.render(home, state, news_home.load_picks(root),
-                                                   feed.count('<article class="card"')), bottom)
+                                                   feed.count('<article class="card"'), news_home.load_history(root)), bottom)
     archive.parent.mkdir(exist_ok=True)
     hub.parent.mkdir(exist_ok=True)
     news_home.place_moved_sections(root, home)

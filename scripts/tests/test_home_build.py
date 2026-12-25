@@ -57,8 +57,9 @@ class HomeBuild(unittest.TestCase):
         rows = rows.findall("li[@data-cat]")
         self.assertEqual(len(rows), len(breaking))
         flat = lambda node: " ".join(" ".join(node.itertext()).split())  # noqa: E731
+        words = lambda node: " ".join("".join(node.itertext()).split())  # noqa: E731  # a marked figure adds no space
         for row, source in zip(rows, breaking):
-            self.assertEqual(flat(row.find(".//strong")), flat(source.find("details/summary") if source.find("details") is not None else source.find("span[@class='b-head']")))
+            self.assertEqual(words(row.find(".//strong")), words(source.find("details/summary") if source.find("details") is not None else source.find("span[@class='b-head']")))
             for text in source.findall("details/p"):
                 self.assertIn(flat(text), flat(row))
             stamp = source.findtext("span[@class='b-time']")

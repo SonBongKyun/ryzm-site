@@ -22,8 +22,8 @@ async function checkDial(page) {
       const node = document.getElementById(id);
       let bg = node;
       while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement;
-      return (luminance(getComputedStyle(node).color) + .05) /
-             (luminance(getComputedStyle(bg).backgroundColor) + .05);
+      const [low, high] = [getComputedStyle(node).color, getComputedStyle(bg).backgroundColor].map(luminance).sort((a, b) => a - b);
+      return (high + .05) / (low + .05);  // the site is dark on light since the cream theme
     });
     return { contrasts, left: box.x - view.x, right: view.x + view.width - box.x - box.width };
   });
@@ -33,6 +33,156 @@ async function checkDial(page) {
   await page.locator('#cockpit.is-sim').waitFor();
   await page.locator('#ck-reset').click();
   await page.locator('#cockpit.is-sim').waitFor({ state: 'detached' });
+}
+
+// A reader who comes back: what is new, what was saved, the names in the news and the reader's own clock.
+async function checkReturn(browser, width) {
+  const context = await browser.newContext({ baseURL, viewport: { width, height: 844 }, timezoneId: 'America/New_York' });
+  const page = await context.newPage();
+  const errors = [];
+  page.setDefaultTimeout(9000);
+  page.on('pageerror', err => errors.push(err.message));
+  const rows = page.locator('.news-list li[data-cat]'), shown = page.locator('.news-list li[data-cat]:visible');
+  await page.goto('/');
+  assert.equal(await page.locator('.is-new, .chip-new, .n-was').count(), 0, 'a first visit has nothing new');
+  assert.equal(await page.locator('.n-ours:visible').count(), 1);
+  const ids = await rows.evaluateAll(nodes => nodes.map(n => n.id));
+  const setVisit = visit => page.evaluate(v => localStorage.setItem('ryzm-visit', JSON.stringify(v)), visit);
+  const hour = 36e5, now = await page.evaluate(() => Date.now());
+
+  // Three rows came in since the visit an hour ago. A reload in the same visit keeps the marks.
+  await setVisit({ at: now - hour, seen: null, shown: ids.slice(3) });
+  for (let i = 0; i < 2; i++) {
+    await page.reload();
+    assert.deepEqual(await page.locator('.is-new').evaluateAll(nodes => nodes.map(n => n.id)), ids.slice(0, 3));
+  }
+  assert(await page.locator('.n-was').isVisible());
+  await page.locator('.chip-new').click();
+  assert.equal(await shown.count(), 3);
+  assert.equal(await page.locator('.n-was').isVisible(), false);
+  await page.locator('.chip-new').click();
+  assert.equal(await shown.count(), Math.min(FIRST, ids.length));
+
+  // Broken or foreign data in the browser never stops the page.
+  for (const bad of ['{', '[]', '"x"', 'null', '{"at":"x","shown":[null]}', '[null,3,{"id":7}]', '[{"id":"n-1","head":"\\ud800"}]']) {
+    await page.evaluate(v => ['visit', 'saved', 'read', 'clock'].forEach(k => localStorage.setItem('ryzm-' + k, v)), bad);
+    await page.reload();
+    assert.equal(await rows.count(), ids.length, bad);
+    assert.equal(await page.locator('#n-saved .cnt').innerText(), '0', bad);
+  }
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+
+  // Saved rows stay after they leave the list, as plain text and with a way back to the archive.
+  await page.locator('#n-saved').click();
+  assert.match(await page.locator('#n-none').innerText(), /^Nothing saved yet/);
+  await page.locator('#n-saved').click();
+  await page.locator('.star:visible').nth(1).click();
+  await page.evaluate(() => {
+    const all = JSON.parse(localStorage.getItem('ryzm-saved'));
+    localStorage.setItem('ryzm-saved', JSON.stringify(all.concat({ id: 'n-gone', tag: 'Korea', head: 'Old <img src=x onerror=alert(1)> & news', src: 'Wire', day: 'Dec 1' })));
+  });
+  await page.reload();
+  assert.equal(await page.locator('#n-saved .cnt').innerText(), '2');
+  assert.equal(await page.locator('.n-kept:visible').count(), 0);
+  await page.locator('#n-saved').click();
+  assert.deepEqual(await shown.evaluateAll(nodes => nodes.map(n => n.id)), [ids[1]]);
+  assert.equal(await page.locator('.n-kept img').count(), 0);
+  assert.equal(new URL(await page.locator('.n-kept a').evaluate(a => a.href)).searchParams.get('q'), 'Old <img src=x onerror=alert(1)> & news');
+  await page.locator('.n-kept .star').click();
+  assert.equal(await page.locator('#n-saved .cnt').innerText(), '1');
+  assert(await page.locator('.n-kept').isVisible(), 'a slip can be undone');
+  await page.locator('#n-q').fill('a');
+  assert.equal(await page.locator('.n-kept:visible').count(), 0);
+  await page.locator('#n-q').fill('');
+
+  // Two tabs show the same stars, and neither forgets what the other one read.
+  const other = await context.newPage();
+  await other.goto('/');
+  const before2 = await shown.count();  // still in the Saved view
+  await other.locator('.star:visible').first().click();
+  await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '2');
+  assert.equal(await shown.count(), before2 + 1, 'the open Saved view takes in a star from another tab');
+  await page.locator('#n-saved').click();
+  await other.locator('.news-list summary').first().click();
+  await other.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read') || '[]').length === 1);
+  await page.evaluate(() => localStorage.setItem('ryzm-read', JSON.stringify(JSON.parse(localStorage.getItem('ryzm-read')).concat('n-newer'))));
+  await page.locator('.news-list summary:visible').nth(3).click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 3);
+  const long = Array.from({ length: 399 }, (_, i) => 'n-old' + i);
+  await other.evaluate(ids => localStorage.setItem('ryzm-read', JSON.stringify(ids)), long);
+  await other.locator('.news-list summary:visible').nth(1).click();
+  await other.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 400);
+  await page.locator('.news-list summary:visible').nth(5).click();
+  const kept = await page.evaluate(() => new Promise(done => setTimeout(() => done(JSON.parse(localStorage.getItem('ryzm-read'))), 200)));
+  assert(kept.length === 400 && kept.includes(ids[1]) && !kept.includes('n-old0'), 'the oldest go first, never what was just read');
+  await page.locator('#n-saved').click();
+  const listed = await shown.count();
+  await other.locator('.star:visible').first().click();
+  await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '1');
+  assert.equal(await shown.count(), listed - 1, 'a star removed in another tab leaves the open Saved view');
+  await page.locator('#n-saved').click();
+  await other.close();
+  await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '1');
+
+  // Without room to store, a star still works until the page closes.
+  const full = await browser.newPage({ baseURL });
+  await full.addInitScript(() => { const real = Storage.prototype.setItem; window.room = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  await full.goto('/');
+  for (const [n, want] of [[0, '1'], [1, '2'], [0, '1']]) {
+    await full.locator('.star:visible').nth(n).click();
+    assert.equal(await full.locator('#n-saved .cnt').innerText(), want);
+  }
+  // Once there is room again, what another tab saved meanwhile stays, and so does what was starred here.
+  await full.evaluate(() => { window.room(); localStorage.setItem('ryzm-saved', JSON.stringify([{ id: 'n-far', head: 'Far' }])); });
+  await full.locator('.star:visible').nth(2).click();
+  assert.equal(await full.evaluate(() => JSON.parse(localStorage.getItem('ryzm-saved')).length), 3);
+  await full.evaluate(() => localStorage.setItem('ryzm-saved', '[]'));  // all removed in another tab
+  await full.locator('.star:visible').nth(4).click();
+  assert.equal(await full.locator('#n-saved .cnt').innerText(), '1');
+  await full.close();
+
+  // A row opened from its address stays away after the reader filters it out.
+  await page.goto('/#' + ids[ids.length - 1]);
+  assert(await page.locator('#' + ids[ids.length - 1]).isVisible());
+  await page.locator('#n-q').fill('no such headline zzz');
+  await page.reload();
+  assert.equal(await shown.count(), 0);
+  await page.goto('/');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  await page.reload();
+  assert.equal(await page.locator('.n-kept').count(), 0);
+
+  // A name in the news shows as many rows as it says.
+  for (let i = 0; i < await page.locator('.n-topics button').count(); i++) {
+    const name = page.locator('.n-topics button').nth(i), said = Number(await name.locator('i').innerText());
+    await name.click();
+    assert.equal(await shown.count(), said, 'topic ' + i);
+    await page.locator('#n-q').fill('');
+  }
+
+  // The reader's own clock: the same moments, other hours and days, and back again.
+  const read = () => rows.evaluateAll(nodes => nodes.map(n => n.querySelector('time').textContent));
+  const list = () => page.locator('.news-list > li').evaluateAll(nodes => nodes.map(n => n.dataset.cat ? n.id : n.className + n.textContent.replace(/(Your|Korea) time/, '')));
+  const korea = await read(), before = await list();
+  await page.locator('.n-zone').click();
+  const own = await read(), dates = await rows.evaluateAll(nodes => nodes.map(n => n.querySelector('time').getAttribute('datetime')));
+  dates.forEach((date, i) => assert.equal(own[i], new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }).format(new Date(date)), date));
+  assert.equal(await page.locator('.n-zone').innerText(), 'Your time');
+  await page.reload();
+  assert.deepEqual(await read(), own);
+  await page.locator('.n-zone').click();
+  assert.deepEqual(await read(), korea);
+  assert.deepEqual(await list(), before);
+  assert.deepEqual(errors, []);
+  await context.close();
+
+  const seoul = await browser.newContext({ baseURL, viewport: { width, height: 844 }, timezoneId: 'Asia/Seoul' });
+  const home = await seoul.newPage();
+  await home.goto('/');
+  assert.equal(await home.locator('.n-zone').count(), 0, 'no clock button where it would change nothing');
+  await seoul.close();
+  console.log(width, 'new, saved, names in the news and own clock OK');
 }
 
 async function checkHome(browser, width) {
@@ -52,8 +202,9 @@ async function checkHome(browser, width) {
 
   // News is on the first screen: key cards, and on a computer the list as well.
   const top = async sel => (await page.locator(sel).first().boundingBox()).y;
-  assert(await top('.key') < (width < 900 ? 350 : 260), 'key news starts at ' + await top('.key'));
-  if (width >= 1100) assert(await top('.news-list li[data-cat]') < height);
+  // On a phone the one-line introduction and the names in the news stand above it, and the list must start on the same screen.
+  assert(await top('.key') < (width < 900 ? 420 : 320), 'key news starts at ' + await top('.key'));
+  assert(await top('.news-list li[data-cat]') < height, 'headlines start at ' + await top('.news-list li[data-cat]'));
   assert.equal(await shown.count(), Math.min(FIRST, total));
   if (total > FIRST) {
     await page.locator('#n-more').click();
@@ -75,7 +226,7 @@ async function checkHome(browser, width) {
     assert.equal(await page.locator('.n-keys').isVisible(), cat === 'All');
     assert.equal(await page.evaluate(() => [...document.querySelectorAll('.n-day')].filter(d => !d.hidden).every(d => {
       let n = d.nextElementSibling;
-      while (n && !n.classList.contains('n-day')) { if (!n.hidden) return true; n = n.nextElementSibling; }
+      while (n && !n.classList.contains('n-day')) { if (!n.hidden && n.dataset.cat) return true; n = n.nextElementSibling; }
       return false;
     })), true);
     assert.equal(await wide(), width, cat);
@@ -154,7 +305,7 @@ async function checkHome(browser, width) {
   const plain = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width, height } });
   await plain.goto('/');
   assert.equal(await plain.locator('.news-list li[data-cat]:visible').count(), total);
-  for (const selector of ['#n-q', '.n-chips', '#n-more', '#n-none']) {
+  for (const selector of ['#n-q', '#n-saved', '.n-chips', '.n-topics', '#n-more', '#n-none']) {
     assert.equal(await plain.locator(selector + ':visible').count(), 0, selector);
   }
   for (const selector of ['header nav', '.header-cta', 'footer', '.sub-form input']) {
@@ -173,7 +324,7 @@ async function checkHome(browser, width) {
 (async () => {
   const browser = await chromium.launch();
   try {
-    for (const width of [390, 1440]) await checkHome(browser, width);
+    await Promise.all([390, 1440].flatMap(width => [checkHome(browser, width), checkReturn(browser, width)]));
   } finally {
     await browser.close();
   }
