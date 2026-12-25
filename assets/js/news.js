@@ -34,9 +34,9 @@
       return value && typeof value === 'object' && Array.isArray(value) === Array.isArray(empty) ? value : empty;
     } catch (e) { return empty; }
   }
-  var stored = true;
+  var failed = {};  // storage that is full or blocked: the change lasts until the page closes, or until there is room
   function keep(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { stored = false; /* full or blocked: it lasts until the page closes */ }
+    try { localStorage.setItem(key, JSON.stringify(value)); failed[key] = false; } catch (e) { failed[key] = true; }
   }
   function parts(row) {
     return [].map.call(row.querySelectorAll('.n-tag, strong, .n-src'), function (n) { return n.textContent; }).slice(0, 3);
@@ -79,8 +79,13 @@
       try { return s && typeof s.id === 'string' && typeof s.head === 'string' && encodeURIComponent(s.head) !== ''; } catch (e) { return false; }
     });
   }
-  var saved = savedList();
+  var saved = savedList(), dropped = [];
   function isSaved(id) { return saved.some(function (s) { return s.id === id; }); }
+  function fetchSaved() {  // another tab may have changed it
+    var disk = savedList();
+    if (!failed['ryzm-saved']) { saved = disk; dropped = []; return; }
+    disk.forEach(function (s) { if (!isSaved(s.id) && dropped.indexOf(s.id) < 0) saved.push(s); });
+  }
   var stars = [];
   function count() {
     if (savedButton) {
@@ -96,10 +101,10 @@
     stars.push({ id: item.id, button: button });
     if (savedButton) button.appendChild(savedButton.querySelector('svg').cloneNode(true));
     button.addEventListener('click', function () {
-      if (stored) saved = savedList();  // another tab may have changed it
+      fetchSaved();
       var had = isSaved(item.id);
       saved = saved.filter(function (s) { return s.id !== item.id; });
-      if (!had) saved.unshift(item);
+      if (had) dropped.push(item.id); else { saved.unshift(item); dropped = dropped.filter(function (id) { return id !== item.id; }); }
       saved = saved.slice(0, 300);
       keep('ryzm-saved', saved);
       count();  // in the Saved view the row stays until the next step, so a slip can be undone
@@ -112,7 +117,7 @@
     row.appendChild(star({ id: row.id, tag: p[0], head: p[1], src: p[2] || '', day: day ? day.querySelector('[data-day]').dataset.day : '' }));
   });
   // Saved rows that have left the list open the full archive with their headline as the search.
-  var kept = saved.filter(function (s) { return ids.indexOf(s.id) < 0; }).map(function (s) {
+  function archived(s) {
     var row = el('li', 'n-kept'), cells = el('div', 'n-line'), title = el('strong'), link = el('a', '', s.head);
     link.href = '/updates/?q=' + encodeURIComponent(s.head);
     title.appendChild(link);
@@ -125,19 +130,26 @@
     row.hidden = true;
     row.dataset.saved = s.id;
     return row;
-  });
-  var keptDay = null;
-  if (kept.length) {
-    keptDay = el('li', 'n-day n-kept-day');
-    keptDay.appendChild(el('h2', '', 'Saved earlier'));
-    keptDay.hidden = true;
-    list.appendChild(keptDay);
-    kept.forEach(function (row) { list.appendChild(row); });
   }
+  var kept = [], keptDay = null;
+  function showArchived() {
+    saved.forEach(function (s) {
+      if (ids.indexOf(s.id) >= 0 || kept.some(function (row) { return row.dataset.saved === s.id; })) return;
+      if (!keptDay) {
+        keptDay = el('li', 'n-day n-kept-day');
+        keptDay.appendChild(el('h2', '', 'Saved earlier'));
+        keptDay.hidden = true;
+        list.appendChild(keptDay);
+      }
+      kept.push(archived(s));
+      list.appendChild(kept[kept.length - 1]);
+    });
+  }
+  showArchived();
   count();
 
   // A headline that was opened turns quiet after it is closed.
-  function readList() { return load('ryzm-read', []).filter(function (id) { return ids.indexOf(id) >= 0; }); }
+  function readList() { return load('ryzm-read', []).filter(function (id) { return typeof id === 'string'; }); }
   function note(row, words) {  // the color of a row in words, for a screen reader
     var line = row.querySelector('.n-line'), said = line.querySelector('.n-state') || line.appendChild(el('span', 'sr-only n-state'));
     said.textContent = words;
@@ -150,12 +162,18 @@
     var details = row.querySelector('details');
     if (details) details.addEventListener('toggle', function () {
       if (!details.open) { if (read.indexOf(row.id) >= 0) quiet(row); return; }
-      readList().forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); });  // opened in another tab
-      if (read.indexOf(row.id) < 0) { read.push(row.id); keep('ryzm-read', read); }
+      if (read.indexOf(row.id) >= 0) return;
+      read = readList().filter(function (id) { return read.indexOf(id) < 0; }).concat(read, row.id).slice(-400);  // with what another tab opened
+      keep('ryzm-read', read);
     });
   });
   window.addEventListener('storage', function (e) {
-    if (e.key === 'ryzm-saved' && stored) { saved = savedList(); count(); }
+    if (e.key !== 'ryzm-saved') return;
+    var before = saved;
+    fetchSaved();
+    showArchived();
+    count();
+    if (view === 'Saved' && saved.some(function (s) { return !before.some(function (b) { return b.id === s.id; }); })) apply();
   });
 
   function apply() {

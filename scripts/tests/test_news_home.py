@@ -95,11 +95,11 @@ class PriceChanges(unittest.TestCase):
     ROW = '<span class="ticker-item"><strong>%s</strong> %s <em>%s</em></span>'
     KEYS = {"ON RRP": "ONRRP", "USD/KRW": "USDKRW"}
 
-    def history(self, label, unit, *readings, read="2026-12-25T08:50+09:00"):
+    def history(self, label, unit, *readings, read="2026-12-25T08:50+09:00", held=()):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "data").mkdir()
             (Path(tmp) / "data/snapshot_history.json").write_text(json.dumps({"series": [{
-                "key": self.KEYS.get(label, label), "label": label, "unit": unit, "last_success": read,
+                "key": self.KEYS.get(label, label), "label": label, "unit": unit, "last_success": read, "held": list(held),
                 "history": [{"date": d, "value": v} for d, v in readings]}]}), encoding="utf-8")
             return news_home.load_history(Path(tmp))
 
@@ -123,7 +123,17 @@ class PriceChanges(unittest.TestCase):
         self.assertEqual(self.move("US10Y", "4.90%", "Nov 12", "bp", ("2026-11-10", 4.85), now=datetime(2026, 11, 13)), ("+5bp", "Nov 10"))
         self.assertEqual(self.move("USD/KRW", "1,340.0", "Dec 28", "pct", ("2026-12-24", 1333.0), now=datetime(2026, 12, 28)), ("+0.5%", "Dec 24"))
 
+    def test_only_a_sure_holiday_may_be_skipped(self):
+        # US yields came out on Good Friday 2026, and Seoul trades on US holidays.
+        self.assertIsNone(self.move("US10Y", "4.31%", "Apr 6", "bp", ("2026-04-02", 4.28), now=datetime(2026, 4, 7)))
+        self.assertIsNone(self.move("KOSPI", "5,000.00", "Nov 12", "pct", ("2026-11-10", 4900.0), now=datetime(2026, 11, 13)))
+
+    def test_a_price_the_source_has_dropped_is_no_base(self):
+        self.assertIsNone(self.move("USD/KRW", "1,333.6", "Dec 24", "pct", ("2026-12-23", 1331.5), held=["2026-12-23"]))
+
     def test_a_price_stored_in_the_middle_of_its_day_is_no_base(self):
+        for read, wanted in (("2026-12-24T06:30+09:00", None), ("2026-12-24T07:00+09:00", ("+0.2%", "Dec 23"))):  # 17:00 in New York
+            self.assertEqual(self.move("USD/KRW", "1,333.6", "Dec 24", "pct", ("2026-12-23", 1331.5), read=read), wanted, read)
         day = ("2026-07-07", 1300.0), ("2026-07-08", 1310.0)
         for read, wanted in (("2026-07-08T08:50+09:00", None), ("2026-07-09T08:50+09:00", ("+0.8%", "Jul 8")), (None, None), ("soon", None)):
             self.assertEqual(self.move("USD/KRW", "1,320.0", "Jul 9", "pct", *day, now=datetime(2026, 7, 9), read=read), wanted, read)
@@ -132,6 +142,7 @@ class PriceChanges(unittest.TestCase):
         self.assertEqual(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 1.415)), ("-0.57bn", "Dec 23"))
         self.assertEqual(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), ("2026-09-30", 11.539), now=datetime(2026, 10, 1)), ("+0.09bn", "Sep 29"))
         self.assertIsNone(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), now=datetime(2026, 10, 1)))
+        self.assertIsNone(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 0.9), ("2026-12-24", 0.95)))  # two answers for one day
 
     def test_no_move_has_no_sign(self):
         self.assertEqual(self.move("US2Y", "4.85%", "Dec 24", "bp", ("2026-12-23", 4.85)), ("0bp", "Dec 23"))

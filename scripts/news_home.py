@@ -319,19 +319,24 @@ def load_history(root):
                 read = datetime.fromisoformat(s["last_success"]).astimezone(timezone.utc)
             except (ValueError, KeyError, TypeError):
                 read = None
-            out[s["label"]] = {"key": s["key"], "unit": s["unit"], "read": read, "readings": readings}
+            held = [d for d in s.get("held") or [] if isinstance(d, str)]  # days the source itself no longer gives
+            out[s["label"]] = {"key": s["key"], "unit": s["unit"], "read": read, "held": held, "readings": readings}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
     return out
 
 
 def no_session(key, day):
-    """A day without a reading for this series: a weekend, a US holiday, or a day the bond market takes off."""
+    """A day on which this series has no reading for certain. On Good Friday US yields can still come out, so it is not one."""
     clock = sessions.RULES[key][0] if key in sessions.RULES else "FX"
+    if not sessions.trades(key, day):
+        return True
     if clock == "FX":
-        return day.weekday() > 4 or (day.month, day.day) in ((1, 1), (12, 25))
-    return not sessions.trades(key, day) or day in sessions.nyse_holidays(day.year) or \
-        (day.month, day.day) == (11, 11) or (day.month == 10 and day.weekday() == 0 and 8 <= day.day <= 14)
+        return (day.month, day.day) in ((1, 1), (12, 25))
+    if clock != "NY":
+        return False
+    columbus = day.month == 10 and day.weekday() == 0 and 8 <= day.day <= 14
+    return columbus or (day.month, day.day) == (11, 11) or (day in sessions.nyse_holidays(day.year) and not (day.weekday() == 4 and day.month in (3, 4)))
 
 
 def change(label, shown, day, history, now=None):
@@ -351,17 +356,16 @@ def change(label, shown, day, history, now=None):
     if unit == "bp":
         text = "%+dbp" % round((new - old) * 100)
     elif unit == "pct":
-        # A currency price stored while its day was still running is not the end of that day.
-        ended = datetime(before.year, before.month, before.day, 21, tzinfo=timezone.utc)
-        if old <= 0 or not series["read"] or series["read"] < ended:
+        # A price stored while its day was still running, or kept after the source dropped it, is not the end of that day.
+        ended = datetime(before.year, before.month, before.day, common.fx_close_hour(before), tzinfo=timezone.utc)
+        if old <= 0 or not series["read"] or series["read"] < ended or before.isoformat() in series["held"]:
             return None
         text = "%+.1f%%" % ((new / old - 1) * 100)
     elif unit == "usd_bn":
-        exact = readings.get(today)
-        if exact is not None and abs(exact - new) <= 0.5:
-            new = exact  # the row shows $12bn for 11.539
-        elif "." not in number[0]:
-            return None
+        exact, places = readings.get(today), len(number[0].partition(".")[2])
+        if exact is None and not places or exact is not None and abs(exact - new) > 0.5 * 10 ** -places + 1e-9:
+            return None  # only a rounded number, or two sources that do not agree
+        new = new if exact is None else exact  # the row shows $12bn for 11.539
         text = "%+.2fbn" % (new - old)
     else:
         return None

@@ -99,25 +99,32 @@ async function checkReturn(browser, width) {
   // Two tabs show the same stars, and neither forgets what the other one read.
   const other = await context.newPage();
   await other.goto('/');
+  const before2 = await shown.count();  // still in the Saved view
   await other.locator('.star:visible').first().click();
   await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '2');
+  assert.equal(await shown.count(), before2 + 1, 'the open Saved view takes in a star from another tab');
+  await page.locator('#n-saved').click();
   await other.locator('.news-list summary').first().click();
   await other.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read') || '[]').length === 1);
-  await page.locator('#n-saved').click();
+  await page.evaluate(() => localStorage.setItem('ryzm-read', JSON.stringify(JSON.parse(localStorage.getItem('ryzm-read')).concat('n-newer'))));
   await page.locator('.news-list summary:visible').nth(3).click();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 2);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 3);
   await other.locator('.star:visible').first().click();
   await other.close();
   await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '1');
 
   // Without room to store, a star still works until the page closes.
   const full = await browser.newPage({ baseURL });
-  await full.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  await full.addInitScript(() => { const real = Storage.prototype.setItem; window.room = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; });
   await full.goto('/');
   for (const [n, want] of [[0, '1'], [1, '2'], [0, '1']]) {
     await full.locator('.star:visible').nth(n).click();
     assert.equal(await full.locator('#n-saved .cnt').innerText(), want);
   }
+  // Once there is room again, what another tab saved meanwhile stays, and so does what was starred here.
+  await full.evaluate(() => { window.room(); localStorage.setItem('ryzm-saved', JSON.stringify([{ id: 'n-far', head: 'Far' }])); });
+  await full.locator('.star:visible').nth(2).click();
+  assert.equal(await full.evaluate(() => JSON.parse(localStorage.getItem('ryzm-saved')).length), 3);
   await full.close();
 
   // A row opened from its address stays away after the reader filters it out.
