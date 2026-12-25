@@ -64,7 +64,7 @@ async function checkReturn(browser, width) {
   assert.equal(await shown.count(), Math.min(FIRST, ids.length));
 
   // Broken or foreign data in the browser never stops the page.
-  for (const bad of ['{', '[]', '"x"', 'null', '{"at":"x","shown":[null]}', '[null,3,{"id":7}]']) {
+  for (const bad of ['{', '[]', '"x"', 'null', '{"at":"x","shown":[null]}', '[null,3,{"id":7}]', '[{"id":"n-1","head":"\\ud800"}]']) {
     await page.evaluate(v => ['visit', 'saved', 'read', 'clock'].forEach(k => localStorage.setItem('ryzm-' + k, v)), bad);
     await page.reload();
     assert.equal(await rows.count(), ids.length, bad);
@@ -91,6 +91,42 @@ async function checkReturn(browser, width) {
   assert.equal(new URL(await page.locator('.n-kept a').evaluate(a => a.href)).searchParams.get('q'), 'Old <img src=x onerror=alert(1)> & news');
   await page.locator('.n-kept .star').click();
   assert.equal(await page.locator('#n-saved .cnt').innerText(), '1');
+  assert(await page.locator('.n-kept').isVisible(), 'a slip can be undone');
+  await page.locator('#n-q').fill('a');
+  assert.equal(await page.locator('.n-kept:visible').count(), 0);
+  await page.locator('#n-q').fill('');
+
+  // Two tabs show the same stars, and neither forgets what the other one read.
+  const other = await context.newPage();
+  await other.goto('/');
+  await other.locator('.star:visible').first().click();
+  await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '2');
+  await other.locator('.news-list summary').first().click();
+  await other.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read') || '[]').length === 1);
+  await page.locator('#n-saved').click();
+  await page.locator('.news-list summary:visible').nth(3).click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 2);
+  await other.locator('.star:visible').first().click();
+  await other.close();
+  await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '1');
+
+  // Without room to store, a star still works until the page closes.
+  const full = await browser.newPage({ baseURL });
+  await full.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  await full.goto('/');
+  for (const [n, want] of [[0, '1'], [1, '2'], [0, '1']]) {
+    await full.locator('.star:visible').nth(n).click();
+    assert.equal(await full.locator('#n-saved .cnt').innerText(), want);
+  }
+  await full.close();
+
+  // A row opened from its address stays away after the reader filters it out.
+  await page.goto('/#' + ids[ids.length - 1]);
+  assert(await page.locator('#' + ids[ids.length - 1]).isVisible());
+  await page.locator('#n-q').fill('no such headline zzz');
+  await page.reload();
+  assert.equal(await shown.count(), 0);
+  await page.goto('/');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   await page.reload();
   assert.equal(await page.locator('.n-kept').count(), 0);

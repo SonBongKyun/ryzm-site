@@ -14,12 +14,13 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import html
 import json
+import math
 import re
 from urllib.parse import urlsplit
 
 import color_cards
 import glossary
-from pipeline import common
+from pipeline import common, sessions
 
 ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
 FIRST = 20          # rows shown before "Show more headlines"
@@ -268,8 +269,8 @@ PRICE_ROW = """<div class="n-prices">
 """
 PRICE_LINKS = """<div class="tk-links"><details class="info"><summary aria-label="About dates and rounding">i</summary><div class="info-pop">
 @when@<p><strong>Dates.</strong> SOFR comes out on the next business day, so its date is often one day behind the other official numbers.</p>
-<p><strong>Changes.</strong> The number after a price is its move since the previous reading of the same source. 1bp is 0.01 percentage point.</p>
-<p><strong>Rounding.</strong> Changes here have one decimal. A Market Close keeps the digits of its source, so +0.97% there is +1.0% here.</p>
+<p><strong>Changes.</strong> The number after a price is its move since the previous trading day at the same source. Rates move in bp, and 1bp is 0.01 percentage point. ON RRP moves in billions of dollars.</p>
+<p><strong>Rounding.</strong> Percent changes here have one decimal. A Market Close keeps the digits of its source, so +0.97% there is +1.0% here.</p>
 @won@<p class="tk-in"><a href="/start/#terms">Glossary</a> <a href="/tools/#sources">Sources</a></p>
 </div></details><p><a href="/start/#terms">Glossary</a><a href="/tools/#sources">Sources</a></p></div>"""
 
@@ -287,6 +288,9 @@ def price_links(ticker):
         "@won@", '<p><strong>USD/KRW.</strong> %s <a href="/tools/#usd-krw">See each USD/KRW price</a></p>\n' % won if won else "")
 
 
+NO_MOVE = r"^[+-](?=[0.]*(?:bp|bn|%)$)"  # zero has no sign
+
+
 def quote_basis(ticker):
     """Every number says what it is: an official daily figure, a close or a delayed quote. The time of the last check is in the note."""
     ticker = STAMP_RE.sub("", ticker)
@@ -299,33 +303,69 @@ def quote_basis(ticker):
 
 
 def load_history(root):
-    """The daily readings behind the price row, by label. Without the file the prices stand without a change."""
+    """The daily readings behind the price row, by label. A bad file or reading must never stop a news deploy."""
+    out = {}
     try:
-        series = json.loads((root / "data/snapshot_history.json").read_text(encoding="utf-8"))["series"]
-        return {s["label"]: (s["unit"], [(h["date"], float(h["value"])) for h in s["history"]]) for s in series}
+        for s in json.loads((root / "data/snapshot_history.json").read_text(encoding="utf-8"))["series"]:
+            readings = {}
+            for h in s["history"]:
+                try:
+                    value = float(h["value"])
+                    if math.isfinite(value):
+                        readings[datetime.strptime(h["date"], "%Y-%m-%d").date()] = value
+                except (ValueError, KeyError, TypeError):
+                    continue
+            try:
+                read = datetime.fromisoformat(s["last_success"]).astimezone(timezone.utc)
+            except (ValueError, KeyError, TypeError):
+                read = None
+            out[s["label"]] = {"key": s["key"], "unit": s["unit"], "read": read, "readings": readings}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return {}
+        pass
+    return out
+
+
+def no_session(key, day):
+    """A day without a reading for this series: a weekend, a US holiday, or a day the bond market takes off."""
+    clock = sessions.RULES[key][0] if key in sessions.RULES else "FX"
+    if clock == "FX":
+        return day.weekday() > 4 or (day.month, day.day) in ((1, 1), (12, 25))
+    return not sessions.trades(key, day) or day in sessions.nyse_holidays(day.year) or \
+        (day.month, day.day) == (11, 11) or (day.month == 10 and day.weekday() == 0 and 8 <= day.day <= 14)
 
 
 def change(label, shown, day, history, now=None):
-    """(text, date before) for the move since the previous reading of the same series, or None when that is unknown."""
-    unit, readings = history.get(label) or (None, [])
+    """(text, day before) for the move since the previous trading day, or None when that day is missing or unsure."""
+    series = history.get(label)
     number = re.search(r"-?\d[\d,]*(?:\.\d+)?", shown)
     iso = common.label_to_iso(day, (now or datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d"))
-    before = [r for r in readings if iso and r[0] < iso]
-    if unit not in ("bp", "usd_bn", "pct") or not number or not before:
+    if not series or not number or not iso:
         return None
-    date, old = max(before)
-    if (datetime.fromisoformat(iso) - datetime.fromisoformat(date)).days > 5 or (unit == "pct" and old <= 0):
-        return None  # a gap in the readings is not a daily move
-    new = float(number[0].replace(",", ""))
+    unit, readings, today = series["unit"], series["readings"], datetime.strptime(iso, "%Y-%m-%d").date()
+    before = max((d for d in readings if d < today), default=None)
+    # A missing session would turn the move of two days into one, and can even turn its sign.
+    if before is None or (today - before).days > 7 or not all(
+            no_session(series["key"], before + timedelta(days=i)) for i in range(1, (today - before).days)):
+        return None
+    old, new = readings[before], float(number[0].replace(",", ""))
     if unit == "bp":
         text = "%+dbp" % round((new - old) * 100)
     elif unit == "pct":
+        # A currency price stored while its day was still running is not the end of that day.
+        ended = datetime(before.year, before.month, before.day, 21, tzinfo=timezone.utc)
+        if old <= 0 or not series["read"] or series["read"] < ended:
+            return None
         text = "%+.1f%%" % ((new / old - 1) * 100)
+    elif unit == "usd_bn":
+        exact = readings.get(today)
+        if exact is not None and abs(exact - new) <= 0.5:
+            new = exact  # the row shows $12bn for 11.539
+        elif "." not in number[0]:
+            return None
+        text = "%+.2fbn" % (new - old)
     else:
-        text = ("%+.2fbn" if "." in number[0] else "%+.0fbn") % (new - old)
-    return re.sub(r"^[+-](?=[0.]*(?:bp|bn|%)$)", "", text), "%s %d" % (MONTHS[int(date[5:7]) - 1], int(date[8:]))
+        return None
+    return re.sub(NO_MOVE, "", text), "%s %d" % (MONTHS[before.month - 1], before.day)
 
 
 def with_changes(ticker, history, now=None):
@@ -333,7 +373,7 @@ def with_changes(ticker, history, now=None):
     def item(m):
         own = re.search(r"\s([+-]\d+(?:\.\d+)?%)$", m["value"])
         if own:
-            move, value = '<span class="tk-ch">%s</span>' % own[1], m["value"][:own.start()]
+            move, value = '<span class="tk-ch">%s</span>' % re.sub(NO_MOVE, "", own[1]), m["value"][:own.start()]
         else:
             found = change(html.unescape(m["label"]), m["value"], m["day"], history, now)
             if not found:

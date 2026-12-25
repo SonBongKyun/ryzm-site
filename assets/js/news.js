@@ -26,6 +26,7 @@
   var category = 'All';
   var view = '';         // '', 'New' or 'Saved'
   var expanded = false;
+  var ready = false;     // true once the address of the page has been followed
 
   function load(key, empty) {
     try {
@@ -33,8 +34,9 @@
       return value && typeof value === 'object' && Array.isArray(value) === Array.isArray(empty) ? value : empty;
     } catch (e) { return empty; }
   }
+  var stored = true;
   function keep(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* a private window: it lasts until the page closes */ }
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { stored = false; /* full or blocked: it lasts until the page closes */ }
   }
   function parts(row) {
     return [].map.call(row.querySelectorAll('.n-tag, strong, .n-src'), function (n) { return n.textContent; }).slice(0, 3);
@@ -73,26 +75,34 @@
 
   // Saved headlines keep their words, because the list only holds the newest rows.
   function savedList() {
-    return load('ryzm-saved', []).filter(function (s) { return s && typeof s.id === 'string' && typeof s.head === 'string'; });
+    return load('ryzm-saved', []).filter(function (s) {
+      try { return s && typeof s.id === 'string' && typeof s.head === 'string' && encodeURIComponent(s.head) !== ''; } catch (e) { return false; }
+    });
   }
   var saved = savedList();
   function isSaved(id) { return saved.some(function (s) { return s.id === id; }); }
-  function count() { if (savedButton) savedButton.querySelector('.cnt').textContent = saved.length; }
+  var stars = [];
+  function count() {
+    if (savedButton) {
+      savedButton.querySelector('.cnt').textContent = saved.length;
+      savedButton.setAttribute('aria-label', 'Saved headlines: ' + saved.length);
+    }
+    stars.forEach(function (s) { s.button.setAttribute('aria-pressed', String(isSaved(s.id))); });
+  }
   function star(item) {
     var button = el('button', 'star');
     button.type = 'button';
     button.setAttribute('aria-label', 'Save: ' + item.head);
-    button.setAttribute('aria-pressed', String(isSaved(item.id)));
+    stars.push({ id: item.id, button: button });
     if (savedButton) button.appendChild(savedButton.querySelector('svg').cloneNode(true));
     button.addEventListener('click', function () {
-      saved = savedList();  // another tab may have changed it
+      if (stored) saved = savedList();  // another tab may have changed it
       var had = isSaved(item.id);
       saved = saved.filter(function (s) { return s.id !== item.id; });
       if (!had) saved.unshift(item);
       saved = saved.slice(0, 300);
       keep('ryzm-saved', saved);
-      button.setAttribute('aria-pressed', String(!had));
-      count();
+      count();  // in the Saved view the row stays until the next step, so a slip can be undone
     });
     return button;
   }
@@ -113,6 +123,7 @@
     row.appendChild(cells);
     row.appendChild(star(s));
     row.hidden = true;
+    row.dataset.saved = s.id;
     return row;
   });
   var keptDay = null;
@@ -126,14 +137,25 @@
   count();
 
   // A headline that was opened turns quiet after it is closed.
-  var read = load('ryzm-read', []).filter(function (id) { return ids.indexOf(id) >= 0; });
+  function readList() { return load('ryzm-read', []).filter(function (id) { return ids.indexOf(id) >= 0; }); }
+  function note(row, words) {  // the color of a row in words, for a screen reader
+    var line = row.querySelector('.n-line'), said = line.querySelector('.n-state') || line.appendChild(el('span', 'sr-only n-state'));
+    said.textContent = words;
+  }
+  function quiet(row) { row.classList.add('read'); note(row, 'Read'); }
+  var read = readList();
+  fresh.forEach(function (row) { note(row, 'New'); });
   rows.forEach(function (row) {
-    if (read.indexOf(row.id) >= 0) row.classList.add('read');
+    if (read.indexOf(row.id) >= 0) quiet(row);
     var details = row.querySelector('details');
     if (details) details.addEventListener('toggle', function () {
-      if (!details.open) { if (read.indexOf(row.id) >= 0) row.classList.add('read'); return; }
+      if (!details.open) { if (read.indexOf(row.id) >= 0) quiet(row); return; }
+      readList().forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); });  // opened in another tab
       if (read.indexOf(row.id) < 0) { read.push(row.id); keep('ryzm-read', read); }
     });
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'ryzm-saved' && stored) { saved = savedList(); count(); }
   });
 
   function apply() {
@@ -150,7 +172,7 @@
     });
     var earlier = 0;
     kept.forEach(function (row) {
-      row.hidden = view !== 'Saved' || parts(row).join(' ').toLowerCase().indexOf(query) === -1;
+      row.hidden = view !== 'Saved' || !isSaved(row.dataset.saved) || parts(row).join(' ').toLowerCase().indexOf(query) === -1;
       if (!row.hidden) earlier++;
     });
     if (keptDay) keptDay.hidden = earlier === 0;
@@ -182,8 +204,11 @@
     if (category === 'All') params.delete('topic'); else params.set('topic', category);
     if (box.value.trim()) params.set('q', box.value.trim()); else params.delete('q');
     var search = params.toString() ? '?' + params : '';
+    // A row that the reader has just filtered away must not come back with a reload.
+    var target = ready && /^#n-\w+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    var hash = target && target.hidden ? '' : location.hash;
     try {  // some browsers limit how often an address may change
-      if (search !== location.search) history.replaceState(history.state, '', location.pathname + search + location.hash);
+      if (search !== location.search || hash !== location.hash) history.replaceState(history.state, '', location.pathname + search + hash);
     } catch (e) { /* the links below still carry the search */ }
     wide.forEach(function (a) { a.href = '/updates/' + search; });
     if (foot) foot.textContent = category === 'All' && !query ? footText : 'Search all updates' +
@@ -243,8 +268,9 @@
     return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: place }).format(date);
   }
   function label(name, place) {
-    return name === dayName(new Date(), place) ? 'Today · ' + name :
-      name === dayName(new Date(Date.now() - 864e5), place) ? 'Yesterday · ' + name : name;
+    var before = new Date();
+    if (place) before = new Date(Date.now() - 864e5); else before.setDate(before.getDate() - 1);  // a day of 23 or 25 hours
+    return name === dayName(new Date(), place) ? 'Today · ' + name : name === dayName(before, place) ? 'Yesterday · ' + name : name;
   }
   days.forEach(function (day) {
     var heading = day.querySelector('[data-day]');
@@ -302,6 +328,8 @@
   up.setAttribute('aria-label', 'Back to the top');
   up.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
   up.addEventListener('click', function () {
+    var logo = document.querySelector('header .logo');
+    if (logo) logo.focus({ preventScroll: true });  // this button is about to go
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   document.body.appendChild(up);
@@ -338,4 +366,5 @@
   readAddress();
   apply();
   openRow();
+  ready = true;
 })();

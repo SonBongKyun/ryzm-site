@@ -195,7 +195,7 @@ details[open] > .n-line .n-open::after { content: "Close"; font-size: 13px; }
   .n-day { margin-top: 16px !important; }
   .star { top: 6px; right: 6px; }
   .n-line .n-open { margin-right: 32px; }
-  .n-up { right: 14px; bottom: 16px; }
+  .n-up { right: auto; left: calc(50% - 24px); bottom: 16px; }  /* clear of the stars */
   .n-line { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 14px; }
   .n-line strong { grid-column: 1 / -1; grid-row: 2; }
   .n-line .n-src { grid-column: 1 / -1; grid-row: 3; max-width: none; text-align: left; }

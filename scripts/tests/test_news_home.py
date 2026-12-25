@@ -1,5 +1,6 @@
 """The key cards and the headline parser of the news-first home."""
 from datetime import datetime
+import json
 from pathlib import Path
 import re
 import tempfile
@@ -92,36 +93,67 @@ class KeyNews(unittest.TestCase):
 class PriceChanges(unittest.TestCase):
     NOW = datetime(2026, 12, 25, 12)
     ROW = '<span class="ticker-item"><strong>%s</strong> %s <em>%s</em></span>'
+    KEYS = {"ON RRP": "ONRRP", "USD/KRW": "USDKRW"}
 
-    def move(self, label, shown, day, unit, *readings, now=None):
-        return news_home.change(label, shown, day, {label: (unit, list(readings))}, now or self.NOW)
+    def history(self, label, unit, *readings, read="2026-12-25T08:50+09:00"):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "data").mkdir()
+            (Path(tmp) / "data/snapshot_history.json").write_text(json.dumps({"series": [{
+                "key": self.KEYS.get(label, label), "label": label, "unit": unit, "last_success": read,
+                "history": [{"date": d, "value": v} for d, v in readings]}]}), encoding="utf-8")
+            return news_home.load_history(Path(tmp))
 
-    def test_the_move_is_against_the_reading_before_the_day_shown(self):
+    def move(self, label, shown, day, unit, *readings, now=None, **more):
+        return news_home.change(label, shown, day, self.history(label, unit, *readings, **more), now or self.NOW)
+
+    def test_the_move_is_against_the_trading_day_before_the_day_shown(self):
         rates = (("2026-12-22", 4.85), ("2026-12-23", 4.86), ("2026-12-24", 4.85))
         self.assertEqual(self.move("US2Y", "4.85%", "Dec 24", "bp", *rates), ("-1bp", "Dec 23"))
         self.assertEqual(self.move("US2Y", "4.86%", "Dec 23", "bp", *rates), ("+1bp", "Dec 22"))
         self.assertEqual(self.move("USD/KRW", "1,333.6", "Dec 24", "pct", ("2026-12-23", 1336.33), ("2026-12-24", 1300.0)), ("-0.2%", "Dec 23"))
+
+    def test_a_missing_day_gives_no_move_instead_of_a_wrong_sign(self):
+        self.assertIsNone(self.move("USD/KRW", "1,333.6", "Dec 24", "pct", ("2026-12-22", 1331.51)))  # Dec 23 is gone: +0.2% for a fall
+        self.assertIsNone(self.move("US2Y", "4.85%", "Dec 24", "bp", ("2026-12-22", 4.86)))
+
+    def test_weekends_and_holidays_are_not_missing_days(self):
+        self.assertEqual(self.move("US2Y", "4.90%", "Dec 28", "bp", ("2026-12-24", 4.85), now=datetime(2026, 12, 29)), ("+5bp", "Dec 24"))
+        self.assertEqual(self.move("US2Y", "4.90%", "Jan 4", "bp", ("2026-12-31", 4.85), now=datetime(2027, 1, 5)), ("+5bp", "Dec 31"))
+        self.assertEqual(self.move("US10Y", "4.90%", "Oct 13", "bp", ("2026-10-09", 4.85), now=datetime(2026, 10, 14)), ("+5bp", "Oct 9"))
+        self.assertEqual(self.move("US10Y", "4.90%", "Nov 12", "bp", ("2026-11-10", 4.85), now=datetime(2026, 11, 13)), ("+5bp", "Nov 10"))
+        self.assertEqual(self.move("USD/KRW", "1,340.0", "Dec 28", "pct", ("2026-12-24", 1333.0), now=datetime(2026, 12, 28)), ("+0.5%", "Dec 24"))
+
+    def test_a_price_stored_in_the_middle_of_its_day_is_no_base(self):
+        day = ("2026-07-07", 1300.0), ("2026-07-08", 1310.0)
+        for read, wanted in (("2026-07-08T08:50+09:00", None), ("2026-07-09T08:50+09:00", ("+0.8%", "Jul 8")), (None, None), ("soon", None)):
+            self.assertEqual(self.move("USD/KRW", "1,320.0", "Jul 9", "pct", *day, now=datetime(2026, 7, 9), read=read), wanted, read)
+
+    def test_on_rrp_uses_the_unrounded_reading(self):
         self.assertEqual(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 1.415)), ("-0.57bn", "Dec 23"))
-        self.assertEqual(self.move("ON RRP", "$12bn", "Dec 24", "usd_bn", ("2026-12-23", 9.6)), ("+2bn", "Dec 23"))
+        self.assertEqual(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), ("2026-09-30", 11.539), now=datetime(2026, 10, 1)), ("+0.09bn", "Sep 29"))
+        self.assertIsNone(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), now=datetime(2026, 10, 1)))
 
     def test_no_move_has_no_sign(self):
         self.assertEqual(self.move("US2Y", "4.85%", "Dec 24", "bp", ("2026-12-23", 4.85)), ("0bp", "Dec 23"))
         self.assertEqual(self.move("DXY", "106.05", "Dec 24", "pct", ("2026-12-23", 106.06)), ("0.0%", "Dec 23"))
+        self.assertIn('tk-ch">0.0%<', news_home.with_changes(self.ROW % ("KOSPI", "5,300.10 -0.0%", "Dec 24"), {}))
 
-    def test_the_first_reading_of_a_year_follows_the_last_of_the_old_one(self):
-        self.assertEqual(self.move("US2Y", "4.90%", "Jan 4", "bp", ("2026-12-31", 4.85), now=datetime(2027, 1, 5)), ("+5bp", "Dec 31"))
-
-    def test_an_unknown_or_old_reading_gives_no_move(self):
+    def test_an_unknown_reading_gives_no_move(self):
         for shown, day, unit, readings in (("4.85%", "Dec 24", "bp", ()), ("4.85%", "Dec 24", "bp", (("2026-12-24", 4.8),)), ("4.85%", "Dec 24", "bp", (("2026-12-11", 4.8),)),
                                            ("n/a", "Dec 24", "bp", (("2026-12-23", 4.8),)), ("4.85%", "soon", "bp", (("2026-12-23", 4.8),)), ("4", "Dec 24", "level", (("2026-12-23", 4.8),)),
                                            ("4", "Dec 24", "pct", (("2026-12-23", 0.0),))):
             self.assertIsNone(self.move("US2Y", shown, day, unit, *readings), (shown, day, unit))
         self.assertIsNone(news_home.change("GOLD", "4", "Dec 24", {}, self.NOW))
 
+    def test_a_bad_reading_is_left_out(self):
+        bad = ((None, 4.0), ("2026-12-00", 4.0), ("soon", 4.0), ("2026-12-24", None), ("2026-12-24", "x"), ("2026-12-24", float("nan")), (7, 4.0))
+        self.assertEqual(self.move("US2Y", "4.85%", "Dec 24", "bp", *bad, ("2026-12-23", 4.86)), ("-1bp", "Dec 23"))
+        self.assertIsNone(self.move("US2Y", "4.85%", "Dec 24", "bp", *bad))
+
     def test_the_price_row_keeps_every_value_date_and_basis(self):
         raw = "\n".join(self.ROW % x for x in (("US2Y", "4.85%", "Dec 24"), ("KOSPI", "5,246.43 +0.4%", "Dec 24"), ("GOLD", "4,000", "Dec 24")))
         plain = news_home.quote_basis(raw)
-        made = news_home.with_changes(plain, {"US2Y": ("bp", [("2026-12-23", 4.86)]), "KOSPI": ("pct", [("2026-12-23", 1.0)])}, self.NOW)
+        made = news_home.with_changes(plain, {**self.history("US2Y", "bp", ("2026-12-23", 4.86)), **self.history("KOSPI", "pct", ("2026-12-23", 1.0))}, self.NOW)
         self.assertIn('4.85% <span class="tk-ch" title="Change from Dec 23">-1bp</span> <em>Dec 24</em> <small class="tk-basis">official</small>', made)
         self.assertIn('5,246.43 <span class="tk-ch">+0.4%</span> <em>Dec 24</em>', made)  # its own number, never a second one
         self.assertIn("4,000 <em>Dec 24</em>", made)
@@ -133,7 +165,7 @@ class PriceChanges(unittest.TestCase):
             root = Path(tmp)
             self.assertEqual(news_home.load_history(root), {})
             (root / "data").mkdir()
-            for text in ("", "[]", '{"series": [3]}', '{"series": [{"label": "US2Y", "unit": "bp", "history": [{"date": "x", "value": null}]}]}'):
+            for text in ("", "[]", "{}", '{"series": 4}', '{"series": [3]}', '{"series": [{"label": "US2Y"}]}'):
                 (root / "data/snapshot_history.json").write_text(text, encoding="utf-8")
                 self.assertEqual(news_home.load_history(root), {}, text)
 
