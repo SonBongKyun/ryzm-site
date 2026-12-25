@@ -24,6 +24,16 @@ class Briefs(unittest.TestCase):
         self.assertIsNone(g.contents(made))
         self.assertIsNone(g.contents("<p>No brief</p>"))
 
+    def test_only_a_long_article_gets_the_list_and_only_from_its_own_text(self):
+        text = "".join("<h2>Part %d</h2><p>%s</p>" % (i, "word " * 200) for i in range(4))
+        page = '<article><h1>T</h1><div class="prose">%s</div>\n<section class="close-next"><h2>Read next</h2></section></article><h2>Get RYZM by email</h2>'
+        made = g.contents(page % text, g.PROSE, g.LONG)
+        self.assertEqual(made.count("<li>"), 4)
+        self.assertIn("<h2>Read next</h2>", made)
+        self.assertLess(made.index('class="toc"'), made.index(g.PROSE))
+        self.assertIsNone(g.contents(page % text.replace("word ", ""), g.PROSE, g.LONG))
+        self.assertIsNone(g.contents(page % (g.PROSE + text), g.PROSE, g.LONG))
+
     def test_a_claim_is_numbered_only_when_it_is_certain(self):
         made, missed = g.mark_claims(BRIEF, [["Won's rate is 5%", 2, 1], ["Won", 1], ["not there", 1], ["Won is firm", 9]])
         self.assertIn('Won\'s rate is 5%<sup class="cite"><a href="#source-2" aria-label="Source 2">2</a></sup><sup', made)

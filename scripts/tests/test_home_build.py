@@ -70,8 +70,13 @@ class HomeBuild(unittest.TestCase):
         tree = html5lib.parse(archive, namespaceHTMLElements=False)
         self.assertIn('href="/assets/css/home.css"', archive)
         self.assertIn('href="/assets/css/palette.css"', archive)
-        articles = tree.findall(".//div[@class='feed']/article")
-        self.assertGreater(len(articles), 0)
+        latest = tree.findall(".//div[@class='feed']/article")
+        self.assertGreater(len(latest), 0)
+        months = sorted(self.root.glob("updates/*/index.html"), reverse=True)
+        articles = [card for path in months for card in html5lib.parse(path.read_text(encoding="utf-8"), namespaceHTMLElements=False).findall(".//div[@class='feed']/article")]
+        named = [card.attrib.pop("id") for card in articles]  # the address of each card is the second addition
+        self.assertEqual(len(set(named)), len(cards))
+        self.assertEqual([card.get("id") for card in latest], named[:len(latest)])  # the latest days are the top of the same list
         _, cards = validate_document(topics.retag(self.source))  # only the Korea topic may change
         for card in articles:  # the one addition: a link to the publisher
             for link in card.findall(".//p[@class='n-orig']"):
@@ -79,6 +84,11 @@ class HomeBuild(unittest.TestCase):
                 next(node for node in card.iter() if link in list(node)).remove(link)
         texts = lambda card: (card.attrib, [t for t in card.itertext() if t.strip()])  # noqa: E731
         self.assertEqual([texts(c) for c in cards], [texts(c) for c in articles])
+        for path in months:
+            page = path.read_text(encoding="utf-8")
+            self.assertNotIn('href="https://www.saveticker', page)
+            self.assertIn('<link rel="canonical" href="https://ryzm.app/updates/%s/">' % path.parent.name, page)
+            self.assertIn('"position": 3', page)
         self.assertNotIn('href="https://www.saveticker', archive)
         self.assertNotIn("<style>", home.split("</head>")[0])
         self.assertNotIn("saveticker", home)
@@ -285,7 +295,7 @@ class HomeBuild(unittest.TestCase):
                              encoding="utf-8")
         build(self.root)
         self.assertEqual(count(self.page.read_text(encoding="utf-8")), original)
-        self.assertEqual((self.root / "updates/index.html").read_text(encoding="utf-8").count(card), 100)
+        self.assertEqual((self.root / "updates/index.html").read_text(encoding="utf-8").count("<h3>Example</h3></article>"), 100)
 
     def test_changed_boundaries_fail_before_overwriting_the_page(self):
         source = self.source.replace('id="feed-status"', 'id="other"')

@@ -1,7 +1,7 @@
 """Build the deploy copy only. Publishers keep every row and card in the source index.
 
 index.html becomes the news-first home (news_home.py). The Feed cards move to
-/updates/, a crawlable HTML page. The recap and the framework notes of the source
+/updates/ (the latest days) and /updates/2026-12/ (one page a month, updates_pages.py). The recap and the framework notes of the source
 page move to /briefs/ and /articles/frameworks/, the market read to /tools/.
 
 The Tools page (/tools/) is written here too, from the home calendar and the
@@ -22,6 +22,7 @@ import reading_aids
 import site_chrome
 import topics
 import update_ticker
+import updates_pages
 
 
 FEED = '<div class="feed">'
@@ -40,7 +41,8 @@ TOOLS_DESCRIPTION = ("RYZM market tools in one place: the Regime Dial, the Price
                      "and the public ledger of past readings.")
 
 
-def page_metadata(url, title, description, crumb):
+def page_metadata(url, title, description, crumb, parent=None):
+    """parent: (name, address) of the page between Home and this one."""
     collection = {
         "@context": "https://schema.org", "@type": "CollectionPage",
         "@id": url, "url": url, "name": title, "description": description,
@@ -51,8 +53,8 @@ def page_metadata(url, title, description, crumb):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "@id": url + "#breadcrumb",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": crumb, "item": url},
+            {"@type": "ListItem", "position": n, "name": name, "item": item}
+            for n, (name, item) in enumerate([("Home", SITE + "/"), *([parent] if parent else []), (crumb, url)], 1)
         ],
     }
     return f"""<title>{title}</title>
@@ -247,6 +249,49 @@ def tools_main(home, state, root):
 </script>"""
 
 
+SEARCH = """<label class="n-search feed-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+<span class="sr-only">%s</span><input type="search" id="feed-q" placeholder="%s" autocomplete="off"></label>"""
+
+
+def updates_page(meta, styles, bottom, title, lead, search, filters, feed, *, menu="", days="", onward="", month=""):
+    return shell(meta, styles, site_chrome.header("feed"), f"""<div id="feed" class="tab-section tab-active"{month}>
+{site_chrome.tabs("feed", "All updates")}
+<h1>{title}</h1>
+<p class="feed-lead">{lead}</p>
+{menu}{SEARCH % (search, search)}
+{filters}{days}<p class="feed-count" id="feed-count" role="status" hidden></p>
+{feed}
+{onward}</div>""", bottom, body_class=' class="tab-mode"',
+        scripts="""<script src="/assets/js/refresh.js" defer></script>
+<noscript><style>.feed-filters, .feed-search { display: none; }</style></noscript>""")
+
+
+def write_updates(root, feed, filters, styles, bottom):
+    """/updates/ with the latest days and one page for every month. A list that cannot be split stays whole on /updates/."""
+    lead = "Most items name the outlet that reported them. Where we have the publisher's address, the item links to the original."
+    home = root / "updates"
+    home.mkdir(exist_ok=True)
+    cards, split = updates_pages.read(feed)
+    groups = updates_pages.months(cards)
+    latest = updates_pages.latest(cards)
+    extra = {"menu": updates_pages.month_menu(groups) + "\n", "onward": updates_pages.onward(groups, latest)} if split else {}
+    (home / "index.html").write_text(updates_page(
+        page_metadata(URL, TITLE, DESCRIPTION, "Market updates"), styles, bottom, "Market updates", lead, "Search all updates",
+        filters, updates_pages.feed(latest) if split else feed, **extra), encoding="utf-8", newline="\n")
+    for month, own in groups.items():
+        name, url = updates_pages.name(month), URL + month + "/"
+        (home / month).mkdir(exist_ok=True)
+        (home / month / "index.html").write_text(updates_page(
+            page_metadata(url, "Market updates, %s | RYZM" % name, "Every RYZM market update from %s: headlines, sources and analysis on rates, funding, FX and Korea." % name,
+                          name, ("Market updates", URL)),
+            styles, bottom, 'Market updates <span class="feed-when">%s</span>' % name, "%d updates, newest first. Times are KST." % len(own), "Search %s" % name,
+            filters, updates_pages.feed(own), menu=updates_pages.month_menu(groups, month) + "\n", days=updates_pages.day_menu(own),
+            onward=updates_pages.onward(groups, own, month), month=' data-month="%s"' % month), encoding="utf-8", newline="\n")
+    sitemap = root / "sitemap.xml"
+    if groups and sitemap.is_file():
+        sitemap.write_text(updates_pages.sitemap(sitemap.read_text(encoding="utf-8"), groups), encoding="utf-8", newline="\n")
+
+
 def build(root):
     page = root / "index.html"
     archive = root / "updates/index.html"
@@ -275,30 +320,16 @@ def build(root):
     bottom = page_bottom(home)
     state = json.loads((root / "data/dashboard_state.json").read_text(encoding="utf-8"))
 
-    updates = shell(
-        page_metadata(URL, TITLE, DESCRIPTION, "Market updates"), page_styles, site_chrome.header("feed"),
-        f"""<div id="feed" class="tab-section tab-active">
-{site_chrome.tabs("feed", "All updates")}
-<h1>Market updates</h1>
-<p class="feed-lead">Most items name the outlet that reported them. Where we have the publisher's address, the item links to the original.</p>
-<label class="n-search feed-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
-<span class="sr-only">Search all updates</span><input type="search" id="feed-q" placeholder="Search all updates" autocomplete="off"></label>
-{filters}<p class="feed-count" id="feed-count" role="status" hidden></p>
-{feed}
-</div>""", bottom, body_class=' class="tab-mode"',
-        scripts="""<script src="/assets/js/refresh.js" defer></script>
-<noscript><style>.feed-filters, .feed-search { display: none; }</style></noscript>""")
     tools = shell(page_metadata(SITE + TOOLS, TOOLS_TITLE, TOOLS_DESCRIPTION, "Tools"), page_styles,
                   site_chrome.header("tools"), tools_main(home, state, root), bottom,
                   scripts='<script src="/assets/js/rail.js" defer></script>')
     news = landing(before, after, news_home.render(home, state, news_home.load_picks(root),
                                                    feed.count('<article class="card"'), news_home.load_history(root)), bottom)
-    archive.parent.mkdir(exist_ok=True)
+    write_updates(root, feed, filters, page_styles, bottom)
     hub.parent.mkdir(exist_ok=True)
     news_home.place_moved_sections(root, home)
     hub.write_text(tools, encoding="utf-8", newline="\n")
     sheet.write_text(css, encoding="utf-8", newline="\n")
-    archive.write_text(updates, encoding="utf-8", newline="\n")
     close_ending.end_closes(root)
     reading_aids.apply(root, state)
     page_guides.apply(root)
