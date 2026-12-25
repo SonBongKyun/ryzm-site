@@ -160,7 +160,9 @@
     }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var nodes = doc.querySelectorAll('#feed .feed > [id]');
-      if (!doc.querySelector('#feed[data-month="' + next.dataset.month + '"] .feed > .card')) throw new Error('Missing updates');
+      var cards = doc.querySelectorAll('#feed[data-month="' + next.dataset.month + '"] .feed > .card[id]').length;
+      var size = doc.querySelector('.feed-months [aria-current] span');  // the page says how many updates it holds
+      if (!cards || !size || cards !== +size.textContent) throw new Error('Missing updates');
       var more = document.createDocumentFragment();
       nodes.forEach(function (node) { if (!document.getElementById(node.id)) { node.classList.add('is-older'); more.appendChild(node); } });
       feed.appendChild(more);
@@ -170,6 +172,7 @@
       filter();
       if (!held || state === 'loading') return;
       held = false;
+      if (document.activeElement && document.activeElement !== document.body) return;  // the reader went on, to the search box for example
       count.tabIndex = -1;  // the button that was pressed is gone, so the keyboard stays at the new text
       (count.querySelector('button') || count).focus();
     });

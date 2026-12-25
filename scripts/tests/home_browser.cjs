@@ -307,7 +307,7 @@ async function checkHome(browser, width) {
   if (more) await page.waitForURL(/\/updates\/\d{4}-\d\d\/#d-/);
   const linked = new URL(page.url()).hash;
   if (more) await page.waitForFunction(id => { const top = document.querySelector(id).getBoundingClientRect().top; return top >= 0 && top < innerHeight / 2; }, linked);
-  let old;
+  let old, oldId;
   for (const [href, size] of months) {
     await page.goto(href);
     assert.equal(await page.locator('.feed .card').count(), size, href);
@@ -315,13 +315,15 @@ async function checkHome(browser, width) {
     const box = await page.locator('.feed-months [aria-current]').boundingBox();
     assert(box.x >= 0 && box.x + box.width <= width, 'the open month is on screen');
     old = await page.locator('.feed .card h3').last().innerText();
+    oldId = await page.locator('.feed .card').last().getAttribute('id');
   }
   await page.locator('#feed-q').fill(old);
   await page.locator('#feed-count a').click();
   await page.waitForURL(/\/updates\/\?q=/);
-  await page.locator('.feed .card:visible h3').first().waitFor();
-  assert((await page.locator('.feed .card:visible h3').allInnerTexts()).every(text => text === old));
-  assert.equal(await page.locator('.feed-day:visible').count(), 1);
+  await page.locator('#' + oldId).waitFor();
+  const found = await page.locator('.feed .card:visible').evaluateAll(nodes => nodes.map(n => n.textContent.toLowerCase()));
+  assert(found.every(text => text.includes(old.toLowerCase())));
+  assert(await page.locator('.feed-day:visible').count() <= found.length, 'a day without a match keeps no heading');
   assert.equal(await page.locator('.feed-onward:visible').count(), 0);
   await page.locator('#feed-q').fill('');
   assert.equal(await page.locator('.feed .card:visible').count(), cards.length);
@@ -338,9 +340,15 @@ async function checkHome(browser, width) {
   await page.locator('#feed-count button').waitFor();
   assert.match(await page.locator('#feed-count').innerText(), /did not load/);
   await page.unroute('**/updates/20*/');
+  await page.route('**/updates/20*/', async route => {  // a page that lost an update is not a searched month
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/<article class="card[^]*?<\/article>/, '') });
+  });
   await page.locator('#feed-count button').click();
-  await page.locator('.feed .card:visible h3').first().waitFor();
-  assert((await page.locator('.feed .card:visible h3').allInnerTexts()).every(text => text === old));
+  await page.waitForFunction(() => /did not load/.test(document.getElementById('feed-count').textContent));
+  await page.unroute('**/updates/20*/');
+  await page.locator('#feed-count button').click();
+  await page.locator('#' + oldId).waitFor();
   }
 
   // A long article: one closed line on a phone, an open list on a wide screen, and links that reach their section.
