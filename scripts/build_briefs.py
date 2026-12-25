@@ -440,9 +440,9 @@ def _subscribe_block(uid):
     return """<aside class="subscribe" aria-label="Email subscription">
   <div class="subscribe-inner">
     <div>
-      <div class="sub-kicker">Free market brief</div>
-      <h2>Get RYZM by email</h2>
-      <p>Korea Bridge analysis, US dollar funding mechanics, and RYZM frameworks. By email. Free.</p>
+      <div class="sub-kicker">RYZM on Substack</div>
+      <h2>Get RYZM's stories by email</h2>
+      <p>True stories from history, science and the markets, told from Korea. Free.</p>
     </div>
     <div class="sub-box">
       <form class="sub-form" data-provider="substack" action="%s" method="get" target="_blank">
@@ -450,7 +450,7 @@ def _subscribe_block(uid):
         <input type="email" id="%s" name="email" placeholder="you@example.com" autocomplete="email" required>
         <button type="submit">Subscribe free on Substack</button>
       </form>
-      <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
+      <p class="sub-status">Sent by email via Substack. Free, unsubscribe anytime.</p>
     </div>
   </div>
 </aside>""" % (SUBSTACK_ACTION, uid, uid)
@@ -918,7 +918,7 @@ def write_index(briefs):
     idx_title = "Briefs · RYZM"
     idx_desc = (
         "Korea Bridge briefs connect US rates, dollar liquidity and FX flows to Korean markets, "
-        "policy and corporate earnings. Get new briefs as they publish."
+        "policy and corporate earnings. New briefs run here and in RSS."
     )
     head, tail = _prepare_shell(idx_url, idx_title, idx_desc, "/og-image.png", og_type="website")
     cards = []
@@ -983,7 +983,7 @@ def write_index(briefs):
       <p class="dispatch-lead">RYZM connects US rates, dollar liquidity and FX flows to Korean markets, policy and corporate earnings. Each brief examines a market assumption and what could overturn it.</p>
     </div>
     <section class="dispatch-box">
-      <h2>Get new briefs by email when they publish.</h2>
+      <h2>Get RYZM's stories by email</h2>
       %s
     </section>
   </header>
@@ -998,7 +998,7 @@ def write_index(briefs):
 </main>""" % (
         site_chrome.tabs_for(idx_url),
         subscribe_form("sub-email-briefs-top", placeholder="you@example.com", button=site_chrome.SUBSCRIBE,
-                       note="Free via Substack. Unsubscribe anytime."),
+                       note="True stories from history, science and the markets, free via Substack. New briefs are published on this page and in the RSS feed, not by email."),
         list_html,
         _subscribe_block("sub-email-briefs-idx"),
         json.dumps(idx_ld, ensure_ascii=False).replace("</", "<\\/"),

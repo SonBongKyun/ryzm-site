@@ -164,9 +164,9 @@ def build_page():
 <aside class="subscribe" aria-label="Email subscription">
   <div class="subscribe-inner">
     <div>
-      <div class="sub-kicker">Free market brief</div>
-      <h2>Get RYZM by email</h2>
-      <p>New frameworks and the latest key changes in US rates, dollar funding, FX and Korea. By email. Free.</p>
+      <div class="sub-kicker">RYZM on Substack</div>
+      <h2>Get RYZM's stories by email</h2>
+      <p>True stories from history, science and the markets, told from Korea. Free.</p>
     </div>
     <div class="sub-box">
     <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
@@ -174,7 +174,7 @@ def build_page():
       <input type="email" id="sub-email-regime" name="email" placeholder="you@example.com" autocomplete="email" required>
       <button type="submit">Subscribe free on Substack</button>
     </form>
-    <p class="sub-status">Sent by email via Substack. Free, unsubscribe any time.</p>
+    <p class="sub-status">Sent by email via Substack. Free, unsubscribe anytime.</p>
     </div>
   </div>
 </aside>

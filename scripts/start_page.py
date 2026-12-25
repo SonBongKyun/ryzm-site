@@ -68,7 +68,7 @@ def body(form):
       <p class="dispatch-lead">Frameworks, not forecasts. Korea as the early signal. RYZM explains how US rates, dollar funding and FX move through global markets. This page shows where to begin and how to read what you see.</p>
     </div>
     <section class="dispatch-box">
-      <h2>Get new briefs by email</h2>
+      <h2>Get RYZM's stories by email</h2>
       %s
     </section>
   </div>
