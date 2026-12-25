@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "us-chip-export-bill-blackwell-h200-cloud-duv-china",
   "us-close-december-24-2026",
   "ts-lombard-2027-outlook-us-recession-2028-korea",
   "korea-close-december-24-2026",
@@ -91,6 +92,24 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "us-chip-export-bill-blackwell-h200-cloud-duv-china",
+   "path": "/articles/us-chip-export-bill-blackwell-h200-cloud-duv-china/",
+   "title": "New US Chip Controls Would Bar Blackwell From China and Cap H200 at Half of US Volume",
+   "date": "2026-12-25T13:30:00+09:00",
+   "type": "Research Summary",
+   "category": "Equities",
+   "categories": [
+    "Equities",
+    "Korea"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Equities",
+    "Korea Bridge"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-24-2026",
    "path": "/articles/us-close-december-24-2026/",
