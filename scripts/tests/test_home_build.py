@@ -77,13 +77,15 @@ class HomeBuild(unittest.TestCase):
         named = [card.attrib.pop("id") for card in articles]  # the address of each card is the second addition
         self.assertEqual(len(set(named)), len(cards))
         self.assertEqual([card.get("id") for card in latest], named[:len(latest)])  # the latest days are the top of the same list
+        days = [h.get("id") for path in months for h in html5lib.parse(path.read_text(encoding="utf-8"), namespaceHTMLElements=False).findall(".//h2[@class='feed-day']")]
+        self.assertEqual(days, sorted(set(days), reverse=True))
         _, cards = validate_document(topics.retag(self.source))  # only the Korea topic may change
         for card in articles:  # the one addition: a link to the publisher
             for link in card.findall(".//p[@class='n-orig']"):
                 self.assertEqual(link.find("a").get("rel"), "noopener")
                 next(node for node in card.iter() if link in list(node)).remove(link)
-        texts = lambda card: (card.attrib, [t for t in card.itertext() if t.strip()])  # noqa: E731
-        self.assertEqual([texts(c) for c in cards], [texts(c) for c in articles])
+        texts = lambda card: (sorted(card.attrib.items()), [t for t in card.itertext() if t.strip()])  # noqa: E731
+        self.assertEqual(sorted(texts(c) for c in cards), sorted(texts(c) for c in articles))  # a card out of order moves to its day
         for path in months:
             page = path.read_text(encoding="utf-8")
             self.assertNotIn('href="https://www.saveticker', page)
@@ -102,6 +104,20 @@ class HomeBuild(unittest.TestCase):
         build(self.root)
         self.assertEqual(home, self.page.read_text(encoding="utf-8"))
         self.assertEqual(archive, (self.root / "updates/index.html").read_text(encoding="utf-8"))
+
+    def test_updates_that_cannot_be_split_stay_on_one_page(self):
+        self.page.write_text(self.source.replace('<div class="feed">', '<div class="feed"><p>Loose text</p>', 1), encoding="utf-8")
+        build(self.root)
+        archive = (self.root / "updates/index.html").read_text(encoding="utf-8")
+        self.assertEqual(archive.count('<article class="card"'), self.source.count('<article class="card"'))
+        self.assertNotIn("feed-months", archive)
+        self.assertEqual(list(self.root.glob("updates/*/index.html")), [])
+
+    def test_a_second_build_does_not_accept_a_missing_month(self):
+        build(self.root)
+        next(self.root.glob("updates/*/index.html")).unlink()
+        with self.assertRaises(ValueError):
+            build(self.root)
 
     def test_headlines_are_grouped_by_day_in_published_order(self):
         tree = html5lib.parse(self.home(), namespaceHTMLElements=False)

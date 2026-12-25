@@ -2100,7 +2100,7 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
 #feed .feed-day { margin: 22px 0 4px !important; color: var(--text) !important; font: 700 18px/1.4 var(--sans) !important; letter-spacing: 0 !important; scroll-margin-top: 16px; }
 #feed .feed-day:first-child { margin-top: 0 !important; }
 #feed .feed-day[hidden], #feed:not(.is-narrowed) .is-older { display: none !important; }
-#feed.is-narrowed .feed-days { display: none; }
+#feed.is-narrowed .feed-days, #feed.is-narrowed:not([data-month]) .feed-onward { display: none; }
 .feed-onward { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
 .feed-onward a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--gold-2); font: 600 16px/1.3 var(--sans); text-decoration: none; }
 .feed-onward a:hover { border-color: rgba(160,112,30,.6); }
@@ -2123,7 +2123,8 @@ html body .subscribe .sub-status { color: var(--text-muted) !important; opacity:
 .toc a[aria-current] { color: var(--gold-2); font-weight: 600; }
 :is(.brief-body, .prose) h2[id] { scroll-margin-top: 96px; }
 @media (min-width: 721px) { .toc.is-long ol { columns: 2; column-gap: 40px; } .toc li { break-inside: avoid; } }
-@media (min-width: 1600px) {  /* room beside the text: the list stays in view while the page scrolls */
+.toc.is-numbered ol { padding: 0; list-style: none; }  /* the titles carry their own numbers */
+@media (min-width: 1680px) {  /* room beside the text: the list stays in view while the page scrolls */
   article > .toc { position: sticky; top: 104px; float: right; width: 272px; height: 0; margin: 0 -316px 0 0; padding: 0; border: 0; background: none; }
   article > .toc details { max-height: calc(100vh - 140px); padding: 16px 20px 18px; overflow-y: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
   article > .toc ol { columns: 1 !important; font-size: 15px; }

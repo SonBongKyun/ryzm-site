@@ -31,6 +31,11 @@ class Briefs(unittest.TestCase):
         self.assertEqual(made.count("<li>"), 4)
         self.assertIn("<h2>Read next</h2>", made)
         self.assertLess(made.index('class="toc"'), made.index(g.PROSE))
+        self.assertNotIn("is-numbered", made)
+        kept = g.contents(page % text.replace("<h2>Part 1", '<h2 class="x" id="mine">Part 1').replace("<h2>Part 2", '<h2 class="y">Part 2'), g.PROSE, g.LONG)
+        self.assertIn('<a href="#mine">Part 1', kept)
+        self.assertIn('<h2 id="part-2" class="y">', kept)
+        self.assertIn("is-numbered", g.contents(page % text.replace("Part ", "1. Part "), g.PROSE, g.LONG))
         self.assertIsNone(g.contents(page % text.replace("word ", ""), g.PROSE, g.LONG))
         self.assertIsNone(g.contents(page % (g.PROSE + text), g.PROSE, g.LONG))
 

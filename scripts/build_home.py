@@ -274,7 +274,7 @@ def write_updates(root, feed, filters, styles, bottom):
     cards, split = updates_pages.read(feed)
     groups = updates_pages.months(cards)
     latest = updates_pages.latest(cards)
-    extra = {"menu": updates_pages.month_menu(groups) + "\n", "onward": updates_pages.onward(groups, latest)} if split else {}
+    extra = {"menu": updates_pages.month_menu(groups, None, latest) + "\n", "onward": updates_pages.onward(groups, latest)} if split else {}
     (home / "index.html").write_text(updates_page(
         page_metadata(URL, TITLE, DESCRIPTION, "Market updates"), styles, bottom, "Market updates", lead, "Search all updates",
         filters, updates_pages.feed(latest) if split else feed, **extra), encoding="utf-8", newline="\n")
@@ -299,7 +299,8 @@ def build(root):
     sheet = root / "assets/css/home.css"
     home = page.read_text(encoding="utf-8")
     if CSS in home:
-        if not all(path.is_file() and path.stat().st_size for path in (archive, hub, sheet)):
+        months = re.findall(r'href="/(updates/\d{4}-\d\d)/"', archive.read_text(encoding="utf-8")) if archive.is_file() else []
+        if not all(path.is_file() and path.stat().st_size for path in (archive, hub, sheet, *(root / m / "index.html" for m in months))):
             raise ValueError("Incomplete home build. Start from the source index.")
         return
 

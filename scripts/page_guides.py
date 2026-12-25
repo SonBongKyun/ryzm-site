@@ -25,7 +25,7 @@ TOC = """<div class="toc%s" role="navigation" aria-label="On this page">
 <script src="/assets/js/toc.js" defer></script>
 """
 AFTER = ('<section class="close-next"', '<aside class="subscribe"')  # blocks close_ending.py puts below the text
-H2 = re.compile(r"<h2>(.*?)</h2>", re.S)
+H2 = re.compile(r"<h2\b([^>]*)>(.*?)</h2>", re.S)
 TAG = re.compile(r"<[^>]+>")
 CLOSE_HEAD = re.compile(r"<h2>THE CLOSE</h2>", re.I)
 
@@ -69,21 +69,22 @@ def contents(page, body=BODY, words=0):
         return None
     end = min(i for i in (end, *(page.find(after, start) for after in AFTER)) if i > 0)
     text, used = page[start + len(body):end], set(re.findall(r'id="([^"]+)"', page))
-    if words and len(plain(text).split()) < words:
+    if words and len(TAG.sub(" ", text).split()) < words:
         return None
     heads = []
 
     def mark(m):
-        title = TAG.sub("", m[1]).strip()
+        title, own = TAG.sub("", m[2]).strip(), re.search(r'\bid="([^"]+)"', m[1])
         if not title:
             return m[0]
-        name = slug(m[1], used)
+        name = own[1] if own else slug(m[2], used)
         heads.append('<li><a href="#%s">%s</a></li>' % (name, title))
-        return '<h2 id="%s">%s</h2>' % (name, m[1])
+        return m[0] if own else '<h2 id="%s"%s>%s</h2>' % (name, m[1], m[2])
     text = H2.sub(mark, text)
     if len(heads) < 4:
         return None
-    nav = TOC % (" is-long" if len(heads) > 5 else "", len(heads), "\n".join(heads))
+    shape = (" is-long" if len(heads) > 5 else "") + (" is-numbered" if re.search(r">\d+\. ", "".join(heads)) else "")
+    nav = TOC % (shape, len(heads), "\n".join(heads))
     return page[:start] + nav + body + text + page[end:]
 
 

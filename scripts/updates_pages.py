@@ -24,14 +24,16 @@ CARD = re.compile(re.escape(OPEN) + r"(?:(?!<article\b).)*?</article>", re.S)
 
 def read(feed, now=None):
     """([(day, card)], True), newest day first. The page prints no year, so it follows from the card above."""
+    feed = re.sub(r"<!--.*?-->", "", feed, flags=re.S)  # a card inside a note is not on the page
     found = CARD.findall(feed)
-    rest = re.sub(r"<!--.*?-->|\s+", "", CARD.sub("", feed), flags=re.S)
+    rest = re.sub(r"\s+", "", CARD.sub("", feed))
     if not found or len(found) != feed.count("<article") or rest != '<divclass="feed"></div>':
         return [], False
     near = now or datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=9)
     days = []
     for card in found:
-        day = news_home.when(news_home.one(r'class="time">([^<]*)<', card), near - timedelta(days=90))  # the next card is older
+        stamp = news_home.one(r'class="time">\s*([A-Z][a-z]{2} \d{1,2})\b', card)  # the date is enough, whatever the clock says
+        day = news_home.when(stamp + ", 12:00", near - timedelta(days=90))  # the next card is older
         near = day or near
         days.append(day.date() if day else None)
     known = [d for d in days if d]
@@ -47,13 +49,13 @@ def read(feed, now=None):
 def named(cards):
     """Every card gets an address that stays the same: /updates/2026-12/#u-1a2b3c4d5e."""
     seen, out = set(), []
-    for card in cards:
+    for card in reversed(cards):        # the oldest of two equal cards keeps its address when a new one is added
         key = "u-" + hashlib.sha1("|".join(news_home.one(p, card) for p in (r'data-src="([^"]*)"', r'class="time">([^<]*)<', r"<h3>(.*?)</h3>")).encode("utf-8")).hexdigest()[:10]
         while key in seen:
             key += "x"
         seen.add(key)
         out.append(OPEN + ' id="%s"' % key + card[len(OPEN):])
-    return out
+    return out[::-1]
 
 
 def latest(cards):
@@ -89,12 +91,14 @@ def feed(cards):
     return "\n".join(out + ["</div>"])
 
 
-def month_menu(groups, current=None):
-    """The latest days, then one link per month with its number of updates."""
+def month_menu(groups, current=None, shown=()):
+    """The latest days, then one link per month with its number of updates. data-here: the page already shows all of it."""
+    shown = {card for _, card in shown}
     here = ' class="active" aria-current="page"'
     rows = ['<a href="/updates/"%s>Latest days</a>' % ("" if current else here)]
     for month, cards in groups.items():
-        rows.append('<a href="/updates/%s/" data-month="%s"%s>%s <span>%d</span></a>' % (month, month, here if month == current else "", name(month), len(cards)))
+        rows.append('<a href="/updates/%s/" data-month="%s"%s%s>%s <span>%d</span></a>' % (
+            month, month, here if month == current else "", " data-here" if all(card in shown for _, card in cards) else "", name(month), len(cards)))
     return '<div class="feed-months" role="navigation" aria-label="Updates by month">\n%s\n</div>' % "\n".join(rows)
 
 
@@ -129,6 +133,8 @@ def sitemap(text, groups):
     at = re.search(r"<loc>https://ryzm\.app/updates/</loc>.*?</url>", text, re.S)
     if not at:
         return text
+    text = re.sub(r"\n  <url>\s*<loc>https://ryzm\.app/updates/\d{4}-\d\d/</loc>.*?</url>", "", text, flags=re.S)
+    at = re.search(r"<loc>https://ryzm\.app/updates/</loc>.*?</url>", text, re.S)
     rows = "".join("\n  <url>\n    <loc>https://ryzm.app/updates/%s/</loc>\n    <lastmod>%s</lastmod>\n  </url>" % (month, cards[0][0].isoformat())
-                   for month, cards in groups.items() if "/updates/%s/" % month not in text)
+                   for month, cards in groups.items())
     return text[:at.end()] + rows + text[at.end():]

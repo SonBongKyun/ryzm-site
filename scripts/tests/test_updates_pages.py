@@ -30,6 +30,11 @@ class Split(unittest.TestCase):
         self.assertEqual(text.count('class="feed-day"'), 2)
         self.assertIn('<h2 class="feed-day" id="d-2027-01-01">Friday, January 1, 2027</h2>', text)
 
+    def test_the_date_is_enough_and_a_card_inside_a_note_is_not_published(self):
+        cards, whole = u.read(feed(card("Jan 1, 0:01 KST", "A"), "<!-- %s -->" % card("Jan 1, 08:00 KST", "Hidden"), card("Dec 31, 23:59 KST", "B")), NOW)
+        self.assertTrue(whole)
+        self.assertEqual([d for d, _ in cards], [date(2027, 1, 1), date(2026, 12, 31)])
+
     def test_a_list_that_cannot_be_read_stays_whole(self):
         for odd in ('<div class="feed"></div>', feed(card("", "No date at all")), feed(card("Jan 1, 08:00 KST", "A"), "<p>Loose text</p>"),
                     feed(card("Jan 1, 08:00 KST", "A"), '<article class="other">B</article>'), feed(card("Jan 1, 08:00 KST", "A"))[:-20]):
@@ -40,7 +45,7 @@ class Split(unittest.TestCase):
         ids = lambda made: [u.news_home.one(r'id="(u-\w+)"', c) for _, c in u.read(feed(*made), NOW)[0]]  # noqa: E731
         first = ids(old)
         self.assertEqual(len(set(first)), 3)
-        self.assertEqual(ids([card("Jan 2, 08:00 KST", "New"), *old[:2], card("Dec 31, 08:00 KST", "B", "<p>Update</p>")])[1:], first)
+        self.assertEqual(ids([card("Jan 2, 08:00 KST", "New"), old[0], *old[:2], card("Dec 31, 08:00 KST", "B", "<p>Update</p>")])[2:], first)
 
     def test_the_latest_page_ends_with_a_whole_day(self):
         cards, _ = u.read(feed(*[card("Jan 2, 08:00 KST", "n%d" % i) for i in range(u.LATEST - 1)], *[card("Jan 1, 08:00 KST", "o%d" % i) for i in range(5)], card("Dec 31, 08:00 KST", "x")), NOW)
@@ -54,6 +59,7 @@ class Split(unittest.TestCase):
         menu = u.month_menu(groups, "2026-12")
         self.assertIn('data-month="2026-12" class="active" aria-current="page">December 2026 <span>1</span>', menu)
         self.assertEqual(menu.count("aria-current"), 1)
+        self.assertEqual(u.month_menu(groups, None, groups["2027-01"]).count(" data-here"), 1)  # a new month that /updates/ shows in full
         ends = u.onward(groups, groups["2026-12"], "2026-12")
         self.assertIn("/updates/2026-11/", ends)
         self.assertIn("/updates/2027-01/", ends)
@@ -62,6 +68,7 @@ class Split(unittest.TestCase):
         made = u.sitemap(text, groups)
         self.assertEqual(made.count("<loc>"), 4)
         self.assertEqual(u.sitemap(made, groups), made)
+        self.assertEqual(u.sitemap(made, {"2026-12": groups["2026-12"]}).count("<loc>"), 2)
         self.assertEqual(u.sitemap("<urlset></urlset>", groups), "<urlset></urlset>")
 
 
