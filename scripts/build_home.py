@@ -292,7 +292,7 @@ def build(root):
                   site_chrome.header("tools"), tools_main(home, state, root), bottom,
                   scripts='<script src="/assets/js/rail.js" defer></script>')
     news = landing(before, after, news_home.render(home, state, news_home.load_picks(root),
-                                                   feed.count('<article class="card"')), bottom)
+                                                   feed.count('<article class="card"'), news_home.load_history(root)), bottom)
     archive.parent.mkdir(exist_ok=True)
     hub.parent.mkdir(exist_ok=True)
     news_home.place_moved_sections(root, home)

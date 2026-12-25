@@ -19,14 +19,23 @@ from urllib.parse import urlsplit
 
 import color_cards
 import glossary
+from pipeline import common
 
 ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
 FIRST = 20          # rows shown before "Show more headlines"
+BREAK = 5           # RYZM's own blocks stand after this many headlines, so news comes first
 KEY_HOURS = 30      # a pick older than this, against the newest row, is dropped
 FOCUS = ("Rates", "Funding", "FX", "Credit", "Korea", "Policy")
 CATEGORIES = ("Rates", "Funding", "FX", "Credit", "Korea", "Equities", "Tech", "Crypto", "Commodities", "Policy")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 TITLE = "Market news on US rates, dollar funding, FX and Korea"
+# Names a reader may look for. The word is what the search box gets, so the count is what the reader then sees.
+TOPICS = ("Nvidia", "Samsung", "SK hynix", "Micron", "TSMC", "OpenAI", "Apple", "Tesla", "Microsoft", "Google", "Amazon", "Broadcom",
+          "Chips", "China", "Japan", "Taiwan", "Iran", "Israel", "Russia", "Ukraine", "Cuba", "Venezuela", "India", "Canada", "Mexico",
+          "Fed", "ECB", "Bank of Korea", "Bank of Japan", "Treasury", "Pension", "Inflation", "Tariffs", "Jobs", "Oil", "Gold", "Copper", "Bitcoin")
+# A figure with its unit: 24.8%, 25bp, $3.2 billion, 1,480 won
+NUMBER = re.compile(r"(?<![\w.,])(?:[$€£¥]\s?)?\d[\d,]*(?:\.\d+)?(?:%|\s?(?:bps?|percent|percentage points?|million|billion|trillion)\b(?:\s(?:won|yen|yuan|euros?)\b)?|\s(?:won|yen|yuan)\b)"
+                    r"|(?<![\w.,])[$€£¥]\d[\d,]*(?:\.\d+)?(?:(?:bn|tn|m)\b)?")
 
 
 def one(pattern, text, default=""):
@@ -152,6 +161,37 @@ def tag(name):
     return '<span class="n-tag">%s</span>' % name
 
 
+def plain(text):
+    return html.unescape(re.sub(r"<[^>]+>", "", text))
+
+
+def marked(head):
+    """The first two figures of a headline stand out. The words stay as published."""
+    left = 2
+    parts = re.split(r"(<[^>]*>|&#?\w+;)", head)  # never inside a tag or a character code
+    for i in range(0, len(parts), 2):
+        parts[i], made = NUMBER.subn(r'<mark class="num">\g<0></mark>', parts[i], count=left) if left else (parts[i], 0)
+        left -= made
+    return "".join(parts)
+
+
+def topic_row(rows, most=5, least=3):
+    """The names that most of the headlines on this page are about. Each one fills the search box."""
+    texts = [" ".join(plain(r[k]) for k in ("tag", "head", "source")).lower() for r in rows]  # the text news.js searches
+    found = []
+    for i, name in enumerate(TOPICS):
+        word = name.lower()
+        word = word[:-1] if name in ("Chips", "Tariffs") else word
+        hits = sum(word in t for t in texts)
+        # A word that also sits inside other words ("oil" in "turmoil") would fill the list with other stories.
+        if hits >= least and hits == sum(bool(re.search(r"\b" + re.escape(word), t)) for t in texts):
+            found.append((-hits, i, name, word))
+    if not found:
+        return ""
+    return '<div class="n-topics" role="group" aria-label="Names in the news"><b>In the news</b>%s</div>\n' % "".join(
+        '<button type="button" data-q="%s"><span>%s</span> <i>%d</i></button>' % (word, name, -hits) for hits, _, name, word in sorted(found)[:most])
+
+
 def key_card(row, newest):
     stamp = row["clock"] if row["day"] == newest["day"] else row["day"]
     return color_cards.card("#" + row["key"], row["tag"], row["head"], cat=row["tag"], stamp=stamp, note=row["source"])
@@ -159,8 +199,10 @@ def key_card(row, newest):
 
 def list_row(i, row):
     extra = ' class="n-late"' if i >= FIRST else ""
-    line = """<time>%s</time>%s<strong>%s</strong><span class="n-src">%s</span>""" % (
-        row["clock"], tag(row["tag"]), row["head"], row["source"])
+    moment = when(row["stamp"], datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=9))
+    line = """<time%s>%s</time>%s<strong>%s</strong><span class="n-src">%s</span>""" % (
+        ' datetime="%s+09:00"' % moment.strftime("%Y-%m-%dT%H:%M") if moment else "",
+        row["clock"], tag(row["tag"]), marked(row["head"]), row["source"])
     link = original_link(row["id"])
     if not row["more"]:
         if link:
@@ -172,7 +214,8 @@ def list_row(i, row):
 <div class="n-body">%s</div></details></li>""" % (extra, row["key"], row["tag"], line, view, before_view(row["more"], link) if link else row["more"])
 
 
-def day_list(rows):
+def day_list(rows, block=""):
+    """The rows by day, with RYZM's own blocks after the first few."""
     out, day = [], None
     for i, row in enumerate(rows):
         if row["day"] != day:
@@ -180,6 +223,8 @@ def day_list(rows):
             late = " n-late" if i >= FIRST else ""
             out.append('<li class="n-day%s"><h2 data-day="%s">%s</h2></li>' % (late, day, day))
         out.append(list_row(i, row))
+        if block and i == min(BREAK, len(rows)) - 1:
+            out.append('<li class="n-break">\n%s\n</li>' % block)
     return "\n".join(out)
 
 
@@ -212,6 +257,8 @@ def ryzm_strip(home):
         '<a href="%s"><span>%s</span><strong>%s</strong></a>' % (href, label, text) for label, href, text in links)
 
 
+STAR = '<svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>'
+
 # The fixed place beside the prices: it never covers a number. What the dates and the rounding mean opens under it.
 PRICE_ROW = """<div class="n-prices">
 <div class="n-ticker" id="n-ticker" role="region" tabindex="0" aria-label="Market snapshot">%s</div>
@@ -221,6 +268,7 @@ PRICE_ROW = """<div class="n-prices">
 """
 PRICE_LINKS = """<div class="tk-links"><details class="info"><summary aria-label="About dates and rounding">i</summary><div class="info-pop">
 @when@<p><strong>Dates.</strong> SOFR comes out on the next business day, so its date is often one day behind the other official numbers.</p>
+<p><strong>Changes.</strong> The number after a price is its move since the previous reading of the same source. 1bp is 0.01 percentage point.</p>
 <p><strong>Rounding.</strong> Changes here have one decimal. A Market Close keeps the digits of its source, so +0.97% there is +1.0% here.</p>
 @won@<p class="tk-in"><a href="/start/#terms">Glossary</a> <a href="/tools/#sources">Sources</a></p>
 </div></details><p><a href="/start/#terms">Glossary</a><a href="/tools/#sources">Sources</a></p></div>"""
@@ -250,11 +298,56 @@ def quote_basis(ticker):
     return ticker
 
 
-def render(home, state, picks, total):
+def load_history(root):
+    """The daily readings behind the price row, by label. Without the file the prices stand without a change."""
+    try:
+        series = json.loads((root / "data/snapshot_history.json").read_text(encoding="utf-8"))["series"]
+        return {s["label"]: (s["unit"], [(h["date"], float(h["value"])) for h in s["history"]]) for s in series}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def change(label, shown, day, history, now=None):
+    """(text, date before) for the move since the previous reading of the same series, or None when that is unknown."""
+    unit, readings = history.get(label) or (None, [])
+    number = re.search(r"-?\d[\d,]*(?:\.\d+)?", shown)
+    iso = common.label_to_iso(day, (now or datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d"))
+    before = [r for r in readings if iso and r[0] < iso]
+    if unit not in ("bp", "usd_bn", "pct") or not number or not before:
+        return None
+    date, old = max(before)
+    if (datetime.fromisoformat(iso) - datetime.fromisoformat(date)).days > 5 or (unit == "pct" and old <= 0):
+        return None  # a gap in the readings is not a daily move
+    new = float(number[0].replace(",", ""))
+    if unit == "bp":
+        text = "%+dbp" % round((new - old) * 100)
+    elif unit == "pct":
+        text = "%+.1f%%" % ((new / old - 1) * 100)
+    else:
+        text = ("%+.2fbn" if "." in number[0] else "%+.0fbn") % (new - old)
+    return re.sub(r"^[+-](?=[0.]*(?:bp|bn|%)$)", "", text), "%s %d" % (MONTHS[int(date[5:7]) - 1], int(date[8:]))
+
+
+def with_changes(ticker, history, now=None):
+    """Each price with its move since the previous reading. KOSPI brings its own from the price source."""
+    def item(m):
+        own = re.search(r"\s([+-]\d+(?:\.\d+)?%)$", m["value"])
+        if own:
+            move, value = '<span class="tk-ch">%s</span>' % own[1], m["value"][:own.start()]
+        else:
+            found = change(html.unescape(m["label"]), m["value"], m["day"], history, now)
+            if not found:
+                return m[0]
+            move, value = '<span class="tk-ch" title="Change from %s">%s</span>' % (found[1], found[0]), m["value"]
+        return "%s%s %s <em>%s</em>" % (m["start"], value, move, m["day"])
+    return re.sub(r'(?P<start><span class="ticker-item"><strong>(?:<span[^>]*>)?(?P<label>[^<]+)(?:</span>)?</strong> )(?P<value>[^<]+?) <em>(?P<day>[^<]+)</em>', item, ticker)
+
+
+def render(home, state, picks, total, history=None):
     rows = rows_of(home)
     newest = rows[0]
     raw = between(home, "<!-- ticker -->", "<!-- /ticker -->")
-    ticker = quote_basis(raw)
+    ticker = with_changes(quote_basis(raw), history or {})
     used = {r["tag"] for r in rows}
     chips = '<button type="button" class="chip" data-cat="All" aria-pressed="true">All</button>' + "".join(
         '<button type="button" class="chip" data-cat="%s" aria-pressed="false">%s</button>' % (c, c)
@@ -266,31 +359,36 @@ def render(home, state, picks, total):
 """ % ("Regime Dial, last reading" if compass.get("stale") else "Regime Dial now", dial) if dial else ""
     more = ('<button type="button" class="n-more" id="n-more" hidden>Show more headlines</button>'
             if len(rows) > FIRST else "")
+    ours = ryzm_strip(home)
+    side = """<aside class="n-side" aria-label="RYZM">
+%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="696" height="582" alt="RYZM, an illustrated character"><span><strong>Frameworks, not forecasts. <i>Korea as the early signal.</i></strong><em>Meet RYZM</em></span></a>
+</aside>""" % dial_card
+    # On a computer the recap and the brief stand above the list, on a phone after its first headlines (news.css shows one of the two).
+    low = ours.replace('class="n-ours"', 'class="n-ours ours-low"') + "\n" + side if ours else side
     return """<h1 class="sr-only">%s</h1>
-<noscript><style>.n-search,.n-chips{display:none}</style></noscript>
+<noscript><style>.n-tools,.n-chips,.n-topics{display:none!important}.news-home .n-line{padding-right:18px}</style></noscript>
+<p class="n-intro">US rates, the dollar and what they mean for Korea</p>
 %s<div class="n-bar">
 <div class="n-chips" role="group" aria-label="Filter headlines by topic">%s</div>
-<label class="n-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+<div class="n-tools"><label class="n-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
 <span class="sr-only">Search headlines</span><input type="search" id="n-q" placeholder="Search headlines" autocomplete="off"></label>
+<button type="button" class="n-saved" id="n-saved" aria-pressed="false" aria-label="Saved headlines">%s<span class="cnt">0</span></button></div>
 </div>
-<section class="n-keys" aria-labelledby="key-title">
+%s<section class="n-keys" aria-labelledby="key-title">
 <div class="n-head"><h2 id="key-title">Key news</h2><p>Updated %s</p></div>
 <div class="keys">
 %s
 </div>
 </section>
 %s
-<aside class="n-side" aria-label="RYZM">
-%s<a class="side-ryzm" href="/about/"><img src="/assets/img/brand/ryzm-card.webp" width="696" height="582" alt="RYZM, an illustrated character"><span><strong>Frameworks, not forecasts. <i>Korea as the early signal.</i></strong><em>Meet RYZM</em></span></a>
-</aside>
 <section aria-label="Latest headlines">
 <ul class="news-list">
 %s
 </ul>
 <p class="n-none" id="n-none" role="status" hidden></p>
 <div class="n-foot">%s<a href="/updates/">All %d updates</a></div>
-</section>""" % (TITLE, PRICE_ROW % (ticker, price_links(raw)) if 'class="ticker-item"><strong>' in ticker else "", chips, newest["stamp"], cards, ryzm_strip(home), dial_card,
-                  day_list(rows), more, total)
+</section>""" % (TITLE, PRICE_ROW % (ticker, price_links(raw)) if 'class="ticker-item"><strong>' in ticker else "", chips, STAR, topic_row(rows), newest["stamp"], cards, ours.replace('class="n-ours"', 'class="n-ours ours-top"'),
+                  day_list(rows, low), more, total)
 
 
 def insert(path, anchor, block, after=False):
