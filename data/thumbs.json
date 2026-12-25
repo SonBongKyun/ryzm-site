@@ -1,6 +1,7 @@
 {
  "_note": "Cards for RYZM originals (Frameworks, Briefs, Articles, Closes, Daily Briefs). Every original gets a dark typography card by itself, so an entry here is optional. Key: the page path. Values: image (an illustration under /assets/img/, 16:10, replaces the card and becomes the page hero), word (card text, \\n for a new line), art (a file name in /assets/img/cards/ without .svg). After a change run python3 scripts/pipeline/thumbs.py.",
  "items": {
+  "/articles/us-chip-export-bill-blackwell-h200-cloud-duv-china/": {"word": "One Door Shut,\nOne Half Open", "art": "gap"},
   "/articles/ts-lombard-2027-outlook-us-recession-2028-korea/": {"word": "Faster, Then\na Cliff", "art": "curve"},
   "/articles/how-the-yield-curve-shapes-global-risk-appetite/": {"word": "The Yield\nCurve", "art": "curve"},
   "/articles/how-dollar-liquidity-drives-asian-markets/": {"word": "Dollar\nLiquidity", "art": "flow"},
