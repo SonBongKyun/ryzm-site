@@ -143,6 +143,7 @@ class PriceChanges(unittest.TestCase):
         self.assertEqual(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), ("2026-09-30", 11.539), now=datetime(2026, 10, 1)), ("+0.09bn", "Sep 29"))
         self.assertIsNone(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), now=datetime(2026, 10, 1)))
         self.assertIsNone(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 0.9), ("2026-12-24", 0.95)))  # two answers for one day
+        self.assertIsNone(self.move("ON RRP", "$1.41bn", "Dec 24", "usd_bn", ("2026-12-23", 0.9), ("2026-12-24", 1.419)))
 
     def test_no_move_has_no_sign(self):
         self.assertEqual(self.move("US2Y", "4.85%", "Dec 24", "bp", ("2026-12-23", 4.85)), ("0bp", "Dec 23"))

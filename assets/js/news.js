@@ -79,12 +79,14 @@
       try { return s && typeof s.id === 'string' && typeof s.head === 'string' && encodeURIComponent(s.head) !== ''; } catch (e) { return false; }
     });
   }
-  var saved = savedList(), dropped = [];
+  var saved = savedList(), added = [], dropped = [];  // the last two: changes that could not be stored yet
   function isSaved(id) { return saved.some(function (s) { return s.id === id; }); }
   function fetchSaved() {  // another tab may have changed it
     var disk = savedList();
-    if (!failed['ryzm-saved']) { saved = disk; dropped = []; return; }
-    disk.forEach(function (s) { if (!isSaved(s.id) && dropped.indexOf(s.id) < 0) saved.push(s); });
+    if (!failed['ryzm-saved']) { added = []; dropped = []; }
+    saved = added.concat(disk.filter(function (s) {
+      return dropped.indexOf(s.id) < 0 && !added.some(function (a) { return a.id === s.id; });
+    }));
   }
   var stars = [];
   function count() {
@@ -104,7 +106,9 @@
       fetchSaved();
       var had = isSaved(item.id);
       saved = saved.filter(function (s) { return s.id !== item.id; });
-      if (had) dropped.push(item.id); else { saved.unshift(item); dropped = dropped.filter(function (id) { return id !== item.id; }); }
+      added = added.filter(function (s) { return s.id !== item.id; });
+      dropped = dropped.filter(function (id) { return id !== item.id; });
+      if (had) dropped.push(item.id); else { saved.unshift(item); added.unshift(item); }
       saved = saved.slice(0, 300);
       keep('ryzm-saved', saved);
       count();  // in the Saved view the row stays until the next step, so a slip can be undone
@@ -163,7 +167,8 @@
     if (details) details.addEventListener('toggle', function () {
       if (!details.open) { if (read.indexOf(row.id) >= 0) quiet(row); return; }
       if (read.indexOf(row.id) >= 0) return;
-      read = readList().filter(function (id) { return read.indexOf(id) < 0; }).concat(read, row.id).slice(-400);  // with what another tab opened
+      var disk = readList();  // with what another tab opened, oldest first
+      read = disk.concat(read.filter(function (id) { return disk.indexOf(id) < 0; }), row.id).slice(-400);
       keep('ryzm-read', read);
     });
   });
@@ -173,7 +178,8 @@
     fetchSaved();
     showArchived();
     count();
-    if (view === 'Saved' && saved.some(function (s) { return !before.some(function (b) { return b.id === s.id; }); })) apply();
+    var same = before.length === saved.length && before.every(function (s) { return isSaved(s.id); });
+    if (view === 'Saved' && !same) apply();
   });
 
   function apply() {

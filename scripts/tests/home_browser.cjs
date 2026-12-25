@@ -109,7 +109,19 @@ async function checkReturn(browser, width) {
   await page.evaluate(() => localStorage.setItem('ryzm-read', JSON.stringify(JSON.parse(localStorage.getItem('ryzm-read')).concat('n-newer'))));
   await page.locator('.news-list summary:visible').nth(3).click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 3);
+  const long = Array.from({ length: 399 }, (_, i) => 'n-old' + i);
+  await other.evaluate(ids => localStorage.setItem('ryzm-read', JSON.stringify(ids)), long);
+  await other.locator('.news-list summary:visible').nth(1).click();
+  await other.waitForFunction(() => JSON.parse(localStorage.getItem('ryzm-read')).length === 400);
+  await page.locator('.news-list summary:visible').nth(5).click();
+  const kept = await page.evaluate(() => new Promise(done => setTimeout(() => done(JSON.parse(localStorage.getItem('ryzm-read'))), 200)));
+  assert(kept.length === 400 && kept.includes(ids[1]) && !kept.includes('n-old0'), 'the oldest go first, never what was just read');
+  await page.locator('#n-saved').click();
+  const listed = await shown.count();
   await other.locator('.star:visible').first().click();
+  await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '1');
+  assert.equal(await shown.count(), listed - 1, 'a star removed in another tab leaves the open Saved view');
+  await page.locator('#n-saved').click();
   await other.close();
   await page.waitForFunction(() => document.querySelector('#n-saved .cnt').textContent === '1');
 
@@ -125,6 +137,9 @@ async function checkReturn(browser, width) {
   await full.evaluate(() => { window.room(); localStorage.setItem('ryzm-saved', JSON.stringify([{ id: 'n-far', head: 'Far' }])); });
   await full.locator('.star:visible').nth(2).click();
   assert.equal(await full.evaluate(() => JSON.parse(localStorage.getItem('ryzm-saved')).length), 3);
+  await full.evaluate(() => localStorage.setItem('ryzm-saved', '[]'));  // all removed in another tab
+  await full.locator('.star:visible').nth(4).click();
+  assert.equal(await full.locator('#n-saved .cnt').innerText(), '1');
   await full.close();
 
   // A row opened from its address stays away after the reader filters it out.
