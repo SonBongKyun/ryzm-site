@@ -363,10 +363,9 @@ def change(label, shown, day, history, now=None):
         text = "%+.1f%%" % ((new / old - 1) * 100)
     elif unit == "usd_bn":
         exact, places = readings.get(today), len(number[0].partition(".")[2])
-        if exact is None and not places or exact is not None and "%.*f" % (places, exact) != number[0]:
-            return None  # only a rounded number, or two sources that do not agree
-        new = new if exact is None else exact  # the row shows $12bn for 11.539
-        text = "%+.2fbn" % (new - old)
+        if exact is None or "%.*f" % (places, exact) != number[0]:
+            return None  # only the rounded number so far, or two sources that do not agree
+        text = "%+.2fbn" % (exact - old)  # the row shows $12bn for 11.539
     else:
         return None
     return re.sub(NO_MOVE, "", text), "%s %d" % (MONTHS[before.month - 1], before.day)

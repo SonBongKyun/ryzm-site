@@ -139,8 +139,9 @@ class PriceChanges(unittest.TestCase):
             self.assertEqual(self.move("USD/KRW", "1,320.0", "Jul 9", "pct", *day, now=datetime(2026, 7, 9), read=read), wanted, read)
 
     def test_on_rrp_uses_the_unrounded_reading(self):
-        self.assertEqual(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 1.415)), ("-0.57bn", "Dec 23"))
+        self.assertEqual(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 1.415), ("2026-12-24", 0.85)), ("-0.57bn", "Dec 23"))
         self.assertEqual(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), ("2026-09-30", 11.539), now=datetime(2026, 10, 1)), ("+0.09bn", "Sep 29"))
+        self.assertIsNone(self.move("ON RRP", "$0.26bn", "Dec 22", "usd_bn", ("2026-12-21", 0.296)))  # -0.04 from rounded numbers, -0.03 in fact
         self.assertIsNone(self.move("ON RRP", "$12bn", "Sep 30", "usd_bn", ("2026-09-29", 11.446), now=datetime(2026, 10, 1)))
         self.assertIsNone(self.move("ON RRP", "$0.85bn", "Dec 24", "usd_bn", ("2026-12-23", 0.9), ("2026-12-24", 0.95)))  # two answers for one day
         self.assertIsNone(self.move("ON RRP", "$1.41bn", "Dec 24", "usd_bn", ("2026-12-23", 0.9), ("2026-12-24", 1.419)))
