@@ -1,6 +1,6 @@
 """Deploy-time guides on long pages. The committed pages stay as the publisher wrote them.
 
-1. Korea Bridge briefs: "On this page" links to every section.
+1. Korea Bridge briefs and long articles: "On this page" links to every section.
 2. Korea Bridge briefs: the claims listed in data/brief_cites.json get the number of their source entry.
    Each claim is [exact words from the brief, entry number, ...]. Words that are not found once are skipped.
 3. Closes: the lines under THE CLOSE as a table. The sentences stay, folded, with their sources and times.
@@ -13,7 +13,20 @@ from pathlib import Path
 import re
 
 BODY = '<div class="brief-body">'
-H2 = re.compile(r"<h2>(.*?)</h2>", re.S)
+PROSE = '<div class="prose">'
+LONG = 700          # words from which an article gets the list
+# Open on a wide screen and one closed line on a phone, set before the first paint. Without a script it is open.
+TOC = """<div class="toc%s" role="navigation" aria-label="On this page">
+<details open><summary>On this page <span>%d sections</span></summary>
+<ol>
+%s
+</ol></details></div>
+<script>matchMedia("(max-width: 720px)").matches && document.querySelector(".toc details").removeAttribute("open")</script>
+<script src="/assets/js/toc.js" defer></script>
+"""
+AFTER = ('<section class="close-next"', '<aside class="subscribe"')  # blocks close_ending.py puts below the text
+ID = re.compile(r"""\sid=(["'])([^"']+)\1""")
+H2 = re.compile(r"<h2\b([^>]*)>(.*?)</h2>", re.S)
 TAG = re.compile(r"<[^>]+>")
 CLOSE_HEAD = re.compile(r"<h2>THE CLOSE</h2>", re.I)
 
@@ -49,24 +62,31 @@ def slug(title, used):
     return name
 
 
-def contents(page):
-    """The brief with an id on every section and the list of sections above the text, or None."""
-    start = page.find(BODY)
+def contents(page, body=BODY, words=0):
+    """The page with an id on every section and the list of sections above the text, or None for a short page."""
+    start = page.find(body)
     end = page.find("</article>", start)
-    if start < 0 or end < 0 or 'class="toc"' in page:
+    if page.count(body) != 1 or end < 0 or 'class="toc' in page:
         return None
-    text, used = page[start + len(BODY):end], set(re.findall(r'id="([^"]+)"', page))
+    end = min(i for i in (end, *(page.find(after, start) for after in AFTER)) if i > 0)
+    text, used = page[start + len(body):end], {name for _, name in ID.findall(page)}
+    if words and len(TAG.sub(" ", text).split()) < words:
+        return None
     heads = []
 
     def mark(m):
-        name = slug(m[1], used)
-        heads.append('<li><a href="#%s">%s</a></li>' % (name, TAG.sub("", m[1]).strip()))
-        return '<h2 id="%s">%s</h2>' % (name, m[1])
+        title, own = TAG.sub("", m[2]).strip(), ID.search(m[1])
+        if not title:
+            return m[0]
+        name = own[2] if own else slug(m[2], used)
+        heads.append('<li><a href="#%s">%s</a></li>' % (name, title))
+        return m[0] if own else '<h2 id="%s"%s>%s</h2>' % (name, m[1], m[2])
     text = H2.sub(mark, text)
     if len(heads) < 4:
         return None
-    nav = '\n<div class="toc" role="navigation" aria-labelledby="toc-title">\n<p id="toc-title">On this page</p>\n<ol>\n%s\n</ol>\n</div>' % "\n".join(heads)
-    return page[:start] + nav.lstrip() + "\n" + BODY + text + page[end:]
+    shape = (" is-long" if len(heads) > 5 else "") + (" is-numbered" if re.search(r">\d+\. ", "".join(heads)) else "")
+    nav = TOC % (shape, len(heads), "\n".join(heads))
+    return page[:start] + nav + body + text + page[end:]
 
 
 def mark_claims(page, claims):
@@ -164,9 +184,9 @@ def load_claims(root):
 
 
 def apply(root):
-    """After the source lists are numbered. Returns (briefs with contents, claims marked, close tables)."""
+    """After the source lists are numbered. Returns (pages with contents, claims marked, close tables)."""
     claims, done = load_claims(root), [0, 0, 0]
-    for path in sorted([*root.glob("briefs/*/index.html"), *root.glob("articles/*-close-*/index.html")]):
+    for path in sorted([*root.glob("briefs/*/index.html"), *root.glob("articles/*/index.html")]):
         try:
             old = path.read_text(encoding="utf-8")
             if path.parent.parent.name == "briefs":
@@ -176,9 +196,12 @@ def apply(root):
                 if mine and 'class="cite"' not in new:
                     new, missed = mark_claims(new, mine)
                     done[1] += len(mine) - len(missed)
-            else:
+            elif "-close-" in path.parent.name:  # a Close opens with its numbers, so it gets no list
                 new = close_table(old) or old
                 done[2] += new != old
+            else:
+                new = contents(old, PROSE, LONG) or old
+                done[0] += new != old
             data = new.encode("utf-8") if new != old else None
         except (OSError, ValueError, KeyError, TypeError, AttributeError):  # one odd page never stops a news deploy
             continue

@@ -298,6 +298,68 @@ async function checkHome(browser, width) {
     const visible = await page.locator('.feed .card:visible').evaluateAll(nodes => nodes.map(n => n.dataset.cat));
     assert.deepEqual(visible, cards.filter(c => cat === 'All' || c === cat));
   }
+  // Older updates: one page a month, days that open, and a search on /updates/ that reads every month.
+  await page.locator('.filter-btn').first().click();
+  const months = await page.locator('.feed-months a[data-month]').evaluateAll(nodes => nodes.map(n => [n.getAttribute('href'), +n.querySelector('span').textContent]));
+  assert(months.length > 0);
+  const more = await page.locator('.feed-onward a').count();  // no older days while the archive is small
+  if (more) await page.locator('.feed-onward a').first().click();
+  if (more) await page.waitForURL(/\/updates\/\d{4}-\d\d\/#d-/);
+  const linked = new URL(page.url()).hash;
+  if (more) await page.waitForFunction(id => { const top = document.querySelector(id).getBoundingClientRect().top; return top >= 0 && top < innerHeight / 2; }, linked);
+  let old, oldId;
+  for (const [href, size] of months) {
+    await page.goto(href);
+    assert.equal(await page.locator('.feed .card').count(), size, href);
+    assert.equal(await page.locator('.feed-months [aria-current]').getAttribute('href'), href);
+    const box = await page.locator('.feed-months [aria-current]').boundingBox();
+    assert(box.x >= 0 && box.x + box.width <= width, 'the open month is on screen');
+    old = await page.locator('.feed .card h3').last().innerText();
+    oldId = await page.locator('.feed .card').last().getAttribute('id');
+  }
+  await page.locator('#feed-q').fill(old);
+  await page.locator('#feed-count a').click();
+  await page.waitForURL(/\/updates\/\?q=/);
+  await page.locator('#' + oldId).waitFor();
+  const found = await page.locator('.feed .card:visible').evaluateAll(nodes => nodes.map(n => n.textContent.toLowerCase()));
+  assert(found.every(text => text.includes(old.toLowerCase())));
+  assert(await page.locator('.feed-day:visible').count() <= found.length, 'a day without a match keeps no heading');
+  assert.equal(await page.locator('.feed-onward:visible').count(), 0);
+  await page.locator('#feed-q').fill('');
+  assert.equal(await page.locator('.feed .card:visible').count(), cards.length);
+  await page.locator('#feed-q').fill('no such words here');
+  await page.waitForFunction(() => /^No update/.test(document.getElementById('feed-count').textContent));
+  await page.locator('#feed-q').fill('');
+  await page.goto('/updates/#main');
+  await page.locator('.filter-btn').nth(1).click();
+  await page.goBack();
+  assert.equal(await page.locator('.filter-btn.active').getAttribute('data-cat'), new URL(page.url()).searchParams.get('topic') || 'All');
+  if (more) {
+  await page.route('**/updates/20*/', route => route.abort());
+  await page.goto('/updates/?q=' + encodeURIComponent(old));
+  await page.locator('#feed-count button').waitFor();
+  assert.match(await page.locator('#feed-count').innerText(), /did not load/);
+  await page.unroute('**/updates/20*/');
+  await page.route('**/updates/20*/', async route => {  // a page that lost an update is not a searched month
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/<article class="card[^]*?<\/article>/, '') });
+  });
+  await page.locator('#feed-count button').click();
+  await page.waitForFunction(() => /did not load/.test(document.getElementById('feed-count').textContent));
+  await page.unroute('**/updates/20*/');
+  await page.locator('#feed-count button').click();
+  await page.locator('#' + oldId).waitFor();
+  }
+
+  // A long article: one closed line on a phone, an open list on a wide screen, and links that reach their section.
+  await page.goto('/articles/how-global-liquidity-affects-semiconductor-stocks/');
+  const contents = page.locator('.toc details');
+  assert.equal(await contents.evaluate(n => n.open), width > 720);
+  if (width <= 720) await contents.locator('summary').click();
+  const last = contents.locator('a').last();
+  await last.click();
+  await page.waitForFunction(id => { const top = document.querySelector(id).getBoundingClientRect().top; return top > 0 && top < innerHeight; }, await last.getAttribute('href'));
+  await page.goto('/');
   await checkDial(page);
   assert.deepEqual(errors, []);
   await page.close();
