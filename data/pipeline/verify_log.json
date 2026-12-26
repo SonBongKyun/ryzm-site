@@ -1,50 +1,50 @@
 {
- "run_id": "20261226T1550",
- "verdicts": [
-  {
-   "claim_id": "9ea060ef72c5",
-   "verdict": "keep",
-   "reason": "Yonhap Dec 24: KOSPI closed up 22.99 points, 0.44 percent, at 5,246.43; institutions bought a net 1.54 trillion won."
-  },
-  {
-   "claim_id": "ce479e8ba52b",
-   "verdict": "keep",
-   "reason": "The Dec 25 Statistics Bureau release shows Tokyo CPI excluding fresh food up 3.1% from a year earlier in December against 2.8% in November."
-  },
-  {
-   "claim_id": "9356c7054af1",
-   "verdict": "keep",
-   "reason": "Korea Customs reported $39.3 billion in chip exports for Dec 1-20, a record for the period, out of $78.9 billion overall, about 49.8%."
-  },
-  {
-   "claim_id": "506c1ebe1759",
-   "verdict": "keep",
-   "reason": "Binance reported BTCUSDT funding of 0.0100% at 16:00 UTC on Dec 25 and 0.001982% at 00:00 UTC on Dec 26."
-  },
-  {
-   "claim_id": "7b2582b7f4fc",
-   "verdict": "keep",
-   "reason": "Binance reported ETHUSDT funding of 0.009266% at 16:00 UTC on Dec 25 and 0.005297% at 00:00 UTC on Dec 26."
-  },
-  {
-   "claim_id": "e8eca8a1e81b",
-   "verdict": "keep",
-   "reason": "The Dec 24 FRED update shows 3.65% on Dec 18, 3.58% on Dec 22 and 3.55% on Dec 23."
-  },
-  {
-   "claim_id": "bf4a8bc81b4e",
-   "verdict": "keep",
-   "reason": "The Dec 23 BEA release reports November PCE inflation of 0.1% monthly and 3.8% annually, with 3.4% excluding food and energy."
-  },
-  {
-   "claim_id": "e8858b7f43a9",
-   "verdict": "keep",
-   "reason": "The Treasury table shows the two-year yield fell from 4.86% to 4.85% and the 10-year rose from 5.03% to 5.04% between Dec 23 and 24."
-  },
-  {
-   "claim_id": "55c74ce5e36a",
-   "verdict": "keep",
-   "reason": "The New York Fed reported SOFR of 4.19% on Dec 23 against 4.17% on Dec 22, with volume of $3,241 billion against $3,255 billion."
-  }
- ]
+  "run_id": "20261226T2251",
+  "verdicts": [
+    {
+      "claim_id": "9ea060ef72c5",
+      "verdict": "keep",
+      "reason": "Yonhap, Dec 24 16:28 KST: up 22.99 points (0.44%) to 5,246.43; institutions net 1.54 trillion won."
+    },
+    {
+      "claim_id": "ce479e8ba52b",
+      "verdict": "keep",
+      "reason": "Statistics Bureau of Japan PDF dated Dec 25: Tokyo 23 wards less fresh food +3.1% in December, +2.8% in November."
+    },
+    {
+      "claim_id": "9356c7054af1",
+      "verdict": "keep",
+      "reason": "Korea Customs Service release of Dec 21: chips $39.3bn, a record for the period, 49.8% of $78.9bn."
+    },
+    {
+      "claim_id": "03c00eeea6f9",
+      "verdict": "keep",
+      "reason": "Binance API: 0.00001982 at 00:00 UTC and 0.00008923 at 08:00 UTC on Dec 26."
+    },
+    {
+      "claim_id": "3b5d4876aac7",
+      "verdict": "keep",
+      "reason": "Binance API: 0.00005297 at 00:00 UTC and -0.00000653 at 08:00 UTC on Dec 26."
+    },
+    {
+      "claim_id": "e8eca8a1e81b",
+      "verdict": "keep",
+      "reason": "FRED table updated Dec 24: 3.55 on Dec 23, 3.58 on Dec 22, 3.65 on Dec 18."
+    },
+    {
+      "claim_id": "bf4a8bc81b4e",
+      "verdict": "keep",
+      "reason": "BEA release of Dec 23: PCE prices +0.1% m/m and +3.8% y/y; excluding food and energy +3.4% y/y."
+    },
+    {
+      "claim_id": "e8858b7f43a9",
+      "verdict": "keep",
+      "reason": "Treasury CSV: 2-year 4.86% to 4.85%, 10-year 5.03% to 5.04%, Dec 23 to Dec 24."
+    },
+    {
+      "claim_id": "55c74ce5e36a",
+      "verdict": "keep",
+      "reason": "New York Fed API: SOFR 4.17% to 4.19%, volume $3,255bn to $3,241bn, Dec 22 to Dec 23."
+    }
+  ]
 }
