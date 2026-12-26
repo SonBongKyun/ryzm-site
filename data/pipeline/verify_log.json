@@ -1,5 +1,5 @@
 {
- "run_id": "20261226T0850",
+ "run_id": "20261226T1550",
  "verdicts": [
   {
    "claim_id": "9ea060ef72c5",
@@ -17,14 +17,14 @@
    "reason": "Korea Customs reported $39.3 billion in chip exports for Dec 1-20, a record for the period, out of $78.9 billion overall, about 49.8%."
   },
   {
-   "claim_id": "8ee8dd19d019",
+   "claim_id": "506c1ebe1759",
    "verdict": "keep",
-   "reason": "Binance reported BTCUSDT funding of 0.005841% at 00:00 UTC and 0.0100% at 08:00 and 16:00 UTC on Dec 25."
+   "reason": "Binance reported BTCUSDT funding of 0.0100% at 16:00 UTC on Dec 25 and 0.001982% at 00:00 UTC on Dec 26."
   },
   {
-   "claim_id": "70a0a2014269",
+   "claim_id": "7b2582b7f4fc",
    "verdict": "keep",
-   "reason": "Binance reported ETHUSDT funding of 0.001103% at 08:00 UTC and 0.009266% at 16:00 UTC on Dec 25."
+   "reason": "Binance reported ETHUSDT funding of 0.009266% at 16:00 UTC on Dec 25 and 0.005297% at 00:00 UTC on Dec 26."
   },
   {
    "claim_id": "e8eca8a1e81b",

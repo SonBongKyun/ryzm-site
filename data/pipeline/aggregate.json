@@ -1,34 +1,36 @@
 {
- "generated_at": "2026-12-26T08:51+09:00",
- "snapshot_stamp": "Dec 26 08:40 KST",
+ "generated_at": "2026-12-26T15:51+09:00",
+ "snapshot_stamp": "Dec 26 15:40 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-26T08:50+09:00",
+   "generated_at": "2026-12-26T15:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-26T08:50+09:00",
+   "generated_at": "2026-12-26T15:50+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-26T08:50+09:00",
+   "generated_at": "2026-12-26T15:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-26T08:50+09:00",
+   "generated_at": "2026-12-26T15:50+09:00",
    "items": 2
   }
  },
- "warnings": [],
+ "warnings": [
+  "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
+ ],
  "compass": {
   "x": -30.1,
   "y": 32.0,
@@ -288,48 +290,6 @@
    "notes": []
   },
   {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.86 bp/8h",
-   "delta": "+0.67 bp/8h (20 sessions)",
-   "priced_in_score": 90.1,
-   "momentum_score": 33.4,
-   "tension_score": 39.6,
-   "claim": "BTC perp funding at 0.86 bp/8h on Dec 25; +0.67 bp/8h over 20 sessions; 90% of its 169-day range.",
-   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-   "published_at": "2026-12-25",
-   "id": "btc_lev",
-   "series_key": "BTCFUND",
-   "group": "Crypto",
-   "orientation": 1,
-   "score_method": "deterministic",
-   "stale": false,
-   "source": "Binance USD-M futures funding history",
-   "lagging": false,
-   "held": false,
-   "z20": 1.62,
-   "z5": 0.87,
-   "delta_value": 0.671,
-   "delta_unit": "level",
-   "sens": {
-    "priced_in_x": 0.35,
-    "priced_in_y": -0.1,
-    "flow_x": 0.4,
-    "flow_y": -0.1
-   },
-   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-   "short": "BTC Lev",
-   "range_pct": 90,
-   "range_label": "169-day",
-   "notes": [
-    {
-     "claim": "Binance’s BTCUSDT perpetual funding rate rose from 0.005841% at 00:00 UTC on December 25, 2026, to 0.0100% at 08:00 UTC and stayed there at 16:00 UTC.",
-     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798156800000&endTime=1798243199999",
-     "published_at": "2026-12-25"
-    }
-   ]
-  },
-  {
    "node_id": "rates_funding",
    "asset_or_theme": "US dollar (DXY)",
    "metric_value": "106.06",
@@ -400,6 +360,48 @@
    "range_pct": 35,
    "range_label": "1-year",
    "notes": []
+  },
+  {
+   "node_id": "rates_funding",
+   "asset_or_theme": "US 2Y Treasury",
+   "metric_value": "4.85%",
+   "delta": "+24 bp (20 sessions)",
+   "priced_in_score": 4.5,
+   "momentum_score": -27.2,
+   "tension_score": 33.4,
+   "claim": "US2Y at 4.85% on Dec 24; +24 bp over 20 sessions; 96% of its 1-year range.",
+   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+   "published_at": "2026-12-24",
+   "id": "us2y",
+   "series_key": "US2Y",
+   "group": "Rates",
+   "orientation": -1,
+   "score_method": "deterministic",
+   "stale": false,
+   "source": "US Treasury daily par yield curve",
+   "lagging": false,
+   "held": false,
+   "z20": 1.22,
+   "z5": 0.38,
+   "delta_value": 24.0,
+   "delta_unit": "bp",
+   "sens": {
+    "priced_in_x": -0.05,
+    "priced_in_y": -0.3,
+    "flow_x": -0.1,
+    "flow_y": -0.35
+   },
+   "read": "Front-end yields carry the policy path. Lower yields price in more easing.",
+   "short": "US 2Y",
+   "range_pct": 96,
+   "range_label": "1-year",
+   "notes": [
+    {
+     "claim": "The two-year US Treasury par yield fell one basis point to 4.85% on December 24, 2026, while the 10-year yield rose one basis point to 5.04%.",
+     "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+     "published_at": "2026-12-24"
+    }
+   ]
   }
  ],
  "editorial": [

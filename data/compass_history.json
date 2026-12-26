@@ -473,6 +473,14 @@
    "y": 32.0,
    "quadrant": "stagflation_defense",
    "recorded_at": "2026-12-26T08:51+09:00"
+  },
+  {
+   "date": "2026-12-24",
+   "snapshot_stamp": "Dec 26 15:40 KST",
+   "x": -30.1,
+   "y": 32.0,
+   "quadrant": "stagflation_defense",
+   "recorded_at": "2026-12-26T15:51+09:00"
   }
  ]
 }

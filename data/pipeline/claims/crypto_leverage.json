@@ -1,30 +1,30 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2026-12-26T08:52+09:00",
+  "generated_at": "2026-12-26T15:52+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.0100%/8h",
-      "delta": "+0.004159 percentage points",
-      "priced_in_score": 90.1,
-      "momentum_score": 33.4,
-      "tension_score": 39.6,
-      "claim": "Binance’s BTCUSDT perpetual funding rate rose from 0.005841% at 00:00 UTC on December 25, 2026, to 0.0100% at 08:00 UTC and stayed there at 16:00 UTC.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798156800000&endTime=1798243199999",
-      "published_at": "2026-12-25"
+      "metric_value": "0.001982%/8h",
+      "delta": "-0.008018 percentage points",
+      "priced_in_score": 42.5,
+      "momentum_score": -1.1,
+      "tension_score": 15.7,
+      "claim": "Binance’s BTCUSDT perpetual funding rate fell to 0.001982% at 00:00 UTC on December 26, 2026, from 0.0100% at 16:00 UTC on December 25.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798214400000&endTime=1798243259999",
+      "published_at": "2026-12-26"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
-      "metric_value": "0.009266%/8h",
-      "delta": "+0.008163 percentage points",
-      "priced_in_score": 67.3,
-      "momentum_score": 8.3,
-      "tension_score": 31.9,
-      "claim": "Binance’s ETHUSDT perpetual funding rate rose from 0.001103% at 08:00 UTC to 0.009266% at 16:00 UTC on December 25, 2026.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798156800000&endTime=1798243199999",
-      "published_at": "2026-12-25"
+      "metric_value": "0.005297%/8h",
+      "delta": "-0.003969 percentage points",
+      "priced_in_score": 75.6,
+      "momentum_score": 6.9,
+      "tension_score": 16.6,
+      "claim": "Binance’s ETHUSDT perpetual funding rate fell to 0.005297% at 00:00 UTC on December 26, 2026, from 0.009266% at 16:00 UTC on December 25.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798214400000&endTime=1798243259999",
+      "published_at": "2026-12-26"
     }
   ]
 }
