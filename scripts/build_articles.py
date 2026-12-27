@@ -910,11 +910,11 @@ CSS = """
 
 # Social and related links shown in every footer. Only verified accounts.
 # The old X account (@Goeun_6121) is suspended; @ryzm6121 is the current one.
-# No RYZM YouTube channel URL has been verified yet; add it here when it is.
 SOCIAL_LINKS = [
     ("X", site_chrome.X_URL),
     ("Bluesky", "https://bsky.app/profile/ryzm.app"),
     ("Substack", "https://ryzm6121.substack.com/"),
+    ("YouTube", "https://www.youtube.com/@ryzm_6121"),
     ("Instagram", "https://www.instagram.com/ryzm_6121/"),
 ]
 
@@ -1164,7 +1164,7 @@ def page(title, desc, canonical, og_type, extra_meta, ld, body,
 
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "RYZM", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
-       "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.instagram.com/ryzm_6121/"]}
+       "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.youtube.com/@ryzm_6121", "https://www.instagram.com/ryzm_6121/"]}
 
 
 def fix_wp_link_text(body):

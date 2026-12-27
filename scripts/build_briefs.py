@@ -43,7 +43,7 @@ ORG_LD = {
     "name": "RYZM",
     "url": SITE + "/",
     "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"},
-    "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.instagram.com/ryzm_6121/"],
+    "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.youtube.com/@ryzm_6121", "https://www.instagram.com/ryzm_6121/"],
 }
 
 TOOLS_RELATED = (
