@@ -25,7 +25,7 @@ class DispatchTests(unittest.TestCase):
             metadata = json.loads(source.split('<script type="application/ld+json">')[1].split('</script>')[0])
             content = source.split('<div class="prose">\n')[1].split('\n    </div>\n  </article>')[0]
             pg = dict(title=metadata["name"], content=content, ready=True, date=metadata["datePublished"],
-                      modified=metadata["dateModified"], URL=metadata["isBasedOn"])
+                      modified=metadata["dateModified"], URL=metadata["url"])
             (out / "about/index.html").write_text(build_articles.render_about(pg, {}), encoding="utf-8")
             with patch.object(build_articles, "ROOT", tmp):
                 build_articles.write_subscribe()
