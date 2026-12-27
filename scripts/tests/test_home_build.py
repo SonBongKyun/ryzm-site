@@ -88,10 +88,10 @@ class HomeBuild(unittest.TestCase):
         self.assertEqual(sorted(texts(c) for c in cards), sorted(texts(c) for c in articles))  # a card out of order moves to its day
         for path in months:
             page = path.read_text(encoding="utf-8")
-            self.assertNotIn('href="https://www.saveticker', page)
+            self.assertNotIn("saveticker", page)
             self.assertIn('<link rel="canonical" href="https://ryzm.app/updates/%s/">' % path.parent.name, page)
             self.assertIn('"position": 3', page)
-        self.assertNotIn('href="https://www.saveticker', archive)
+        self.assertNotIn("saveticker", archive)
         self.assertNotIn("<style>", home.split("</head>")[0])
         self.assertNotIn("saveticker", home)
         self.assertEqual((self.root / "assets/css/home.css").read_text(encoding="utf-8"),

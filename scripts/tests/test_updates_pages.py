@@ -1,6 +1,7 @@
 """The Feed split by month. Fixed text only: publishing never changes these."""
 from datetime import date, datetime
 import unittest
+from unittest import mock
 
 import updates_pages as u
 
@@ -46,6 +47,12 @@ class Split(unittest.TestCase):
         first = ids(old)
         self.assertEqual(len(set(first)), 3)
         self.assertEqual(ids([card("Jan 2, 08:00 KST", "New"), old[0], *old[:2], card("Dec 31, 08:00 KST", "B", "<p>Update</p>")])[2:], first)
+
+    def test_a_card_that_had_an_address_before_keeps_it(self):
+        with mock.patch.object(u, "given", lambda: {"x": "u-0123456789"}):
+            ids = [u.news_home.one(r'id="(u-\w+)"', c) for _, c in u.read(feed(card("Jan 1, 08:00 KST", "A"), card("Jan 1, 07:00 KST", "B").replace('"x"', '"y"')), NOW)[0]]
+        self.assertEqual(ids[0], "u-0123456789")
+        self.assertRegex(ids[1], r"^u-[0-9a-f]{10}$")
 
     def test_the_latest_page_ends_with_a_whole_day(self):
         cards, _ = u.read(feed(*[card("Jan 2, 08:00 KST", "n%d" % i) for i in range(u.LATEST - 1)], *[card("Jan 1, 08:00 KST", "o%d" % i) for i in range(5)], card("Dec 31, 08:00 KST", "x")), NOW)

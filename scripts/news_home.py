@@ -7,7 +7,7 @@ ticker, recap, market read). build_home.py calls this module on the deploy copy:
     place_moved_sections(root, home)  -> recap on /briefs/, framework notes on /articles/frameworks/
 
 Three "Key news" cards lead the page. data/key_news.json holds the ids picked by the
-Breaking publisher ({"ids": ["news_300549"]}); without fresh picks the newest headlines
+Breaking publisher ({"ids": ["n-1a2b3c4d5e"]}, the data-src of a row); without fresh picks the newest headlines
 in RYZM's own fields come first.
 """
 from datetime import datetime, timedelta, timezone
@@ -23,6 +23,7 @@ import glossary
 from pipeline import common, sessions
 
 ROW_RE = re.compile(r'<li\b.*?</li>', re.S)
+WIRE_KEY = re.compile(r"n-[0-9a-f]{10}")  # data-src of a row whose source passes on no public address
 FIRST = 20          # rows shown before "Show more headlines"
 BREAK = 5           # RYZM's own blocks stand after this many headlines, so news comes first
 KEY_HOURS = 30      # a pick older than this, against the newest row, is dropped
@@ -125,7 +126,8 @@ def rows_of(home):
     seen = set()
     for row in rows:
         # The address of a row stays the same when newer stories push it down.
-        key = "n-" + hashlib.sha1((row["id"] or row["stamp"] + row["head"]).encode("utf-8")).hexdigest()[:10]
+        # A row from the news wire already carries this address as its id, never the wire's own link.
+        key = row["id"] if WIRE_KEY.fullmatch(row["id"]) else "n-" + hashlib.sha1((row["id"] or row["stamp"] + row["head"]).encode("utf-8")).hexdigest()[:10]
         while key in seen:
             key += "x"
         seen.add(key)
