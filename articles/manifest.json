@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "td-cowen-2027-data-center-opposition",
   "us-chip-export-bill-blackwell-h200-cloud-duv-china",
   "us-close-december-24-2026",
   "ts-lombard-2027-outlook-us-recession-2028-korea",
@@ -92,6 +93,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "td-cowen-2027-data-center-opposition",
+   "path": "/articles/td-cowen-2027-data-center-opposition/",
+   "title": "TD Cowen: Data Center Opposition Helps the Companies That Already Own Them",
+   "date": "2026-12-27T19:26:00+09:00",
+   "type": "Research Summary",
+   "category": "Equities",
+   "categories": [
+    "Equities"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Equities"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-chip-export-bill-blackwell-h200-cloud-duv-china",
    "path": "/articles/us-chip-export-bill-blackwell-h200-cloud-duv-china/",
