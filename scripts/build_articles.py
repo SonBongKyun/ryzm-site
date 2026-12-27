@@ -64,6 +64,7 @@ import site_chrome  # noqa: E402  (the menu and section tabs)
 
 SITE = "https://ryzm.app"
 WP_SITE = "ryzm9.wordpress.com"
+WP_SOURCES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wp_sources.json")
 API = "https://public-api.wordpress.com/rest/v1.1/sites/%s/posts/" % WP_SITE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "articles")
@@ -1216,8 +1217,6 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
         back_href, back_short, back_long = "/closes/", "All closes", "Back to Market Closes"
     elif not notes and "Frameworks" in (a.get("categories") or []):
         back_href, back_short, back_long = "/articles/frameworks/", "All frameworks", "Back to Frameworks"
-    wp_url = a.get("wp_url") or ""
-    from_wp = bool(wp_url) and WP_SITE in wp_url
     ld_obj = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -1234,8 +1233,6 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
         "author": ORG,
         "publisher": ORG,
     }
-    if from_wp:
-        ld_obj["isBasedOn"] = wp_url
     if "Frameworks" in (a.get("categories") or []):
         ld_obj["genre"] = "Framework Note"
         ld_obj["about"] = [{"@type": "Thing", "name": c} for c in a.get("categories") or [] if c != "Frameworks"]
@@ -1257,12 +1254,6 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
     extra = ('<meta property="article:published_time" content="%s">\n'
              '<meta property="article:modified_time" content="%s">\n' % (a["date"], a["modified"]))
     words = len(plain(a["html"]).split())
-    origin_span = ""
-    if from_wp:
-        origin_span = (
-            '\n    <span>Originally published on <a href="{wp}" rel="noopener" target="_blank">'
-            "ryzm9.wordpress.com</a></span>".format(wp=esc(wp_url))
-        )
     body = """<main>
   <div class="article-wrap">
   <a class="back" href="{back_href}">&larr; {back_short}</a>
@@ -1279,11 +1270,11 @@ def render_article(a, back_href="/articles/", back_short="All articles", back_lo
   </div>{related}{tools}
   {subscribe}
   <div class="origin">
-    <a href="{back_href}">&larr; {back_long}</a>{origin_span}
+    <a href="{back_href}">&larr; {back_long}</a>
   </div>
 </main>""".format(date=a["date"], date_h=fmt_date(a["date"]), type=esc(a["type"]),
                   mins=max(1, round(words / 230)), back_href=back_href, back_short=back_short,
-                  back_long=back_long, origin_span=origin_span,
+                  back_long=back_long,
                   title=esc(a["title"]), content=fix_wp_link_text(a["html"]),
                   cat=('<a class="cat-label" href="%s">%s</a>' % (cat_href(a["category"]), esc(a["category"]))
                        if a.get("category") and a["category"].rstrip("s") != a["type"] else ""),
@@ -1376,7 +1367,6 @@ def render_about(pg, url_map):
         "name": title, "description": desc, "inLanguage": "en-US",
         "datePublished": pg["date"], "dateModified": pg["modified"],
         "isPartOf": {"@id": SITE + "/#website"}, "about": ORG, "publisher": ORG,
-        "isBasedOn": pg["URL"],
     })
     # Keep the original editorial text in its own article for offline rebuilds
     # and build_llms_full. The reader guide must never become its own source.
@@ -1802,7 +1792,7 @@ def load_existing(slug, base=OUT):
     out = {
         "slug": slug, "path": "/articles/%s/" % slug, "title": title,
         "date": ld["datePublished"], "modified": ld["dateModified"],
-        "wp_url": ld.get("isBasedOn") or "",
+        "wp_url": "",
         "type": ld["articleSection"], "desc": ld["description"], "tags": ld.get("keywords") or [],
         "html": s[start:end],
     }
@@ -2873,12 +2863,16 @@ def url_map_from_existing():
                 ex = load_existing(sl, base)
             except (OSError, KeyError, ValueError, AttributeError, json.JSONDecodeError):
                 continue
-            if ex.get("wp_url"):
-                m[norm_url(ex["wp_url"])] = ex["path"]
             m[norm_url(SITE + ex["path"])] = ex["path"]
 
     add_from_manifest(MANIFEST, "/articles/%s/")
     add_from_manifest(NOTES_MANIFEST, "/notes/%s/")
+    # Old WordPress addresses of posts that moved here. ryzm.app is the only
+    # original, so pages no longer name WordPress; this file keeps old links working.
+    if os.path.exists(WP_SOURCES):
+        with open(WP_SOURCES, encoding="utf-8") as f:
+            for wp_path, path in json.load(f).items():
+                m[norm_url("https://%s/%s/" % (WP_SITE, wp_path))] = path
     return m
 
 
@@ -3021,7 +3015,7 @@ def retemplate():
             "ready": True,
             "date": ld.get("datePublished", ""),
             "modified": ld.get("dateModified", ""),
-            "URL": ld.get("isBasedOn") or ld.get("url") or (SITE + "/about/"),
+            "URL": ld.get("url") or (SITE + "/about/"),
         }
         with open(about_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(render_about(about, {}))
