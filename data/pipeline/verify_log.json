@@ -1,5 +1,5 @@
 {
-  "run_id": "20261226T2251",
+  "run_id": "20261228T0850",
   "verdicts": [
     {
       "claim_id": "9ea060ef72c5",
@@ -12,19 +12,19 @@
       "reason": "Statistics Bureau of Japan PDF dated Dec 25: Tokyo 23 wards less fresh food +3.1% in December, +2.8% in November."
     },
     {
-      "claim_id": "9356c7054af1",
+      "claim_id": "030b32a51ae6",
       "verdict": "keep",
-      "reason": "Korea Customs Service release of Dec 21: chips $39.3bn, a record for the period, 49.8% of $78.9bn."
+      "reason": "Yonhap, Dec 27 09:56 KST: SK hynix said it began mass producing the eight-layer 32 GB HBM4E, the first of its kind to enter mass production."
     },
     {
-      "claim_id": "03c00eeea6f9",
+      "claim_id": "85325dc84772",
       "verdict": "keep",
-      "reason": "Binance API: 0.00001982 at 00:00 UTC and 0.00008923 at 08:00 UTC on Dec 26."
+      "reason": "Binance API: 0.00005067 at 08:00 UTC and -0.00001436 at 16:00 UTC on Dec 27."
     },
     {
-      "claim_id": "3b5d4876aac7",
+      "claim_id": "887c2ebb23a1",
       "verdict": "keep",
-      "reason": "Binance API: 0.00005297 at 00:00 UTC and -0.00000653 at 08:00 UTC on Dec 26."
+      "reason": "Binance API: -0.00000121 at 08:00 UTC and 0.00005821 at 16:00 UTC on Dec 27."
     },
     {
       "claim_id": "e8eca8a1e81b",

@@ -1,10 +1,11 @@
 {
  "version": 1,
- "generated_at": "2026-12-26T22:51+09:00",
- "snapshot_stamp": "Dec 26 22:40 KST",
+ "generated_at": "2026-12-28T08:50+09:00",
+ "snapshot_stamp": "Dec 28 08:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [
+  "WARNING series USDKRW: source has no value for 2026-12-25; kept the stored reading",
   "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
  ],
  "series": [
@@ -19,7 +20,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -274,7 +275,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -529,7 +530,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
     {
      "date": "2026-09-28",
@@ -784,7 +785,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -1039,7 +1040,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
     {
      "date": "2026-10-01",
@@ -1293,13 +1294,11 @@
    "available": true,
    "stale": false,
    "lagging": false,
-   "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "held": [
+    "2026-12-25"
+   ],
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
-    {
-     "date": "2026-10-05",
-     "value": 1342.56006
-    },
     {
      "date": "2026-10-06",
      "value": 1343.75
@@ -1535,6 +1534,10 @@
     {
      "date": "2026-12-25",
      "value": 1332.78003
+    },
+    {
+     "date": "2026-12-28",
+     "value": 1333.17004
     }
    ]
   },
@@ -1549,7 +1552,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-26T22:51+09:00",
+   "last_success": "2026-12-28T08:50+09:00",
    "history": [
     {
      "date": "2026-09-30",

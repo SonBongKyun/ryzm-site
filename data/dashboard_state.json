@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-26T22:53+09:00",
- "run_id": "20261226T2251",
- "as_of": "Dec 26 22:40 KST",
+ "generated_at": "2026-12-28T08:51+09:00",
+ "run_id": "20261228T0850",
+ "as_of": "Dec 28 08:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -30.1,
+  "x": -30.6,
   "y": 32.0,
   "rate_pressure": 32.0,
-  "liquidity_flow": -30.1,
-  "angle": 133.3,
-  "magnitude": 43.9,
+  "liquidity_flow": -30.6,
+  "angle": 133.8,
+  "magnitude": 44.3,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-24",
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.305,
+    "change": 2.363,
     "unit": "pct",
-    "end": 106.06,
+    "end": 106.12,
     "end_date": "2026-12-24",
     "base": 103.67,
     "base_date": "2026-11-25",
@@ -125,10 +125,10 @@
    "US2Y": 0.4,
    "US10Y": 0.19,
    "SOFR": 0.1667,
-   "DXY": -0.6915,
+   "DXY": -0.7089,
    "ONRRP": -0.0044
   },
-  "snapshot_stamp": "Dec 26 22:40 KST",
+  "snapshot_stamp": "Dec 28 08:40 KST",
   "prev_needle": {
    "x": -31.3,
    "y": 10.0,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.305,
+    "change": 2.363,
     "unit": "pct",
     "from_date": "2026-11-25",
     "to_date": "2026-12-24",
-    "text": "DXY +2.3% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.4% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "US2Y",
@@ -207,23 +207,23 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,332.80",
-    "delta": "-0.8% (20 sessions)",
+    "metric_value": "1,333.10",
+    "delta": "+0.1% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 91.3,
-    "flow": 7.2,
-    "tension": 11.6,
-    "priced_in_score": 91.3,
-    "momentum_score": 7.2,
-    "tension_score": 11.6,
-    "concentration": 11.6,
-    "disagreement": 11.6,
-    "claim": "USD/KRW at 1,332.80 on Dec 25; -0.8% over 20 sessions; 9% of its 1-year range.",
+    "priced_in": 91.2,
+    "flow": -1.1,
+    "tension": 50.0,
+    "priced_in_score": 91.2,
+    "momentum_score": -1.1,
+    "tension_score": 50.0,
+    "concentration": 50.0,
+    "disagreement": 50.0,
+    "claim": "USD/KRW at 1,333.10 on Dec 28; +0.1% over 20 sessions; 9% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [],
     "source": "Yahoo Finance (KRW=X)",
     "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-    "published_at": "2026-12-25",
+    "published_at": "2026-12-28",
     "score_method": "deterministic",
     "stale": false,
     "held": false,
@@ -302,9 +302,9 @@
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
     "notes": [
      {
-      "claim": "South Korea’s semiconductor exports reached $39.3 billion in the first 20 days of December 2026, a record for that period and nearly half of the country’s $78.9 billion in total exports, according to preliminary customs data.",
-      "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794646",
-      "published_at": "2026-12-21"
+      "claim": "SK hynix said on December 27, 2026, that it had begun mass production of an eight-layer, 32-gigabyte HBM4E memory chip, which Yonhap described as the first of its kind to enter mass production.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261227000500320",
+      "published_at": "2026-12-27"
      }
     ],
     "source": "Yahoo Finance (005930.KS, 000660.KS)",
@@ -362,23 +362,66 @@
     "detail_url": null
    },
    {
+    "id": "btc_lev",
+    "label": "BTC leverage (perp funding)",
+    "short": "BTC Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "0.34 bp/8h",
+    "delta": "+0.73 bp/8h (20 sessions)",
+    "range_label": "171-day",
+    "priced_in": 52.6,
+    "flow": 35.3,
+    "tension": 41.4,
+    "priced_in_score": 52.6,
+    "momentum_score": 35.3,
+    "tension_score": 41.4,
+    "concentration": 41.4,
+    "disagreement": 41.4,
+    "claim": "BTC perp funding at 0.34 bp/8h on Dec 27; +0.73 bp/8h over 20 sessions; 53% of its 171-day range.",
+    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "notes": [
+     {
+      "claim": "Binance’s BTCUSDT perpetual funding rate turned negative at -0.001436% at 16:00 UTC on December 27, 2026, from 0.005067% at 08:00 UTC the same day.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798358400000&endTime=1798387259999",
+      "published_at": "2026-12-27"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2026-12-27",
+    "score_method": "deterministic",
+    "stale": false,
+    "held": false,
+    "lagging": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": 0.35,
+     "priced_in_y": -0.1,
+     "flow_x": 0.4,
+     "flow_y": -0.1
+    },
+    "slot": "analysis:btc_lev",
+    "detail_url": null
+   },
+   {
     "id": "usd",
     "label": "US dollar (DXY)",
     "short": "DXY",
     "group": "FX",
     "node_id": "rates_funding",
-    "metric_value": "106.06",
-    "delta": "+2.3% (20 sessions)",
+    "metric_value": "106.12",
+    "delta": "+2.4% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 94.6,
-    "flow": 31.6,
-    "tension": 37.8,
-    "priced_in_score": 94.6,
-    "momentum_score": 31.6,
-    "tension_score": 37.8,
-    "concentration": 37.8,
-    "disagreement": 37.8,
-    "claim": "DXY at 106.06 on Dec 24; +2.3% over 20 sessions; 95% of its 1-year range.",
+    "priced_in": 95.2,
+    "flow": 32.2,
+    "tension": 38.3,
+    "priced_in_score": 95.2,
+    "momentum_score": 32.2,
+    "tension_score": 38.3,
+    "concentration": 38.3,
+    "disagreement": 38.3,
+    "claim": "DXY at 106.12 on Dec 24; +2.4% over 20 sessions; 95% of its 1-year range.",
     "read": "A firm dollar tightens global funding and reaches Korea through the won.",
     "notes": [],
     "source": "Yahoo Finance (DX-Y.NYB)",
@@ -434,60 +477,17 @@
     },
     "slot": "analysis:sox",
     "detail_url": null
-   },
-   {
-    "id": "us2y",
-    "label": "US 2Y Treasury",
-    "short": "US 2Y",
-    "group": "Rates",
-    "node_id": "rates_funding",
-    "metric_value": "4.85%",
-    "delta": "+24 bp (20 sessions)",
-    "range_label": "1-year",
-    "priced_in": 4.5,
-    "flow": -27.2,
-    "tension": 33.4,
-    "priced_in_score": 4.5,
-    "momentum_score": -27.2,
-    "tension_score": 33.4,
-    "concentration": 33.4,
-    "disagreement": 33.4,
-    "claim": "US2Y at 4.85% on Dec 24; +24 bp over 20 sessions; 96% of its 1-year range.",
-    "read": "Front-end yields carry the policy path. Lower yields price in more easing.",
-    "notes": [
-     {
-      "claim": "The two-year US Treasury par yield fell one basis point to 4.85% on December 24, 2026, while the 10-year yield rose one basis point to 5.04%.",
-      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-      "published_at": "2026-12-24"
-     }
-    ],
-    "source": "US Treasury daily par yield curve",
-    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-    "published_at": "2026-12-24",
-    "score_method": "deterministic",
-    "stale": false,
-    "held": false,
-    "lagging": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": -0.05,
-     "priced_in_y": -0.3,
-     "flow_x": -0.1,
-     "flow_y": -0.35
-    },
-    "slot": "analysis:us2y",
-    "detail_url": null
    }
   ]
  },
  "top_tension": [
   "ig",
+  "krw",
   "kospi",
+  "btc_lev",
   "usd",
   "sox",
-  "us2y",
-  "memory",
-  "krw"
+  "memory"
  ],
  "editorial_items": [
   {
@@ -509,7 +509,7 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -30.1,
+   "x": -30.6,
    "y": 32.0,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -545,29 +545,30 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-26T22:51+09:00",
+    "generated_at": "2026-12-28T08:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-26T22:51+09:00",
+    "generated_at": "2026-12-28T08:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-26T22:51+09:00",
+    "generated_at": "2026-12-28T08:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-26T22:51+09:00",
+    "generated_at": "2026-12-28T08:50+09:00",
     "items": 2
    }
   },
   "warnings": [
+   "WARNING series USDKRW: source has no value for 2026-12-25; kept the stored reading",
    "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
   ],
   "claims_kept": 9,

@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-26T22:51+09:00",
+  "generated_at": "2026-12-28T08:50+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -19,9 +19,9 @@
       "asset_or_theme": "Yen carry (USD/JPY)",
       "metric_value": "3.1% y/y",
       "delta": "+0.3 percentage points from November",
-      "priced_in_score": 81.9,
-      "momentum_score": 21.7,
-      "tension_score": 27.7,
+      "priced_in_score": 82.9,
+      "momentum_score": 20.4,
+      "tension_score": 26.3,
       "claim": "Tokyo consumer prices excluding fresh food rose 3.1% from a year earlier in December 2026, up from 2.8% in November, preliminary Statistics Bureau of Japan data showed.",
       "source_url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
       "published_at": "2026-12-25"
@@ -29,14 +29,14 @@
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": "$39.3 billion",
-      "delta": "Record for Dec 1-20",
+      "metric_value": "32 GB HBM4E",
+      "delta": "Mass production announced Dec 27",
       "priced_in_score": 26.8,
       "momentum_score": 9.9,
       "tension_score": 32.6,
-      "claim": "South Korea’s semiconductor exports reached $39.3 billion in the first 20 days of December 2026, a record for that period and nearly half of the country’s $78.9 billion in total exports, according to preliminary customs data.",
-      "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794646",
-      "published_at": "2026-12-21"
+      "claim": "SK hynix said on December 27, 2026, that it had begun mass production of an eight-layer, 32-gigabyte HBM4E memory chip, which Yonhap described as the first of its kind to enter mass production.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261227000500320",
+      "published_at": "2026-12-27"
     }
   ]
 }
