@@ -35,6 +35,16 @@ class OriginalReports(unittest.TestCase):
         self.assertTrue(made.endswith("</p></article>"))
 
 
+class Addresses(unittest.TestCase):
+    def test_a_wire_row_keeps_the_address_it_had_and_shows_no_link(self):
+        li = '<ul class="breaking-list"><li data-src="%s"><span class="b-time">Dec 20, 09:00 KST</span><span class="tag ink">Tech</span><span class="b-head">H</span></li></ul>'
+        old = news_home.rows_of(li % "https://www.saveticker.com/news#news_1")[0]["key"]
+        self.assertEqual(old, "n-409e6f533f")
+        self.assertEqual(news_home.rows_of(li % old)[0]["key"], old)
+        self.assertEqual(news_home.original_link(old), "")
+        self.assertNotEqual(news_home.rows_of(li % "n-409e6f533fx")[0]["key"], old)
+
+
 class KeyNews(unittest.TestCase):
     def test_picks_lead_then_core_topics_then_newest(self):
         self.assertEqual(news_home.key_rows(ROWS, ["news_2"]), [1, 2, 3])

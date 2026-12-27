@@ -11,6 +11,8 @@ A list this module cannot read stays on /updates/ in one piece, as before. No ca
 from collections import OrderedDict
 from datetime import datetime, timedelta, timezone
 import hashlib
+import json
+from pathlib import Path
 import re
 
 import news_home
@@ -46,11 +48,19 @@ def read(feed, now=None):
     return [(days[i], card) for i, card in zip(order, named([found[i] for i in order]))], True
 
 
+def given():
+    """Addresses that cards had before 2026-12-27, when the wire's links left the page. Posts elsewhere point to some."""
+    try:
+        return json.loads((Path(__file__).resolve().parent.parent / "data/update_addresses.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def named(cards):
     """Every card gets an address that stays the same: /updates/2026-12/#u-1a2b3c4d5e."""
-    seen, out = set(), []
+    seen, out, old = set(), [], given()
     for card in reversed(cards):        # the oldest of two equal cards keeps its address when a new one is added
-        key = "u-" + hashlib.sha1("|".join(news_home.one(p, card) for p in (r'data-src="([^"]*)"', r'class="time">([^<]*)<', r"<h3>(.*?)</h3>")).encode("utf-8")).hexdigest()[:10]
+        key = old.get(news_home.one(r'data-src="([^"]*)"', card)) or "u-" + hashlib.sha1("|".join(news_home.one(p, card) for p in (r'data-src="([^"]*)"', r'class="time">([^<]*)<', r"<h3>(.*?)</h3>")).encode("utf-8")).hexdigest()[:10]
         while key in seen:
             key += "x"
         seen.add(key)

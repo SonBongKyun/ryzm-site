@@ -29,6 +29,11 @@
       "permanent": true
     },
     {
+      "source": "/scripts/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/macro-compass",
       "destination": "/regime-dial/",
       "permanent": true

@@ -44,6 +44,12 @@ class RegressionProperties(unittest.TestCase):
             for word in INTERNAL_SOURCE_WORDS:
                 self.assertNotIn(word, text, f"{p.relative_to(ROOT)}: shows '{word}'")
 
+    def test_no_internal_address_in_what_a_browser_can_read(self):
+        # The page source, stylesheets and data files are public too (operator, 2026-12-27).
+        # The publisher stores an opaque key instead (src_key.py in its own tools).
+        for p in [*html_pages(), *ROOT.glob("assets/**/*.css"), *ROOT.glob("assets/**/*.js"), *ROOT.glob("data/**/*.json")]:
+            self.assertNotRegex(p.read_text(encoding="utf-8").lower(), "saveticker|savepick", p.relative_to(ROOT))
+
     def test_breaking_and_feed_rows_are_unique(self):
         # data-src is the duplicate key used by the publisher; a repeat means a double post.
         rows = re.findall(r'<li data-src="([^"]+)">', self.home)
