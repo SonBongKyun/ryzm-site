@@ -165,8 +165,8 @@ def build_page():
   <div class="subscribe-inner">
     <div>
       <div class="sub-kicker">RYZM on Substack</div>
-      <h2>Get RYZM's stories by email</h2>
-      <p>True stories from history, science and the markets, told from Korea. Free.</p>
+      <h2>Get RYZM by email</h2>
+      <p>A short Monday note on the week in US and Korean markets, plus true stories from history and science. Free.</p>
     </div>
     <div class="sub-box">
     <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">

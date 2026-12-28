@@ -441,8 +441,8 @@ def _subscribe_block(uid):
   <div class="subscribe-inner">
     <div>
       <div class="sub-kicker">RYZM on Substack</div>
-      <h2>Get RYZM's stories by email</h2>
-      <p>True stories from history, science and the markets, told from Korea. Free.</p>
+      <h2>Get RYZM by email</h2>
+      <p>A short Monday note on the week in US and Korean markets, plus true stories from history and science. Free.</p>
     </div>
     <div class="sub-box">
       <form class="sub-form" data-provider="substack" action="%s" method="get" target="_blank">
@@ -983,7 +983,7 @@ def write_index(briefs):
       <p class="dispatch-lead">RYZM connects US rates, dollar liquidity and FX flows to Korean markets, policy and corporate earnings. Each brief examines a market assumption and what could overturn it.</p>
     </div>
     <section class="dispatch-box">
-      <h2>Get RYZM's stories by email</h2>
+      <h2>Get RYZM by email</h2>
       %s
     </section>
   </header>
@@ -998,7 +998,7 @@ def write_index(briefs):
 </main>""" % (
         site_chrome.tabs_for(idx_url),
         subscribe_form("sub-email-briefs-top", placeholder="you@example.com", button=site_chrome.SUBSCRIBE,
-                       note="True stories from history, science and the markets, free via Substack. New briefs are published on this page and in the RSS feed, not by email."),
+                       note="A Monday note on US and Korean markets, plus true stories from history and science, free via Substack. Full briefs are published on this page and in the RSS feed, not by email."),
         list_html,
         _subscribe_block("sub-email-briefs-idx"),
         json.dumps(idx_ld, ensure_ascii=False).replace("</", "<\\/"),

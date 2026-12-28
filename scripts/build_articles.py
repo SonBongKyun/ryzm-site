@@ -941,7 +941,7 @@ FOOTER = """<footer>
     <div class="footer-col" role="navigation" aria-label="Site">
       <div class="footer-h">Site</div>
       <a href="/about/">About</a>
-      <a href="/subscribe/">True stories by email</a>
+      <a href="/subscribe/">RYZM by email</a>
       <a href="/search/">Search</a>
       <a href="/rss.xml">RSS</a>
       <a href="/data/frameworks.json">Frameworks API</a>
@@ -982,8 +982,8 @@ SUBSCRIBE = """<aside class="subscribe" aria-label="Email subscription">
   <div class="subscribe-inner">
     <div>
       <div class="sub-kicker">RYZM on Substack</div>
-      <h2>Get RYZM's stories by email</h2>
-      <p>True stories from history, science and the markets, told from Korea. Free.</p>
+      <h2>Get RYZM by email</h2>
+      <p>A short Monday note on the week in US and Korean markets, plus true stories from history and science. Free.</p>
     </div>
     <div class="sub-box">
     %s
@@ -1371,7 +1371,7 @@ def render_about(pg, url_map):
     # Keep the original editorial text in its own article for offline rebuilds
     # and build_llms_full. The reader guide must never become its own source.
     form = subscribe_form("sub-email", button=site_chrome.SUBSCRIBE,
-                          note="True stories from history, science and the markets. We email each one via Substack as we publish it. Unsubscribe anytime.")
+                          note="A Monday note on US and Korean markets, plus true stories from history and science. We email each one via Substack as we publish it. Unsubscribe anytime.")
     body = """<main>
 <link rel="stylesheet" href="/assets/css/dispatch.css">
 <div class="dispatch about-guide">
@@ -1382,7 +1382,7 @@ def render_about(pg, url_map):
       <p class="dispatch-lead">RYZM is an independent, Korea-based research publication. We track what US rates, dollar funding and FX markets already price in, how those flows reach Korea and which data could change the picture.</p>
     </div>
     <section class="dispatch-box">
-      <h2>Get RYZM's stories by email</h2>
+      <h2>Get RYZM by email</h2>
       {form}
     </section>
   </div>
@@ -1666,6 +1666,7 @@ def update_llms(arts, url_map):
         s = f.read()
     s = patch_links(s, url_map, False)
     s = re.sub(r"^- .*ryzm9\.wordpress\.com.*\n?", "", s, flags=re.M)
+    s = re.sub(r"^- Subscribe \(.*\n?", "", s, flags=re.M)  # its wording follows what the email carries
     for line, after in (("- Regime Dial (live macro regime tool): %s/regime-dial/" % SITE, "- Home: "),
                         ("- Priced-In Bubble Map (cross-market tension tool): %s/priced-in-map/" % SITE, "- Regime Dial (live macro regime tool): "),
                         ("- PRICED IN (ebook): %s/book/priced-in/" % SITE, "- Priced-In Bubble Map (cross-market tension tool): "),
@@ -1673,7 +1674,7 @@ def update_llms(arts, url_map):
                         ("- Daily briefs (full text on this site): %s/notes/" % SITE, "- About: "),
                         ("- Korea Bridge briefs (full text on this site): %s/briefs/" % SITE, "- Daily briefs (full text on this site): "),
                         ("- Regime Ledger (public readings and JSON): %s/regime/" % SITE, "- Daily briefs (full text on this site): "),
-                        ("- Subscribe (free true stories by email, via Substack): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
+                        ("- Subscribe (free emails via Substack: a Monday market note and true stories): %s/subscribe/" % SITE, "- Regime Ledger (public readings and JSON): ")):
         if line not in s:
             s = re.sub(r"^(%s.*)$" % re.escape(after), lambda m: m.group(1) + "\n" + line, s, count=1, flags=re.M)
     lines = ["## Articles", "",
@@ -1895,7 +1896,7 @@ def write_subscribe():
     """In-site subscribe page with the pluggable email form (see SUBSCRIBE_ACTION)."""
     url = SITE + "/subscribe/"
     title = "Subscribe · RYZM"
-    desc = "True stories from history, science and the markets, traced to the original records and told from Korea. Free by email via Substack."
+    desc = "A Monday note on the week in US and Korean markets, plus true stories from history and science, told from Korea. Free by email via Substack."
     ld = jsonld({
         "@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url,
         "name": "Subscribe to RYZM", "description": desc, "inLanguage": "en-US",
@@ -1907,8 +1908,8 @@ def write_subscribe():
   <div class="dispatch-head">
     <div>
       <p class="dispatch-kicker">FREE EMAIL DISPATCH</p>
-      <h1 class="page-title">True stories from history, science and the markets.</h1>
-      <p class="dispatch-lead">Traced to the original records and told from Korea.</p>
+      <h1 class="page-title">The week in markets, plus true stories from history and science.</h1>
+      <p class="dispatch-lead">Markets on Mondays. True stories on other days, traced to the original records and told from Korea.</p>
     </div>
     <div class="dispatch-box sub-page-box">
       %s
@@ -1916,7 +1917,7 @@ def write_subscribe():
   </div>
   <img class="ryzm-art ryzm-art-wide" src="/assets/img/brand/ryzm-writing.webp" width="1400" height="646" loading="lazy" decoding="async" alt="RYZM, an illustrated character, writes in a notebook at a cafe table in the evening">
   <h2>What you get by email</h2>
-  <p>One true story at a time, with its sources at the end. Most come from history and science, some from the markets. Read one first: <a href="https://ryzm6121.substack.com/p/the-king-who-fell-off-his-horse-and" target="_blank" rel="noopener">The King Who Fell Off His Horse and Asked Nobody to Write It Down</a>.</p>
+  <p>On Mondays, a short note on the week in US and Korean markets, with charts and the calendar ahead. On other days, one true story at a time, with its sources at the end. Read one first: <a href="https://ryzm6121.substack.com/p/the-king-who-fell-off-his-horse-and" target="_blank" rel="noopener">The King Who Fell Off His Horse and Asked Nobody to Write It Down</a>.</p>
   <h2>What you read on ryzm.app</h2>
   <p>These stay on the site and are not sent by email. New ones also go to the <a href="/rss.xml">RSS feed</a>.</p>
   <ul class="dispatch-cards">
@@ -1927,12 +1928,12 @@ def write_subscribe():
   <div class="dispatch-notes">
     <section>
       <h2>What we never send</h2>
-      <p>No price targets, trade calls or buy/sell alerts. There is no fixed email schedule.</p>
+      <p>No price targets, trade calls or buy/sell alerts. Never more than a few emails a week.</p>
     </section>
     <section>
       <h2>Free access</h2>
       <dl>
-        <dt>Free</dt><dd>Stories by email, <a href="/regime-dial/">Regime Dial</a> and <a href="/priced-in-map/">Priced-In Map</a>.</dd>
+        <dt>Free</dt><dd>Market note and stories by email, <a href="/regime-dial/">Regime Dial</a> and <a href="/priced-in-map/">Priced-In Map</a>.</dd>
       </dl>
     </section>
   </div>
@@ -1940,7 +1941,7 @@ def write_subscribe():
 </div>
 </main>""" % subscribe_form("sub-email-page", big=True, placeholder="you@example.com",
                             button=site_chrome.SUBSCRIBE,
-                            note="We email each story via Substack as we publish it. Free, unsubscribe anytime.")
+                            note="We email each one via Substack as we publish it, a few a week at most. Free, unsubscribe anytime.")
     out_dir = os.path.join(ROOT, "subscribe")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
@@ -2466,7 +2467,7 @@ def write_membership():
       <div class="tier-name" id="tier-free">Free</div>
       <div class="tier-price">$0</div>
       <ul>
-        <li>True stories by email, via Substack</li>
+        <li>A Monday market note and true stories by email, via Substack</li>
         <li>The live Regime Dial, bubble map and Regime Ledger</li>
         <li>Daily briefs, market closes and framework notes</li>
       </ul>
@@ -2475,7 +2476,7 @@ def write_membership():
   </div>
   <p class="page-lead small tiers-note">No payment is taken on this site. Nothing here is a forecast, signal or investment advice.</p>"""
     _simple_page("membership", "RYZM is free",
-                 "RYZM is free: true stories by email, the live Regime Dial, Priced-In Map and Regime Ledger, daily briefs, market closes and framework notes.",
+                 "RYZM is free: a Monday market note and true stories by email, the live Regime Dial, Priced-In Map and Regime Ledger, daily briefs, market closes and framework notes.",
                  "RYZM is free", "Briefs, market closes, framework notes and the live dashboard are free to read. So is the email.",
                  inner, "Membership")
 
