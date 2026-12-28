@@ -1,9 +1,10 @@
 /* Runs before the page counter.
    ?count=off on any page: this browser is no longer counted. ?count=on counts it again.
-   An email form that is sent is counted as a view of /go/email/<page>. The address is never read. */
+   An email form that is sent is counted as a view of /go/email/<page>. The address is never read.
+   Google Analytics loads from here too, so the same switch turns it off. The /privacy/ page says how it is used. */
 (function () {
   "use strict";
-  var KEY = "ryzm-count", off = false;
+  var KEY = "ryzm-count", off = false, google = null;
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
   function say(text) {
@@ -45,6 +46,38 @@
 
   window.va("beforeSend", function (event) { return optedOut() ? null : plain(event); });
   document.addEventListener("submit", function (e) {
-    if (e.target && e.target.matches && e.target.matches("form.sub-form")) window.va("pageview", { path: "/go/email" + location.pathname });
+    if (e.target && e.target.matches && e.target.matches("form.sub-form")) {
+      window.va("pageview", { path: "/go/email" + location.pathname });
+      if (google && !optedOut()) google("event", "email_form_sent");
+    }
   });
+
+  // Google Analytics: only on the live site, and never for a browser that opted out or sends Global Privacy Control.
+  // No advertising use anywhere, and no cookies in the countries that ask for consent first (EEA, UK, Switzerland).
+  if (location.hostname !== "ryzm.app" || optedOut() || navigator.globalPrivacyControl) return;
+  var ID = "G-4ZZZXBXLS6", ASK_FIRST = ("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH").split(" ");
+  // Only campaign tags stay in an address: no search words, no email address.
+  function bare(address) {
+    try {
+      var kept = new URL(address);
+      Array.from(kept.searchParams.keys()).forEach(function (k) { if (!/^utm_[a-z]+$/.test(k)) kept.searchParams.delete(k); });
+      return kept.origin + kept.pathname + kept.search;
+    } catch (e) { return ""; }
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = google = function () { window.dataLayer.push(arguments); };
+  google("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  google("consent", "default", { analytics_storage: "denied", region: ASK_FIRST });
+  google("js", new Date());
+  google("config", ID, {
+    page_location: bare(location.href), page_referrer: bare(document.referrer),
+    allow_google_signals: false, allow_ad_personalization_signals: false
+  });
+  var tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+  document.head.appendChild(tag);
+  // Opting out in one tab stops the others too.
+  window.addEventListener("storage", function (e) { if (e.key === KEY) window["ga-disable-" + ID] = e.newValue === "off"; });
 })();

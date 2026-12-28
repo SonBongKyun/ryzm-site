@@ -26,6 +26,22 @@ PROSE = '<div class="prose">'
 BLOCKS = "div section article aside header footer ul ol li table blockquote figure details".split()
 COUNTER = '<script defer src="/_vercel/insights/script.js"></script>'
 VISITS = '<script defer src="/assets/js/visits.js"></script>'
+# The counter uses Google Analytics too, so every page links to the notice about it.
+FOOTER_END = '<a href="/data/frameworks.json">Frameworks API</a>'
+PRIVACY = '<a href="/privacy/">Privacy</a>'
+
+
+def with_counter(page):
+    """The finished page: visits.js before the counter, and the privacy link in the footer."""
+    if page.count(COUNTER) == 1 and VISITS not in page:
+        page = page.replace(COUNTER, VISITS + "\n" + COUNTER)
+    if "</footer>" not in page or PRIVACY in page[page.rindex("<footer"):]:
+        return page
+    head, mark, tail = page.rpartition(FOOTER_END)
+    if mark:
+        return head + mark + "\n      " + PRIVACY + tail
+    head, mark, tail = page.rpartition("</footer>")  # another footer: the link still has to be there
+    return head + '  <div class="footer-fine">' + PRIVACY + "</div>\n" + mark + tail
 
 
 def closes(root):
@@ -153,7 +169,8 @@ def count_visits(root):
             page = path.read_text(encoding="utf-8")
         except (OSError, ValueError):
             continue
-        if page.count(COUNTER) == 1 and VISITS not in page:
-            path.write_text(page.replace(COUNTER, VISITS + "\n" + COUNTER), encoding="utf-8", newline="\n")
+        made = with_counter(page)
+        if made != page:
+            path.write_text(made, encoding="utf-8", newline="\n")
             done += 1
     return done

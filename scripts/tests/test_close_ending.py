@@ -1,7 +1,9 @@
 """The end of a Close and the visit counter, on the committed pages and on broken ones."""
+import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -151,6 +153,61 @@ class CloseEnding(unittest.TestCase):
             page = path.read_text(encoding="utf-8")
             self.assertEqual((page.count(VISITS + "\n" + COUNTER), page.count(COUNTER)), (1, 1), path)
         self.assertEqual(close_ending.count_visits(self.root), 0)
+
+    def test_every_counted_page_links_to_the_privacy_notice(self):
+        (self.root / "privacy").mkdir(exist_ok=True)
+        shutil.copy(ROOT / "privacy/index.html", self.root / "privacy/index.html")
+        close_ending.count_visits(self.root)
+        counted = [p for p in self.root.rglob("index.html") if "</footer>" in p.read_text(encoding="utf-8")]
+        self.assertGreater(len(counted), 5)
+        for path in counted:
+            page = path.read_text(encoding="utf-8")
+            footer = page[page.rindex("<footer"):page.rindex("</footer>")]
+            self.assertEqual(footer.count(close_ending.PRIVACY), 1, path)
+        for footer in (close_ending.FOOTER_END, "<p>Another footer</p>"):
+            made = close_ending.with_counter("<head>%s</head><footer>%s</footer>" % (COUNTER, footer))
+            self.assertEqual((made.count(close_ending.PRIVACY), close_ending.with_counter(made)), (1, made))
+        self.assertEqual(close_ending.with_counter("<p>no footer</p>"), "<p>no footer</p>")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required")
+    def test_google_analytics_loads_only_where_the_notice_says(self):
+        run = r"""
+        const fs = require("fs"), vm = require("vm"), code = fs.readFileSync(process.argv[1], "utf8");
+        function visit(address, stored, gpc, referrer) {
+          const added = [], on = {}, store = Object.assign({}, stored);
+          const window = { addEventListener: (name, f) => { on[name] = f; } }, url = new URL(address);
+          const document = { referrer: referrer || "", createElement: () => ({ setAttribute() {} }), body: { appendChild() {} },
+            head: { appendChild: (e) => added.push(e.src) }, addEventListener: (name, f) => { on[name] = f; } };
+          const localStorage = { getItem: (k) => k in store ? store[k] : null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
+          vm.runInNewContext(code, { window, document, localStorage, URL, location: url, history: { replaceState() {} }, navigator: { globalPrivacyControl: gpc } });
+          if (on.submit) on.submit({ target: { matches: () => true } });
+          if (on.storage) on.storage({ key: "ryzm-count", newValue: "off" });
+          return { added, calls: (window.dataLayer || []).map((a) => Array.from(a)), va: window.vaq.map((a) => Array.from(a)[0]),
+            stopped: Object.keys(window).filter((k) => k.startsWith("ga-disable-G-") && window[k]).length };
+        }
+        console.log(JSON.stringify([
+          visit("https://ryzm.app/search/?q=my+secret&topic=fx&email=secret@example.org&utm_source=x#secret", {}, false, "https://ryzm.app/search/?q=older+secret&email=secret@example.org"),
+          visit("https://ryzm.app/?count=off", {}, false), visit("https://ryzm.app/", { "ryzm-count": "off" }, false),
+          visit("https://ryzm.app/", {}, true), visit("http://127.0.0.1:8123/", {}, false), visit("https://ryzm.app/?count=on", { "ryzm-count": "off" }, false)]));
+        """
+        out = subprocess.run(["node", "-e", run, str(ROOT / "assets/js/visits.js")], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(out.returncode, 0, out.stderr[-500:])
+        normal, asked, stored, signal, local, again = json.loads(out.stdout)
+        self.assertEqual((len(normal["added"]), normal["stopped"]), (1, 1))
+        self.assertTrue(normal["added"][0].startswith("https://www.googletagmanager.com/gtag/js?id=G-"))
+        self.assertNotIn("secret", json.dumps(normal["calls"]))
+        self.assertIn("utm_source=x", json.dumps(normal["calls"]))
+        consent = [c[2] for c in normal["calls"] if c[0] == "consent"]
+        self.assertEqual({c[k] for c in consent for k in c if k.startswith("ad_")}, {"denied"})
+        europe = [c for c in consent if "region" in c]
+        self.assertEqual((len(europe), europe[0]["analytics_storage"], len(set(europe[0]["region"]))), (1, "denied", 32))
+        order = [c[0] for c in normal["calls"]]
+        self.assertLess(order.index("consent"), order.index("config"))
+        self.assertEqual(normal["calls"][-1], ["event", "email_form_sent"])
+        for quiet in (asked, stored, signal, local):
+            self.assertEqual((quiet["added"], quiet["calls"]), ([], []))
+            self.assertIn("beforeSend", quiet["va"])
+        self.assertEqual(len(again["added"]), 1)
 
     def test_the_script_never_reads_the_address(self):
         code = (ROOT / "assets/js/visits.js").read_text(encoding="utf-8")

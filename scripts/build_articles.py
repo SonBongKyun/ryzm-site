@@ -1751,7 +1751,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
             urls.append((SITE + cat_href(c), cat_mod, "weekly"))
     urls += [(SITE + "/closes/", newest, "daily"), (SITE + "/archive/", newest, "daily"),
              (SITE + "/search/", today, None), (SITE + "/membership/", today, None),
-             (SITE + "/community-guidelines/", today, None), (SITE + "/start/", today, None),
+             (SITE + "/community-guidelines/", today, None), (SITE + "/privacy/", today, None), (SITE + "/start/", today, None),
              (SITE + "/regime-dial/", today, "daily"), (SITE + "/priced-in-map/", today, "daily"),
              (SITE + "/book/priced-in/", today, None),
              (SITE + "/regime/", today, "daily")]
@@ -2460,6 +2460,31 @@ def write_community_guidelines():
                  inner, "Community guidelines")
 
 
+def write_privacy():
+    inner = """  <div class="prose guide-prose">
+    <h2>How we count visits</h2>
+    <p>RYZM uses two services to see which pages are read and where readers come from.</p>
+    <ul>
+      <li><strong>Vercel Web Analytics.</strong> It counts page views without cookies.</li>
+      <li><strong>Google Analytics.</strong> It sets first-party cookies whose names start with <code>_ga</code> and records the pages you open, the page that sent you here, your rough location, and your browser and device type. If you visit from the European Economic Area, the UK or Switzerland, it sets no cookies and only tells Google that a page was opened.</li>
+    </ul>
+    <p>We use the numbers to decide what to write and what to fix. Google signals and ad personalization are switched off, and RYZM shows no ads. What you type in the site search is removed before a visit is counted.</p>
+    <p>Google explains what it does with this data in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>. The site also loads its fonts from Google Fonts, so your browser contacts Google even when you are not counted.</p>
+    <h2>How to opt out</h2>
+    <ul>
+      <li><a href="/privacy/?count=off" rel="nofollow">Stop counting this browser</a>. This works for both services on ryzm.app. <a href="/privacy/?count=on" rel="nofollow">Count it again</a> if you change your mind.</li>
+      <li>If your browser sends a Global Privacy Control signal, Google Analytics does not load.</li>
+      <li>Google also offers a <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">browser add-on</a> that blocks Google Analytics on every site.</li>
+    </ul>
+    <h2>Email sign-up</h2>
+    <p>The email form sends your address straight to Substack, which stores it and sends the emails. This site does not keep it. We count only that a form was sent. Our Substack page has its own <a href="https://substack.com/privacy" rel="noopener" target="_blank">privacy policy</a>, and we use Google Analytics there too.</p>
+    <p class="small">Last updated December 29, 2026.</p>
+  </div>"""
+    _simple_page("privacy", "Privacy · RYZM",
+                 "How RYZM counts visits with Vercel Web Analytics and Google Analytics, what the cookies do, and how to opt out.",
+                 "Privacy", "What this site records about a visit, and how to switch it off.", inner, "Privacy")
+
+
 def write_membership():
     inner = """  <style>.tiers, .tiers-note { max-width: 920px; padding: 0; } .tiers { grid-template-columns: minmax(0, 460px); }</style>
   <div class="tiers">
@@ -2484,6 +2509,7 @@ def write_membership():
 def write_v2_pages(arts, briefs):
     """Write /closes/, /archive/, /search/, /search-index.json and /data/frameworks.json."""
     write_membership()
+    write_privacy()
     write_community_guidelines()
     for sub, html_out in (("closes", render_closes(arts)), ("archive", render_archive(arts, briefs)),
                           ("search", render_search())):
