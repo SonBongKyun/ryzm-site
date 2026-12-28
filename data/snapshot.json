@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-28T08:50+09:00",
- "snapshot_stamp": "Dec 28 08:40 KST",
+ "generated_at": "2026-12-28T15:50+09:00",
+ "snapshot_stamp": "Dec 28 15:40 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -46,8 +46,8 @@
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,333.1",
-   "value": 1333.1,
+   "display": "1,334.8",
+   "value": 1334.8,
    "unit": "index",
    "date_label": "Dec 28",
    "date": "2026-12-28",
@@ -56,21 +56,21 @@
   },
   "KOSPI": {
    "label": "KOSPI",
-   "display": "5,246.43 +0.4%",
-   "value": 5246.43,
+   "display": "5,141.45 -2.0%",
+   "value": 5141.45,
    "unit": "index",
-   "date_label": "Dec 24",
-   "date": "2026-12-24",
+   "date_label": "Dec 28",
+   "date": "2026-12-28",
    "source": "Yahoo Finance (^KS11)",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/"
   },
   "DXY": {
    "label": "DXY",
-   "display": "106.12",
-   "value": 106.12,
+   "display": "106.26",
+   "value": 106.26,
    "unit": "index",
-   "date_label": "Dec 24",
-   "date": "2026-12-24",
+   "date_label": "Dec 28",
+   "date": "2026-12-28",
    "source": "Yahoo Finance (DX-Y.NYB)",
    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
   }

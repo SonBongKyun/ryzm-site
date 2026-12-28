@@ -1,15 +1,15 @@
 {
-  "run_id": "20261228T0850",
+  "run_id": "20261228T1550",
   "verdicts": [
     {
-      "claim_id": "9ea060ef72c5",
+      "claim_id": "a655c50b96e9",
       "verdict": "keep",
-      "reason": "Yonhap, Dec 24 16:28 KST: up 22.99 points (0.44%) to 5,246.43; institutions net 1.54 trillion won."
+      "reason": "Yonhap, Dec 28 15:34 KST: down 107.34 points (2.05%) to 5,139.09, ending a two-day winning streak on US chip export curb concern."
     },
     {
-      "claim_id": "ce479e8ba52b",
+      "claim_id": "0cd60cef8396",
       "verdict": "keep",
-      "reason": "Statistics Bureau of Japan PDF dated Dec 25: Tokyo 23 wards less fresh food +3.1% in December, +2.8% in November."
+      "reason": "Yonhap, Dec 28 14:16 KST: finance ministry said the $65 billion FX swap with the NPS is extended through the end of 2027."
     },
     {
       "claim_id": "030b32a51ae6",
@@ -17,14 +17,14 @@
       "reason": "Yonhap, Dec 27 09:56 KST: SK hynix said it began mass producing the eight-layer 32 GB HBM4E, the first of its kind to enter mass production."
     },
     {
-      "claim_id": "85325dc84772",
+      "claim_id": "66016c246c76",
       "verdict": "keep",
-      "reason": "Binance API: 0.00005067 at 08:00 UTC and -0.00001436 at 16:00 UTC on Dec 27."
+      "reason": "Binance API: -0.00001436 at 16:00 UTC on Dec 27 and 0.00002823 at 00:00 UTC on Dec 28."
     },
     {
-      "claim_id": "887c2ebb23a1",
+      "claim_id": "3ab21477a26a",
       "verdict": "keep",
-      "reason": "Binance API: -0.00000121 at 08:00 UTC and 0.00005821 at 16:00 UTC on Dec 27."
+      "reason": "Binance API: 0.00005821 at 16:00 UTC on Dec 27 and 0.00005893 at 00:00 UTC on Dec 28."
     },
     {
       "claim_id": "e8eca8a1e81b",
