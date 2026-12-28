@@ -125,8 +125,8 @@ class SubscribePromise(unittest.TestCase):
             for phrase in ("one email a week", "weekly ryzm brief", "free weekly brief"):
                 self.assertNotIn(phrase, text, f"{p.relative_to(ROOT)}: promises '{phrase}'")
 
-    def test_the_email_is_stories_not_the_market_desk(self):
-        # Since December 24, 2026 Substack sends true stories. Briefs, closes and frameworks stay on the site.
+    def test_the_email_does_not_carry_the_market_desk(self):
+        # Substack sends true stories and, from December 28, 2026, a short Monday market note. Briefs, closes and frameworks stay on the site.
         for p in html_pages():
             text = visible_text(p.read_text(encoding="utf-8")).lower()
             for phrase in ("free market brief", "market closes and frameworks as we publish", "new briefs by email", "market reads by email",
