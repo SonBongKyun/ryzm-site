@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "goldman-ai-chips-outgrowing-round-wafer",
   "td-cowen-2027-data-center-opposition",
   "us-chip-export-bill-blackwell-h200-cloud-duv-china",
   "us-close-december-24-2026",
@@ -93,6 +94,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "goldman-ai-chips-outgrowing-round-wafer",
+   "path": "/articles/goldman-ai-chips-outgrowing-round-wafer/",
+   "title": "Goldman Sachs: AI Chips Are Outgrowing the Round Wafer",
+   "date": "2026-12-28T15:00:00+09:00",
+   "type": "Research Summary",
+   "category": "Equities",
+   "categories": [
+    "Equities"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Equities"
+   ],
+   "source": "local"
+  },
   {
    "slug": "td-cowen-2027-data-center-opposition",
    "path": "/articles/td-cowen-2027-data-center-opposition/",
