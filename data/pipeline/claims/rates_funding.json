@@ -1,18 +1,18 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-28T22:50+09:00",
+  "generated_at": "2026-12-29T08:50+09:00",
   "items": [
     {
       "node_id": "rates_funding",
       "asset_or_theme": "US 2Y Treasury",
       "metric_value": "4.85%",
-      "delta": "-1 bp d/d",
+      "delta": "0 bp from Dec 24",
       "priced_in_score": 4.5,
-      "momentum_score": -27.2,
-      "tension_score": 33.4,
-      "claim": "The two-year US Treasury par yield fell one basis point to 4.85% on December 24, 2026, while the 10-year yield rose one basis point to 5.04%.",
+      "momentum_score": -19.3,
+      "tension_score": 25.1,
+      "claim": "The two-year US Treasury par yield was 4.85% on December 28, 2026, and the 10-year yield was 5.04%, both unchanged from December 24.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-      "published_at": "2026-12-24"
+      "published_at": "2026-12-28"
     },
     {
       "node_id": "rates_funding",
