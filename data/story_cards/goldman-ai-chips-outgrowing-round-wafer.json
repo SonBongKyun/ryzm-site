@@ -1,0 +1,20 @@
+{
+ "slug": "goldman-ai-chips-outgrowing-round-wafer",
+ "label": "Goldman Sachs on Taiwan chips",
+ "date": "2026-12-28",
+ "href": "/articles/goldman-ai-chips-outgrowing-round-wafer/",
+ "cards": [
+  {
+   "alt": "RYZM, in an indigo work jacket with a pencil behind her ear, holds a leftover piece of a round log slice that has square blocks cut from it. AI chips are outgrowing the round wafer: Goldman Sachs expects more speed from joining chips, and the joined pieces are huge. From its December 4, 2026 report, by way of a Korean summary."
+  },
+  {
+   "alt": "Diagram drawn to scale. A round 300 mm wafer holds 3 square pieces about 110 mm a side, while a 515 by 510 mm panel holds 16. Goldman says 35% to 43% of the circle is wasted, and TSMC is testing square panels. The counts are RYZM's arithmetic, with no gaps."
+  },
+  {
+   "alt": "No solder, no room for dust. Stacked chips are now joined copper to copper. One particle in between opens a gap several times its own size, and the two chips have to line up within 50 to 100 nanometers. Source: Semiconductor Engineering."
+  },
+  {
+   "alt": "Dates to know. January 14, 2027: TSMC reports results. 2028 to 2029: the industry expects square panels to reach volume production. Full note on ryzm.app."
+  }
+ ]
+}
