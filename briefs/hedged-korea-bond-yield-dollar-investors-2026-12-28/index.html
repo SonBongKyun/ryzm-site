@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korea&#x27;s 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1 · RYZM Briefs</title>
+<meta name="description" content="On Dec 24 Korea&#x27;s 10-year closed at 3.64% and the US 10-year at 5.04%. RYZM&#x27;s math shows what the Korean yield is worth in dollars once the won is hedged.">
+<link rel="canonical" href="https://ryzm.app/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="og:site_name" content="RYZM">
+<meta property="og:title" content="Korea&#x27;s 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1 · RYZM Briefs">
+<meta property="og:description" content="On Dec 24 Korea&#x27;s 10-year closed at 3.64% and the US 10-year at 5.04%. RYZM&#x27;s math shows what the Korean yield is worth in dollars once the won is hedged.">
+<meta property="og:url" content="https://ryzm.app/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/">
+<meta property="og:image" content="https://ryzm.app/assets/og/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Korea&#x27;s 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1 · RYZM Briefs">
+<meta name="twitter:image" content="https://ryzm.app/assets/og/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korea&#x27;s 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1 · RYZM Briefs">
+<meta name="twitter:description" content="On Dec 24 Korea&#x27;s 10-year closed at 3.64% and the US 10-year at 5.04%. RYZM&#x27;s math shows what the Korean yield is worth in dollars once the won is hedged.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/ryzm-mark-32.png">
+<link rel="icon" type="image/png" href="/assets/img/ryzm-mark.png">
+<link rel="apple-touch-icon" href="/assets/img/ryzm-mark.png">
+<link rel="alternate" type="application/rss+xml" title="RYZM RSS" href="/rss.xml">
+<meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f2ec;
+    --surface: #fffdfa;
+    --surface-2: #f2ece4;
+    --border: #e6ddd2;
+    --border-strong: #d4c7b8;
+    --text: #1a1512;
+    --text-2: #463c35;
+    --text-muted: #7b6f65;
+    --accent: #c47b4a;
+    --accent-ink: #9c5729;
+    --accent-soft: rgba(196, 123, 74, 0.12);
+    --ink-band: #1a1512;
+    --ink-band-text: #d9cfc4;
+    --green: #2f7a5c;
+    --red: #b5402f;
+    --amber: #a87708;
+    --blue: #3c6c8c;
+    --purple: #6f5283;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --shadow: 0 1px 2px rgba(26, 21, 18, 0.04), 0 8px 24px -12px rgba(26, 21, 18, 0.10);
+    --radius: 12px;
+    --wrap: 1240px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12100e;
+      --surface: #1a1714;
+      --surface-2: #221e1a;
+      --border: #2f2924;
+      --border-strong: #433a33;
+      --text: #f3ede6;
+      --text-2: #d3c9bf;
+      --text-muted: #9a8e84;
+      --accent: #d38d5c;
+      --accent-ink: #e5a677;
+      --accent-soft: rgba(211, 141, 92, 0.14);
+      --ink-band: #0b0a09;
+      --green: #5fb08e;
+      --red: #e0705e;
+      --amber: #d9a93a;
+      --blue: #7aa8c7;
+      --purple: #a98bbd;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.006em;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent-soft); }
+
+  /* ---------- header ---------- */
+  body > header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 28px;
+  }
+  .logo, a.logo {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .logo::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #1a1512 url("/favicon.svg") center / cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    flex: none;
+    margin-right: 10px;
+  }
+  .logo span { color: var(--accent); font-weight: 700; }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  nav a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: color 0.15s, background-color 0.15s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a.active { color: var(--surface); background: var(--text); font-weight: 600; }
+  .header-cta {
+    background: var(--text);
+    color: var(--surface);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s, transform 0.15s;
+  }
+  .header-cta::before {
+    content: "";
+    display: inline-block;
+    vertical-align: 1px;
+    margin-right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .header-cta:hover { background: var(--accent-ink); }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: var(--ink-band);
+    color: var(--ink-band-text);
+    padding: 40px 28px;
+    margin-top: 72px;
+  }
+  .footer-inner {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .footer-inner > div:first-child { font-family: var(--serif); font-size: 18px; color: #fffdf9; letter-spacing: -0.01em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--ink-band-text); border-bottom: 1px solid transparent; transition: color 0.15s, border-color 0.15s; }
+  .footer-links a:hover { color: #fffdf9; border-color: var(--accent); }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex: none;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    padding: 3px 9px 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .tag.high { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+  .tag.mid { background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--amber); }
+  .tag.green { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
+  .tag.blue { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
+
+  @media (max-width: 900px) {
+    .header-top { flex-wrap: wrap; height: auto; padding: 10px 16px 0; gap: 10px 16px; }
+    nav {
+      order: 3;
+      width: calc(100% + 32px);
+      margin: 0 -16px;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { padding: 6px 12px; }
+    .header-cta { padding: 7px 13px; font-size: 12.5px; }
+    footer { padding: 32px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  main { max-width: var(--wrap); margin: 0 auto; padding: 48px 28px 32px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    transition: color 0.15s;
+  }
+  .back:hover { color: var(--accent-ink); }
+
+  /* ---------- article page ---------- */
+  .article-wrap { max-width: 720px; margin: 0 auto; }
+  .article-head { padding: 28px 0 32px; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+  .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
+  .article-head .meta { margin-bottom: 18px; }
+  h1.title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--text);
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  .prose {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--text-2);
+    max-width: 68ch;
+    font-optical-sizing: auto;
+    hanging-punctuation: first;
+  }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose strong, .prose b { font-weight: 600; color: var(--text); }
+  .prose h2 {
+    font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -0.02em;
+    font-weight: 500; color: var(--text); margin-top: 2.1em; scroll-margin-top: 96px;
+  }
+  .prose h3 {
+    font-family: var(--sans); font-size: 18px; line-height: 1.4; font-weight: 600;
+    letter-spacing: -0.01em; color: var(--text); margin-top: 1.9em;
+  }
+  .prose h4, .prose h5, .prose h6 {
+    font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted); margin-top: 1.8em;
+  }
+  .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.6em; }
+  .prose a {
+    color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    overflow-wrap: anywhere; transition: text-decoration-color 0.15s;
+  }
+  .prose a:hover { text-decoration-color: var(--accent); }
+  .prose ul, .prose ol { padding-left: 1.3em; }
+  .prose li { padding-left: 0.2em; }
+  .prose li + li { margin-top: 0.45em; }
+  .prose li::marker { color: var(--accent); }
+  .prose blockquote {
+    position: relative; margin-left: 0; padding: 4px 0 4px 26px;
+    border-left: 2px solid var(--accent); font-style: italic; color: var(--text);
+    font-size: 1.08em; line-height: 1.55;
+  }
+  .prose hr { border: none; height: 1px; background: var(--border); margin: 2.4em 0; }
+  .prose table {
+    width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14.5px; line-height: 1.5;
+    display: block; overflow-x: auto; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  }
+  .prose th, .prose td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .prose tr:last-child td { border-bottom: none; }
+  .prose th { background: var(--surface-2); font-weight: 600; color: var(--text); font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; }
+  .prose td { color: var(--text-2); }
+  .prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+  .prose img { max-width: 100%; height: auto; border-radius: 10px; }
+  .prose figure { margin: 1.6em 0; }
+  .prose figcaption, .prose caption { font-family: var(--sans); font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+  .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 0.82em; }
+  .prose pre { background: var(--surface-2); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  .prose sup { font-size: 0.7em; }
+
+  .origin {
+    margin: 64px auto 0; max-width: 720px; padding: 20px 0 0; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .origin a { color: var(--text-2); }
+  .origin span a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+  .origin a:hover { color: var(--accent-ink); }
+
+  /* ---------- articles index ---------- */
+  .page-head { max-width: 920px; margin: 0 auto 40px; padding: 24px 0 32px; border-bottom: 1px solid var(--border); }
+  .page-head .section-title { margin-bottom: 18px; }
+  .page-head .section-title::before { background: var(--blue); }
+  .page-head .section-title::after { display: none; }
+  h1.page-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 64px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+  .page-lead { color: var(--text-2); font-size: 17px; margin-top: 16px; max-width: 40em; }
+  .page-count { margin-top: 12px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .list { max-width: 920px; margin: 0 auto; }
+  .month {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    padding: 36px 0 12px; display: flex; align-items: center; gap: 12px;
+  }
+  .month:first-child { padding-top: 0; }
+  .month::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .item {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "meta title" "meta desc";
+    column-gap: 32px; row-gap: 6px; padding: 22px 4px; border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s;
+  }
+  .item:hover h2 { color: var(--accent-ink); }
+  .item .meta { grid-area: meta; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px; font-size: 12.5px; }
+  .item h2 { grid-area: title; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.28; letter-spacing: -0.012em; transition: color 0.15s; color: var(--text); }
+  .item p { grid-area: desc; font-size: 14.5px; color: var(--text-muted); line-height: 1.6; max-width: 68ch; }
+
+  @media (max-width: 700px) {
+    main { padding: 28px 18px 24px; }
+    .article-head { padding: 20px 0 24px; margin-bottom: 28px; }
+    .prose { font-size: 18.5px; line-height: 1.68; }
+    .prose h2 { font-size: 25px; }
+    .prose table { font-size: 13.5px; }
+    .item { grid-template-columns: 1fr; grid-template-areas: "meta" "title" "desc"; padding: 18px 2px; }
+    .item .meta { flex-direction: row; align-items: center; padding-top: 0; }
+    .item h2 { font-size: 20px; }
+  }
+
+  /* ---------- library search + filter ---------- */
+  .lib-tools { max-width: 920px; margin: -12px auto 28px; display: flex; flex-direction: column; gap: 14px; }
+  .lib-tools[hidden] { display: none; }
+  .lib-search { position: relative; }
+  .lib-search input {
+    width: 100%; min-height: 46px; padding: 11px 16px 11px 42px; font: inherit; font-size: 16px;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 999px; outline: none; -webkit-appearance: none; appearance: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .lib-search input::placeholder { color: var(--text-muted); }
+  .lib-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .lib-search svg { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--text-muted); pointer-events: none; }
+  .lib-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    font-size: 13px; font-weight: 600; color: var(--text-2); transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill[aria-pressed="true"],
+  .pill[aria-current="page"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+  a.pill { text-decoration: none; color: inherit; }
+  a.pill:hover { color: var(--text); }
+  .pill .n { font-weight: 500; font-size: 11.5px; opacity: 0.65; font-variant-numeric: tabular-nums; }
+  .lib-empty { max-width: 920px; margin: 8px auto 0; padding: 28px 4px; color: var(--text-muted); font-size: 15px; border-bottom: 1px solid var(--border); }
+  .item[hidden], .month[hidden], .lib-empty[hidden] { display: none !important; }
+  .cat-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .meta a.cat-label:hover { color: var(--accent-ink); }
+
+  /* ---------- related articles ---------- */
+  .related { max-width: 720px; margin: 64px auto 0; }
+  .related .section-title { margin-bottom: 8px; }
+  .rel-item { display: block; padding: 18px 2px; border-bottom: 1px solid var(--border); }
+  .rel-item .meta { font-size: 12px; margin-bottom: 6px; }
+  .rel-item h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--text); transition: color 0.15s; }
+  .rel-item:hover h3 { color: var(--accent-ink); }
+  .related + .origin { margin-top: 40px; }
+
+  /* ---------- subscribe ---------- */
+  .subscribe { max-width: 720px; margin: 56px auto 0; }
+  .subscribe-inner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px 32px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 18px 28px;
+  }
+  .subscribe h2 {
+    font-family: var(--serif); font-size: 26px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; color: var(--text);
+  }
+  .subscribe p { color: var(--text-2); font-size: 15.5px; max-width: 36em; line-height: 1.5; }
+  .btn-subscribe {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fffdf9;
+    font-weight: 600; font-size: 15px; white-space: nowrap;
+    box-shadow: 0 6px 20px -8px rgba(156, 87, 41, 0.6);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .btn-subscribe:hover { background: var(--accent-ink); transform: translateY(-1px); }
+  .subscribe-page .btn-subscribe { margin-top: 28px; }
+
+  /* ---------- touch targets (phones/tablets) ---------- */
+  @media (max-width: 900px) {
+    nav a { display: inline-flex; align-items: center; min-height: 40px; }
+    nav {
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+      mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+    .header-cta { display: inline-flex; align-items: center; min-height: 40px; }
+    .logo, a.logo { min-height: 40px; }
+    .footer-links a, .back, .origin a, .btn-subscribe { display: inline-flex; align-items: center; min-height: 40px; }
+    .subscribe-inner { padding: 24px 20px; }
+    .subscribe h2 { font-size: 23px; }
+    .btn-subscribe { min-height: 44px; }
+    .origin { align-items: center; }
+    .meta a.cat-label { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  }
+
+  /* ---------- v2 shared (2026-11-27) ---------- */
+  .prose p, .prose li, .prose a, .prose td { overflow-wrap: anywhere; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  nav a.active { color: var(--surface); background: var(--text); font-weight: 600; }
+  .footer-v2 { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; align-items: start; }
+  .footer-brand .footer-logo { font-family: var(--serif); font-size: 22px; color: #fffdf9; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .footer-brand p { font-size: 13.5px; line-height: 1.6; max-width: 32em; color: var(--ink-band-text); }
+  .footer-v2 > div:first-child { font-family: var(--sans); font-size: 13px; color: inherit; }
+  .footer-col { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+  .footer-col a { color: var(--ink-band-text); padding: 4px 0; min-height: 32px; display: inline-flex; align-items: center; }
+  .footer-col a:hover { color: #fffdf9; }
+  .footer-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffdf9; opacity: 0.7; margin-bottom: 6px; }
+  .footer-fine { max-width: var(--wrap); margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: var(--ink-band-text); opacity: 0.75; }
+  .sub-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+  .sub-box, .sub-page-box { flex: 1 1 340px; max-width: 460px; }
+  .sub-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sub-form input { flex: 1 1 200px; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
+  .sub-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .sub-form button { min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fffdf9; font-weight: 600; font-size: 14.5px; }
+  .sub-form button:hover { background: var(--accent-ink); }
+  .sub-form [disabled] { opacity: 0.55; cursor: not-allowed; }
+  .sub-status { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; }
+  .sub-page-box { margin: 28px 0 8px; max-width: 560px; }
+  .sub-points { list-style: none; margin: 28px 0; display: grid; gap: 12px; max-width: 640px; }
+  .sub-points li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 15px; color: var(--text-2); }
+  .sub-points strong { color: var(--text); }
+  .page-lead.small { font-size: 14.5px; }
+  .page-lead a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .arch-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .arch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px 18px; display: flex; flex-direction: column; min-width: 0; }
+  .arch-card h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+  .arch-card h2 a:hover { color: var(--accent-ink); }
+  .arch-card .arch-count { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin: 4px 0 10px; }
+  .arch-card > p { font-size: 14.5px; color: var(--text-2); margin-bottom: 12px; }
+  .arch-card ul { list-style: none; border-top: 1px solid var(--border); margin-bottom: 8px; }
+  .arch-card li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: 16.5px; line-height: 1.3; }
+  .arch-card li a:hover { color: var(--accent-ink); }
+  .arch-card li time { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+  .arch-card .panel-more { margin-top: auto; }
+  .arch-search { max-width: 1040px; margin: -12px auto 24px; }
+  .arch-search form { display: flex; gap: 8px; }
+  .arch-search input, .search-box input { flex: 1; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .arch-search button { min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--text); color: var(--surface); font-weight: 600; }
+  .search-box { max-width: 920px; margin: -12px auto 14px; display: flex; flex-direction: column; gap: 12px; }
+  .search-count { font-family: var(--mono); font-size: 12px; color: var(--text-muted); max-width: 920px; margin: 0 auto 8px; }
+  .item mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+  /* discussion placeholder, guidelines, membership */
+  .discussion { max-width: 720px; margin: 40px auto 0; padding: 20px 22px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); }
+  .disc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .disc-title { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0; }
+  .disc-badge { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); border: 1px dashed var(--accent); border-radius: 999px; padding: 3px 9px; }
+  .disc-lead, .disc-rule { font-size: 14.5px; line-height: 1.55; color: var(--text-2); margin: 10px 0 0; }
+  .disc-cats { margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+  .disc-cats li { margin: 4px 0; }
+  .disc-list:empty { display: none; }
+  .disc-rule a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .tiers { max-width: 880px; margin: 8px auto 0; padding: 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tier { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .tier-pro { border-color: var(--accent); }
+  .tier-name { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .tier-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); border: 1px dashed var(--accent); border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  .tier-price { font-family: var(--mono); font-size: 18px; color: var(--text); }
+  .tier-price.soon { font-size: 14px; color: var(--accent-ink); }
+  .tier ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--text-2); flex: 1; }
+  .tier-cta { align-self: flex-start; min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--text); color: var(--surface); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .tier-cta.disabled { background: transparent; color: var(--text-muted); border: 1px dashed var(--border-strong); }
+  .tiers-note { max-width: 880px; margin: 14px auto 0; padding: 0 28px; }
+  .guide-prose { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+  @media (max-width: 900px) {
+    .tiers { grid-template-columns: 1fr; }
+    .footer-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-brand { grid-column: 1 / -1; }
+    .arch-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- design pass 2 (2026-11-24) ---------- */
+  .b-time, .cal-time, .card-meta .time, .ticker-inner { font-family: var(--mono); letter-spacing: 0; }
+  .prose { letter-spacing: 0; }
+  @media (max-width: 900px) {
+    nav {
+      -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+      mask-image: linear-gradient(90deg, #000 80%, transparent);
+    }
+  }
+</style>
+<link rel="stylesheet" href="/assets/css/palette.css">
+<link rel="stylesheet" href="/assets/css/thumbs.css">
+<script defer src="/assets/js/rail.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/assets/css/dashboard.css">
+<style>
+  .briefs-wrap { max-width: 960px; margin: 0 auto; padding: 12px 28px 64px; }
+  .brief-head { max-width: 70ch; margin-bottom: 24px; }
+  .brief-crumb { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .brief-crumb a { color: var(--accent-ink); text-decoration: none; }
+  .brief-crumb a:hover { text-decoration: underline; }
+  .brief-title { font-family: var(--serif); font-size: clamp(28px, 4.2vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 12px; color: var(--text); }
+  .brief-desc { font-size: 17.5px; line-height: 1.55; color: var(--text-2); margin: 0 0 14px; }
+  .brief-meta { font-family: var(--mono); font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .brief-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .brief-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .brief-tag { font-family: var(--mono); font-size: 11px; color: var(--text-muted); background: var(--surface-2); padding: 3px 9px; border-radius: 999px; }
+  .brief-body { max-width: 68ch; font-size: 16.5px; line-height: 1.75; color: var(--text-2); }
+  .brief-body h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.015em; color: var(--text); margin: 34px 0 12px; line-height: 1.25; }
+  .brief-body h3 { font-family: var(--sans); font-size: 17.5px; font-weight: 600; color: var(--text); margin: 24px 0 8px; }
+  .brief-body p { margin: 0 0 16px; }
+  .brief-body ul, .brief-body ol { margin: 0 0 18px 22px; }
+  .brief-body li { margin-bottom: 7px; }
+  .brief-body blockquote { margin: 20px 0; padding: 12px 18px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--text-2); font-size: 15.5px; }
+  .brief-body blockquote p:last-child { margin-bottom: 0; }
+  .brief-body a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .brief-body code { font-family: var(--mono); font-size: 13.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .brief-body hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+  .brief-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
+  .brief-body th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--text); padding: 8px 10px 8px 0; }
+  .brief-body td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .brief-embed { margin: 26px 0; padding: 20px 22px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; }
+  .brief-embed.ryzm-dash { background-image: none !important; margin: 26px 0; padding: 20px 22px; }
+  .be-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .be-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); }
+  .be-title { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text); margin: 2px 0 0; }
+  .be-links { font-size: 12.5px; display: flex; gap: 12px; }
+  .be-links a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .be-grid { display: grid; grid-template-columns: 324px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .be-grid svg { width: 100%; height: auto; display: block; }
+  .be-map-svg svg { width: 100%; height: auto; display: block; }
+  .be-stats { font-size: 14px; line-height: 1.55; color: var(--text-2); }
+  .be-regime { font-family: var(--serif); font-size: 20px; color: var(--text); margin-bottom: 6px; }
+  .be-nums { font-family: var(--mono); font-size: 13px; color: var(--text); margin-bottom: 10px; }
+  .be-drivers { margin: 0 0 8px 16px; font-size: 13.5px; color: var(--text-2); }
+  .be-map-svg + .be-nums { margin-top: 14px; }
+  .be-basis { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+  .be-narrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%%); }
+  .be-now { margin: 14px 0 0 !important; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); font-size: 15px !important; line-height: 1.6 !important; color: var(--text-2); }
+  .be-now a { white-space: nowrap; }
+  .be-foot { margin: 12px 0 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: var(--text-muted); }
+  .brief-list { list-style: none; margin: 24px 0 40px; padding: 0; border-top: 1px solid var(--border); }
+  .brief-card { padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .brief-card-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .brief-card-cat { color: var(--accent-ink); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  .brief-card h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.25; margin: 0 0 8px; }
+  .brief-card h2 a { color: var(--text); text-decoration: none; }
+  .brief-card h2 a:hover { color: var(--accent-ink); }
+  .brief-card p { font-size: 15.5px; line-height: 1.6; color: var(--text-2); margin: 0; max-width: 66ch; }
+  .brief-related { margin: 40px 0 28px; padding-top: 22px; border-top: 1px solid var(--border); max-width: 68ch; }
+  .brief-related h2 { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 12px; }
+  .brief-related ul { list-style: none; padding: 0; margin: 0; }
+  .brief-related li { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brief-related a { color: var(--text); text-decoration: none; font-family: var(--serif); font-size: 17px; }
+  .brief-related a:hover { color: var(--accent-ink); }
+  .brief-related span { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+  @media (max-width: 720px) {
+    .briefs-wrap { padding: 8px 16px 48px; }
+    .be-grid { grid-template-columns: minmax(0, 1fr); }
+    .be-grid svg { max-width: 348px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <a class="logo" href="/">RY<span>ZM</span></a>
+    <p class="header-tag">US rates, dollar funding, FX and Korea</p>
+    <nav aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Feed</span></a>
+      <a href="/briefs/" class="active"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg><span>Briefs</span></a>
+      <a href="/articles/frameworks/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span>Frameworks</span></a>
+      <a href="/tools/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></svg><span>Tools</span></a>
+    </nav>
+    <div class="header-foot">
+      <a class="header-cta" href="/subscribe/">Subscribe<span class="hc-free"> free</span><span class="hc-on"> on Substack</span></a>
+      <a class="header-x" href="https://x.com/ryzm6121" target="_blank" rel="noopener" aria-label="RYZM on X (opens in a new tab)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L6.6 3.8H4.8l13 16.3Z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="briefs-wrap">
+  <article>
+    <header class="brief-head">
+      <div class="brief-crumb"><a href="/briefs/">Briefs</a> <span>/</span> <span>Korea Bridge</span></div>
+      <h1 class="brief-title">Korea&#x27;s 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1</h1>
+      <p class="brief-desc">On Dec 24 Korea&#x27;s 10-year closed at 3.64% and the US 10-year at 5.04%. RYZM&#x27;s math shows what the Korean yield is worth in dollars once the won is hedged.</p>
+      <div class="brief-meta">
+        <span>By <a href="/about/">RYZM</a></span>
+        <span>Published Dec 28, 2026</span>
+        <span>9 min read</span>
+        <span>Not a forecast or investment advice</span>
+      </div>
+      <div class="brief-tags"><span class="brief-tag">Korea Bridge</span><span class="brief-tag">FX Swap</span><span class="brief-tag">Korean Treasury Bonds</span><span class="brief-tag">USD/KRW</span><span class="brief-tag">Foreign Investors</span></div>
+    </header>
+    <div class="brief-body">
+<p>Korea&#x27;s 10-year government bond closed at 3.642 percent on Dec 24, and the 10-year Treasury closed at 5.04 percent. A dollar investor who buys the Korean bond and hedges the won for a year earns about 5.02 percent on RYZM&#x27;s math, against 5.10 percent on the Treasury once both are put on an annual effective basis.</p>
+<p>That extra return is paid by the FX swap market. The midpoint of one-year USD/KRW swap points on Korea Money Brokerage&#x27;s page was minus 17.10 won on Dec 24, so a dollar bought for delivery in a year cost 17.10 won less than one bought on the spot. Against the 1,335.4 Seoul close, the discount is worth 1.30 percent to an investor who holds won now and has agreed to turn them back into dollars later.</p>
+<h2>Korean yields after the hedge</h2>
+<p>RYZM applied the Dec 24 swap midpoints to that day&#x27;s Korean closing yields. &quot;US&quot; is the Treasury of the same maturity.</p>
+<table><thead><tr><th>Bond</th><th>Won</th><th>Dollars</th><th>US</th><th>Gap</th></tr></thead><tbody><tr><td>3M BOK</td><td>3.36%</td><td>4.53%</td><td>4.46%</td><td>+0.07</td></tr><tr><td>1Y BOK</td><td>3.61%</td><td>5.00%</td><td>4.83%</td><td>+0.17</td></tr><tr><td>3Y KTB</td><td>3.46%</td><td>4.83%</td><td>4.91%</td><td>-0.08</td></tr><tr><td>5Y KTB</td><td>3.54%</td><td>4.92%</td><td>4.92%</td><td>0.00</td></tr><tr><td>10Y KTB</td><td>3.64%</td><td>5.02%</td><td>5.10%</td><td>-0.08</td></tr></tbody></table>
+<p>BOK stands for the Bank of Korea&#x27;s monetary stabilization bonds and KTB for Korean Treasury bonds. From one year up, the dollar and US columns are annual effective rates, so the US figures sit slightly above the quoted 4.77, 4.85, 4.86 and 5.04 percent. Gaps are in percentage points, taken before rounding.</p>
+<p>From three years up, the table describes the first year only. A 10-year holder would have to renew the hedge nine times at prices nobody knows today. Locking the currency for all 10 years takes a cross-currency swap, a separate market this brief does not price.</p>
+<p>The same trade costs a Korean investor what it pays the American one. With a one-year hedge, the US 10-year returned about 3.76 percent in won, next to 3.68 percent on the 10-year KTB on the same basis.</p>
+<h2>Where the Fed enters the price</h2>
+<p>Swap points mostly reflect the difference between dollar and won short-term interest rates. The Fed raised its target range to 4.00-4.25 percent on Dec 9, while the Bank of Korea&#x27;s base rate has been 3.25 percent since Nov 26. One-year points went from minus 15.30 won on Dec 3 to minus 17.10 on Dec 24. At a fixed spot rate, that adds about 0.14 point to the hedged yield on a Korean bond.</p>
+<p>Rates on both sides pushed the points that way. Over the same three weeks the US one-year yield rose 6 bp, from 4.71 to 4.77 percent, and the one-year BOK bond fell 12 bp, from 3.723 to 3.605 percent. The small US move is consistent with a hike that traders had already priced in.</p>
+<figure class="brief-embed ryzm-dash is-ready" data-theme="paper" data-embed="regime-dial">
+  <div class="be-head">
+    <div>
+      <div class="be-kicker">Reading used in this brief</div>
+      <div class="be-title">RYZM Regime Dial</div>
+    </div>
+    <p class="be-basis">Dec 28 08:40 KST. This picture stays as it was.</p>
+  </div>
+  <div class="be-grid">
+    <div><svg id="embed-compass-1" viewBox="-24 0 348 300" role="img" aria-label="Regime Dial: Stagflation Defense" focusable="false"><defs><clipPath id="cmp-clip"><circle cx="150" cy="150" r="130"/></clipPath></defs><circle cx="150" cy="150" r="146" class="cmp-bezel"/><circle cx="150" cy="150" r="130" class="cmp-face"/><g clip-path="url(#cmp-clip)"><rect x="150" y="20" width="130" height="130" class="cmp-q q-selective_growth"/><rect x="20" y="20" width="130" height="130" class="cmp-q q-stagflation_defense on"/><rect x="20" y="150" width="130" height="130" class="cmp-q q-safe_haven"/><rect x="150" y="150" width="130" height="130" class="cmp-q q-liquidity_rally"/></g><circle cx="150" cy="150" r="43.33" class="cmp-ring"/><circle cx="150" cy="150" r="86.67" class="cmp-ring"/><line x1="20" y1="150" x2="280" y2="150" class="cmp-axis"/><line x1="150" y1="20" x2="150" y2="280" class="cmp-axis"/><g class="cmp-ticks"><line x1="296.00" y1="150.00" x2="283.00" y2="150.00" class="cmp-tick card"/><line x1="295.44" y1="162.72" x2="291.96" y2="162.42" class="cmp-tick"/><line x1="293.78" y1="175.35" x2="290.34" y2="174.74" class="cmp-tick"/><line x1="291.03" y1="187.79" x2="285.23" y2="186.23" class="cmp-tick mid"/><line x1="287.20" y1="199.93" x2="283.91" y2="198.74" class="cmp-tick"/><line x1="282.32" y1="211.70" x2="279.15" y2="210.22" class="cmp-tick"/><line x1="276.44" y1="223.00" x2="271.24" y2="220.00" class="cmp-tick mid"/><line x1="269.60" y1="233.74" x2="266.73" y2="231.73" class="cmp-tick"/><line x1="261.84" y1="243.85" x2="259.16" y2="241.60" class="cmp-tick"/><line x1="253.24" y1="253.24" x2="246.87" y2="246.87" class="cmp-tick big"/><line x1="243.85" y1="261.84" x2="241.60" y2="259.16" class="cmp-tick"/><line x1="233.74" y1="269.60" x2="231.73" y2="266.73" class="cmp-tick"/><line x1="223.00" y1="276.44" x2="220.00" y2="271.24" class="cmp-tick mid"/><line x1="211.70" y1="282.32" x2="210.22" y2="279.15" class="cmp-tick"/><line x1="199.93" y1="287.20" x2="198.74" y2="283.91" class="cmp-tick"/><line x1="187.79" y1="291.03" x2="186.23" y2="285.23" class="cmp-tick mid"/><line x1="175.35" y1="293.78" x2="174.74" y2="290.34" class="cmp-tick"/><line x1="162.72" y1="295.44" x2="162.42" y2="291.96" class="cmp-tick"/><line x1="150.00" y1="296.00" x2="150.00" y2="283.00" class="cmp-tick card"/><line x1="137.28" y1="295.44" x2="137.58" y2="291.96" class="cmp-tick"/><line x1="124.65" y1="293.78" x2="125.26" y2="290.34" class="cmp-tick"/><line x1="112.21" y1="291.03" x2="113.77" y2="285.23" class="cmp-tick mid"/><line x1="100.07" y1="287.20" x2="101.26" y2="283.91" class="cmp-tick"/><line x1="88.30" y1="282.32" x2="89.78" y2="279.15" class="cmp-tick"/><line x1="77.00" y1="276.44" x2="80.00" y2="271.24" class="cmp-tick mid"/><line x1="66.26" y1="269.60" x2="68.27" y2="266.73" class="cmp-tick"/><line x1="56.15" y1="261.84" x2="58.40" y2="259.16" class="cmp-tick"/><line x1="46.76" y1="253.24" x2="53.13" y2="246.87" class="cmp-tick big"/><line x1="38.16" y1="243.85" x2="40.84" y2="241.60" class="cmp-tick"/><line x1="30.40" y1="233.74" x2="33.27" y2="231.73" class="cmp-tick"/><line x1="23.56" y1="223.00" x2="28.76" y2="220.00" class="cmp-tick mid"/><line x1="17.68" y1="211.70" x2="20.85" y2="210.22" class="cmp-tick"/><line x1="12.80" y1="199.93" x2="16.09" y2="198.74" class="cmp-tick"/><line x1="8.97" y1="187.79" x2="14.77" y2="186.23" class="cmp-tick mid"/><line x1="6.22" y1="175.35" x2="9.66" y2="174.74" class="cmp-tick"/><line x1="4.56" y1="162.72" x2="8.04" y2="162.42" class="cmp-tick"/><line x1="4.00" y1="150.00" x2="17.00" y2="150.00" class="cmp-tick card"/><line x1="4.56" y1="137.28" x2="8.04" y2="137.58" class="cmp-tick"/><line x1="6.22" y1="124.65" x2="9.66" y2="125.26" class="cmp-tick"/><line x1="8.97" y1="112.21" x2="14.77" y2="113.77" class="cmp-tick mid"/><line x1="12.80" y1="100.07" x2="16.09" y2="101.26" class="cmp-tick"/><line x1="17.68" y1="88.30" x2="20.85" y2="89.78" class="cmp-tick"/><line x1="23.56" y1="77.00" x2="28.76" y2="80.00" class="cmp-tick mid"/><line x1="30.40" y1="66.26" x2="33.27" y2="68.27" class="cmp-tick"/><line x1="38.16" y1="56.15" x2="40.84" y2="58.40" class="cmp-tick"/><line x1="46.76" y1="46.76" x2="53.13" y2="53.13" class="cmp-tick big"/><line x1="56.15" y1="38.16" x2="58.40" y2="40.84" class="cmp-tick"/><line x1="66.26" y1="30.40" x2="68.27" y2="33.27" class="cmp-tick"/><line x1="77.00" y1="23.56" x2="80.00" y2="28.76" class="cmp-tick mid"/><line x1="88.30" y1="17.68" x2="89.78" y2="20.85" class="cmp-tick"/><line x1="100.07" y1="12.80" x2="101.26" y2="16.09" class="cmp-tick"/><line x1="112.21" y1="8.97" x2="113.77" y2="14.77" class="cmp-tick mid"/><line x1="124.65" y1="6.22" x2="125.26" y2="9.66" class="cmp-tick"/><line x1="137.28" y1="4.56" x2="137.58" y2="8.04" class="cmp-tick"/><line x1="150.00" y1="4.00" x2="150.00" y2="17.00" class="cmp-tick card"/><line x1="162.72" y1="4.56" x2="162.42" y2="8.04" class="cmp-tick"/><line x1="175.35" y1="6.22" x2="174.74" y2="9.66" class="cmp-tick"/><line x1="187.79" y1="8.97" x2="186.23" y2="14.77" class="cmp-tick mid"/><line x1="199.93" y1="12.80" x2="198.74" y2="16.09" class="cmp-tick"/><line x1="211.70" y1="17.68" x2="210.22" y2="20.85" class="cmp-tick"/><line x1="223.00" y1="23.56" x2="220.00" y2="28.76" class="cmp-tick mid"/><line x1="233.74" y1="30.40" x2="231.73" y2="33.27" class="cmp-tick"/><line x1="243.85" y1="38.16" x2="241.60" y2="40.84" class="cmp-tick"/><line x1="253.24" y1="46.76" x2="246.87" y2="53.13" class="cmp-tick big"/><line x1="261.84" y1="56.15" x2="259.16" y2="58.40" class="cmp-tick"/><line x1="269.60" y1="66.26" x2="266.73" y2="68.27" class="cmp-tick"/><line x1="276.44" y1="77.00" x2="271.24" y2="80.00" class="cmp-tick mid"/><line x1="282.32" y1="88.30" x2="279.15" y2="89.78" class="cmp-tick"/><line x1="287.20" y1="100.07" x2="283.91" y2="101.26" class="cmp-tick"/><line x1="291.03" y1="112.21" x2="285.23" y2="113.77" class="cmp-tick mid"/><line x1="293.78" y1="124.65" x2="290.34" y2="125.26" class="cmp-tick"/><line x1="295.44" y1="137.28" x2="291.96" y2="137.58" class="cmp-tick"/></g><text x="150.0" y="41.0" class="cmp-ax" text-anchor="middle">Tightening</text><text x="150.0" y="271.0" class="cmp-ax" text-anchor="middle">Easing</text><text x="72.0" y="179.0" class="cmp-ax" text-anchor="middle">Contraction</text><text x="234.0" y="144.0" class="cmp-ax" text-anchor="middle">Expansion</text><g class="cmp-ghost"><line x1="68.62" y1="124.00" x2="70.44" y2="66.80" class="cmp-trail"/><path d="M68.62 124.00L151.40 145.62L162.38 153.96L148.60 154.38Z" class="cmp-ghost-needle"/><circle cx="68.62" cy="124.00" r="4"/><text x="68.6" y="155.0" class="cmp-ghost-t" text-anchor="middle">1W ago</text></g><path d="M70.44 66.80L152.31 147.79L158.98 159.40L147.69 152.21Z" class="cmp-needle"/><text x="322.0" y="280.0" class="cmp-ql q-liquidity_rally" text-anchor="end"><tspan x="322.0" dy="0">Liquidity</tspan><tspan x="322.0" dy="16">Rally</tspan></text><text x="322.0" y="14.0" class="cmp-ql q-selective_growth" text-anchor="end"><tspan x="322.0" dy="0">Selective</tspan><tspan x="322.0" dy="16">Growth</tspan></text><text x="-22.0" y="14.0" class="cmp-ql q-stagflation_defense on" text-anchor="start"><tspan x="-22.0" dy="0">Stagflation</tspan><tspan x="-22.0" dy="16">Defense</tspan></text><text x="-22.0" y="280.0" class="cmp-ql q-safe_haven" text-anchor="start"><tspan x="-22.0" dy="0">Safe-Haven</tspan><tspan x="-22.0" dy="16">Bond Crowding</tspan></text><circle cx="70.44" cy="66.80" r="10" class="cmp-halo"/><circle cx="70.44" cy="66.80" r="4.5" class="cmp-tip"/><circle cx="150" cy="150" r="6" class="cmp-hub"/><circle cx="150" cy="150" r="1.8" class="cmp-hub-dot"/></svg></div>
+    <div class="be-stats">
+      <div class="be-regime">Stagflation Defense</div>
+      <div class="be-nums"><span class="nowrap">Rate pressure +32.0 &middot;</span> <span class="nowrap">Liquidity flow -30.6</span></div>
+      <ul class="be-drivers"><li>DXY +2.4% in 20 sessions: tighter dollar liquidity.</li><li>US 2Y +24 bp in 20 sessions: more rate pressure.</li><li>US 10Y +19 bp in 20 sessions: more rate pressure.</li></ul>
+    </div>
+  </div>
+  <p class="be-now"><strong>Live now, <span data-be-now="stamp">Dec 28 08:40 KST</span></strong> <span data-be-now="regime-dial">Stagflation Defense, rate pressure +32.0, liquidity flow -30.6.</span> <a href="/regime-dial/">Open the live dial</a></p>
+  <p class="be-foot"><span>Sourced public data &middot; not a forecast</span></p>
+</figure>
+<p>In the RYZM dashboard snapshot of Dec 28 08:40 KST, the dial reads +32.0 on rate pressure and -30.6 on global liquidity. The US 2-year was 4.85 percent on Dec 24, up 24 bp in 20 sessions, and the 10-year was up 19 bp.</p>
+<p>Interpretation: Higher short-term US rates reach a hedged buyer of Korean bonds from two sides. They lift what short-dated Treasuries pay, and they usually widen the forward discount, which lifts what Korean bonds pay in dollars. When the second effect keeps up with the first, a wider yield gap by itself gives that buyer little reason to leave.</p>
+<h2>September showed what happens when it doesn&#x27;t</h2>
+<p>RYZM ran one test on three dates: the three-month BOK yield plus the annualized three-month swap gain, compared with the three-month Treasury. It is a simple sum, so the last row differs slightly from the first table. Gaps are again taken before rounding.</p>
+<table><thead><tr><th>Date</th><th>3M BOK</th><th>Hedge gain</th><th>US 3M</th><th>Gap</th></tr></thead><tbody><tr><td>Dec 31, 2025</td><td>2.40%</td><td>1.48%</td><td>3.67%</td><td>+0.22</td></tr><tr><td>Sep 10, 2026</td><td>3.04%</td><td>0.43%</td><td>4.00%</td><td>-0.53</td></tr><tr><td>Dec 24, 2026</td><td>3.36%</td><td>1.16%</td><td>4.46%</td><td>+0.06</td></tr></tbody></table>
+<p>On Sep 10 the US yield was 0.96 point above the Korean one, but the swap market paid only 0.43. Yonhap reported on Sep 21 that a KB Kookmin Bank researcher tied the thin discount to dollars from chip exporters&#x27; profits and the current account surplus. A hedged foreign buyer is in effect lending dollars through the swap, and that loan pays less when dollars are plentiful in Seoul.</p>
+<p>Foreigners net sold 4.7 trillion won of bonds maturing within a year in July and 3.8 trillion in August, the same report said. Financial Supervisory Service (FSS) data show their holdings of BOK bonds falling from 19.6 trillion won at the end of 2025 to 7.0 trillion in November, through sales and maturities.</p>
+<p>Over the same 11 months, foreign holdings of Korean bonds with five years or more left rose from 134.7 trillion won to 157.3 trillion. Korea was phased into the FTSE World Government Bond Index from April to November, and funds that track the index buy KTBs whether or not a three-month swap pays.</p>
+<h2>January supply arrives after the index buying</h2>
+<p>The finance ministry plans 15.5 trillion won of KTB auctions in January, after a December plan of 2.2 trillion. The Bank of Korea plans up to 7.4 trillion won of its own bonds, Edaily reported, and the government will sell 1.3 trillion of one-year bonds for its currency stabilization fund. Together that is as much as 24.2 trillion won, before counting bonds that mature or are bought back. December was the tail of the 2026 program, so part of the jump is the calendar.</p>
+<p>At least 4.5 trillion won of it matures in a year or less: the 1.3 trillion of currency fund bonds, 2.4 trillion in three-month BOK bonds and 0.8 trillion in one-year BOK bonds. A swap can cover the whole life of those bonds, which makes them the natural place for hedged buyers to return.</p>
+<p>Interpretation: For the won, the type of buyer matters more than the amount. A hedged buyer sells dollars today and agrees to buy them back, so the two legs roughly cancel in the currency market. An index fund that leaves the won unhedged sells dollars once and does not buy them back until it exits. The dashboard has USD/KRW at 1,333.10 on Dec 28, only 9 percent of the way up its 1-year range, which means the won is near its strongest level of the past year. A return of hedged money to short bonds would add little to that.</p>
+<h2>Reasons to distrust the 0.1</h2>
+<p>The broker&#x27;s one-year quote is wide. The bid and offer sat 2.50 won either side of the midpoint, and using either edge would move every row from one year up by about 0.20 point, more than any gap in the table. Those are screen quotes, and real trades may be done closer to the middle.</p>
+<p>The three-month swap also crosses the year-end, when demand for dollars tends to rise, so its 1.16 percent gain may not last into January. Custody and taxes at home are left out. An investor who borrows dollars above the Treasury rate would earn less than the table shows.</p>
+<p>Other measures give other numbers. Infomax&#x27;s arbitrage gauge compares 91-day bank CDs with SOFR, where RYZM uses BOK bonds and Treasuries. It stood at minus 0.30 point on Sep 10, Yonhap reported.</p>
+<h2>On the calendar</h2>
+<ul><li>Jan 4 and Jan 6: the first three-month and one-year BOK bond auctions of 2027.</li><li>Jan 14: the Bank of Korea&#x27;s rate decision, which moves the won side of the swap.</li><li>Jan 22: the currency fund bond auction. The Dec 18 sale cleared at 3.740 percent with bids for 302 percent of the planned amount.</li><li>Mid-January: the FSS report on December holdings, which will show whether foreigners came back to bonds under one year.</li></ul>
+<p>Background: <a href="/articles/fx-hedging-costs-korea/">how FX hedging costs work in Korea</a> and <a href="/articles/understanding-koreas-foreign-investor-flows/">how to read foreign flows</a>.</p>
+<h2>Sources</h2>
+<ul><li>RYZM dashboard_state.json, 2026-12-28T08:51+09:00: https://ryzm.app/data/dashboard_state.json</li><li>Korea Money Brokerage Corporation, USD/KRW FX swap points, bid and offer, by date (Dec 3 to Dec 24, 2026, Korean): https://www.kmbco.com/kor/rate/swap_rate.do</li><li>Financial News, USD/KRW 15:30 close in Seoul (Dec 24, 2026, Korean): https://www.fnnews.com/news/202612241552219593</li><li>Yonhap Infomax via KB Think, one-year FX stabilization bond auction result (Dec 18, 2026, Korean): https://kbthink.com/news-list/view.html?newsId=20261218114748737</li><li>Korea Financial Investment Association, final quotation yields (Dec 31, 2025; Sep 10, Dec 3 and Dec 24, 2026, Korean): https://www.kofiabond.or.kr/</li><li>US Treasury, Daily Treasury Par Yield Curve Rates (Dec 31, 2025; Sep 10, Dec 3 and Dec 24, 2026): https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2025&amp;page&amp;_format=csv ; https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026&amp;page&amp;_format=csv</li><li>Federal Reserve, FOMC statement (Dec 9, 2026): https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</li><li>Bank of Korea, Monetary Policy Decision (Nov 26, 2026, Korean): https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=500783&amp;nttId=11067084</li><li>Yonhap via Nate, three-month swap rate and arbitrage incentive (Sep 13, 2026, Korean): https://m.news.nate.com/view/20260913n02092</li><li>Yonhap via Nate, foreign sales of short bonds and the swap discount (Sep 21, 2026, Korean): https://m.news.nate.com/view/20260921n13195</li><li>Financial Supervisory Service, foreign investors&#x27; securities investment in November 2026 (Dec 2026, Korean): https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250548&amp;menuNo=200218&amp;pageIndex=1</li><li>Wide Daily, completion of Korea&#x27;s World Government Bond Index inclusion (Nov 27, 2026, Korean): https://www.widedaily.com/news/articleView.html?idxno=305045</li><li>Ministry of Finance and Economy release via KSW News, January 2027 KTB and FX bond auctions (Dec 24, 2026, Korean): https://www.ksw-news.com/news/articleView.html?idxno=3080741</li><li>eToday, December KTB plan (Korean): https://www.etoday.co.kr/news/view/2653620</li><li>Edaily, Bank of Korea January bond plan (Korean): https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04647766645681800</li><li>OBC, FX bond auction date (Dec 2026, Korean): https://www.theonetv.kr/news/articleView.html?idxno=258327</li></ul>
+    </div>
+  </article>
+  <section class="brief-related"><h2>More RYZM Briefs</h2><ul><li><a href="/briefs/nps-stock-ceiling-won-channel-2026-12-25/">Korea&#x27;s pension fund gets a 24.8% strategic stock ceiling, and a stronger won uses up room</a><span>Dec 25, 2026</span></li><li><a href="/briefs/dollar-liquidity-and-the-won-2026-11-28/">Dollar liquidity tightened while the US 10-year eased</a><span>Nov 28, 2026</span></li><li><a href="/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21/">Korea&#x27;s $65 billion pension FX swap line nears its Dec 31 end date with DXY at 98% of its range</a><span>Dec 21, 2026</span></li></ul></section><section class="brief-related"><h2>Read it on the live tools</h2><ul><li><a href="/regime-dial/">RYZM Regime Dial</a><span>Rates vs dollar liquidity</span></li><li><a href="/priced-in-map/">RYZM Priced-In Bubble Map</a><span>Crowding and tension</span></li><li><a href="/regime/">Regime Ledger</a><span>Every past reading</span></li></ul></section>
+  <aside class="subscribe" aria-label="Email subscription">
+  <div class="subscribe-inner">
+    <div>
+      <div class="sub-kicker">RYZM on Substack</div>
+      <h2>Get RYZM's stories by email</h2>
+      <p>True stories from history, science and the markets, told from Korea. Free.</p>
+    </div>
+    <div class="sub-box">
+      <form class="sub-form" data-provider="substack" action="https://ryzm6121.substack.com/subscribe" method="get" target="_blank">
+        <label class="sr-only" for="sub-email-brief">Email address</label>
+        <input type="email" id="sub-email-brief" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Subscribe free on Substack</button>
+      </form>
+      <p class="sub-status">Sent by email via Substack. Free, unsubscribe anytime.</p>
+    </div>
+  </div>
+</aside>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Korea's 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1", "description": "On Dec 24 Korea's 10-year closed at 3.64% and the US 10-year at 5.04%. RYZM's math shows what the Korean yield is worth in dollars once the won is hedged.", "url": "https://ryzm.app/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ryzm.app/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/"}, "image": "https://ryzm.app/assets/og/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28.png", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "articleSection": "Korea Bridge", "keywords": ["Korea Bridge", "FX Swap", "Korean Treasury Bonds", "USD/KRW", "Foreign Investors"], "inLanguage": "en-US", "author": {"@type": "Organization", "@id": "https://ryzm.app/#org", "name": "RYZM", "url": "https://ryzm.app/", "logo": {"@type": "ImageObject", "url": "https://ryzm.app/apple-touch-icon.png"}, "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.youtube.com/@ryzm_6121", "https://www.instagram.com/ryzm_6121/"]}, "publisher": {"@type": "Organization", "@id": "https://ryzm.app/#org", "name": "RYZM", "url": "https://ryzm.app/", "logo": {"@type": "ImageObject", "url": "https://ryzm.app/apple-touch-icon.png"}, "sameAs": ["https://bsky.app/profile/ryzm.app", "https://ryzm6121.substack.com/", "https://www.youtube.com/@ryzm_6121", "https://www.instagram.com/ryzm_6121/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ryzm.app/"}, {"@type": "ListItem", "position": 2, "name": "Briefs", "item": "https://ryzm.app/briefs/"}, {"@type": "ListItem", "position": 3, "name": "Korea's 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1", "item": "https://ryzm.app/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/"}]}</script>
+<script src="/assets/js/brief-embeds.js" defer></script>
+</main>
+
+<footer>
+  <div class="footer-inner footer-v2">
+    <div class="footer-brand">
+      <div class="footer-logo">RYZM</div>
+      <p>Frameworks, not forecasts. Korea as the early signal.</p>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Read">
+      <div class="footer-h">Read</div>
+      <a href="/start/">Start here</a>
+      <a href="/briefs/">Briefs</a>
+      <a href="/notes/">Daily Briefs</a>
+      <a href="/closes/">Market Closes</a>
+      <a href="/articles/frameworks/">Frameworks</a>
+      <a href="/articles/">All articles</a>
+      <a href="/regime-dial/">Regime Dial</a>
+      <a href="/priced-in-map/">Priced-In Map</a>
+      <a href="/regime/">Regime ledger</a>
+      <a href="/archive/">Archive</a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Site">
+      <div class="footer-h">Site</div>
+      <a href="/about/">About</a>
+      <a href="/subscribe/">True stories by email</a>
+      <a href="/search/">Search</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/data/frameworks.json">Frameworks API</a>
+    </div>
+    <div class="footer-col" role="navigation" aria-label="Follow">
+      <div class="footer-h">Follow</div>
+      <a href="https://x.com/ryzm6121" rel="noopener" target="_blank">X</a>
+      <a href="https://bsky.app/profile/ryzm.app" rel="noopener" target="_blank">Bluesky</a>
+      <a href="https://ryzm6121.substack.com/" rel="noopener" target="_blank">Substack</a>
+      <a href="https://www.youtube.com/@ryzm_6121" rel="noopener" target="_blank">YouTube</a>
+      <a href="https://www.instagram.com/ryzm_6121/" rel="noopener" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-fine">Market data is delayed and may be revised. RYZM reads market structure; nothing here is a forecast or investment advice.</div>
+</footer>
+<script data-ryzm-nav>(function(){var a=document.querySelector("header nav a.active");if(!a)return;var n=a.parentNode;if(n.scrollWidth<=n.clientWidth)return;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})();</script>
+</body>
+</html>
