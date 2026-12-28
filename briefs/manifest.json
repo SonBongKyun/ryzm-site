@@ -1,5 +1,6 @@
 {
  "slugs": [
+  "hedged-korea-bond-yield-dollar-investors-2026-12-28",
   "nps-stock-ceiling-won-channel-2026-12-25",
   "nps-swap-line-expiry-won-dollar-demand-2026-12-21",
   "us-korea-yield-gap-ktb-flattening-won-2026-12-18",
@@ -11,6 +12,23 @@
   "dollar-liquidity-and-the-won-2026-11-28"
  ],
  "items": [
+  {
+   "slug": "hedged-korea-bond-yield-dollar-investors-2026-12-28",
+   "path": "/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/",
+   "title": "Korea's 10-year yields 1.4 points less than Treasuries. A one-year hedge cuts that to about 0.1",
+   "date": "2026-12-28T09:00:00+09:00",
+   "modified": "2026-12-28T09:00:00+09:00",
+   "desc": "On Dec 24 Korea's 10-year closed at 3.64% and the US 10-year at 5.04%. RYZM's math shows what the Korean yield is worth in dollars once the won is hedged.",
+   "type": "Korea Bridge",
+   "tags": [
+    "Korea Bridge",
+    "FX Swap",
+    "Korean Treasury Bonds",
+    "USD/KRW",
+    "Foreign Investors"
+   ],
+   "og": "/assets/og/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28.png"
+  },
   {
    "slug": "nps-stock-ceiling-won-channel-2026-12-25",
    "path": "/briefs/nps-stock-ceiling-won-channel-2026-12-25/",
