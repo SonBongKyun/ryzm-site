@@ -24,7 +24,7 @@ TOC = """<div class="toc%s" role="navigation" aria-label="On this page">
 <script>matchMedia("(max-width: 720px)").matches && document.querySelector(".toc details").removeAttribute("open")</script>
 <script src="/assets/js/toc.js" defer></script>
 """
-AFTER = ('<section class="close-next"', '<aside class="subscribe"')  # blocks close_ending.py puts below the text
+AFTER = ('<section class="close-next"', '<aside class="subscribe"')  # blocks close_ending.py puts into the text
 ID = re.compile(r"""\sid=(["'])([^"']+)\1""")
 H2 = re.compile(r"<h2\b([^>]*)>(.*?)</h2>", re.S)
 TAG = re.compile(r"<[^>]+>")
@@ -146,7 +146,7 @@ def close_table(page):
     if len(heads) != 1:
         return None
     at = heads[0].end()
-    end = page.find("<h2", at)
+    end = min((i for i in (page.find("<h2", at), page.find('<aside class="close-link"', at)) if i > 0), default=-1)
     block = page[at:end] if end > 0 else ""
     if not re.fullmatch(r"\s*(?:<p>(?:(?!</?p>).)*</p>\s*)+", block, re.S) or "close-table" in page:
         return None

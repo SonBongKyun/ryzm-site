@@ -1979,7 +1979,13 @@ html body > header::before {
 @media (min-width: 1100px) { html body > header nav { background: var(--glass) !important; } }
 body > footer { background: none !important; }
 
-/* ---------- the end of a Close: next read and email form before the sources (scripts/close_ending.py) ---------- */
+/* ---------- the way on from a Close: one line under the numbers, the email form after the reading,
+   the next reads before the sources (scripts/close_ending.py) ---------- */
+.prose .close-link { margin: 30px 0 0; }
+.prose .close-link a { display: block; padding: 15px 20px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--text) !important; text-decoration: none !important; }
+.prose .close-link a:is(:hover, :focus-visible) { border-color: var(--gold); }
+.prose .close-link span { display: block; margin: 0 0 3px; color: var(--text-muted); font: 500 14px/1.5 var(--sans); }
+.prose .close-link strong { font: 600 17px/1.42 var(--sans); color: var(--text) !important; }
 .close-next { margin: 44px 0 0; }
 .close-next > h2 { margin: 0 0 14px; color: var(--text); font: 600 27px/1.2 var(--script); letter-spacing: 0; }
 .close-next .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -1988,6 +1994,7 @@ body > footer { background: none !important; }
 .close-next .keys .key strong { font-size: 18.5px; line-height: 1.26; }
 .close-next .keys .key:first-child strong { font-size: 23.5px; }
 .article-wrap article > .subscribe { max-width: none; margin: 14px 0 0 !important; }
+.article-wrap article > .prose + .subscribe { margin-top: 40px !important; }
 .article-wrap article > .subscribe .subscribe-inner { min-height: 0; padding: 24px !important; }
 .article-wrap article > .subscribe .subscribe-inner::before { content: none; }
 .article-wrap article > .subscribe h2 { font-size: 30px !important; }
