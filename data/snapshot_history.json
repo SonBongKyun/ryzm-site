@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-28T15:50+09:00",
- "snapshot_stamp": "Dec 28 15:40 KST",
+ "generated_at": "2026-12-28T22:50+09:00",
+ "snapshot_stamp": "Dec 28 22:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [
@@ -20,7 +20,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -275,7 +275,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -530,12 +530,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
-    {
-     "date": "2026-09-28",
-     "value": 3.9
-    },
     {
      "date": "2026-09-29",
      "value": 3.88
@@ -771,6 +767,10 @@
     {
      "date": "2026-12-23",
      "value": 4.19
+    },
+    {
+     "date": "2026-12-24",
+     "value": 4.22
     }
    ]
   },
@@ -785,7 +785,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
     {
      "date": "2026-09-29",
@@ -1040,7 +1040,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -1280,7 +1280,7 @@
     },
     {
      "date": "2026-12-28",
-     "value": 106.199
+     "value": 106.355
     }
    ]
   },
@@ -1297,7 +1297,7 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
     {
      "date": "2026-10-06",
@@ -1537,7 +1537,7 @@
     },
     {
      "date": "2026-12-28",
-     "value": 1334.57996
+     "value": 1340.39001
     }
    ]
   },
@@ -1552,7 +1552,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-28T15:50+09:00",
+   "last_success": "2026-12-28T22:50+09:00",
    "history": [
     {
      "date": "2026-10-01",
@@ -1792,7 +1792,7 @@
     },
     {
      "date": "2026-12-28",
-     "value": 5139.0
+     "value": 5139.08984
     }
    ]
   }
