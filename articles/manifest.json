@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "korea-close-december-28-2026",
   "goldman-ai-chips-outgrowing-round-wafer",
   "td-cowen-2027-data-center-opposition",
   "us-chip-export-bill-blackwell-h200-cloud-duv-china",
@@ -94,6 +95,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "korea-close-december-28-2026",
+   "path": "/articles/korea-close-december-28-2026/",
+   "title": "Korea Close | December 28, 2026",
+   "date": "2026-12-28T17:00:00+09:00",
+   "type": "Market Close",
+   "category": "Korea",
+   "categories": [
+    "Korea"
+   ],
+   "wp_categories": [
+    "Korea Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "goldman-ai-chips-outgrowing-round-wafer",
    "path": "/articles/goldman-ai-chips-outgrowing-round-wafer/",
