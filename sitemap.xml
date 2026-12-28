@@ -118,6 +118,11 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://ryzm.app/briefs/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://ryzm.app/articles/td-cowen-2027-data-center-opposition/</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -580,11 +585,6 @@
   <url>
     <loc>https://ryzm.app/notes/ryzm-weekend-brief-2026-11-01/</loc>
     <lastmod>2026-11-20</lastmod>
-  </url>
-  <url>
-    <loc>https://ryzm.app/briefs/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://ryzm.app/briefs/hedged-korea-bond-yield-dollar-investors-2026-12-28/</loc>
