@@ -28,7 +28,7 @@ class CloseEnding(unittest.TestCase):
     def read(self, slug):
         return (self.root / "articles" / slug / "index.html").read_text(encoding="utf-8")
 
-    def test_every_close_gets_the_next_read_and_one_form_before_its_sources(self):
+    def test_every_close_gets_a_next_line_one_form_halfway_and_next_reads_before_its_sources(self):
         newest = close_ending.closes(self.root)
         pages = {slug: self.read(slug) for days in newest.values() for slug in days}
         # the October pages have a short source note, so their form is already close to the text
@@ -36,16 +36,28 @@ class CloseEnding(unittest.TestCase):
         self.assertEqual({slug for slug in pages if slug not in old and "-october-" not in slug}, set())
         self.assertGreater(len(old), 20)
         self.assertEqual(close_ending.end_closes(self.root), len(old))
+        usual = 0
         for slug, before in old.items():
             with self.subTest(slug):
+                # a new Close may use other headings: its form then stays after the text
+                source = [h.upper() for h in re.findall(r"<h2>([^<]*)</h2>", before)]
+                split = source[:3] == ["THE CLOSE", "WHAT CHANGED", "WHERE THE SIGNAL STOPS"] and source.index("SOURCES") > 3
+                usual += split
                 page = self.read(slug)
                 tree = html5lib.parse(page, namespaceHTMLElements=False)
                 article = tree.find(".//div[@class='article-wrap']/article")
                 self.assertEqual([(n.tag, n.get("class")) for n in article][1:],
-                                 [("div", "prose"), ("section", "close-next"), ("aside", "subscribe"), ("div", "prose")])
-                self.assertEqual(article[4][0].tag, "h2")
+                                 [("div", "prose"), ("aside", "subscribe"), ("div", "prose"), ("section", "close-next"), ("div", "prose")] if split
+                                 else [("div", "prose"), ("section", "close-next"), ("aside", "subscribe"), ("div", "prose")])
+                self.assertEqual(["".join(h.itertext()).upper() for h in article[len(article) - 1].iter("h2")], ["SOURCES"])
+                onward = [n for n in article[1] if n.get("class") == "close-link"]
+                self.assertEqual(len(onward), source.count("WHAT CHANGED"))
+                if split:
+                    self.assertEqual(["".join(h.itertext()).upper() for h in article[1].iter("h2")], source[:3])
+                    self.assertEqual(article[3][0].tag, "h2")
+                    self.assertEqual("".join(article[1][list(article[1]).index(onward[0]) + 1].itertext()).upper(), "WHAT CHANGED")
                 self.assertEqual(page.count('id="sub-email"'), 1)
-                links = [a.get("href") for a in article[2].iter("a")]
+                links = [a.get("href") for a in tree.find(".//section[@class='close-next']").iter("a")]
                 self.assertEqual(len(links), 3)
                 self.assertNotIn("/articles/%s/" % slug, links)
                 for link in links:
@@ -53,11 +65,14 @@ class CloseEnding(unittest.TestCase):
                 kind = slug.split("-")[0]
                 want = newest[kind][0] if slug != newest[kind][0] else newest["korea" if kind == "us" else "us"][0]
                 self.assertEqual(links[0], "/articles/%s/" % want)
+                self.assertEqual([a.get("href") for n in onward for a in n.iter("a")], links[:len(onward)])
                 # nothing the publisher wrote is lost or changed
                 added = page[page.index('<section class="close-next"'):page.index("</section>\n", page.index('<section class="close-next"')) + 11]
+                line = re.findall(r'<aside class="close-link".*?</aside>\n\n', page, re.S)
                 form = close_ending.SIGNUP.findall(before)[0]
-                self.assertEqual(sorted(text(before).split()), sorted(text(page.replace(added, "")).split()))
+                self.assertEqual(sorted(text(before).split()), sorted(text(page.replace(added, "").replace("".join(line), "")).split()))
                 self.assertIn(form.strip(), page)
+        self.assertGreater(usual, 20)
         again = {slug: self.read(slug) for slug in old}
         self.assertEqual(close_ending.end_closes(self.root), 0)
         self.assertEqual(again, {slug: self.read(slug) for slug in old})
@@ -89,6 +104,37 @@ class CloseEnding(unittest.TestCase):
                       '<aside class="subscribe" aria-label="Email subscription"><h2>Sources</h2></aside>'):
             self.assertIsNone(close_ending.ended(page % inner, ["card"]), inner)
         self.assertIsNone(close_ending.ended("<h2>Sources</h2>" + form, ["card"]))
+
+    def test_a_close_without_the_usual_headings_keeps_the_form_after_the_text(self):
+        form = '<aside class="subscribe" aria-label="Email subscription"><form></form></aside>'
+        page = '<div class="prose">%s<h2>Sources</h2></div>' + form
+        for inner, want in (("<h2>THE CLOSE</h2><p>1</p>", "CFR"), ("<h2>WHERE THE SIGNAL STOPS</h2><p>1</p>", "CFR"),
+                            ("<h2>Where the signal stops</h2><p>1</p><h2>NEXT</h2><p>2</p>", "FCR"),
+                            ("<h2>WHERE THE SIGNAL STOPS</h2><ul><li><h2>NEXT</h2></li></ul>", "CFR"),
+                            ("<h2>WHERE THE SIGNAL STOPS</h2><header><h2>NEXT</h2></header>", "CFR"),
+                            ("<h2>WHERE THE SIGNAL STOPS</h2><!-- <h2>NEXT</h2> --><p>2</p>", "CFR"),
+                            ("<h2>WHERE THE SIGNAL STOPS</h2><h2>WHERE THE SIGNAL STOPS</h2><h2>NEXT</h2>", "CFR")):
+            made = close_ending.ended(page % inner, ["<i>card</i>"], "LINE")
+            order = [(made.index("<h2>Sources"), "R"), (made.index("close-next"), "C"), (made.index("<form>"), "F")]
+            self.assertEqual("".join(k for _, k in sorted(order)), want, inner)
+            self.assertEqual((made.count("<form>"), "LINE" in made), (1, False))
+            self.assertIsNone(close_ending.ended(made, ["<i>card</i>"], "LINE"))
+        alone = close_ending.ended(page % "<p>1</p>", [])  # no card could be made
+        self.assertEqual((alone.count("<form>"), close_ending.ended(alone, [])), (1, None))
+        self.assertEqual(close_ending.next_line(""), "")
+        self.assertEqual(close_ending.next_line('<a class="key" href="/x/">no title</a>'), "")
+
+    def test_the_numbers_still_become_a_table_with_the_next_line_under_them(self):
+        import page_guides
+        close_ending.end_closes(self.root)
+        done = 0
+        for path in self.root.glob("articles/*-close-december-*/index.html"):
+            page = page_guides.close_table(path.read_text(encoding="utf-8"))
+            if page and "close-link" in page:
+                self.assertLess(page.index("close-table"), page.index("close-link"))
+                self.assertLess(page.index("</details>"), page.index("close-link"))
+                done += 1
+        self.assertGreater(done, 5)
 
     def test_text_that_cannot_be_saved_keeps_the_page(self):
         path = self.root / "briefs/manifest.json"

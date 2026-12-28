@@ -1,7 +1,8 @@
-"""Deploy-time work on finished pages: the end of every Close, and the visit counter.
+"""Deploy-time work on finished pages: the way on from every Close, and the visit counter.
 
-A Close ends with a source list that is longer than the text on a phone, and the next
-read and the email form sat under it. This puts both right after the last paragraph.
+A Close is about fourteen phone screens long and half of that is sources, so few readers
+reach the end. One line to the next Close sits right under the numbers, the email form
+sits after WHERE THE SIGNAL STOPS, and the next reads sit after the last paragraph.
 The committed pages stay as the publisher wrote them.
 """
 from datetime import date
@@ -15,12 +16,14 @@ import site_chrome
 
 SOURCES = re.compile(r"<h2>Sources</h2>")
 SIGNUP = re.compile(r'\s*<aside class="subscribe" aria-label="Email subscription">.*?</aside>', re.S)
+NUMBERS_END = re.compile(r"<h2>WHAT CHANGED</h2>", re.I)
+READING_END = re.compile(r"<h2>WHERE THE SIGNAL STOPS</h2>", re.I)
 CLOSE = re.compile(r"(korea|us)-close-([a-z]+)-(\d{1,2})-(\d{4})")
 MONTHS = "january february march april may june july august september october november december".split()
 # One standing explainer for each market. The titles come from the pages.
 EXPLAINER = {"us": "how-us-treasury-yields-affect-korean-equities", "korea": "understanding-koreas-foreign-investor-flows"}
 PROSE = '<div class="prose">'
-BLOCKS = "div section article aside ul ol li table blockquote figure details".split()
+BLOCKS = "div section article aside header footer ul ol li table blockquote figure details".split()
 COUNTER = '<script defer src="/_vercel/insights/script.js"></script>'
 VISITS = '<script defer src="/assets/js/visits.js"></script>'
 
@@ -78,24 +81,46 @@ def whole(text):
     return all(len(re.findall(r"<%s[\s>]" % tag, text)) == text.count("</%s>" % tag) for tag in BLOCKS)
 
 
-def ended(page, cards):
-    """The page with the next read and the form before its sources, or None when it is not laid out as expected."""
+def next_line(card):
+    """One line of text to the Close on this card."""
+    m = re.fullmatch(r'<a class="key"[^>]* href="([^"]+)">.*?<span class="n-tag">([^<]+)</span><time[^>]*>([^<]+)</time>.*?<strong>(.*?)</strong>.*</a>\s*', card, re.S)
+    return ('<aside class="close-link" aria-label="Next close"><a href="%s"><span>Latest %s, %s</span> <strong>%s</strong></a></aside>\n\n' % m.groups()) if m else ""
+
+
+def halfway(text):
+    """Where the email form goes: before the heading that follows WHERE THE SIGNAL STOPS. -1 when there is none."""
+    heads = list(READING_END.finditer(text))
+    at = text.find("<h2", heads[0].end()) if len(heads) == 1 else -1
+    return at if at > 0 and whole(text[:at]) and "<!--" not in text else -1
+
+
+def ended(page, cards, line=""):
+    """The page with the next line, the form and the next reads in place, or None when it is not laid out as expected."""
     signup = SIGNUP.findall(page)
-    if len(signup) > 1 or 'class="close-next"' in page:
+    if len(signup) > 1 or page.count(PROSE) != 1 or 'class="close-next"' in page:
         return None
-    block = signup[0].strip() if signup else ""
-    if cards:
-        block = ('<section class="close-next" aria-label="Read next">\n<h2>Read next</h2>\n<div class="keys">\n%s\n</div>\n</section>\n%s'
-                 % ("\n".join(cards), block))
+    form = signup[0].strip() if signup else ""
+    block = ('<section class="close-next" aria-label="Read next">\n<h2>Read next</h2>\n<div class="keys">\n%s\n</div>\n</section>\n'
+             % "\n".join(cards)) if cards else ""
     page = SIGNUP.sub("", page)
     heads = list(SOURCES.finditer(page))
-    if not block or len(heads) != 1:
+    if not (block or form) or len(heads) != 1:
         return None
     at, start = heads[0].start(), page.rfind(PROSE, 0, heads[0].start())
     if start < 0 or not whole(page[start + len(PROSE):at]):  # the heading must sit directly in the text box
         return None
-    # the block goes outside the text box, so its type styles stay out of the cards and the form
-    return page[:at] + "</div>\n" + block + "\n" + PROSE + "\n" + page[at:]
+    text, tail = page[start + len(PROSE):at], page[at:]
+    middle = halfway(text) if form else -1
+    # the form and the cards go outside the text box, so its type styles stay out of them
+    if middle > 0:
+        text = text[:middle] + "</div>\n" + form + "\n" + PROSE + "\n" + text[middle:]
+    else:
+        block += form
+    if block:
+        tail = "</div>\n" + block + "\n" + PROSE + "\n" + tail
+    if line and len(NUMBERS_END.findall(text)) == 1:
+        text = NUMBERS_END.sub(lambda m: line + m[0], text)
+    return page[:start + len(PROSE)] + text + tail
 
 
 def end_closes(root):
@@ -107,9 +132,9 @@ def end_closes(root):
         explainer = safe(explainer_card, root, kind)
         for slug in slugs:
             path = root / "articles" / slug / "index.html"
+            onward = cards.get(next_close(slug, kind, newest), "")
             try:
-                page = ended(path.read_text(encoding="utf-8"),
-                             [c for c in (cards.get(next_close(slug, kind, newest), ""), brief, explainer) if c])
+                page = ended(path.read_text(encoding="utf-8"), [c for c in (onward, brief, explainer) if c], next_line(onward))
                 page = page and page.encode("utf-8")
             except (OSError, ValueError):
                 page = None
