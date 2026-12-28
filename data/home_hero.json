@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-24-2026/",
+  "korea_close": "/articles/korea-close-december-28-2026/",
   "us_close": "/articles/us-close-december-24-2026/",
-  "as_of": "Dec 24, 2026, 07:00 KST (US Close publication)"
+  "as_of": "Dec 28, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 24, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 24 · data delayed"
+  "date": "Dec 28, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 28 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "U.S. stocks rose on Christmas Eve, but chip shares fell. The S&P 500 closed up 0.71 percent at 7,430.93 in a half-day session, while the PHLX Semiconductor Index lost 0.90 percent. With 22 minutes left, NBC News reported that Trump would sign the bill tightening chip exports to China.",
+   "text": "Institutions and foreigners both net bought KOSPI shares, yet the index fell 2.05 percent to 5,139.09. Individuals net sold 2,169.9 billion won. Samsung Electronics and SK hynix accounted for about 76 of the 107 points lost, by RYZM's estimate. The won was little changed at 1,335.8 per dollar.",
    "sources": [
-    "/articles/us-close-december-24-2026/"
+    "/articles/korea-close-december-28-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Two industries moved, the index barely did",
-    "text": "After the report, the PHLX index went from about 0.3 percent down to as much as 1.55 percent down. MP Materials, a U.S. rare earth miner, closed 3.69 percent higher. The S&P 500 stayed between 0.58 and 0.74 percent up on the day.",
+    "head": "The decline reached beyond chips",
+    "text": "SK hynix fell 3.74 percent and Samsung Electronics 2.72 percent. All other common stocks together still lost 1.10 percent, by RYZM's calculation. On the KOSPI, 620 issues fell and 244 rose.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ]
    },
    {
-    "head": "Seoul has yet to trade on the news",
-    "text": "The KOSPI closed at 5,246.43 about 11 hours before the NBC story, and its next session is December 28. SK hynix's U.S. shares fell 2.40 percent to $124.43 on Thursday.",
+    "head": "Individuals turned from net buyers to heavy net sellers",
+    "text": "They had net bought 160.6 billion won by 9:32 a.m. and had net sold 2,169.9 billion won by the 3:35 p.m. table. About 84 percent of that was in the electrical and electronics sector, which includes both chipmakers.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      4711.21,
       4915.68,
       5221.17,
       5284.58,
@@ -71,10 +70,10 @@
       5290.34,
       5173.41,
       5223.44,
-      5246.43
+      5246.43,
+      5139.09
      ],
      "dates": [
-      "2026-11-26",
       "2026-11-27",
       "2026-11-30",
       "2026-12-01",
@@ -94,36 +93,37 @@
       "2026-12-21",
       "2026-12-22",
       "2026-12-23",
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-28"
      ],
-     "source_note": "20 sessions to Dec 23 from data/pipeline/history_full.json; Dec 24 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 24 from data/pipeline/history_full.json; Dec 28 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "The size of the late swings",
-    "text": "They came in 22 minutes of thin holiday trading, which can exaggerate moves. The equal-weight S&P 500 ETF rose 0.83 percent, and all 11 sector funds gained.",
+    "tag": "The KOSDAQ's small gain",
+    "text": "The index edged up 0.06 percent to 737.70, but 1,061 of its issues fell and 603 rose.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ]
    },
    {
-    "tag": "One cause for SK hynix's drop",
-    "text": "Its U.S. shares were already down about 1.6 percent before the NBC story. Yonhap tied the fall to the company's plan to put $10 billion into an AI and semiconductor fund during 2027.",
+    "tag": "A single cause for the drop",
+    "text": "Yonhap tied weak chip shares to the U.S. export control bill. Year-end deadlines for the large-shareholder tax and for dividends fell on the same day, and the flow table cannot separate the three.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 24",
-    "href": "/articles/us-close-december-24-2026/"
+    "label": "Korea Close, Dec 28",
+    "href": "/articles/korea-close-december-28-2026/"
    },
    {
-    "label": "Korea Close, Dec 24",
-    "href": "/articles/korea-close-december-24-2026/"
+    "label": "US Close, Dec 24",
+    "href": "/articles/us-close-december-24-2026/"
    }
   ]
  },
@@ -131,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 28",
+    "when": "Dec 29",
     "kind": "Calendar",
-    "head": "Seoul's first session after the signing news, and the last to qualify for December-end dividends",
-    "if": "If Korean chip shares follow U.S. chip shares lower → the KOSPI feels it, because Samsung Electronics alone is about a quarter of the index by market value.",
+    "head": "Ex-dividend date for December-end dividends, Samsung Electronics included",
+    "if": "If Samsung Electronics falls → check how much of the move is the dividend leaving the price before reading it as new selling.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ]
    },
    {
     "when": "Dec 30",
-    "kind": "Data",
-    "head": "Minutes of the Fed's December 8-9 meeting, 2:00 p.m. ET",
-    "if": "If the minutes show broad support for higher rates → the 2-year yield, 4.85 percent on Thursday, comes under upward pressure; if support looks thin → that pressure eases.",
+    "kind": "Fed",
+    "head": "Last KRX session of 2026, then minutes of the Fed's December 8-9 meeting at 2:00 p.m. ET",
+    "if": "If the minutes move U.S. yields or the dollar → Korean stocks cannot respond until January 4, the first KRX session of 2027.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ]
    },
    {
-    "when": "Dec 31",
+    "when": "Jan 1",
     "kind": "Calendar",
-    "head": "KRX is closed while the NYSE trades",
-    "if": "If U.S. stocks move sharply that day → Seoul cannot respond until after January 1, when both markets are closed.",
+    "head": "U.S. chip export control bill becomes law if Trump keeps to his plan",
+    "if": "If China answers with export limits → the expectation behind Monday's 21.78 percent jump in LS Eco Energy is borne out; if it does not → that jump has less support.",
     "sources": [
-     "/articles/us-close-december-24-2026/"
+     "/articles/korea-close-december-28-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 24. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 28. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
