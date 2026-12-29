@@ -338,6 +338,8 @@ RYZM then changed the inputs of its Dec 24 estimate, one or two at a time, to se
 
 These are arithmetic cases, not forecasts. A 10 percent currency move is worth about 1.0 point of weight, against 1.7 points for a 10 percent KOSPI rise. Together they bring the estimate to within about 0.2 point of the strategic ceiling. With the won and everything else fixed, the KOSPI would need to rise about 18 percent to get there. Starting from Daishin's 20.8 percent, the figure is about 26 percent.
 
+To see how the exchange rate moves the weight on its own, try the slider on an [invented 100-won fund](https://ryzm.app/tools/korean-stock-weight/).
+
 Interpretation: When foreign equity flows drive both markets, the two inputs move together. Foreign buying of Korean shares can lift the KOSPI and add demand for won, and both raise the weight. Foreign selling can do the reverse, which gives the fund more room to hold or add Korean stocks. If the fund then rebalances toward its target, it sells Korean stocks for foreign assets in the first case and does the reverse in the second, which leans against both moves.
 
 ### Where US rates come in

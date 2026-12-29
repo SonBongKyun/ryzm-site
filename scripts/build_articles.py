@@ -1744,6 +1744,7 @@ def write_sitemap(arts, briefs=(), about_lastmod=None):
     newest = max([a["modified"][:10] for a in arts] + [today])
     urls = [(SITE + "/", today, "daily"), (SITE + "/updates/", today, "daily"),
             (SITE + "/tools/", today, "daily"),
+            (SITE + "/tools/korean-stock-weight/", today, None),
             (SITE + "/articles/", newest, "daily")]
     for c in CATEGORY_ORDER:
         if any(c in a.get("categories", []) for a in arts):

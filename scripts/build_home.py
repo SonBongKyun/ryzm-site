@@ -188,6 +188,13 @@ def sources_table(home, root, state=None):
 """ % ('<p class="tbl-note">RYZM last checked these prices on %s. "As of" is the trading day at the source, in the time zone shown. Percent changes in the price row of the news page have one decimal; a Market Close keeps the digits of its source. SOFR comes out on the next business day, so its date is often one day behind.</p>\n' % read if read else "", "\n".join(rows), won_prices(ticker, read, state, root))
 
 
+EXAMPLE = """<section class="moved" id="worked-example"><ul>
+<li><span>Worked example</span><strong><a href="/tools/korean-stock-weight/">A fund’s Korean stock weight can rise without a single trade</a></strong>
+<p>Move USD/KRW and watch the weight change while the fund buys nothing.</p></li>
+</ul></section>
+"""
+
+
 def tools_main(home, state, root):
     """Three live cards, then the calendar exactly as published on the home page."""
     start = home.index('<aside id="calendar"')
@@ -226,7 +233,7 @@ def tools_main(home, state, root):
 <div class="keys tool-cards">
 {cards}
 </div>
-{read}<section id="calendar">
+{read}{EXAMPLE}<section id="calendar">
 <h2>Macro calendar</h2>
 {calendar}
 </section>

@@ -39,6 +39,7 @@
       var sent = new URL(event.url);
       sent.searchParams.delete("q");
       sent.searchParams.delete("topic");
+      ["fx", "us", "hedge"].forEach(function (k) { sent.searchParams.delete(k); });  // slider settings in a shared link
       event.url = sent.href;
     } catch (e) { /* not an address: send it as it is */ }
     return event;
