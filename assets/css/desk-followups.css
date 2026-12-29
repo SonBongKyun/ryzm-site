@@ -1,0 +1,44 @@
+.ry-desk,.ry-back {
+  --ry-ink:#173b35; --ry-green:#166550; --ry-light:#d2e5da;
+  color:var(--ry-ink); font: 400 16px/1.55 var(--sans,system-ui,sans-serif);
+  text-align:left; scroll-margin-top:110px; overflow-wrap:anywhere; min-width:0;
+}
+.ry-desk {
+  background:#f1f6f0; border:1px solid #ccded2; border-top:3px solid var(--ry-green);
+  padding:clamp(15px,3.5vw,28px); margin:0 auto 30px; border-radius:4px;
+}
+.ry-desk p { margin:9px 0 0; color:var(--ry-ink); font:inherit; }
+.ry-desk .ry-tag,.ry-options span {
+  display:block; font:650 12px/1.45 var(--mono,monospace);
+  letter-spacing:.055em; text-transform:uppercase; color:var(--ry-green);
+}
+.ry-desk .ry-head { display:block; margin-top:7px; font:500 clamp(23px,3.1vw,31px)/1.18 Georgia,serif; letter-spacing:-.024em; }
+.ry-links { display:flex; flex-wrap:wrap; column-gap:18px; margin-top:10px; }
+.ry-desk a,.ry-back a { font-weight:600; color:var(--ry-green); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+.ry-links a { display:inline-flex; align-items:center; min-height:36px; }
+.ry-back { background:#f1f6f0; border-left:3px solid var(--ry-green); padding:9px 12px; margin:10px 0; font-size:14px; white-space:normal; }
+.ry-back .ry-links { margin:2px 0 0; gap:0 12px; }
+.ry-desk .ry-flex {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px;
+  margin:17px 0 4px; font-size:14px; font-weight:600;
+}
+#ry-gap { color:var(--ry-green); font:600 clamp(29px,4vw,38px)/1.1 var(--mono,monospace); }
+#ry-quote { font-family:var(--mono,monospace); }
+#ry-points { display:block; width:100%; min-height:40px; accent-color:var(--ry-green); cursor:pointer; margin:0; padding:0; }
+.ry-buttons,.ry-options { display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ry-buttons button {
+  background:#fff; border:1px solid #afc9bb; border-radius:4px; padding:8px 2px; min-height:51px;
+  color:var(--ry-green); font:600 14px/1.35 var(--mono,monospace); cursor:pointer;
+}
+.ry-buttons button[aria-pressed=true] { background:var(--ry-ink); color:#fff; border-color:var(--ry-ink); }
+.ry-desk summary { font-weight:600; color:var(--ry-green); padding-top:14px; cursor:pointer; }
+.ry-desk .ry-equation { font-family:var(--mono,monospace); font-size:14px; padding:11px; background:white; }
+.ry-desk details a { display:inline-block; margin-top:8px; }
+.ry-desk.ry-samples { margin-top:25px; }
+.ry-desk .ry-foot,.ry-hedge p { font-size:14px; line-height:1.55; }
+.ry-options { grid-template-columns:repeat(2,minmax(0,1fr)); margin:15px 0 0; }
+.ry-desk .ry-options a { padding:14px; background:#fff; border:1px solid #c3d8cc; color:var(--ry-ink); text-decoration:none; font:500 21px/1.26 Georgia,serif; }
+.ry-desk .ry-options a:hover { border-color:var(--ry-green); text-decoration:underline; }
+.ry-options span { margin-bottom:6px; }
+.ry-desk :focus-visible,.ry-back :focus-visible { outline:3px solid var(--ry-green)!important; outline-offset:3px; }
+@media(max-width:600px){ .ry-options{ grid-template-columns:1fr; } .ry-desk { font-size:15px; } }
