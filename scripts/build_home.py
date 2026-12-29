@@ -336,7 +336,7 @@ def build(root):
     page_guides.apply(root)
     close_ending.count_visits(root)
     news = reading_aids.BAR.sub(rb'\1#f9f4ea"', news.encode("utf-8")).decode("utf-8")
-    page.write_text(news.replace(close_ending.COUNTER, close_ending.VISITS + "\n" + close_ending.COUNTER), encoding="utf-8", newline="\n")
+    page.write_text(close_ending.with_counter(news), encoding="utf-8", newline="\n")
 
 
 def live_graph(m):
