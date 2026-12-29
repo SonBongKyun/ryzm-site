@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-29T15:51+09:00",
- "snapshot_stamp": "Dec 29 15:40 KST",
+ "generated_at": "2026-12-29T22:50+09:00",
+ "snapshot_stamp": "Dec 29 22:40 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -29,8 +29,8 @@
    "display": "4.22%",
    "value": 4.22,
    "unit": "percent",
-   "date_label": "Dec 24",
-   "date": "2026-12-24",
+   "date_label": "Dec 28",
+   "date": "2026-12-28",
    "source": "Federal Reserve Bank of New York",
    "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
   },
@@ -46,8 +46,8 @@
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,332.2",
-   "value": 1332.2,
+   "display": "1,331.5",
+   "value": 1331.5,
    "unit": "index",
    "date_label": "Dec 29",
    "date": "2026-12-29",
@@ -56,8 +56,8 @@
   },
   "KOSPI": {
    "label": "KOSPI",
-   "display": "5,236.30 +1.9%",
-   "value": 5236.3,
+   "display": "5,238.44 +1.9%",
+   "value": 5238.44,
    "unit": "index",
    "date_label": "Dec 29",
    "date": "2026-12-29",
@@ -66,8 +66,8 @@
   },
   "DXY": {
    "label": "DXY",
-   "display": "106.46",
-   "value": 106.46,
+   "display": "106.48",
+   "value": 106.48,
    "unit": "index",
    "date_label": "Dec 29",
    "date": "2026-12-29",

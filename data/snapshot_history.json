@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-29T15:51+09:00",
- "snapshot_stamp": "Dec 29 15:40 KST",
+ "generated_at": "2026-12-29T22:50+09:00",
+ "snapshot_stamp": "Dec 29 22:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [
@@ -20,7 +20,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
     {
      "date": "2026-09-30",
@@ -275,7 +275,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
     {
      "date": "2026-09-30",
@@ -530,12 +530,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
-    {
-     "date": "2026-09-29",
-     "value": 3.88
-    },
     {
      "date": "2026-09-30",
      "value": 3.9
@@ -771,6 +767,10 @@
     {
      "date": "2026-12-24",
      "value": 4.22
+    },
+    {
+     "date": "2026-12-28",
+     "value": 4.22
     }
    ]
   },
@@ -785,7 +785,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
     {
      "date": "2026-09-30",
@@ -1040,7 +1040,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -1280,7 +1280,7 @@
     },
     {
      "date": "2026-12-29",
-     "value": 106.464
+     "value": 106.471
     }
    ]
   },
@@ -1297,7 +1297,7 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
     {
      "date": "2026-10-07",
@@ -1537,7 +1537,7 @@
     },
     {
      "date": "2026-12-29",
-     "value": 1331.44995
+     "value": 1331.15002
     }
    ]
   },
@@ -1552,7 +1552,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-29T15:51+09:00",
+   "last_success": "2026-12-29T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
