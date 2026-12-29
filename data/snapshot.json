@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-29T22:50+09:00",
- "snapshot_stamp": "Dec 29 22:40 KST",
+ "generated_at": "2026-12-30T08:50+09:00",
+ "snapshot_stamp": "Dec 30 08:40 KST",
  "origin": "index.html MARKET SNAPSHOT block (written by scripts/update_ticker.py)",
  "items": {
   "US2Y": {
@@ -9,18 +9,18 @@
    "display": "4.85%",
    "value": 4.85,
    "unit": "percent",
-   "date_label": "Dec 28",
-   "date": "2026-12-28",
+   "date_label": "Dec 29",
+   "date": "2026-12-29",
    "source": "US Treasury daily par yield curve",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
   },
   "US10Y": {
    "label": "US10Y",
-   "display": "5.04%",
-   "value": 5.04,
+   "display": "5.07%",
+   "value": 5.07,
    "unit": "percent",
-   "date_label": "Dec 28",
-   "date": "2026-12-28",
+   "date_label": "Dec 29",
+   "date": "2026-12-29",
    "source": "US Treasury daily par yield curve",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
   },
@@ -36,18 +36,18 @@
   },
   "ONRRP": {
    "label": "ON RRP",
-   "display": "$0.85bn",
-   "value": 0.85,
+   "display": "$0.72bn",
+   "value": 0.72,
    "unit": "usd_bn",
-   "date_label": "Dec 28",
-   "date": "2026-12-28",
+   "date_label": "Dec 29",
+   "date": "2026-12-29",
    "source": "Federal Reserve Bank of New York",
    "source_url": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo"
   },
   "USDKRW": {
    "label": "USD/KRW",
-   "display": "1,331.5",
-   "value": 1331.5,
+   "display": "1,331.1",
+   "value": 1331.1,
    "unit": "index",
    "date_label": "Dec 29",
    "date": "2026-12-29",
@@ -66,8 +66,8 @@
   },
   "DXY": {
    "label": "DXY",
-   "display": "106.48",
-   "value": 106.48,
+   "display": "106.77",
+   "value": 106.77,
    "unit": "index",
    "date_label": "Dec 29",
    "date": "2026-12-29",

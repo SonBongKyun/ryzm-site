@@ -1,5 +1,5 @@
 {
-  "run_id": "20261229T2250",
+  "run_id": "20261230T0850",
   "verdicts": [
     {
       "claim_id": "d2d92b09374e",
@@ -12,39 +12,44 @@
       "reason": "Yonhap, Dec 28: finance ministry says FX authorities and the NPS extended the $65 billion swap through the end of 2027."
     },
     {
-      "claim_id": "030b32a51ae6",
+      "claim_id": "e4770bb90c7a",
       "verdict": "keep",
-      "reason": "Yonhap, Dec 27: SK hynix began mass production of an eight-layer 32GB HBM4E chip, called the first of its kind in mass production."
+      "reason": "Yonhap, Dec 30: November chip output fell 1.9% on month; the ministry cited lower production of flash memory and transistors."
     },
     {
-      "claim_id": "55e60deb65dd",
+      "claim_id": "f70d07422391",
       "verdict": "keep",
-      "reason": "Binance API: BTCUSDT 0.00005821 at 00:00 UTC and 0.00003271 at 08:00 UTC on Dec 29."
+      "reason": "Binance API: BTCUSDT 0.00003271 at 08:00 UTC and 0.00008108 at 16:00 UTC on Dec 29."
     },
     {
-      "claim_id": "8feff9b91384",
+      "claim_id": "b7b4f47ca4d5",
       "verdict": "keep",
-      "reason": "Binance API: ETHUSDT 0.00004903 at 00:00 UTC and 0.00004785 at 08:00 UTC on Dec 29."
+      "reason": "Binance API: ETHUSDT 0.00004785 at 08:00 UTC and 0.00007271 at 16:00 UTC on Dec 29."
     },
     {
-      "claim_id": "cfa87fb15843",
+      "claim_id": "13631af078f9",
       "verdict": "keep",
-      "reason": "FRED: 3.53 on Dec 24, 3.55 on Dec 23, 3.65 on Dec 18; last updated Dec 28."
+      "reason": "FRED: 3.52 on Dec 28, 3.53 on Dec 24, 3.57 on Dec 21; last updated Dec 29."
     },
     {
-      "claim_id": "bf4a8bc81b4e",
+      "claim_id": "e809ee17b04d",
       "verdict": "keep",
-      "reason": "BEA release of Dec 23: PCE prices +0.1% m/m and +3.8% y/y; excluding food and energy +3.4% y/y."
+      "reason": "FHFA release of Dec 29: house prices -0.6% m/m in October (seasonally adjusted) and +1.5% y/y."
     },
     {
-      "claim_id": "6193f199b252",
+      "claim_id": "002b8a66ddfd",
       "verdict": "keep",
-      "reason": "Treasury CSV: 2-year 4.85% and 10-year 5.04% on both Dec 28 and Dec 24."
+      "reason": "Treasury CSV: 10-year 5.07% on Dec 29 and 5.04% on Dec 28; 2-year 4.85% on both days."
     },
     {
       "claim_id": "226a0ab620d4",
       "verdict": "keep",
       "reason": "New York Fed: SOFR 4.22% on Dec 28 and Dec 24, volume $3,246 billion."
+    },
+    {
+      "claim_id": "08994cd25b96",
+      "verdict": "keep",
+      "reason": "TreasuryDirect results of Dec 29: $44 billion 7-year note, high yield 4.985%, bid-to-cover 2.30."
     }
   ]
 }

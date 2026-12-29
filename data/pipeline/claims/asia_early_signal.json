@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-29T22:50+09:00",
+  "generated_at": "2026-12-30T08:50+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -19,9 +19,9 @@
       "asset_or_theme": "Korean won (USD/KRW)",
       "metric_value": "$65 billion",
       "delta": "Extended through end-2027",
-      "priced_in_score": 91.8,
-      "momentum_score": -5.1,
-      "tension_score": 41.1,
+      "priced_in_score": 92.0,
+      "momentum_score": -4.8,
+      "tension_score": 40.9,
       "claim": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
       "source_url": "https://en.yna.co.kr/view/AEN20261228005600320",
       "published_at": "2026-12-28"
@@ -29,14 +29,14 @@
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": "32 GB HBM4E",
-      "delta": "Mass production announced Dec 27",
+      "metric_value": "-1.9% m/m",
+      "delta": "November chip output",
       "priced_in_score": 23.8,
       "momentum_score": -6.2,
       "tension_score": 16.1,
-      "claim": "SK hynix said on December 27, 2026, that it had begun mass production of an eight-layer, 32-gigabyte HBM4E memory chip, which Yonhap described as the first of its kind to enter mass production.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261227000500320",
-      "published_at": "2026-12-27"
+      "claim": "South Korea’s semiconductor output fell 1.9% in November 2026 from October, which the Ministry of Data and Statistics attributed to lower production of flash memory and transistors, Yonhap reported.",
+      "source_url": "https://en.yna.co.kr/view/AEN20261230001351320",
+      "published_at": "2026-12-30"
     }
   ]
 }

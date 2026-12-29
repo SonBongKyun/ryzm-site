@@ -1,18 +1,18 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-29T22:50+09:00",
+  "generated_at": "2026-12-30T08:50+09:00",
   "items": [
     {
       "node_id": "rates_funding",
       "asset_or_theme": "US 2Y Treasury",
       "metric_value": "4.85%",
-      "delta": "0 bp from Dec 24",
+      "delta": "0 bp d/d",
       "priced_in_score": 4.5,
-      "momentum_score": -19.3,
-      "tension_score": 25.1,
-      "claim": "The two-year US Treasury par yield was 4.85% on December 28, 2026, and the 10-year yield was 5.04%, both unchanged from December 24.",
+      "momentum_score": -13.7,
+      "tension_score": 18.7,
+      "claim": "The 10-year US Treasury par yield rose three basis points to 5.07% on December 29, 2026, while the two-year yield was unchanged at 4.85%.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-      "published_at": "2026-12-28"
+      "published_at": "2026-12-29"
     },
     {
       "node_id": "rates_funding",
@@ -24,6 +24,18 @@
       "tension_score": 50,
       "claim": "The Secured Overnight Financing Rate was 4.22% on December 28, 2026, unchanged from December 24, on transaction volume of $3.246 trillion.",
       "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-24&endDate=2026-12-28",
+      "published_at": "2026-12-29"
+    },
+    {
+      "node_id": "rates_funding",
+      "asset_or_theme": "US 7Y Treasury auction",
+      "metric_value": "2.30 bid-to-cover",
+      "delta": "4.985% high yield",
+      "priced_in_score": 50,
+      "momentum_score": 0,
+      "tension_score": 50,
+      "claim": "The US Treasury sold $44 billion of seven-year notes on December 29, 2026, at a high yield of 4.985%, with a bid-to-cover ratio of 2.30.",
+      "source_url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261229_2.pdf",
       "published_at": "2026-12-29"
     }
   ]

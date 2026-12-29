@@ -1,30 +1,30 @@
 {
   "node_id": "global_credit_macro",
-  "generated_at": "2026-12-29T22:50+09:00",
+  "generated_at": "2026-12-30T08:50+09:00",
   "items": [
     {
       "node_id": "global_credit_macro",
       "asset_or_theme": "US high-yield credit",
-      "metric_value": "3.53%",
-      "delta": "-2 bp d/d",
-      "priced_in_score": 29.0,
-      "momentum_score": 22.8,
-      "tension_score": 51.8,
-      "claim": "The ICE BofA US High Yield Index option-adjusted spread narrowed to 3.53% on December 24, 2026, from 3.55% the previous day and 3.65% on December 18.",
+      "metric_value": "3.52%",
+      "delta": "-1 bp from Dec 24",
+      "priced_in_score": 29.8,
+      "momentum_score": 15.8,
+      "tension_score": 44.2,
+      "claim": "The ICE BofA US High Yield Index option-adjusted spread was 3.52% on December 28, 2026, compared with 3.53% on December 24 and 3.57% on December 21.",
       "source_url": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
-      "published_at": "2026-12-28"
+      "published_at": "2026-12-29"
     },
     {
       "node_id": "global_credit_macro",
-      "asset_or_theme": "US PCE inflation",
-      "metric_value": "3.8% y/y",
-      "delta": "+0.1% m/m",
-      "priced_in_score": 55,
+      "asset_or_theme": "US house prices",
+      "metric_value": "-0.6% m/m",
+      "delta": "+1.5% y/y",
+      "priced_in_score": 50,
       "momentum_score": 0,
       "tension_score": 50,
-      "claim": "The US PCE price index rose 0.1% in November 2026 from October and 3.8% from a year earlier, while prices excluding food and energy rose 3.4% year over year.",
-      "source_url": "https://www.bea.gov/sites/default/files/2026-12/pi1126.pdf",
-      "published_at": "2026-12-23"
+      "claim": "US house prices fell 0.6% in October 2026 from the previous month and rose 1.5% from a year earlier, according to the FHFA’s seasonally adjusted House Price Index.",
+      "source_url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
+      "published_at": "2026-12-29"
     }
   ]
 }
