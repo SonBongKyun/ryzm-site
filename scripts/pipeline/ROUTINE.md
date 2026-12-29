@@ -71,6 +71,11 @@ office, exchange, the publisher's own article). No x.com / twitter.com links, no
 social posts, no SavePick. Use the same `asset_or_theme` text as a context item
 when the claim is about that asset (it then attaches to that bubble as a note).
 
+Investor flows on the KOSPI (who bought and who sold): take them from the Korean Yonhap close story or
+the KRX investor table, not from an English wire story, and name institutions, foreign investors and
+individuals in the same sentence. The verifier must match all three against a second Korean source. On
+December 28, 2026 the English story had institutions and foreign investors swapped.
+
 Validate every file and **retry up to 2 times** on INVALID:
 
 ```
