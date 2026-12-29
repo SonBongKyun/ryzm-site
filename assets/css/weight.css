@@ -1,0 +1,56 @@
+/* The Korean stock weight example, /tools/korean-stock-weight/ */
+.wx { --kr: #a3200f; --kw: #d9a93f; --usd: #234a78; }
+/* .wx p below sets the running text, so the exceptions carry two classes */
+.wx .wx-kicker { margin: 0 0 10px; color: var(--gold-2); font: 600 15px/1.3 var(--hand); }
+.wx p, .wx li { max-width: 70ch; color: var(--body); font: 400 16.5px/1.65 var(--sans); }
+.wx > p { margin: 0 0 14px; }
+.wx > ul { margin: 0 0 14px; padding-left: 22px; }
+.wx > ul li { margin: 0 0 6px; }
+.wx-more a { color: var(--gold-2); text-decoration: underline; text-underline-offset: 3px; }
+.wx .page-lead { max-width: 66ch; }
+.wx-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+.wx-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin: 0 0 18px; }
+.wx-ctl label { color: var(--text); font: 600 16px/1.4 var(--sans); }
+.wx-ctl .wx-value { color: var(--text); font: 600 18px/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+.wx-ctl input { grid-column: 1 / -1; width: 100%; height: 36px; margin: 0; accent-color: var(--gold-deep); cursor: pointer; }
+.wx-ctl p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: 14.5px; line-height: 1.45; }
+.wx-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.wx-presets button, .wx-copy { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 99px; background: var(--chip); color: var(--text); font: 600 14.5px/1.2 var(--sans); }
+.wx-presets button:hover, .wx-copy:hover { background: var(--surface-3); }
+.wx-copy { margin-top: 16px; background: none; }
+.wx-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: 0 0 14px; }
+.wx-big span { flex: 0 0 100%; color: var(--text-2); font: 600 16px/1.4 var(--sans); }
+.wx-big strong { color: var(--kr); font: 700 clamp(46px, 5.4vw, 66px)/1.05 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.wx-big em { color: var(--text-2); font: 600 17px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.wx-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 20px; }
+.wx-facts dt { color: var(--text-muted); font: 400 14.5px/1.4 var(--sans); }
+.wx-facts dd { margin: 0; color: var(--text); font: 600 19px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.wx-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; margin: 0 0 8px; }
+.wx-name { color: var(--text-2); font: 600 14.5px/1 var(--sans); }
+.wx-bar { display: flex; height: 34px; }
+.wx-bar i { display: block; height: 100%; transition: width .15s ease; }
+.wx-bar i:first-child { border-radius: 6px 0 0 6px; }
+.wx-bar i:last-child { border-radius: 0 6px 6px 0; }
+.wx-bar .wx-kr { background: var(--kr); }
+.wx-bar .wx-kw { background: var(--kw); }
+.wx-bar .wx-us { background: var(--usd); }
+.wx .wx-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 16px; color: var(--text-2); font-size: 14.5px; }
+.wx-key span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 3px; background: var(--dot); }
+.wx-key .wx-kr { --dot: var(--kr); }
+.wx-key .wx-kw { --dot: var(--kw); }
+.wx-key .wx-us { --dot: var(--usd); }
+.wx .wx-sum { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--text); font: 500 16px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.wx-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wx-scroll { overflow-x: auto; }
+.wx-table { width: 100%; max-width: 760px; border-collapse: collapse; font: 400 16px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.wx-table th, .wx-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--text); text-align: right; }
+.wx-table th:first-child { text-align: left; }
+.wx-table thead th { color: var(--text-2); font-weight: 600; font-size: 14.5px; vertical-align: bottom; }
+.wx-start { background: var(--surface-2); }
+.wx .wx-note { margin-top: 12px; color: var(--text-muted); font-size: 15px; }
+@media (max-width: 860px) {
+  .wx-card { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px 18px; }
+  .wx-result { order: -1; }  /* on a phone the number stays in view above the sliders */
+  .wx-table th, .wx-table td { padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .wx-bar i { transition: none; } }

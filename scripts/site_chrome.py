@@ -139,6 +139,8 @@ def tabs_for(url):
     for name, href in TABS[section]:
         if "#" not in href and href == path:
             return tabs(section, name)
+    if path.startswith("/tools/") and path != "/tools/":  # a worked example under Tools: the row, no tab lit
+        return tabs(section)
     return tabs(section, "Articles") if re.match(r"^/articles/[a-z]+/$", path) else ""
 
 
