@@ -26,6 +26,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [US Close | December 28, 2026](https://ryzm.app/articles/us-close-december-28-2026/) (Dec 29, 2026, Market Close): The PHLX chip index rose 0.84 percent while the S&P 500, Nasdaq and Dow fell. The U.S. struck Havana before dawn, and Brent still settled lower.
 - [Korea Close | December 28, 2026](https://ryzm.app/articles/korea-close-december-28-2026/) (Dec 28, 2026, Market Close): Institutions and foreigners both net bought, yet the KOSPI fell 2.05 percent to 5,139.09. Individuals net sold 2.17 trillion won. Samsung and SK hynix made up about 76 of the 107 points lost.
 - [Goldman Sachs: AI Chips Are Outgrowing the Round Wafer](https://ryzm.app/articles/goldman-ai-chips-outgrowing-round-wafer/) (Dec 28, 2026, Research Summary): Goldman Sachs says AI chip packages are getting too large to cut from round wafers, so TSMC is testing square panels. We checked its December report against public sources.
 - [TD Cowen: Data Center Opposition Helps the Companies That Already Own Them](https://ryzm.app/articles/td-cowen-2027-data-center-opposition/) (Dec 27, 2026, Research Summary): TD Cowen thinks local opposition to new data centers helps companies that already own them, such as Equinix. We checked its 2027 ideas against public sources, including December's power auction.
