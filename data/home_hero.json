@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-28-2026/",
-  "us_close": "/articles/us-close-december-24-2026/",
-  "as_of": "Dec 28, 2026, 17:00 KST (Korea Close publication)"
+  "us_close": "/articles/us-close-december-28-2026/",
+  "as_of": "Dec 28, 2026, 07:00 KST (US Close publication)"
  },
  "pulse": {
   "date": "Dec 28, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 28 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 28 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,24 +29,24 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Institutions and foreigners both net bought KOSPI shares, yet the index fell 2.05 percent to 5,139.09. Individuals net sold 2,169.9 billion won. Samsung Electronics and SK hynix accounted for about 76 of the 107 points lost, by RYZM's estimate. The won was little changed at 1,335.8 per dollar.",
+   "text": "The PHLX chip index rose 0.84 percent on a day the three main indexes fell, with the S&P 500 down 0.16 percent to 7,418.97. U.S. jets had bombed a military site in Havana before dawn. Brent still settled 0.72 percent lower at $90.15, and the official 10-year Treasury yield stayed at 5.04 percent.",
    "sources": [
-    "/articles/korea-close-december-28-2026/"
+    "/articles/us-close-december-28-2026/"
    ]
   },
   "signal": [
    {
-    "head": "The decline reached beyond chips",
-    "text": "SK hynix fell 3.74 percent and Samsung Electronics 2.72 percent. All other common stocks together still lost 1.10 percent, by RYZM's calculation. On the KOSPI, 620 issues fell and 244 rose.",
+    "head": "Chips recovered, but the group split",
+    "text": "The PHLX index was down 1.76 percent within minutes of the open and closed at 9,825.07, near its high. ASML rose 4.28 percent and Lam Research 3.84 percent. Micron fell 1.81 percent.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ]
    },
    {
-    "head": "Individuals turned from net buyers to heavy net sellers",
-    "text": "They had net bought 160.6 billion won by 9:32 a.m. and had net sold 2,169.9 billion won by the 3:35 p.m. table. About 84 percent of that was in the electrical and electronics sector, which includes both chipmakers.",
+    "head": "Seoul's regular session closed before the strike",
+    "text": "The KOSPI ended at 5,139.09, down 2.05 percent, 27 minutes before the bombs fell. In New York, SK hynix's U.S. shares fell 2.37 percent, though part of that may reflect the earlier drop in Seoul.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
@@ -102,28 +102,28 @@
   ],
   "noise": [
    {
-    "tag": "The KOSDAQ's small gain",
-    "text": "The index edged up 0.06 percent to 737.70, but 1,061 of its issues fell and 603 rose.",
+    "tag": "The first jump in oil",
+    "text": "Crude spiked after the strike, then reversed. Cuba has not imported any since March, according to Kpler, and WTI settled 1.29 percent lower at $79.89.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ]
    },
    {
-    "tag": "A single cause for the drop",
-    "text": "Yonhap tied weak chip shares to the U.S. export control bill. Year-end deadlines for the large-shareholder tax and for dividends fell on the same day, and the flow table cannot separate the three.",
+    "tag": "The chip rebound as a verdict on the export bill",
+    "text": "RYZM could not confirm why equipment makers rose. The bill covers their products and is due to become law on January 1.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 28",
-    "href": "/articles/korea-close-december-28-2026/"
+    "label": "US Close, Dec 28",
+    "href": "/articles/us-close-december-28-2026/"
    },
    {
-    "label": "US Close, Dec 24",
-    "href": "/articles/us-close-december-24-2026/"
+    "label": "Korea Close, Dec 28",
+    "href": "/articles/korea-close-december-28-2026/"
    }
   ]
  },
@@ -133,10 +133,10 @@
    {
     "when": "Dec 29",
     "kind": "Calendar",
-    "head": "Ex-dividend date for December-end dividends, Samsung Electronics included",
-    "if": "If Samsung Electronics falls → check how much of the move is the dividend leaving the price before reading it as new selling.",
+    "head": "KRX ex-dividend date, then a UN Security Council emergency meeting on Cuba at 10:00 a.m. ET",
+    "if": "If Korean stocks open lower → separate the dividend leaving prices from any reaction to the strike before reading the move as new selling.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ]
    },
    {
@@ -145,20 +145,20 @@
     "head": "Last KRX session of 2026, then minutes of the Fed's December 8-9 meeting at 2:00 p.m. ET",
     "if": "If the minutes move U.S. yields or the dollar → Korean stocks cannot respond until January 4, the first KRX session of 2027.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ]
    },
    {
     "when": "Jan 1",
     "kind": "Calendar",
-    "head": "U.S. chip export control bill becomes law if Trump keeps to his plan",
-    "if": "If China answers with export limits → the expectation behind Monday's 21.78 percent jump in LS Eco Energy is borne out; if it does not → that jump has less support.",
+    "head": "The chip export bill is due to become law, with both markets closed",
+    "if": "If China answers with rare earth limits → Monday's 13.13 percent jump in USA Rare Earth has a confirmed event behind it; if it does not → that jump has less support.",
     "sources": [
-     "/articles/korea-close-december-28-2026/"
+     "/articles/us-close-december-28-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 28. Scenarios, not forecasts."
+  "note": "Dates: US Close, Dec 28. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {

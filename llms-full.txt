@@ -49,11 +49,11 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 28 15:40 KST (data through 2026-12-28)
+Snapshot: Dec 29 08:40 KST (data through 2026-12-28)
 
-Stagflation Defense: Rate pressure stands at +32.0 and liquidity flow stands at -28.7 on a -50 to +50 scale (1W ago: rates +28.0, liquidity -23.9).
+Stagflation Defense: Rate pressure stands at +24.9 and liquidity flow stands at -30.2 on a -50 to +50 scale (1W ago: rates +28.0, liquidity -23.9).
 
-Primary 20-session drivers: DXY +2.2% in 20 sessions: tighter dollar liquidity. US 2Y +24 bp in 20 sessions: more rate pressure. US 10Y +19 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +2.3% in 20 sessions: tighter dollar liquidity. US 2Y +16 bp in 20 sessions: more rate pressure. SOFR +27 bp in 20 sessions: more rate pressure.
 
 Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.
 
@@ -115,17 +115,17 @@ No. Inflation Re-acceleration Shock, Yen Carry Unwind / Liquidity Crunch, and Ra
 
 URL: https://ryzm.app/priced-in-map/
 Type: Tool
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 28 15:40 KST (data through 2026-12-28) · Backdrop: Stagflation Defense
+Snapshot: Dec 29 08:40 KST (data through 2026-12-28) · Backdrop: Stagflation Defense
 
-Highest tension signals: IG Credit (tension 68, priced-in 23%, flow +13), KRW (tension 47, priced-in 91%, flow -2), BTC Lev (tension 46, priced-in 49%, flow +20).
+Highest tension signals: HY Credit (tension 52, priced-in 29%, flow +23), BTC Lev (tension 44, priced-in 50%, flow +21), KRW (tension 40, priced-in 89%, flow -4).
 
-Signals in the 75+ Crowded Zone: KRW (91%), DXY (97%).
+Signals in the 75+ Crowded Zone: KRW (89%), DXY (98%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +32.0, liquidity -28.7).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +24.9, liquidity -30.2).
 
 ### What the Priced-In Bubble Map reads
 
