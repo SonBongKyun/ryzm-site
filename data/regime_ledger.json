@@ -2791,6 +2791,51 @@
     "text": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
     "source_url": "https://en.yna.co.kr/view/AEN20261228005600320"
    }
+  },
+  {
+   "date": "2026-12-29",
+   "snapshot_stamp": "Dec 29 15:40 KST",
+   "recorded_at": "2026-12-29T15:52+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -26.8,
+   "y": 24.9,
+   "stale": false,
+   "drivers": [
+    "DXY +2.0% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +16 bp in 20 sessions: more rate pressure.",
+    "SOFR +27 bp in 20 sessions: more rate pressure."
+   ],
+   "top_tension": [
+    {
+     "label": "US high-yield credit",
+     "short": "HY Credit",
+     "tension": 52,
+     "priced_in": 29,
+     "flow": 23,
+     "delta": "-24 bp (20 sessions)"
+    },
+    {
+     "label": "Korean won (USD/KRW)",
+     "short": "KRW",
+     "tension": 42,
+     "priced_in": 92,
+     "flow": -6,
+     "delta": "+0.6% (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 35,
+     "priced_in": 98,
+     "flow": 28,
+     "delta": "+2.0% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
+    "source_url": "https://en.yna.co.kr/view/AEN20261228005600320"
+   }
   }
  ]
 }

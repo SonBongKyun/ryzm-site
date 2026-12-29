@@ -1,27 +1,27 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-29T08:50+09:00",
+  "generated_at": "2026-12-29T15:51+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "KOSPI",
-      "metric_value": "5,139.09",
-      "delta": "-2.05% d/d",
-      "priced_in_score": 20.6,
-      "momentum_score": 7.3,
-      "tension_score": 34.2,
-      "claim": "The KOSPI fell 107.34 points, or 2.05%, to close at 5,139.09 on December 28, 2026, as individuals sold a net 2.17 trillion won of shares while institutions bought a net 1.7 trillion won and foreign investors a net 569.2 billion won, Yonhap reported.",
-      "source_url": "https://www.yna.co.kr/view/AKR20261228119651008",
-      "published_at": "2026-12-28"
+      "metric_value": "5,238.44",
+      "delta": "+1.93% d/d",
+      "priced_in_score": 22.5,
+      "momentum_score": 0.5,
+      "tension_score": 27.3,
+      "claim": "The KOSPI rose 99.35 points, or 1.93%, to close at 5,238.44 on December 29, 2026, after falling 2.05% the previous day, while the KOSDAQ gained 3.27% to 761.80, Yonhap reported.",
+      "source_url": "https://www.yna.co.kr/view/AKR20261229134000008",
+      "published_at": "2026-12-29"
     },
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Korean won (USD/KRW)",
       "metric_value": "$65 billion",
       "delta": "Extended through end-2027",
-      "priced_in_score": 89.2,
-      "momentum_score": -4.4,
-      "tension_score": 40.1,
+      "priced_in_score": 91.6,
+      "momentum_score": -5.6,
+      "tension_score": 41.6,
       "claim": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
       "source_url": "https://en.yna.co.kr/view/AEN20261228005600320",
       "published_at": "2026-12-28"
@@ -31,9 +31,9 @@
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
       "metric_value": "32 GB HBM4E",
       "delta": "Mass production announced Dec 27",
-      "priced_in_score": 22.8,
-      "momentum_score": 1.1,
-      "tension_score": 34.9,
+      "priced_in_score": 23.8,
+      "momentum_score": -6.2,
+      "tension_score": 16.1,
       "claim": "SK hynix said on December 27, 2026, that it had begun mass production of an eight-layer, 32-gigabyte HBM4E memory chip, which Yonhap described as the first of its kind to enter mass production.",
       "source_url": "https://en.yna.co.kr/view/AEN20261227000500320",
       "published_at": "2026-12-27"

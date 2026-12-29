@@ -1,35 +1,35 @@
 {
-  "run_id": "20261229T0850",
+  "run_id": "20261229T1551",
   "verdicts": [
     {
-      "claim_id": "a72df0eaf2fa",
+      "claim_id": "88077eb43b50",
       "verdict": "keep",
-      "reason": "Yonhap Korean, Dec 28, KOSPI at the 3:30 p.m. close: individuals net sold 2.1699 trillion won, foreigners net bought 569.2 billion won, institutions net bought 1.7003 trillion won; close 5,139.09 (-107.34, -2.05%). Replaces the English Yonhap story, which had the two buyers swapped."
+      "reason": "Yonhap (Korean), Dec 29 15:39 KST: KOSPI +99.35 points (1.93%) to 5,238.44 after -2.05% the day before; KOSDAQ +3.27% to 761.80."
     },
     {
       "claim_id": "0cd60cef8396",
       "verdict": "keep",
-      "reason": "Yonhap, Dec 28 14:16 KST: finance ministry said the $65 billion FX swap with the NPS is extended through the end of 2027."
+      "reason": "Yonhap, Dec 28: finance ministry says FX authorities and the NPS extended the $65 billion swap through the end of 2027."
     },
     {
       "claim_id": "030b32a51ae6",
       "verdict": "keep",
-      "reason": "Yonhap, Dec 27 09:56 KST: SK hynix said it began mass producing the eight-layer 32 GB HBM4E, the first of its kind to enter mass production."
+      "reason": "Yonhap, Dec 27: SK hynix began mass production of an eight-layer 32GB HBM4E chip, called the first of its kind in mass production."
     },
     {
-      "claim_id": "5e6ffc1f804c",
+      "claim_id": "3f11562de357",
       "verdict": "keep",
-      "reason": "Binance API: 0.00002459 at 08:00 UTC and 0.00003993 at 16:00 UTC on Dec 28."
+      "reason": "Binance API: BTCUSDT 0.00003993 at 16:00 UTC Dec 28 and 0.00005821 at 00:00 UTC Dec 29."
     },
     {
-      "claim_id": "e80119e8c2ec",
+      "claim_id": "54253eb9781e",
       "verdict": "keep",
-      "reason": "Binance API: 0.00002959 at 08:00 UTC and 0.00002764 at 16:00 UTC on Dec 28."
+      "reason": "Binance API: ETHUSDT 0.00002764 at 16:00 UTC Dec 28 and 0.00004903 at 00:00 UTC Dec 29."
     },
     {
       "claim_id": "cfa87fb15843",
       "verdict": "keep",
-      "reason": "FRED table updated Dec 28: 3.53 on Dec 24, 3.55 on Dec 23, 3.65 on Dec 18."
+      "reason": "FRED: 3.53 on Dec 24, 3.55 on Dec 23, 3.65 on Dec 18; last updated Dec 28."
     },
     {
       "claim_id": "bf4a8bc81b4e",
@@ -39,12 +39,12 @@
     {
       "claim_id": "6193f199b252",
       "verdict": "keep",
-      "reason": "Treasury CSV: 2-year 4.85% and 10-year 5.04% on both Dec 24 and Dec 28."
+      "reason": "Treasury CSV: 2-year 4.85% and 10-year 5.04% on both Dec 28 and Dec 24."
     },
     {
       "claim_id": "1dbc84685cfb",
       "verdict": "keep",
-      "reason": "New York Fed API: SOFR 4.19% on Dec 23 and 4.22% on Dec 24, volume $3,244bn on Dec 24."
+      "reason": "New York Fed: SOFR 4.22% on Dec 24, 4.19% on Dec 23, volume $3,244 billion."
     }
   ]
 }
