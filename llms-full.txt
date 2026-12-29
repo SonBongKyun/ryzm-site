@@ -49,11 +49,11 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 29 08:40 KST (data through 2026-12-28)
+Snapshot: Dec 29 15:40 KST (data through 2026-12-29)
 
-Stagflation Defense: Rate pressure stands at +24.9 and liquidity flow stands at -30.2 on a -50 to +50 scale (1W ago: rates +28.0, liquidity -23.9).
+Stagflation Defense: Rate pressure stands at +24.9 and liquidity flow stands at -26.8 on a -50 to +50 scale (1W ago: rates +29.2, liquidity -31.5).
 
-Primary 20-session drivers: DXY +2.3% in 20 sessions: tighter dollar liquidity. US 2Y +16 bp in 20 sessions: more rate pressure. SOFR +27 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +2.0% in 20 sessions: tighter dollar liquidity. US 2Y +16 bp in 20 sessions: more rate pressure. SOFR +27 bp in 20 sessions: more rate pressure.
 
 Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.
 
@@ -119,13 +119,13 @@ Updated: 2026-12-29
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 29 08:40 KST (data through 2026-12-28) · Backdrop: Stagflation Defense
+Snapshot: Dec 29 15:40 KST (data through 2026-12-29) · Backdrop: Stagflation Defense
 
-Highest tension signals: HY Credit (tension 52, priced-in 29%, flow +23), BTC Lev (tension 44, priced-in 50%, flow +21), KRW (tension 40, priced-in 89%, flow -4).
+Highest tension signals: HY Credit (tension 52, priced-in 29%, flow +23), KRW (tension 42, priced-in 92%, flow -6), DXY (tension 35, priced-in 99%, flow +28).
 
-Signals in the 75+ Crowded Zone: KRW (89%), DXY (98%).
+Signals in the 75+ Crowded Zone: KRW (92%), DXY (99%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +24.9, liquidity -30.2).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +24.9, liquidity -26.8).
 
 ### What the Priced-In Bubble Map reads
 

@@ -2,14 +2,14 @@
  "version": 1,
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
-  "korea_close": "/articles/korea-close-december-28-2026/",
+  "korea_close": "/articles/korea-close-december-29-2026/",
   "us_close": "/articles/us-close-december-28-2026/",
-  "as_of": "Dec 28, 2026, 07:00 KST (US Close publication)"
+  "as_of": "Dec 29, 2026, 17:00 KST (Korea Close publication)"
  },
  "pulse": {
-  "date": "Dec 28, 2026",
-  "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 28 16:00 ET · data delayed"
+  "date": "Dec 29, 2026",
+  "handoff": "Seoul → NY Handoff",
+  "asof": "Seoul close, Dec 29 15:30 KST · data delayed"
  },
  "nav": [
   {
@@ -29,29 +29,28 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The PHLX chip index rose 0.84 percent on a day the three main indexes fell, with the S&P 500 down 0.16 percent to 7,418.97. U.S. jets had bombed a military site in Havana before dawn. Brent still settled 0.72 percent lower at $90.15, and the official 10-year Treasury yield stayed at 5.04 percent.",
+   "text": "The KOSPI rose 1.93 percent to 5,238.44 on a day when brokerages had estimated that dividends alone would take 45 to 60 points off it. Individuals net bought 524.8 billion won, while foreigners and institutions net sold. The KOSDAQ jumped 3.27 percent, and the won firmed to 1,330.3 per dollar.",
    "sources": [
-    "/articles/us-close-december-28-2026/"
+    "/articles/korea-close-december-29-2026/"
    ]
   },
   "signal": [
    {
-    "head": "Chips recovered, but the group split",
-    "text": "The PHLX index was down 1.76 percent within minutes of the open and closed at 9,825.07, near its high. ASML rose 4.28 percent and Lam Research 3.84 percent. Micron fell 1.81 percent.",
+    "head": "Korean bond yields rose too",
+    "text": "The 3-year Korea Treasury Bond yield rose 4.1 basis points to 3.511 percent and the 10-year 6.1 basis points to 3.688 percent. RYZM found no published explanation as of 4:30 p.m.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ]
    },
    {
-    "head": "Seoul's regular session closed before the strike",
-    "text": "The KOSPI ended at 5,139.09, down 2.05 percent, 27 minutes before the bombs fell. In New York, SK hynix's U.S. shares fell 2.37 percent, though part of that may reflect the earlier drop in Seoul.",
+    "head": "Most of Monday's loss came back",
+    "text": "The KOSPI recovered about 93 percent of it, with 565 issues up and 314 down. Individuals net bought only about a quarter of the amount they had sold on Monday.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
      "values": [
-      4915.68,
       5221.17,
       5284.58,
       5348.86,
@@ -71,10 +70,10 @@
       5173.41,
       5223.44,
       5246.43,
-      5139.09
+      5139.09,
+      5238.44
      ],
      "dates": [
-      "2026-11-27",
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
@@ -94,36 +93,37 @@
       "2026-12-22",
       "2026-12-23",
       "2026-12-24",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
      ],
-     "source_note": "20 sessions to Dec 24 from data/pipeline/history_full.json; Dec 28 is the final close from the Korea Close."
+     "source_note": "20 sessions to Dec 28 from data/pipeline/history_full.json; Dec 29 is the final close from the Korea Close."
     }
    }
   ],
   "noise": [
    {
-    "tag": "The first jump in oil",
-    "text": "Crude spiked after the strike, then reversed. Cuba has not imported any since March, according to Kpler, and WTI settled 1.29 percent lower at $79.89.",
+    "tag": "One day of flow numbers",
+    "text": "Financial investment firms and private equity funds net bought 1,801.7 billion won on Monday, the last day to qualify for December-end dividends, and net sold 567.1 billion won on Tuesday. The table does not record why anyone traded.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ]
    },
    {
-    "tag": "The chip rebound as a verdict on the export bill",
-    "text": "RYZM could not confirm why equipment makers rose. The bill covers their products and is due to become law on January 1.",
+    "tag": "The exact size of the dividend effect",
+    "text": "The range of 45 to 60 points is an estimate. Both brokerages behind it assumed a Samsung year-end dividend in the 6,200-won range per share, and the payout is not final.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 28",
-    "href": "/articles/us-close-december-28-2026/"
+    "label": "Korea Close, Dec 29",
+    "href": "/articles/korea-close-december-29-2026/"
    },
    {
-    "label": "Korea Close, Dec 28",
-    "href": "/articles/korea-close-december-28-2026/"
+    "label": "US Close, Dec 28",
+    "href": "/articles/us-close-december-28-2026/"
    }
   ]
  },
@@ -131,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 29",
-    "kind": "Calendar",
-    "head": "KRX ex-dividend date, then a UN Security Council emergency meeting on Cuba at 10:00 a.m. ET",
-    "if": "If Korean stocks open lower → separate the dividend leaving prices from any reaction to the strike before reading the move as new selling.",
+    "when": "Dec 30",
+    "kind": "Data",
+    "head": "South Korea's November industrial activity at 8:00 a.m., on the last KRX session of 2026",
+    "if": "If the numbers come in strong → the KTB 10-year yield, 3.688 percent on Tuesday, comes under upward pressure; if they come in weak → that pressure eases.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ]
    },
    {
     "when": "Dec 30",
     "kind": "Fed",
-    "head": "Last KRX session of 2026, then minutes of the Fed's December 8-9 meeting at 2:00 p.m. ET",
-    "if": "If the minutes move U.S. yields or the dollar → Korean stocks cannot respond until January 4, the first KRX session of 2027.",
+    "head": "Minutes of the Fed's December 8-9 meeting, 2:00 p.m. ET",
+    "if": "If they show broad support for higher rates → the U.S. 2-year par yield, 4.85 percent on December 28, comes under upward pressure; if support looks thin → that pressure eases.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ]
    },
    {
-    "when": "Jan 1",
-    "kind": "Calendar",
-    "head": "The chip export bill is due to become law, with both markets closed",
-    "if": "If China answers with rare earth limits → Monday's 13.13 percent jump in USA Rare Earth has a confirmed event behind it; if it does not → that jump has less support.",
+    "when": "Dec 31",
+    "kind": "Data",
+    "head": "South Korea's December consumer prices at 8:00 a.m., with the KRX closed",
+    "if": "If the reading surprises → Korean stocks can first respond on January 4, when the KRX opens at 10:00 a.m.",
     "sources": [
-     "/articles/us-close-december-28-2026/"
+     "/articles/korea-close-december-29-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 28. Scenarios, not forecasts."
+  "note": "Dates: Korea Close, Dec 29. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
