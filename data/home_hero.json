@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-30-2026/",
-  "us_close": "/articles/us-close-december-29-2026/",
-  "as_of": "Dec 30, 2026, 17:00 KST (Korea Close publication)"
+  "us_close": "/articles/us-close-december-30-2026/",
+  "as_of": "Dec 30, 2026, 07:00 KST (US Close publication)"
  },
  "pulse": {
   "date": "Dec 30, 2026",
-  "handoff": "Seoul → NY Handoff",
-  "asof": "Seoul close, Dec 30 15:30 KST · data delayed"
+  "handoff": "NY → Seoul Handoff",
+  "asof": "New York close, Dec 30 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,24 +29,24 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "The KOSPI fell 1.16 percent to 5,177.80 in its last session of 2026, although 548 issues rose and 318 fell. Samsung Electronics and SK hynix took off about 66 points, more than the whole 60.64-point decline, by RYZM's estimate. The KOSDAQ rose 2.27 percent, and the won weakened slightly to 1,333.0 per dollar.",
+   "text": "Stocks took most of their losses before the Fed released its minutes on Wednesday, with the Dow ending down 0.98 percent at 49,962.51. The S&P 500 fell 0.84 percent to 7,331.44. The official 2-year Treasury yield slipped to 4.83 percent, although the minutes showed almost all officials expecting more rate increases.",
    "sources": [
-    "/articles/korea-close-december-30-2026/"
+    "/articles/us-close-december-30-2026/"
    ]
   },
   "signal": [
    {
-    "head": "DRAM price gains are projected to slow",
-    "text": "TrendForce projected that contract prices for conventional DRAM would rise 3 to 8 percent in the first quarter of 2027 from the quarter before. Its fourth-quarter figure was 10 to 15 percent, according to News1.",
+    "head": "The loss was broad",
+    "text": "About 86 percent of S&P 500 stocks fell, up from 58 percent on Tuesday. All 11 Select Sector SPDR funds declined, with materials down the most at 1.70 percent.",
     "sources": [
-     "/articles/korea-close-december-30-2026/"
+     "/articles/us-close-december-30-2026/"
     ]
    },
    {
-    "head": "The selling was concentrated in two stocks",
-    "text": "Samsung Electronics and SK hynix made up 93 percent of institutions' net selling on the KOSPI. Without the two, the KOSPI's common stocks together rose 0.20 percent, by RYZM's estimate.",
+    "head": "Seoul cannot respond until January 4",
+    "text": "The KRX ended its last regular session of 2026 about 12 and a half hours before the minutes came out, with the KOSPI at 5,177.80. SK hynix's U.S. shares then fell another 1.06 percent to $116.08.",
     "sources": [
-     "/articles/korea-close-december-30-2026/"
+     "/articles/us-close-december-30-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
@@ -102,28 +102,28 @@
   ],
   "noise": [
    {
-    "tag": "The wage deal as the whole story at Samsung Biologics",
-    "text": "The stock closed up 8.45 percent, but it was already up 4.84 percent at 11:06 a.m., an hour before Yonhap's report on the union vote.",
+    "tag": "The Fed minutes as the cause of the drop",
+    "text": "The S&P 500 was already down about 1 percent a minute before the release. The odds of a January rate increase, at 85 percent, barely moved.",
     "sources": [
-     "/articles/korea-close-december-30-2026/"
+     "/articles/us-close-december-30-2026/"
     ]
    },
    {
-    "tag": "All of the selling as dividend trades",
-    "text": "Financial investment firms and private equity funds net bought 1,801.7 billion won on Monday and net sold 1,810.0 billion won over the next two sessions. The KRX table cannot show how much of that selling was tied to dividends.",
+    "tag": "Ship attacks near the Strait of Hormuz",
+    "text": "They continued, yet Brent settled 2.62 percent lower at $87.03 after a surprise rise of 4.96 million barrels in U.S. crude stocks.",
     "sources": [
-     "/articles/korea-close-december-30-2026/"
+     "/articles/us-close-december-30-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "Korea Close, Dec 30",
-    "href": "/articles/korea-close-december-30-2026/"
+    "label": "US Close, Dec 30",
+    "href": "/articles/us-close-december-30-2026/"
    },
    {
-    "label": "US Close, Dec 29",
-    "href": "/articles/us-close-december-29-2026/"
+    "label": "Korea Close, Dec 30",
+    "href": "/articles/korea-close-december-30-2026/"
    }
   ]
  },
@@ -131,34 +131,34 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 30",
-    "kind": "Fed",
-    "head": "Minutes of the Fed's December 8-9 meeting, 2:00 p.m. ET",
-    "if": "If they show broad support for higher rates → the U.S. 2-year par yield, 4.85 percent on December 29, comes under upward pressure; if support looks thin → that pressure eases.",
-    "sources": [
-     "/articles/korea-close-december-30-2026/"
-    ]
-   },
-   {
     "when": "Dec 31",
     "kind": "Data",
-    "head": "South Korea's December consumer prices at 8:00 a.m., the first on the 2025 base year, with the KRX closed",
-    "if": "If the reading surprises → Korean stocks can first respond on January 4, when the KRX opens at 10:00 a.m.",
+    "head": "U.S. weekly jobless claims, with the KRX closed and the NYSE open",
+    "if": "If claims rise → they cut against a January Fed increase, priced at 85 percent on Wednesday; if they stay low → those odds have less reason to move.",
     "sources": [
-     "/articles/korea-close-december-30-2026/"
+     "/articles/us-close-december-30-2026/"
     ]
    },
    {
     "when": "Jan 1",
     "kind": "Calendar",
-    "head": "The U.S. chip export control bill is due to become law, and China ends its export tax rebate on batteries",
-    "if": "If both take effect as scheduled → chip and battery shares in Seoul can first respond on January 4.",
+    "head": "The chip export bill is due to become law, with both markets closed",
+    "if": "If it becomes law as scheduled → chip shares in Seoul can first respond on January 4.",
     "sources": [
-     "/articles/korea-close-december-30-2026/"
+     "/articles/us-close-december-30-2026/"
+    ]
+   },
+   {
+    "when": "Jan 4",
+    "kind": "Calendar",
+    "head": "KRX opens at 10:00 a.m. for its first session of 2027",
+    "if": "If New York falls again on December 31 → Seoul has two sessions of U.S. losses to catch up on, counting Wednesday's 0.84 percent drop in the S&P 500; if New York recovers → it has less.",
+    "sources": [
+     "/articles/us-close-december-30-2026/"
     ]
    }
   ],
-  "note": "Dates: Korea Close, Dec 30. Scenarios, not forecasts."
+  "note": "Dates: US Close, Dec 30. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {
