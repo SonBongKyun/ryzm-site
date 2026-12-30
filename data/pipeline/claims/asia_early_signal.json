@@ -1,27 +1,27 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-30T08:50+09:00",
+  "generated_at": "2026-12-30T15:50+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "KOSPI",
-      "metric_value": "5,238.44",
-      "delta": "+1.93% d/d",
-      "priced_in_score": 22.6,
-      "momentum_score": 0.5,
-      "tension_score": 27.1,
-      "claim": "The KOSPI rose 99.35 points, or 1.93%, to close at 5,238.44 on December 29, 2026; individuals bought a net 524.8 billion won of shares, while foreign investors sold a net of more than 410 billion won and institutions sold a net 91.8 billion won, Yonhap reported.",
-      "source_url": "https://www.yna.co.kr/view/AKR20261229134051008",
-      "published_at": "2026-12-29"
+      "metric_value": "5,177.80",
+      "delta": "-1.16% d/d",
+      "priced_in_score": 21.6,
+      "momentum_score": -3.0,
+      "tension_score": 4.6,
+      "claim": "The KOSPI fell 60.64 points, or 1.16%, to 5,177.80 on December 30, 2026, the last trading day of the year, and ended 2026 with an annual gain of 22.9%, Yonhap reported.",
+      "source_url": "https://www.yna.co.kr/view/AKR20261230133700008",
+      "published_at": "2026-12-30"
     },
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Korean won (USD/KRW)",
       "metric_value": "$65 billion",
       "delta": "Extended through end-2027",
-      "priced_in_score": 92.0,
-      "momentum_score": -4.8,
-      "tension_score": 40.9,
+      "priced_in_score": 91.8,
+      "momentum_score": -2.8,
+      "tension_score": 42.9,
       "claim": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
       "source_url": "https://en.yna.co.kr/view/AEN20261228005600320",
       "published_at": "2026-12-28"
@@ -31,9 +31,9 @@
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
       "metric_value": "-1.9% m/m",
       "delta": "November chip output",
-      "priced_in_score": 23.8,
-      "momentum_score": -6.2,
-      "tension_score": 16.1,
+      "priced_in_score": 21.8,
+      "momentum_score": -10.1,
+      "tension_score": 14.4,
       "claim": "South Korea’s semiconductor output fell 1.9% in November 2026 from October, which the Ministry of Data and Statistics attributed to lower production of flash memory and transistors, Yonhap reported.",
       "source_url": "https://en.yna.co.kr/view/AEN20261230001351320",
       "published_at": "2026-12-30"

@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-12-30T08:52+09:00",
- "snapshot_stamp": "Dec 30 08:40 KST",
+ "generated_at": "2026-12-30T15:51+09:00",
+ "snapshot_stamp": "Dec 30 15:40 KST",
  "returned_nodes": 4,
  "nodes": {
   "rates_funding": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-30T08:50+09:00",
+   "generated_at": "2026-12-30T15:50+09:00",
    "items": 3
   },
   "global_credit_macro": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-30T08:50+09:00",
+   "generated_at": "2026-12-30T15:50+09:00",
    "items": 2
   },
   "asia_early_signal": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-30T08:50+09:00",
+   "generated_at": "2026-12-30T15:50+09:00",
    "items": 5
   },
   "crypto_leverage": {
    "status": "ok",
    "source": "current",
-   "generated_at": "2026-12-30T08:50+09:00",
+   "generated_at": "2026-12-30T15:50+09:00",
    "items": 2
   }
  },
@@ -33,15 +33,15 @@
   "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
  ],
  "compass": {
-  "x": -29.8,
+  "x": -26.4,
   "y": 22.4,
   "rate_pressure": 22.4,
-  "liquidity_flow": -29.8,
-  "angle": 143.0,
-  "magnitude": 37.3,
+  "liquidity_flow": -26.4,
+  "angle": 139.7,
+  "magnitude": 34.7,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
-  "as_of_data": "2026-12-29",
+  "as_of_data": "2026-12-30",
   "inputs": {
    "US2Y": {
     "change": 11.0,
@@ -80,12 +80,12 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.28,
+    "change": 1.948,
     "unit": "pct",
-    "end": 106.77,
-    "end_date": "2026-12-29",
-    "base": 104.39,
-    "base_date": "2026-11-30",
+    "end": 106.76,
+    "end_date": "2026-12-30",
+    "base": 104.72,
+    "base_date": "2026-12-01",
     "end_from_snapshot": true
    }
   },
@@ -93,26 +93,26 @@
    "US2Y": 0.1833,
    "US10Y": 0.14,
    "SOFR": 0.16,
-   "DXY": -0.684,
+   "DXY": -0.5844,
    "ONRRP": -0.0038
   }
  },
  "compass_stale": false,
  "prev_needle": {
-  "x": -31.5,
-  "y": 29.2,
-  "as_of": "2026-12-23",
+  "x": -30.6,
+  "y": 32.0,
+  "as_of": "2026-12-24",
   "source": "compass_history"
  },
  "drivers": [
   {
    "key": "DXY",
    "axis": "dollar liquidity",
-   "change": 2.28,
+   "change": 1.948,
    "unit": "pct",
-   "from_date": "2026-11-30",
-   "to_date": "2026-12-29",
-   "text": "DXY +2.3% in 20 sessions: tighter dollar liquidity."
+   "from_date": "2026-12-01",
+   "to_date": "2026-12-30",
+   "text": "DXY +1.9% in 20 sessions: tighter dollar liquidity."
   },
   {
    "key": "US2Y",
@@ -137,14 +137,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Korean won (USD/KRW)",
-   "metric_value": "1,331.10",
-   "delta": "+0.5% (20 sessions)",
-   "priced_in_score": 92.0,
-   "momentum_score": -4.8,
-   "tension_score": 40.9,
-   "claim": "USD/KRW at 1,331.10 on Dec 29; +0.5% over 20 sessions; 8% of its 1-year range.",
+   "metric_value": "1,331.60",
+   "delta": "+0.3% (20 sessions)",
+   "priced_in_score": 91.8,
+   "momentum_score": -2.8,
+   "tension_score": 42.9,
+   "claim": "USD/KRW at 1,331.60 on Dec 30; +0.3% over 20 sessions; 8% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-   "published_at": "2026-12-29",
+   "published_at": "2026-12-30",
    "id": "krw",
    "series_key": "USDKRW",
    "group": "Korea",
@@ -154,9 +154,9 @@
    "source": "Yahoo Finance (KRW=X)",
    "lagging": false,
    "held": false,
-   "z20": 0.19,
-   "z5": -0.02,
-   "delta_value": 0.538,
+   "z20": 0.11,
+   "z5": -0.26,
+   "delta_value": 0.31,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -179,14 +179,14 @@
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "KOSPI",
-   "metric_value": "5,238.44",
-   "delta": "+0.3% (20 sessions)",
-   "priced_in_score": 22.6,
-   "momentum_score": 0.5,
-   "tension_score": 27.1,
-   "claim": "KOSPI at 5,238.44 on Dec 29; +0.3% over 20 sessions; 23% of its 1-year range.",
+   "metric_value": "5,188.21",
+   "delta": "-1.8% (20 sessions)",
+   "priced_in_score": 21.6,
+   "momentum_score": -3.0,
+   "tension_score": 4.6,
+   "claim": "KOSPI at 5,188.21 on Dec 30; -1.8% over 20 sessions; 22% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/%5EKS11/",
-   "published_at": "2026-12-29",
+   "published_at": "2026-12-30",
    "id": "kospi",
    "series_key": "KOSPI",
    "group": "Korea",
@@ -196,9 +196,9 @@
    "source": "Yahoo Finance (^KS11)",
    "lagging": false,
    "held": false,
-   "z20": 0.02,
-   "z5": -0.13,
-   "delta_value": 0.331,
+   "z20": -0.12,
+   "z5": 0.04,
+   "delta_value": -1.824,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.35,
@@ -208,27 +208,27 @@
    },
    "read": "Foreign equity flow sets the index, so it turns first when global liquidity does.",
    "short": "KOSPI",
-   "range_pct": 23,
+   "range_pct": 22,
    "range_label": "1-year",
    "notes": [
     {
-     "claim": "The KOSPI rose 99.35 points, or 1.93%, to close at 5,238.44 on December 29, 2026; individuals bought a net 524.8 billion won of shares, while foreign investors sold a net of more than 410 billion won and institutions sold a net 91.8 billion won, Yonhap reported.",
-     "source_url": "https://www.yna.co.kr/view/AKR20261229134051008",
-     "published_at": "2026-12-29"
+     "claim": "The KOSPI fell 60.64 points, or 1.16%, to 5,177.80 on December 30, 2026, the last trading day of the year, and ended 2026 with an annual gain of 22.9%, Yonhap reported.",
+     "source_url": "https://www.yna.co.kr/view/AKR20261230133700008",
+     "published_at": "2026-12-30"
     }
    ]
   },
   {
    "node_id": "asia_early_signal",
    "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-   "metric_value": "166.2 (1y ago = 100)",
-   "delta": "-6.0% (20 sessions)",
-   "priced_in_score": 23.8,
-   "momentum_score": -6.2,
-   "tension_score": 16.1,
-   "claim": "Samsung + SK hynix at 166.2 (1y ago = 100) on Dec 29; -6.0% over 20 sessions; 24% of its 1-year range.",
+   "metric_value": "159.8 (1y ago = 100)",
+   "delta": "-9.9% (20 sessions)",
+   "priced_in_score": 21.8,
+   "momentum_score": -10.1,
+   "tension_score": 14.4,
+   "claim": "Samsung + SK hynix at 159.8 (1y ago = 100) on Dec 30; -9.9% over 20 sessions; 22% of its 1-year range.",
    "source_url": "https://finance.yahoo.com/quote/000660.KS/",
-   "published_at": "2026-12-29",
+   "published_at": "2026-12-30",
    "id": "memory",
    "series_key": "MEMORY",
    "group": "Korea",
@@ -238,9 +238,9 @@
    "source": "Yahoo Finance (005930.KS, 000660.KS)",
    "lagging": false,
    "held": false,
-   "z20": -0.25,
-   "z5": -0.47,
-   "delta_value": -6.042,
+   "z20": -0.41,
+   "z5": -0.31,
+   "delta_value": -9.911,
    "delta_unit": "index100",
    "sens": {
     "priced_in_x": 0.3,
@@ -250,7 +250,7 @@
    },
    "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
    "short": "KR Memory",
-   "range_pct": 24,
+   "range_pct": 22,
    "range_label": "1-year",
    "notes": [
     {
@@ -303,40 +303,46 @@
    ]
   },
   {
-   "node_id": "rates_funding",
-   "asset_or_theme": "US dollar (DXY)",
-   "metric_value": "106.77",
-   "delta": "+2.3% (20 sessions)",
-   "priced_in_score": 100.0,
-   "momentum_score": 31.5,
-   "tension_score": 37.7,
-   "claim": "DXY at 106.77 on Dec 29; +2.3% over 20 sessions; 100% of its 1-year range.",
-   "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
-   "published_at": "2026-12-29",
-   "id": "usd",
-   "series_key": "DXY",
-   "group": "FX",
+   "node_id": "crypto_leverage",
+   "asset_or_theme": "ETH leverage (perp funding)",
+   "metric_value": "-0.53 bp/8h",
+   "delta": "-0.24 bp/8h (20 sessions)",
+   "priced_in_score": 20.5,
+   "momentum_score": -11.8,
+   "tension_score": 43.5,
+   "claim": "ETH perp funding at -0.53 bp/8h on Dec 30; -0.24 bp/8h over 20 sessions; 20% of its 174-day range.",
+   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+   "published_at": "2026-12-30",
+   "id": "eth_lev",
+   "series_key": "ETHFUND",
+   "group": "Crypto",
    "orientation": 1,
    "score_method": "deterministic",
    "stale": false,
-   "source": "Yahoo Finance (DX-Y.NYB)",
+   "source": "Binance USD-M futures funding history",
    "lagging": false,
    "held": false,
-   "z20": 1.48,
-   "z5": 0.73,
-   "delta_value": 2.28,
-   "delta_unit": "pct",
+   "z20": -0.48,
+   "z5": -1.94,
+   "delta_value": -0.238,
+   "delta_unit": "level",
    "sens": {
-    "priced_in_x": -0.25,
-    "priced_in_y": 0.2,
-    "flow_x": -0.3,
-    "flow_y": 0.2
+    "priced_in_x": 0.35,
+    "priced_in_y": -0.1,
+    "flow_x": 0.4,
+    "flow_y": -0.1
    },
-   "read": "A firm dollar tightens global funding and reaches Korea through the won.",
-   "short": "DXY",
-   "range_pct": 100,
-   "range_label": "1-year",
-   "notes": []
+   "read": "The higher-beta read on crypto leverage.",
+   "short": "ETH Lev",
+   "range_pct": 20,
+   "range_label": "174-day",
+   "notes": [
+    {
+     "claim": "Binance’s ETHUSDT perpetual funding rate turned negative at 00:00 UTC on December 30, 2026, at -0.005326%, compared with 0.007271% at 16:00 UTC on December 29.",
+     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798560000000&endTime=1798588859999",
+     "published_at": "2026-12-30"
+    }
+   ]
   },
   {
    "node_id": "asia_early_signal",
@@ -360,7 +366,7 @@
    "held": false,
    "z20": 0.14,
    "z5": -0.71,
-   "delta_value": 2.077,
+   "delta_value": 2.078,
    "delta_unit": "pct",
    "sens": {
     "priced_in_x": 0.3,
@@ -375,46 +381,40 @@
    "notes": []
   },
   {
-   "node_id": "crypto_leverage",
-   "asset_or_theme": "BTC leverage (perp funding)",
-   "metric_value": "0.57 bp/8h",
-   "delta": "+0.47 bp/8h (20 sessions)",
-   "priced_in_score": 69.4,
-   "momentum_score": 25.5,
-   "tension_score": 32.4,
-   "claim": "BTC perp funding at 0.57 bp/8h on Dec 29; +0.47 bp/8h over 20 sessions; 69% of its 173-day range.",
-   "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-   "published_at": "2026-12-29",
-   "id": "btc_lev",
-   "series_key": "BTCFUND",
-   "group": "Crypto",
+   "node_id": "rates_funding",
+   "asset_or_theme": "US dollar (DXY)",
+   "metric_value": "106.76",
+   "delta": "+1.9% (20 sessions)",
+   "priced_in_score": 99.5,
+   "momentum_score": 28.1,
+   "tension_score": 34.3,
+   "claim": "DXY at 106.76 on Dec 30; +1.9% over 20 sessions; 100% of its 1-year range.",
+   "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "published_at": "2026-12-30",
+   "id": "usd",
+   "series_key": "DXY",
+   "group": "FX",
    "orientation": 1,
    "score_method": "deterministic",
    "stale": false,
-   "source": "Binance USD-M futures funding history",
+   "source": "Yahoo Finance (DX-Y.NYB)",
    "lagging": false,
    "held": false,
-   "z20": 1.12,
-   "z5": -1.17,
-   "delta_value": 0.47,
-   "delta_unit": "level",
+   "z20": 1.27,
+   "z5": 0.77,
+   "delta_value": 1.948,
+   "delta_unit": "pct",
    "sens": {
-    "priced_in_x": 0.35,
-    "priced_in_y": -0.1,
-    "flow_x": 0.4,
-    "flow_y": -0.1
+    "priced_in_x": -0.25,
+    "priced_in_y": 0.2,
+    "flow_x": -0.3,
+    "flow_y": 0.2
    },
-   "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-   "short": "BTC Lev",
-   "range_pct": 69,
-   "range_label": "173-day",
-   "notes": [
-    {
-     "claim": "Binance’s BTCUSDT perpetual funding rate rose to 0.008108% at 16:00 UTC on December 29, 2026, from 0.003271% at 08:00 UTC the same day.",
-     "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798531200000&endTime=1798560059999",
-     "published_at": "2026-12-29"
-    }
-   ]
+   "read": "A firm dollar tightens global funding and reaches Korea through the won.",
+   "short": "DXY",
+   "range_pct": 100,
+   "range_label": "1-year",
+   "notes": []
   }
  ],
  "editorial": [
