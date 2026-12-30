@@ -1,12 +1,14 @@
 ---
 title: Korea's $65 billion pension FX swap line nears its Dec 31 end date with DXY at 98% of its range
 date: 2026-12-21
-description: The Bank of Korea FX swap that lets the National Pension Service get dollars outside the Seoul spot market is set to end Dec 31. RYZM found no extension notice by Dec 21 08:40 KST.
+description: Written Dec 21, a week before the swap was extended to the end of 2027. How the line gives Korea's pension fund dollars outside the Seoul spot market.
 category: Korea Bridge
 tags: Korea Bridge, USD/KRW, National Pension Service, FX Swaps, Dollar Liquidity
 og: /assets/og/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21.png
 card: DXY 106.39 on Dec 20 (98% of 1-year range); USD/KRW 1,342.40 on Dec 21 (13% of 1-year range); Regime Dial: Stagflation Defense (-31.6, +10.0)
 ---
+
+Update, Dec 30, 2026: The swap did not lapse. On Dec 28 the finance ministry and the Bank of Korea said they had agreed with the NPS to extend it to the end of 2027, with the limit unchanged at $65 billion. The text below is as written on Dec 21.
 
 ## A dollar pipe with a calendar date
 
@@ -91,3 +93,4 @@ For the live dial and map, see the [Regime Dial](/regime-dial/) and the [Priced-
 - New York Fed, Effective Federal Funds Rate (Dec 17, 2026): https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json
 - Federal Reserve, FOMC statement (Dec 9, 2026): https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
 - ICE, U.S. Dollar Index brochure: https://www.ice.com/publicdocs/ICE_USDX_Brochure.pdf
+- Ministry of Finance and Economy and Bank of Korea, Extension of the FX swap with the National Pension Service (Dec 28, 2026, Korean): https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795616

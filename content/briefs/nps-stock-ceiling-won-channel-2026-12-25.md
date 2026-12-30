@@ -25,7 +25,7 @@ The Ministry of Health and Welfare release shows the domestic stock band going f
 
 Newsis reported in May that the fund could combine the strategic band with a tactical band of 2 points before mechanical trades applied. Jemin Ilbo's report on the Dec 24 decision adds those 2 points, which puts the outer limit at 26.8 percent. The ministry release does not mention the tactical band.
 
-The committee also extended the temporary strategic FX hedge through 2027. The NPS plans to extend its currency swap with the Bank of Korea to Dec 31, 2027. That answers the first open question in our [Dec 21 brief](/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21/). The release gives no swap size. The limit agreed in December 2025 was $65 billion, Yonhap reported.
+The committee also extended the temporary strategic FX hedge through 2027. The NPS plans to extend its currency swap with the Bank of Korea to Dec 31, 2027. That answers the first open question in our [Dec 21 brief](/briefs/nps-swap-line-expiry-won-dollar-demand-2026-12-21/). The release gives no swap size. The limit agreed in December 2025 was $65 billion, Yonhap reported. Update, Dec 30: on Dec 28 the finance ministry and the Bank of Korea confirmed the extension at the same limit.
 
 ## Where the weight stands
 
@@ -112,3 +112,4 @@ The [Priced-In Map](/priced-in-map/) and the [Regime Dial](/regime-dial/) update
 - Bank of Korea, Monetary Policy Decision (Nov 26, 2026, Korean): https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=500783&nttId=11067084
 - Yahoo Finance, KOSPI, USD/KRW and ACWI prices used in the RYZM estimate (Sept 30 and Dec 24, 2026; the Dec 24 USD/KRW value is the one in dashboard_state.json): https://finance.yahoo.com/quote/%5EKS11/ ; https://finance.yahoo.com/quote/KRW%3DX/ ; https://finance.yahoo.com/quote/ACWI/
 - Jemin Ilbo, NPS 2027 domestic stock band and hedge extension (Dec 25, 2026, Korean): https://www.jemin.com/news/articleView.html?idxno=855026
+- Ministry of Finance and Economy and Bank of Korea, Extension of the FX swap with the National Pension Service (Dec 28, 2026, Korean): https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795616
