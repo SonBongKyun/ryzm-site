@@ -1,17 +1,17 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-30T15:50+09:00",
+  "generated_at": "2026-12-30T22:51+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "KOSPI",
       "metric_value": "5,177.80",
       "delta": "-1.16% d/d",
-      "priced_in_score": 21.6,
-      "momentum_score": -3.0,
-      "tension_score": 4.6,
-      "claim": "The KOSPI fell 60.64 points, or 1.16%, to 5,177.80 on December 30, 2026, the last trading day of the year, and ended 2026 with an annual gain of 22.9%, Yonhap reported.",
-      "source_url": "https://www.yna.co.kr/view/AKR20261230133700008",
+      "priced_in_score": 21.4,
+      "momentum_score": -3.3,
+      "tension_score": 5.0,
+      "claim": "The KOSPI fell 1.16% to 5,177.80 on December 30, 2026, ending the year up 22.9%, while institutions sold a net of more than 910 billion won, foreign investors sold a net of more than 240 billion won and individuals bought a net of about 1.14 trillion won, Yonhap reported.",
+      "source_url": "https://www.yna.co.kr/view/AKR20261230133751008",
       "published_at": "2026-12-30"
     },
     {
@@ -19,9 +19,9 @@
       "asset_or_theme": "Korean won (USD/KRW)",
       "metric_value": "$65 billion",
       "delta": "Extended through end-2027",
-      "priced_in_score": 91.8,
-      "momentum_score": -2.8,
-      "tension_score": 42.9,
+      "priced_in_score": 91.2,
+      "momentum_score": -3.7,
+      "tension_score": 39.8,
       "claim": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
       "source_url": "https://en.yna.co.kr/view/AEN20261228005600320",
       "published_at": "2026-12-28"
