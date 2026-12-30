@@ -49,11 +49,11 @@ Type: Tool
 
 ### Current Regime Summary
 
-Snapshot: Dec 30 08:40 KST (data through 2026-12-29)
+Snapshot: Dec 30 15:40 KST (data through 2026-12-30)
 
-Stagflation Defense: Rate pressure stands at +22.4 and liquidity flow stands at -29.8 on a -50 to +50 scale (1W ago: rates +29.2, liquidity -31.5).
+Stagflation Defense: Rate pressure stands at +22.4 and liquidity flow stands at -26.4 on a -50 to +50 scale (1W ago: rates +32.0, liquidity -30.6).
 
-Primary 20-session drivers: DXY +2.3% in 20 sessions: tighter dollar liquidity. US 2Y +11 bp in 20 sessions: more rate pressure. SOFR +24 bp in 20 sessions: more rate pressure.
+Primary 20-session drivers: DXY +1.9% in 20 sessions: tighter dollar liquidity. US 2Y +11 bp in 20 sessions: more rate pressure. SOFR +24 bp in 20 sessions: more rate pressure.
 
 Tighter rates meet thinner dollar liquidity, and the pressure runs into USD/KRW. South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.
 
@@ -119,13 +119,13 @@ Updated: 2026-12-30
 
 ### Current Tension Snapshot
 
-Snapshot: Dec 30 08:40 KST (data through 2026-12-29) · Backdrop: Stagflation Defense
+Snapshot: Dec 30 15:40 KST (data through 2026-12-30) · Backdrop: Stagflation Defense
 
-Highest tension signals: HY Credit (tension 44, priced-in 30%, flow +16), KRW (tension 41, priced-in 92%, flow -5), DXY (tension 38, priced-in 100%, flow +32).
+Highest tension signals: HY Credit (tension 44, priced-in 30%, flow +16), ETH Lev (tension 44, priced-in 21%, flow -12), KRW (tension 43, priced-in 92%, flow -3).
 
 Signals in the 75+ Crowded Zone: KRW (92%), DXY (100%).
 
-Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +22.4, liquidity -29.8).
+Current macro backdrop on the [Regime Dial](https://ryzm.app/regime-dial/): Stagflation Defense (rates +22.4, liquidity -26.4).
 
 ### What the Priced-In Bubble Map reads
 
