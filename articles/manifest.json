@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "is-the-korean-won-a-warning-signal",
   "us-close-december-29-2026",
   "korea-close-december-29-2026",
   "us-close-december-28-2026",
@@ -98,6 +99,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "is-the-korean-won-a-warning-signal",
+   "path": "/articles/is-the-korean-won-a-warning-signal/",
+   "title": "The Korean Won Moves With Global Markets. It Rarely Moves First",
+   "date": "2026-12-30T09:00:00+09:00",
+   "type": "Framework",
+   "category": "Frameworks",
+   "categories": [
+    "Frameworks",
+    "Korea"
+   ],
+   "wp_categories": [
+    "Framework Note"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-29-2026",
    "path": "/articles/us-close-december-29-2026/",

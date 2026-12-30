@@ -3,13 +3,14 @@ title: "Why Does USD/KRW Matter for Global Investors?"
 description: "How USD/KRW acts as a global barometer of dollar funding, NDF hedging, semiconductor trade cycles, and cross-border flows, with primary 2026 data."
 slug: "why-does-usd-krw-matter-for-global-investors"
 date: "2026-11-30"
+updated: "2026-12-30"
 type: "Framework"
 topics: ["FX", "Funding", "Korea", "Rates"]
 ---
 
 # Why Does USD/KRW Matter for Global Investors?
 
-As of November 30, 2026, USD/KRW matters for global investors because the Korean won sits at the junction of US dollar funding, global semiconductor trade, and offshore Asian currency hedging, making it one of the fastest high-beta barometers of global financial conditions. In the Bank for International Settlements (BIS) April 2025 Triennial Central Bank Survey, Korean won turnover averaged $170.9 billion per day (1.78% of global OTC FX volume, 12th worldwide), with 96.8% traded against the US dollar and 51.0% executed through outright forwards that include offshore non-deliverable forwards (NDFs). Even for portfolios with zero Korean holdings, moves in USD/KRW often register shifts in dollar liquidity, AI hardware demand, and cross-border risk appetite before broader equity or credit benchmarks finish repricing.
+As of November 30, 2026, USD/KRW matters for global investors because the Korean won sits at the junction of US dollar funding, global semiconductor trade, and offshore Asian currency hedging, making it one of the fastest high-beta barometers of global financial conditions. In the Bank for International Settlements (BIS) April 2025 Triennial Central Bank Survey, Korean won turnover averaged $170.9 billion per day (1.78% of global OTC FX volume, 12th worldwide), with 96.8% traded against the US dollar and 51.0% executed through outright forwards that include offshore non-deliverable forwards (NDFs). Even for portfolios with zero Korean holdings, moves in USD/KRW often register shifts in dollar liquidity, AI hardware demand, and cross-border risk appetite.
 
 This framework separates verified market facts from structural interpretation. It explains how global macro, equity, and credit desks read USD/KRW alongside US yields and funding benchmarks, with no exchange-rate forecasts or trade calls.
 
@@ -47,7 +48,7 @@ Because foreign investors hold about one-third of Korea's listed equity market a
 
 ### 4. Policy buffers and central bank signaling
 
-South Korea runs a floating exchange rate backed by sizable reserve buffers. Bank of Korea official foreign reserves stood at $443.16 billion at end-October 2026, up $2.60 billion from September (Bank of Korea, October 2026 reserves release). Korean FX authorities and the NPS also maintain a $65 billion FX swap facility extended through end-2026, letting the pension fund source dollars directly from central bank reserves during volatile sessions instead of bidding in the spot market. For how FX stability feeds into Korean rate policy, see [How to Read a Bank of Korea Decision](/articles/how-to-read-a-bank-of-korea-decision-rates-financial-stability-won/).
+South Korea runs a floating exchange rate backed by sizable reserve buffers. Bank of Korea official foreign reserves stood at $443.16 billion at end-October 2026, up $2.60 billion from September (Bank of Korea, October 2026 reserves release). Korean FX authorities and the NPS also maintain a $65 billion FX swap facility extended through end-2027, letting the pension fund source dollars directly from central bank reserves during volatile sessions instead of bidding in the spot market. For how FX stability feeds into Korean rate policy, see [How to Read a Bank of Korea Decision](/articles/how-to-read-a-bank-of-korea-decision-rates-financial-stability-won/).
 
 ## Case study: The September to November 2026 trade-vs-funding split
 
@@ -81,6 +82,12 @@ Reading USD/KRW as a pure global risk indicator breaks down in four situations:
 
 USD/KRW is most informative as a cross-check beside US yields, SOFR, DXY, and Korean equity flows.
 
+## Correction
+
+December 30, 2026: An earlier version said USD/KRW often registers these shifts before broader equity or credit benchmarks finish repricing. RYZM has since tested 1,094 weeks of data. The won moved with the dollar and US stocks in the same week and gave no useful lead over US stocks in the week after. Credit was not tested. The numbers are in [The Korean Won Moves With Global Markets. It Rarely Moves First](/articles/is-the-korean-won-a-warning-signal/).
+
+The end date of the FX swap with the National Pension Service was also updated. On December 28 the finance ministry and the Bank of Korea agreed to extend it to the end of 2027.
+
 ## Sources
 
 - Bank for International Settlements (BIS), *Triennial Central Bank Survey of FX and OTC Derivatives Markets in 2025* (April 2025 data, Tables 3, 4, and 5): [bis.org/statistics/rpfx25_fx.htm](https://www.bis.org/statistics/rpfx25_fx.htm) and [rpfx25-fx-tables.xlsx](https://www.bis.org/publications/triennial-survey/rpfx25-fx-tables.xlsx).
@@ -93,3 +100,4 @@ USD/KRW is most informative as a cross-check beside US yields, SOFR, DXY, and Ko
 - Federal Reserve Economic Data (FRED), *ICE BofA US High Yield Index Option-Adjusted Spread* (BAMLH0A0HYM2, November 26, 2026): [fred.stlouisfed.org/series/BAMLH0A0HYM2](https://fred.stlouisfed.org/series/BAMLH0A0HYM2).
 - Yonhap News Agency, Seoul FX and KOSPI closes (November 27 and 30, 2026): [Nov 27](https://en.yna.co.kr/view/AEN20261127006000320) and [Nov 30](https://en.yna.co.kr/view/AEN20261130008252320).
 - RYZM Market Structure Data (dashboard_state.json, November 30, 2026, 15:33 KST): [ryzm.app/data/dashboard_state.json](https://ryzm.app/data/dashboard_state.json).
+- Ministry of Finance and Economy and Bank of Korea, *Extension of the FX swap with the National Pension Service* (December 28, 2026, Korean): [korea.kr](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795616).

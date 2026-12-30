@@ -3,8 +3,25 @@
  "site": "https://ryzm.app",
  "name": "RYZM framework notes",
  "description": "Framework notes on how US rates, dollar funding and FX reach Korean markets. Not forecasts.",
- "count": 12,
+ "count": 13,
  "items": [
+  {
+   "slug": "is-the-korean-won-a-warning-signal",
+   "title": "The Korean Won Moves With Global Markets. It Rarely Moves First",
+   "summary": "Over 1,094 weeks the Korean won moved with the dollar and US stocks and gave no useful lead. In 2026 its biggest driver was neither.",
+   "url": "https://ryzm.app/articles/is-the-korean-won-a-warning-signal/",
+   "path": "/articles/is-the-korean-won-a-warning-signal/",
+   "date": "2026-12-30T09:00:00+09:00",
+   "modified": "2026-12-30T09:00:00+09:00",
+   "tags": [
+    "Korea",
+    "FX"
+   ],
+   "topics": [
+    "Korea"
+   ],
+   "type": "Framework"
+  },
   {
    "slug": "how-global-liquidity-affects-semiconductor-stocks",
    "title": "How Global Liquidity Affects Semiconductor Stocks",
@@ -109,7 +126,7 @@
    "url": "https://ryzm.app/articles/why-does-usd-krw-matter-for-global-investors/",
    "path": "/articles/why-does-usd-krw-matter-for-global-investors/",
    "date": "2026-11-30T09:00:00+09:00",
-   "modified": "2026-11-30T09:00:00+09:00",
+   "modified": "2026-12-30T09:00:00+09:00",
    "tags": [
     "FX",
     "Funding",

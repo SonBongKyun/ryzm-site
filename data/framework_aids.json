@@ -1,6 +1,15 @@
 {
  "note": "Short summary and path for each framework. scripts/reading_aids.py puts them above the text at deploy time. Every number must also be in the article.",
  "items": {
+  "is-the-korean-won-a-warning-signal": {
+   "points": [
+    "Over 1,094 weeks the won's same-week correlation was -0.54 with the dollar and 0.47 with the S&P 500. One week later both links were close to zero.",
+    "In 2026 to December 24 the stronger dollar alone pointed to a won about 5% weaker. The won rose instead, and the part left over is the largest in 20 years.",
+    "Foreigners took a net $179.2 billion out of Korean stocks from January to November. The Bank of Korea credits a solid growth outlook and exporters selling dollars."
+   ],
+   "label": "How to read it",
+   "path": ["The dollar index", "US stocks", "What is left of the won's move", "Korean dollar flows"]
+  },
   "how-global-liquidity-affects-semiconductor-stocks": {
    "points": [
     "Fed net liquidity and chip stocks showed almost no weekly link over 623 weeks. The correlation was 0.02.",
