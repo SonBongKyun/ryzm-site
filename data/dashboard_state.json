@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-31T09:00+09:00",
- "run_id": "20261231T0850",
- "as_of": "Dec 31 08:40 KST",
+ "generated_at": "2026-12-31T15:51+09:00",
+ "run_id": "20261231T1550",
+ "as_of": "Dec 31 15:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,15 +65,15 @@
   }
  ],
  "compass": {
-  "x": -28.5,
+  "x": -27.8,
   "y": 5.1,
   "rate_pressure": 5.1,
-  "liquidity_flow": -28.5,
-  "angle": 169.8,
-  "magnitude": 29.0,
+  "liquidity_flow": -27.8,
+  "angle": 169.5,
+  "magnitude": 28.3,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
-  "as_of_data": "2026-12-30",
+  "as_of_data": "2026-12-31",
   "inputs": {
    "US2Y": {
     "change": -1.0,
@@ -112,12 +112,12 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.158,
+    "change": 2.089,
     "unit": "pct",
-    "end": 106.98,
-    "end_date": "2026-12-30",
-    "base": 104.72,
-    "base_date": "2026-12-01",
+    "end": 107.03,
+    "end_date": "2026-12-31",
+    "base": 104.84,
+    "base_date": "2026-12-02",
     "end_from_snapshot": true
    }
   },
@@ -125,10 +125,10 @@
    "US2Y": -0.0167,
    "US10Y": 0.0,
    "SOFR": 0.12,
-   "DXY": -0.6474,
+   "DXY": -0.6267,
    "ONRRP": -0.0002
   },
-  "snapshot_stamp": "Dec 31 08:40 KST",
+  "snapshot_stamp": "Dec 31 15:40 KST",
   "prev_needle": {
    "x": -30.6,
    "y": 32.0,
@@ -157,11 +157,11 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.158,
+    "change": 2.089,
     "unit": "pct",
-    "from_date": "2026-12-01",
-    "to_date": "2026-12-30",
-    "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
+    "from_date": "2026-12-02",
+    "to_date": "2026-12-31",
+    "text": "DXY +2.1% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "SOFR",
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,334.40",
-    "delta": "+0.5% (20 sessions)",
+    "metric_value": "1,326.60",
+    "delta": "+0.1% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 90.7,
-    "flow": -4.7,
-    "tension": 39.6,
-    "priced_in_score": 90.7,
-    "momentum_score": -4.7,
-    "tension_score": 39.6,
-    "concentration": 39.6,
-    "disagreement": 39.6,
-    "claim": "USD/KRW at 1,334.40 on Dec 30; +0.5% over 20 sessions; 9% of its 1-year range.",
+    "priced_in": 93.9,
+    "flow": -0.7,
+    "tension": 52.7,
+    "priced_in_score": 93.9,
+    "momentum_score": -0.7,
+    "tension_score": 52.7,
+    "concentration": 52.7,
+    "disagreement": 52.7,
+    "claim": "USD/KRW at 1,326.60 on Dec 31; +0.1% over 20 sessions; 6% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [
      {
@@ -229,7 +229,7 @@
     ],
     "source": "Yahoo Finance (KRW=X)",
     "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-    "published_at": "2026-12-30",
+    "published_at": "2026-12-31",
     "score_method": "deterministic",
     "stale": false,
     "held": false,
@@ -374,71 +374,28 @@
     "detail_url": null
    },
    {
-    "id": "btc_lev",
-    "label": "BTC leverage (perp funding)",
-    "short": "BTC Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "0.86 bp/8h",
-    "delta": "+0.77 bp/8h (20 sessions)",
-    "range_label": "174-day",
-    "priced_in": 89.9,
-    "flow": 36.2,
-    "tension": 42.3,
-    "priced_in_score": 89.9,
-    "momentum_score": 36.2,
-    "tension_score": 42.3,
-    "concentration": 42.3,
-    "disagreement": 42.3,
-    "claim": "BTC perp funding at 0.86 bp/8h on Dec 30; +0.77 bp/8h over 20 sessions; 90% of its 174-day range.",
-    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-    "notes": [
-     {
-      "claim": "Binance’s BTCUSDT perpetual funding rate edged down to 0.009691% at 16:00 UTC on December 30, 2026, from 0.010000% at 08:00 UTC the same day.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798617600000&endTime=1798646459999",
-      "published_at": "2026-12-30"
-     }
-    ],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-30",
-    "score_method": "deterministic",
-    "stale": false,
-    "held": false,
-    "lagging": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:btc_lev",
-    "detail_url": null
-   },
-   {
     "id": "usd",
     "label": "US dollar (DXY)",
     "short": "DXY",
     "group": "FX",
     "node_id": "rates_funding",
-    "metric_value": "106.98",
-    "delta": "+2.2% (20 sessions)",
+    "metric_value": "107.03",
+    "delta": "+2.1% (20 sessions)",
     "range_label": "1-year",
     "priced_in": 100.0,
-    "flow": 30.3,
-    "tension": 36.5,
+    "flow": 29.6,
+    "tension": 35.8,
     "priced_in_score": 100.0,
-    "momentum_score": 30.3,
-    "tension_score": 36.5,
-    "concentration": 36.5,
-    "disagreement": 36.5,
-    "claim": "DXY at 106.98 on Dec 30; +2.2% over 20 sessions; 100% of its 1-year range.",
+    "momentum_score": 29.6,
+    "tension_score": 35.8,
+    "concentration": 35.8,
+    "disagreement": 35.8,
+    "claim": "DXY at 107.03 on Dec 31; +2.1% over 20 sessions; 100% of its 1-year range.",
     "read": "A firm dollar tightens global funding and reaches Korea through the won.",
     "notes": [],
     "source": "Yahoo Finance (DX-Y.NYB)",
     "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
-    "published_at": "2026-12-30",
+    "published_at": "2026-12-31",
     "score_method": "deterministic",
     "stale": false,
     "held": false,
@@ -451,6 +408,49 @@
      "flow_y": 0.2
     },
     "slot": "analysis:usd",
+    "detail_url": null
+   },
+   {
+    "id": "eth_lev",
+    "label": "ETH leverage (perp funding)",
+    "short": "ETH Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "0.81 bp/8h",
+    "delta": "+0.64 bp/8h (20 sessions)",
+    "range_label": "175-day",
+    "priced_in": 90.3,
+    "flow": 28.4,
+    "tension": 34.6,
+    "priced_in_score": 90.3,
+    "momentum_score": 28.4,
+    "tension_score": 34.6,
+    "concentration": 34.6,
+    "disagreement": 34.6,
+    "claim": "ETH perp funding at 0.81 bp/8h on Dec 31; +0.64 bp/8h over 20 sessions; 90% of its 175-day range.",
+    "read": "The higher-beta read on crypto leverage.",
+    "notes": [
+     {
+      "claim": "Binance’s ETHUSDT perpetual funding rate fell to 0.008122% at 00:00 UTC on December 31, 2026, from 0.009063% at 16:00 UTC on December 30.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798646400000&endTime=1798675259999",
+      "published_at": "2026-12-31"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2026-12-31",
+    "score_method": "deterministic",
+    "stale": false,
+    "held": false,
+    "lagging": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": 0.35,
+     "priced_in_y": -0.1,
+     "flow_x": 0.4,
+     "flow_y": -0.1
+    },
+    "slot": "analysis:eth_lev",
     "detail_url": null
    },
    {
@@ -499,10 +499,10 @@
   ]
  },
  "top_tension": [
-  "us2y",
-  "btc_lev",
   "krw",
+  "us2y",
   "usd",
+  "eth_lev",
   "hy",
   "memory",
   "kospi"
@@ -534,7 +534,7 @@
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -28.5,
+   "x": -27.8,
    "y": 5.1,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -570,25 +570,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T08:50+09:00",
+    "generated_at": "2026-12-31T15:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T08:50+09:00",
+    "generated_at": "2026-12-31T15:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T08:50+09:00",
+    "generated_at": "2026-12-31T15:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T08:50+09:00",
+    "generated_at": "2026-12-31T15:50+09:00",
     "items": 2
    }
   },
