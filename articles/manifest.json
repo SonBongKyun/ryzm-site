@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "us-close-december-31-2026",
   "korea-markets-2026-review",
   "us-close-december-30-2026",
   "korea-close-december-30-2026",
@@ -102,6 +103,21 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "us-close-december-31-2026",
+   "path": "/articles/us-close-december-31-2026/",
+   "title": "US Close | December 31, 2026",
+   "date": "2027-01-01T07:00:00+09:00",
+   "type": "Market Close",
+   "category": "Rates",
+   "categories": [
+    "Rates"
+   ],
+   "wp_categories": [
+    "US Close"
+   ],
+   "source": "local"
+  },
   {
    "slug": "korea-markets-2026-review",
    "path": "/articles/korea-markets-2026-review/",

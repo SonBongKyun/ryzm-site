@@ -3,13 +3,13 @@
  "description": "Content for the home hero (index.html, <!-- home-hero --> block). Rendered by scripts/pipeline/home_hero.py. Every number in take/signal/noise/watch text must appear in one of that item's sources (checked by scripts/tests/test_home_hero.py). Conditional 'If X → Y' lines only, no forecasts.",
  "basis": {
   "korea_close": "/articles/korea-close-december-30-2026/",
-  "us_close": "/articles/us-close-december-30-2026/",
-  "as_of": "Dec 30, 2026, 07:00 KST (US Close publication)"
+  "us_close": "/articles/us-close-december-31-2026/",
+  "as_of": "Dec 31, 2026, 07:00 KST (US Close publication)"
  },
  "pulse": {
-  "date": "Dec 30, 2026",
+  "date": "Dec 31, 2026",
   "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 30 16:00 ET · data delayed"
+  "asof": "New York close, Dec 31 16:00 ET · data delayed"
  },
  "nav": [
   {
@@ -29,24 +29,24 @@
   "title": "Today’s recap",
   "question": "How did today go?",
   "take": {
-   "text": "Stocks took most of their losses before the Fed released its minutes on Wednesday, with the Dow ending down 0.98 percent at 49,962.51. The S&P 500 fell 0.84 percent to 7,331.44. The official 2-year Treasury yield slipped to 4.83 percent, although the minutes showed almost all officials expecting more rate increases.",
+   "text": "Bonds and stocks fell together on Thursday as oil jumped on a report that President Trump was weighing strikes on Iran. The official 10-year Treasury yield rose 15 basis points to 5.21 percent. Brent settled 7.13 percent higher at $90.33, and the S&P 500 fell 0.90 percent to 7,265.61.",
    "sources": [
-    "/articles/us-close-december-30-2026/"
+    "/articles/us-close-december-31-2026/"
    ]
   },
   "signal": [
    {
-    "head": "The loss was broad",
-    "text": "About 86 percent of S&P 500 stocks fell, up from 58 percent on Tuesday. All 11 Select Sector SPDR funds declined, with materials down the most at 1.70 percent.",
+    "head": "Short and long yields rose together",
+    "text": "The 2-year and 10-year Treasury yields both climbed 15 basis points, leaving the gap between them at 23. The 2-year, at 4.98 percent, is the highest since April 30, 2024.",
     "sources": [
-     "/articles/us-close-december-30-2026/"
+     "/articles/us-close-december-31-2026/"
     ]
    },
    {
-    "head": "Seoul cannot respond until January 4",
-    "text": "The KRX ended its last regular session of 2026 about 12 and a half hours before the minutes came out, with the KOSPI at 5,177.80. SK hynix's U.S. shares then fell another 1.06 percent to $116.08.",
+    "head": "Korean stocks have yet to trade on any of this",
+    "text": "The KOSPI last closed at 5,177.80 on December 30 and reopens on January 4. In New York on Thursday, SK hynix's U.S. shares slipped 0.72 percent to $115.24.",
     "sources": [
-     "/articles/us-close-december-30-2026/"
+     "/articles/us-close-december-31-2026/"
     ],
     "spark": {
      "label": "KOSPI, last 21 sessions",
@@ -102,24 +102,24 @@
   ],
   "noise": [
    {
-    "tag": "The Fed minutes as the cause of the drop",
-    "text": "The S&P 500 was already down about 1 percent a minute before the release. The odds of a January rate increase, at 85 percent, barely moved.",
+    "tag": "A January rate increase as the reason for the bond selling",
+    "text": "CME FedWatch put the odds at just over 85 percent, against 85 percent on Wednesday. The January meeting alone does not explain the bond move.",
     "sources": [
-     "/articles/us-close-december-30-2026/"
+     "/articles/us-close-december-31-2026/"
     ]
    },
    {
-    "tag": "Ship attacks near the Strait of Hormuz",
-    "text": "They continued, yet Brent settled 2.62 percent lower at $87.03 after a surprise rise of 4.96 million barrels in U.S. crude stocks.",
+    "tag": "The exact size of Thursday's moves",
+    "text": "The bond market closed early, at 2:00 p.m. ET, and stock trading was lighter than usual. The S&P 500 was down 1.55 percent at 12:54 p.m. ET before it recovered part of the loss.",
     "sources": [
-     "/articles/us-close-december-30-2026/"
+     "/articles/us-close-december-31-2026/"
     ]
    }
   ],
   "sources": [
    {
-    "label": "US Close, Dec 30",
-    "href": "/articles/us-close-december-30-2026/"
+    "label": "US Close, Dec 31",
+    "href": "/articles/us-close-december-31-2026/"
    },
    {
     "label": "Korea Close, Dec 30",
@@ -131,34 +131,35 @@
   "title": "What to watch",
   "items": [
    {
-    "when": "Dec 31",
-    "kind": "Data",
-    "head": "U.S. weekly jobless claims, with the KRX closed and the NYSE open",
-    "if": "If claims rise → they cut against a January Fed increase, priced at 85 percent on Wednesday; if they stay low → those odds have less reason to move.",
-    "sources": [
-     "/articles/us-close-december-30-2026/"
-    ]
-   },
-   {
     "when": "Jan 1",
-    "kind": "Calendar",
-    "head": "The chip export bill is due to become law, with both markets closed",
-    "if": "If it becomes law as scheduled → chip shares in Seoul can first respond on January 4.",
+    "kind": "Policy",
+    "head": "The 15 percent U.S. tariff on refined copper starts, with both markets closed",
+    "if": "If copper keeps Thursday's gain of about 10 percent when trading resumes → one of the two inflation worries tied to the bond selling is still there; if it gives the gain back → that worry is smaller.",
     "sources": [
-     "/articles/us-close-december-30-2026/"
+     "/articles/us-close-december-31-2026/"
     ]
    },
    {
     "when": "Jan 4",
     "kind": "Calendar",
     "head": "KRX opens at 10:00 a.m. for its first session of 2027",
-    "if": "If New York falls again on December 31 → Seoul has two sessions of U.S. losses to catch up on, counting Wednesday's 0.84 percent drop in the S&P 500; if New York recovers → it has less.",
+    "if": "If the KOSPI opens below 5,177.80 → Seoul is catching up with two New York losses, 0.84 percent and 0.90 percent on the S&P 500; if it opens higher → those losses did not carry over.",
     "sources": [
+     "/articles/us-close-december-31-2026/",
      "/articles/us-close-december-30-2026/"
+    ]
+   },
+   {
+    "when": "Jan 8",
+    "kind": "Data",
+    "head": "U.S. jobs report for December",
+    "if": "If hiring is strong → it supports the odds of a January Fed increase, just over 85 percent on Thursday; if hiring is weak → it cuts against them.",
+    "sources": [
+     "/articles/us-close-december-31-2026/"
     ]
    }
   ],
-  "note": "Dates: US Close, Dec 30. Scenarios, not forecasts."
+  "note": "Dates: US Close, Dec 31. Scenarios, not forecasts."
  },
  "bar": {
   "cta": {

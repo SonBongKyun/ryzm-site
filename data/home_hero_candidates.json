@@ -3,85 +3,89 @@
  "note": "Prefill only. The publishing agent writes the take, signal/noise picks and three If X → Y watch lines from these sourced numbers. Not a forecast.",
  "close": {
   "kind": "us-close",
-  "slug": "us-close-december-30-2026",
-  "href": "/articles/us-close-december-30-2026/",
-  "title": "US Close | December 30, 2026",
-  "session": "2026-12-30",
-  "published": "2026-12-31T07:00:00+09:00",
-  "label": "US Close, Dec 30"
+  "slug": "us-close-december-31-2026",
+  "href": "/articles/us-close-december-31-2026/",
+  "title": "US Close | December 31, 2026",
+  "session": "2026-12-31",
+  "published": "2027-01-01T07:00:00+09:00",
+  "label": "US Close, Dec 31"
  },
  "pulse": {
-  "date": "Dec 30, 2026",
+  "date": "Dec 31, 2026",
   "handoff": "NY → Seoul Handoff",
-  "asof": "New York close, Dec 30 16:00 ET · data delayed"
+  "asof": "New York close, Dec 31 16:00 ET · data delayed"
  },
  "spark": {
   "label": "S&P 500 close",
   "values": [
-   7331.44
+   7265.61
   ],
   "dates": [
-   "2026-12-30"
+   "2026-12-31"
   ],
-  "official_close": 7331.44,
-  "source_note": "Dec 30 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
+  "official_close": 7265.61,
+  "source_note": "Dec 31 is the final close from the US Close. No sourced S&P 500 history is on the site, so this is the last point only."
  },
  "numbers": [
   {
    "label": "Treasury 10-year",
-   "value": "5.06",
-   "context": "Treasury 10-year 5.06 percent, down 1 basis point from 5.07 percent. Treasury 2-year 4.83 percent, down 2 basis points from 4.85 percent. The 2s10s spread widened to 23 basis points from 22. The 30-year rose 1 basis point to 5.47 percent. All are official Treasury par yield curve values for December 30.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "5.21",
+   "context": "Treasury 10-year 5.21 percent, up 15 basis points from 5.06 percent. Treasury 2-year 4.98 percent, up 15 basis points from 4.83 percent. The 2s10s spread was unchanged at 23 basis points. The 30-year rose 12 basis points to 5.59 percent. All are official Treasury par yield curve values for December 31.",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
    "label": "Treasury 2-year",
-   "value": "4.83",
-   "context": "Treasury 2-year 4.83 percent, down 2 basis points from 4.85 percent. The 2s10s spread widened to 23 basis points from 22. The 30-year rose 1 basis point to 5.47 percent. All are official Treasury par yield curve values for December 30.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "4.98",
+   "context": "Treasury 2-year 4.98 percent, up 15 basis points from 4.83 percent. The 2s10s spread was unchanged at 23 basis points. The 30-year rose 12 basis points to 5.59 percent. All are official Treasury par yield curve values for December 31.",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
    "label": "S&P 500",
-   "value": "7,331.44",
-   "context": "S&P 500 7,331.44, down 61.96 points, or 0.84 percent.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "7,265.61",
+   "context": "S&P 500 7,265.61, down 65.83 points, or 0.90 percent.",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
    "label": "Nasdaq Composite",
-   "value": "24,729.82",
-   "context": "Nasdaq Composite 24,729.82, down 206.51 points, or 0.83 percent.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "24,493.17",
+   "context": "Nasdaq Composite 24,493.17, down 236.65 points, or 0.96 percent.",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
    "label": "Dow Jones Industrial Average",
-   "value": "49,962.51",
-   "context": "Dow Jones Industrial Average 49,962.51, down 493.43 points, or 0.98 percent.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "49,520.78",
+   "context": "Dow Jones Industrial Average 49,520.78, down 441.73 points, or 0.88 percent.",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
    "label": "PHLX Semiconductor Index",
-   "value": "9,491.35",
-   "context": "PHLX Semiconductor Index 9,491.35, down 1.49 percent.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "9,339.92",
+   "context": "PHLX Semiconductor Index 9,339.92, down 1.60 percent.",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
    "label": "VIX",
-   "value": "16.82",
-   "context": "VIX 16.82, up 1.27 points, or 8.17 percent.",
-   "source": "/articles/us-close-december-30-2026/"
+   "value": "17.69",
+   "context": "VIX 17.69, up 0.87 points, or 5.17 percent.",
+   "source": "/articles/us-close-december-31-2026/"
   }
  ],
  "next": [
   {
-   "text": "December 31: KRX closed, NYSE open (Yonhap, NYSE). South Korea publishes December consumer prices at 8:00 a.m. Seoul time (Central Economy, via RYZM Korea Close). The U.S. Labor Department publishes weekly jobless claims (AP).",
-   "source": "/articles/us-close-december-30-2026/"
+   "text": "January 1: Korean and U.S. stock markets are closed. The U.S. tariff on refined copper starts at 12:01 a.m. ET (White House). The bill tightening U.S. chip export controls becomes law without Trump's signature (AP).",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
-   "text": "January 1: both markets closed. The bill further restricting China's access to advanced U.S. chips and chipmaking equipment is due to become law (CNBC).",
-   "source": "/articles/us-close-december-30-2026/"
+   "text": "January 4: KRX opens at 10:00 a.m. Seoul time for its first session of 2027 (Yonhap).",
+   "source": "/articles/us-close-december-31-2026/"
   },
   {
-   "text": "January 4: first KRX session of 2027, opening at 10:00 a.m. (Yonhap).",
-   "source": "/articles/us-close-december-30-2026/"
+   "text": "January 5: the Institute for Supply Management publishes its December manufacturing survey (Schaeffer's). A lock-up on up to 303 million Anthropic shares expires (Yonhap Infomax).",
+   "source": "/articles/us-close-december-31-2026/"
+  },
+  {
+   "text": "January 8: the U.S. Labor Department publishes the December jobs report (Schaeffer's).",
+   "source": "/articles/us-close-december-31-2026/"
   }
  ]
 }
