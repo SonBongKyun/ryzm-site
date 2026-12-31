@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2026-12-31T22:50+09:00",
+  "generated_at": "2027-01-01T08:50+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -19,9 +19,9 @@
       "asset_or_theme": "Korean won (USD/KRW)",
       "metric_value": "$17.999 billion net purchase",
       "delta": "From $9.612 billion net sales in Q2",
-      "priced_in_score": 92.7,
-      "momentum_score": -2.7,
-      "tension_score": 47.1,
+      "priced_in_score": 92.3,
+      "momentum_score": -3.2,
+      "tension_score": 45.5,
       "claim": "South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.",
       "source_url": "https://www.yna.co.kr/view/AKR20261231152800002",
       "published_at": "2026-12-31"

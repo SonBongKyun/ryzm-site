@@ -3151,6 +3151,51 @@
     "text": "South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.",
     "source_url": "https://www.yna.co.kr/view/AKR20261231152800002"
    }
+  },
+  {
+   "date": "2026-12-31",
+   "snapshot_stamp": "Jan 1 08:40 KST",
+   "recorded_at": "2027-01-01T08:53+09:00",
+   "regime": "Stagflation Defense",
+   "quadrant": "stagflation_defense",
+   "x": -36.2,
+   "y": 21.5,
+   "stale": false,
+   "drivers": [
+    "DXY +2.5% in 20 sessions: tighter dollar liquidity.",
+    "US 2Y +12 bp in 20 sessions: more rate pressure.",
+    "ON RRP +$21.12bn in 20 sessions: tighter dollar liquidity."
+   ],
+   "top_tension": [
+    {
+     "label": "Korean won (USD/KRW)",
+     "short": "KRW",
+     "tension": 46,
+     "priced_in": 92,
+     "flow": -3,
+     "delta": "+0.4% (20 sessions)"
+    },
+    {
+     "label": "US 10Y Treasury",
+     "short": "US 10Y",
+     "tension": 41,
+     "priced_in": 8,
+     "flow": -18,
+     "delta": "+14 bp (20 sessions)"
+    },
+    {
+     "label": "US dollar (DXY)",
+     "short": "DXY",
+     "tension": 40,
+     "priced_in": 100,
+     "flow": 34,
+     "delta": "+2.5% (20 sessions)"
+    }
+   ],
+   "note": {
+    "text": "South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261231152800002"
+   }
   }
  ]
 }
