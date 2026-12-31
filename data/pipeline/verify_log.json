@@ -1,5 +1,5 @@
 {
-  "run_id": "20261230T2251",
+  "run_id": "20261231T0850",
   "verdicts": [
     {
       "claim_id": "c89a2fbb3330",
@@ -17,19 +17,19 @@
       "reason": "The December 30 Yonhap story reports a 1.9% monthly fall in November chip output and cites flash memory and transistors."
     },
     {
-      "claim_id": "be27109b57d4",
+      "claim_id": "054df7adbc79",
       "verdict": "keep",
-      "reason": "Binance returned 0.00006086 at 00:00 UTC and 0.00010000 at 08:00 UTC on December 30."
+      "reason": "Binance returned 0.00010000 at 08:00 UTC and 0.00009691 at 16:00 UTC on December 30."
     },
     {
-      "claim_id": "e8a69b364cb2",
+      "claim_id": "aede4a5e2e07",
       "verdict": "keep",
-      "reason": "Binance returned -0.00005326 at 00:00 UTC and 0.00010000 at 08:00 UTC on December 30."
+      "reason": "Binance returned 0.00010000 at 08:00 UTC and 0.00009063 at 16:00 UTC on December 30."
     },
     {
-      "claim_id": "13631af078f9",
+      "claim_id": "eea471d2c450",
       "verdict": "keep",
-      "reason": "FRED shows 3.52 on December 28, 3.53 on December 24 and 3.57 on December 21, last updated December 29."
+      "reason": "FRED shows 3.51 on December 29, 3.52 on December 28 and 3.58 on December 22, last updated December 30."
     },
     {
       "claim_id": "e809ee17b04d",
@@ -37,9 +37,9 @@
       "reason": "The December 29 FHFA release gives a 0.6% monthly fall and a 1.5% annual rise for October."
     },
     {
-      "claim_id": "002b8a66ddfd",
+      "claim_id": "375a0af81ad6",
       "verdict": "keep",
-      "reason": "The Treasury CSV shows the 10-year at 5.04 then 5.07 and the two-year at 4.85 on both days."
+      "reason": "The Treasury CSV shows the two-year at 4.85 then 4.83 and the 10-year at 5.07 then 5.06."
     },
     {
       "claim_id": "787bd0428e52",
@@ -47,9 +47,9 @@
       "reason": "The New York Fed shows SOFR at 4.21% on December 29 against 4.22% on December 28, with volume of $3,277 billion."
     },
     {
-      "claim_id": "08994cd25b96",
+      "claim_id": "4bc4bd1a16d1",
       "verdict": "keep",
-      "reason": "The TreasuryDirect result shows a $44 billion offering, a 4.985% high yield and a 2.30 bid-to-cover ratio."
+      "reason": "The minutes contain the sentence on almost all participants and further increases, and the Federal Reserve released them on December 30."
     }
   ]
 }

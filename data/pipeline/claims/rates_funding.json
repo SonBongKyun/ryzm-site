@@ -1,18 +1,18 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-30T22:51+09:00",
+  "generated_at": "2026-12-31T08:50+09:00",
   "items": [
     {
       "node_id": "rates_funding",
       "asset_or_theme": "US 2Y Treasury",
-      "metric_value": "4.85%",
-      "delta": "0 bp d/d",
-      "priced_in_score": 4.5,
-      "momentum_score": -13.7,
-      "tension_score": 18.7,
-      "claim": "The 10-year US Treasury par yield rose three basis points to 5.07% on December 29, 2026, while the two-year yield was unchanged at 4.85%.",
+      "metric_value": "4.83%",
+      "delta": "-2 bp d/d",
+      "priced_in_score": 5.8,
+      "momentum_score": 1.3,
+      "tension_score": 42.4,
+      "claim": "The two-year US Treasury par yield fell two basis points to 4.83% on December 30, 2026, while the 10-year yield fell one basis point to 5.06%.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-      "published_at": "2026-12-29"
+      "published_at": "2026-12-30"
     },
     {
       "node_id": "rates_funding",
@@ -28,15 +28,15 @@
     },
     {
       "node_id": "rates_funding",
-      "asset_or_theme": "US 7Y Treasury auction",
-      "metric_value": "2.30 bid-to-cover",
-      "delta": "4.985% high yield",
+      "asset_or_theme": "FOMC minutes (December 8-9)",
+      "metric_value": "4% to 4.25%",
+      "delta": "+25 bp at the December meeting",
       "priced_in_score": 50,
       "momentum_score": 0,
       "tension_score": 50,
-      "claim": "The US Treasury sold $44 billion of seven-year notes on December 29, 2026, at a high yield of 4.985%, with a bid-to-cover ratio of 2.30.",
-      "source_url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261229_2.pdf",
-      "published_at": "2026-12-29"
+      "claim": "Minutes of the Federal Reserve’s December 8-9, 2026, policy meeting, released on December 30, say almost all participants judged that further increases in the federal funds rate target range would likely be appropriate under their baseline outlooks.",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+      "published_at": "2026-12-30"
     }
   ]
 }
