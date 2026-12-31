@@ -35,6 +35,9 @@
 .dispatch-box .sub-form input { width: 100%; min-width: 0; font-size: 16px; border-radius: 6px; }
 .dispatch-box .sub-form input::placeholder { color: var(--text-muted) !important; opacity: 1; }
 .dispatch-box .sub-form button { padding: 0 14px; }
+.dispatch-subscribe-cta { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border-radius: 6px; background: #d9a93f; color: #15171a !important; font-weight: 700; text-align: center; }
+.dispatch-subscribe-cta:hover { background: #e4b94e; }
+.dispatch-box .dispatch-subscribe-cta + .sub-status { margin-top: 10px; }
 .dispatch-box .sub-status { color: var(--text-muted) !important; font-size: 13px; line-height: 1.5; }
 .dispatch :focus-visible { outline: 2px solid var(--gold-2) !important; outline-offset: 3px; }
 .dispatch-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; }

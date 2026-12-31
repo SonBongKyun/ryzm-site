@@ -75,6 +75,17 @@
     page_location: bare(location.href), page_referrer: bare(document.referrer),
     allow_google_signals: false, allow_ad_personalization_signals: false
   });
+  // Only these fixed event names are sent, never the field value, destination URL or entered text.
+  var funnelEvents = ["book_preview_open", "book_preview_pdf_click", "book_buy_click",
+    "book_to_newsletter_click", "newsletter_signup_click", "newsletter_to_book_click"];
+  function funnelClick(e) {
+    if (optedOut() || navigator.globalPrivacyControl || e.defaultPrevented) return;
+    var link = e.target && e.target.closest && e.target.closest("a[data-ryzm-event]");
+    var event = link && link.getAttribute("data-ryzm-event");
+    if (funnelEvents.indexOf(event) !== -1) google("event", event);
+  }
+  document.addEventListener("click", funnelClick);
+  document.addEventListener("auxclick", function (e) { if (e.button === 1) funnelClick(e); });
   var tag = document.createElement("script");
   tag.async = true;
   tag.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;

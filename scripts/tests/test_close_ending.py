@@ -181,7 +181,13 @@ class CloseEnding(unittest.TestCase):
           const localStorage = { getItem: (k) => k in store ? store[k] : null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
           vm.runInNewContext(code, { window, document, localStorage, URL, location: url, history: { replaceState() {} }, navigator: { globalPrivacyControl: gpc } });
           if (on.submit) on.submit({ target: { matches: () => true } });
+          function click(name) { if (on.click) on.click({target: {closest: () => ({getAttribute: () => name})}}); }
+          click("book_buy_click");
+          click("newsletter_signup_click");
+          click("secret@example.org");
           if (on.storage) on.storage({ key: "ryzm-count", newValue: "off" });
+          store["ryzm-count"] = "off";
+          click("book_buy_click");
           return { added, calls: (window.dataLayer || []).map((a) => Array.from(a)), va: window.vaq.map((a) => Array.from(a)[0]),
             stopped: Object.keys(window).filter((k) => k.startsWith("ga-disable-G-") && window[k]).length };
         }
@@ -203,7 +209,7 @@ class CloseEnding(unittest.TestCase):
         self.assertEqual((len(europe), europe[0]["analytics_storage"], len(set(europe[0]["region"]))), (1, "denied", 32))
         order = [c[0] for c in normal["calls"]]
         self.assertLess(order.index("consent"), order.index("config"))
-        self.assertEqual(normal["calls"][-1], ["event", "email_form_sent"])
+        self.assertEqual(normal["calls"][-3:], [["event", "email_form_sent"], ["event", "book_buy_click"], ["event", "newsletter_signup_click"]])
         for quiet in (asked, stored, signal, local):
             self.assertEqual((quiet["added"], quiet["calls"]), ([], []))
             self.assertIn("beforeSend", quiet["va"])

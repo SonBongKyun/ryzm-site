@@ -47,6 +47,15 @@ class DispatchTests(unittest.TestCase):
                 ids = [node.get("id") for node in doc.iter() if node.get("id")]
                 self.assertEqual(len(ids), len(set(ids)))
                 forms = main.findall(".//form")
+                if slug == "subscribe":
+                    self.assertEqual(forms, [])
+                    cta = main.find(".//a[@data-ryzm-event='newsletter_signup_click']")
+                    self.assertIsNotNone(cta)
+                    self.assertEqual(cta.get("href"), "https://ryzm6121.substack.com/subscribe")
+                    self.assertEqual(cta.get("rel"), "noopener")
+                    self.assertIsNotNone(main.find(".//a[@data-ryzm-event='newsletter_to_book_click']"))
+                    self.assertNotIn("name=\"email\"", source)
+                    continue
                 self.assertEqual(len(forms), 2 if slug == "briefs" else 1)
                 for form in forms:
                     self.assertEqual(form.get("action"), "https://ryzm6121.substack.com/subscribe")
