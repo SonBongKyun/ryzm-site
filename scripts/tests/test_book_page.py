@@ -13,6 +13,7 @@ TITLES = (
     "Why Can Long-Term Yields Rise After a Rate Cut?",
     "A method to take with you",
     "Sources and reading notes",
+    "What Is the AI Boom Pricing In?",
 )
 
 
@@ -37,7 +38,14 @@ class BookLandingPage(unittest.TestCase):
         self.assertIn("Buy on Google Play", self.text)
         self.assertIn("Available on the U.S. Google Play Books store", self.text)
         self.assertIn("US$3.99", self.text)
-        self.assertIn("101 pages", self.text)
+        self.assertIn("110 pages (PDF)", self.text)
+        self.assertIn("4 chapters + bonus", self.text)
+        self.assertIn('"numberOfPages": 110', self.text)
+        self.assertIn('"eligibleRegion": "US"', self.text)
+        self.assertEqual(self.text.count('data-ryzm-event="book_buy_click"'), 2)
+        self.assertIn('data-ryzm-event="book_preview_pdf_click"', self.text)
+        self.assertIn('src="/_vercel/insights/script.js"', self.text)
+        self.assertNotIn("101 pages", self.text)
         self.assertIn("October 2026", self.text)
         self.assertIn("English first edition", self.text)
         self.assertIn("free sample", self.text.lower())

@@ -1894,7 +1894,7 @@ def write_rss(arts, briefs):
 
 
 def write_subscribe():
-    """In-site subscribe page with the pluggable email form (see SUBSCRIBE_ACTION)."""
+    """Subscribe page links to the provider without passing an address in the URL."""
     url = SITE + "/subscribe/"
     title = "Subscribe · RYZM"
     desc = "A Monday note on the week in US and Korean markets, plus true stories from history and science, told from Korea. Free by email via Substack."
@@ -1913,12 +1913,13 @@ def write_subscribe():
       <p class="dispatch-lead">Markets on Mondays. True stories on other days, traced to the original records and told from Korea.</p>
     </div>
     <div class="dispatch-box sub-page-box">
-      %s
+      <a class="dispatch-subscribe-cta" href="https://ryzm6121.substack.com/subscribe" target="_blank" rel="noopener" data-ryzm-event="newsletter_signup_click">Subscribe free on Substack</a>
+      <p class="sub-status">Enter your email on Substack. We email each one as we publish it, a few a week at most. Free, unsubscribe anytime.</p>
     </div>
   </div>
   <img class="ryzm-art ryzm-art-wide" src="/assets/img/brand/ryzm-writing.webp" width="1400" height="646" loading="lazy" decoding="async" alt="RYZM, an illustrated character, writes in a notebook at a cafe table in the evening">
   <h2>What you get by email</h2>
-  <p>On Mondays, a short note on the week in US and Korean markets, with charts and the calendar ahead. On other days, one true story at a time, with its sources at the end. Read one first: <a href="https://ryzm6121.substack.com/p/the-king-who-fell-off-his-horse-and" target="_blank" rel="noopener">The King Who Fell Off His Horse and Asked Nobody to Write It Down</a>.</p>
+  <p>On Mondays, a short note on the week in US and Korean markets, with charts and the calendar ahead. On other days, one true story at a time, with its sources at the end. <a href="https://ryzm6121.substack.com/p/us-chip-stocks-fell-kospi-rose-december-2026" target="_blank" rel="noopener">Read a Monday market note</a> or <a href="https://ryzm6121.substack.com/p/the-king-who-fell-off-his-horse-and" target="_blank" rel="noopener">read a true story</a> before subscribing.</p>
   <h2>What you read on ryzm.app</h2>
   <p>These stay on the site and are not sent by email. New ones also go to the <a href="/rss.xml">RSS feed</a>.</p>
   <ul class="dispatch-cards">
@@ -1938,11 +1939,11 @@ def write_subscribe():
       </dl>
     </section>
   </div>
+  <h2>Learn to read market reactions</h2>
+  <p>Want to build a stronger foundation? <a href="/book/priced-in/" data-ryzm-event="newsletter_to_book_click">Explore PRICED IN and its free preview</a>. The book is optional, and the newsletter is free.</p>
   <div class="dispatch-links"><a href="/briefs/">Korea Bridge briefs</a><a href="/closes/">Market Closes</a><a href="/notes/">Daily Briefs</a><a href="/rss.xml">RSS feed</a></div>
 </div>
-</main>""" % subscribe_form("sub-email-page", big=True, placeholder="you@example.com",
-                            button=site_chrome.SUBSCRIBE,
-                            note="We email each one via Substack as we publish it, a few a week at most. Free, unsubscribe anytime.")
+</main>"""
     out_dir = os.path.join(ROOT, "subscribe")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
@@ -2478,8 +2479,8 @@ def write_privacy():
       <li>Google also offers a <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">browser add-on</a> that blocks Google Analytics on every site.</li>
     </ul>
     <h2>Email sign-up</h2>
-    <p>The email form sends your address straight to Substack, which stores it and sends the emails. This site does not keep it. We count only that a form was sent. Our Substack page has its own <a href="https://substack.com/privacy" rel="noopener" target="_blank">privacy policy</a>, and we use Google Analytics there too.</p>
-    <p class="small">Last updated December 29, 2026.</p>
+    <p>On the subscribe page, the sign-up button opens Substack, where you enter your email. Other email forms may pass an address to the Substack sign-up screen in the URL. Substack stores the address and sends the emails. RYZM does not store the address. For site improvement we count selected link clicks (book preview, Google Play and Substack) or form submissions when counting is enabled; a click or form submission is not a purchase or confirmed subscription. Our Substack page has its own <a href="https://substack.com/privacy" rel="noopener" target="_blank">privacy policy</a>, and we use Google Analytics there too.</p>
+    <p class="small">Last updated January 1, 2027.</p>
   </div>"""
     _simple_page("privacy", "Privacy · RYZM",
                  "How RYZM counts visits with Vercel Web Analytics and Google Analytics, what the cookies do, and how to opt out.",
@@ -2529,7 +2530,7 @@ def write_v2_pages(arts, briefs):
     items.append({
         "kind": "Book", "title": "PRICED IN: A Visual Guide to Interest Rates and Market Reactions",
         "url": "/book/priced-in/", "date": "2026-10-08", "date_label": "Oct 2026",
-        "summary": "A four-chapter guide to interest rates and market reactions, with a free illustrated preview.",
+        "summary": "Four illustrated chapters on interest rates and market reactions, plus a bonus chapter on AI investment and a free illustrated preview.",
         "tags": [], "categories": [],
     })
     items.sort(key=lambda d: d["date"], reverse=True)
