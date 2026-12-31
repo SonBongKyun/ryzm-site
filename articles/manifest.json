@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "korea-markets-2026-review",
   "us-close-december-30-2026",
   "korea-close-december-30-2026",
   "is-the-korean-won-a-warning-signal",
@@ -101,6 +102,23 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "korea-markets-2026-review",
+   "path": "/articles/korea-markets-2026-review/",
+   "title": "Korea Sold the World Chips in 2026. The World Sold Korea's Chip Stocks.",
+   "date": "2026-12-31T17:00:00+09:00",
+   "type": "Market Review",
+   "category": "Korea",
+   "categories": [
+    "Korea",
+    "Equities"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Equities"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-30-2026",
    "path": "/articles/us-close-december-30-2026/",
