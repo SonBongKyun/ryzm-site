@@ -144,8 +144,12 @@ class SeoMetaChecks(unittest.TestCase):
 
             self.assertNotIn('data-provider="pending"', text, f"{rel}: disabled pending subscribe form")
 
-    def test_subscribe_and_regime_have_live_substack_form(self):
-        for rel in ("index.html", "subscribe/index.html", "regime/index.html", "regime-dial/index.html", "priced-in-map/index.html"):
+    def test_subscribe_and_regime_have_live_substack_entry(self):
+        subscribe = (ROOT / "subscribe/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://ryzm6121.substack.com/subscribe"', subscribe)
+        self.assertIn('data-ryzm-event="newsletter_signup_click"', subscribe)
+        self.assertNotIn('name="email"', subscribe)
+        for rel in ("index.html", "regime/index.html", "regime-dial/index.html", "priced-in-map/index.html"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('data-provider="substack"', text, f"{rel}: missing live Substack form")
             self.assertIn('action="https://ryzm6121.substack.com/subscribe"', text, f"{rel}: missing Substack action")
