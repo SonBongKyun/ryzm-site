@@ -1,5 +1,5 @@
 {
-  "run_id": "20261231T1550",
+  "run_id": "20261231T2250",
   "verdicts": [
     {
       "claim_id": "c89a2fbb3330",
@@ -7,9 +7,9 @@
       "reason": "Yonhap and Financial News both show the KOSPI down 1.16% at 5,177.80, with institutions selling about 919 billion won, foreign investors 246.0 or 244.4 billion won, and individuals buying about 1.14 trillion won; Yonhap states the 22.9% annual gain."
     },
     {
-      "claim_id": "0cd60cef8396",
+      "claim_id": "73856a6c06d2",
       "verdict": "keep",
-      "reason": "The December 28 Yonhap story says the finance ministry announced the $65 billion swap with the National Pension Service was extended through the end of 2027."
+      "reason": "The December 31 Yonhap story gives third-quarter net buying of $17.999 billion, the largest since disclosures began in the third quarter of 2019, after second-quarter net selling of $9.612 billion."
     },
     {
       "claim_id": "e4770bb90c7a",
@@ -17,14 +17,14 @@
       "reason": "The December 30 Yonhap story reports a 1.9% monthly fall in November chip output and cites flash memory and transistors."
     },
     {
-      "claim_id": "4de261dc7e16",
+      "claim_id": "031473bf951f",
       "verdict": "keep",
-      "reason": "Binance returned 0.00009691 at 16:00 UTC on December 30 and 0.00006369 at 00:00 UTC on December 31."
+      "reason": "Binance returned 0.00006369 at 00:00 UTC and 0.00010000 at 08:00 UTC on December 31."
     },
     {
-      "claim_id": "de42f379a5d0",
+      "claim_id": "de24b3e18592",
       "verdict": "keep",
-      "reason": "Binance returned 0.00009063 at 16:00 UTC on December 30 and 0.00008122 at 00:00 UTC on December 31."
+      "reason": "Binance returned 0.00008122 at 00:00 UTC and 0.00010000 at 08:00 UTC on December 31."
     },
     {
       "claim_id": "eea471d2c450",
@@ -37,14 +37,19 @@
       "reason": "The December 29 FHFA release gives a 0.6% monthly fall and a 1.5% annual rise for October."
     },
     {
+      "claim_id": "f383bf52c5f3",
+      "verdict": "keep",
+      "reason": "FRED shows 188,000 for the week ending December 26 and 182,000 for the week before, seasonally adjusted, updated December 31."
+    },
+    {
       "claim_id": "375a0af81ad6",
       "verdict": "keep",
       "reason": "The Treasury CSV shows the two-year at 4.85 then 4.83 and the 10-year at 5.07 then 5.06."
     },
     {
-      "claim_id": "787bd0428e52",
+      "claim_id": "f5ed011a6970",
       "verdict": "keep",
-      "reason": "The New York Fed shows SOFR at 4.21% on December 29 against 4.22% on December 28, with volume of $3,277 billion."
+      "reason": "The New York Fed shows SOFR at 4.20% on December 30 against 4.21% on December 29, with volume of $3,247 billion."
     },
     {
       "claim_id": "4bc4bd1a16d1",

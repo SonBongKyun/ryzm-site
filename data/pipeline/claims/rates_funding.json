@@ -1,6 +1,6 @@
 {
   "node_id": "rates_funding",
-  "generated_at": "2026-12-31T15:50+09:00",
+  "generated_at": "2026-12-31T22:50+09:00",
   "items": [
     {
       "node_id": "rates_funding",
@@ -17,14 +17,14 @@
     {
       "node_id": "rates_funding",
       "asset_or_theme": "SOFR funding rate",
-      "metric_value": "4.21%",
+      "metric_value": "4.20%",
       "delta": "-1 bp d/d",
       "priced_in_score": 65,
       "momentum_score": 0,
       "tension_score": 50,
-      "claim": "The Secured Overnight Financing Rate was 4.21% on December 29, 2026, down one basis point from December 28, on transaction volume of $3.277 trillion.",
-      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-28&endDate=2026-12-29",
-      "published_at": "2026-12-30"
+      "claim": "The Secured Overnight Financing Rate was 4.20% on December 30, 2026, down one basis point from December 29, on transaction volume of $3.247 trillion.",
+      "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-29&endDate=2026-12-30",
+      "published_at": "2026-12-31"
     },
     {
       "node_id": "rates_funding",

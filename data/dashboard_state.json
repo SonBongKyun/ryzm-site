@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2026-12-31T15:51+09:00",
- "run_id": "20261231T1550",
- "as_of": "Dec 31 15:40 KST",
+ "generated_at": "2026-12-31T22:52+09:00",
+ "run_id": "20261231T2250",
+ "as_of": "Dec 31 22:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -65,12 +65,12 @@
   }
  ],
  "compass": {
-  "x": -27.8,
+  "x": -29.0,
   "y": 5.1,
   "rate_pressure": 5.1,
-  "liquidity_flow": -27.8,
-  "angle": 169.5,
-  "magnitude": 28.3,
+  "liquidity_flow": -29.0,
+  "angle": 169.9,
+  "magnitude": 29.4,
   "quadrant": "stagflation_defense",
   "quadrant_label": "Stagflation Defense",
   "as_of_data": "2026-12-31",
@@ -96,10 +96,10 @@
    "SOFR": {
     "change": 18.0,
     "unit": "bp",
-    "end": 4.21,
-    "end_date": "2026-12-29",
-    "base": 4.03,
-    "base_date": "2026-11-30",
+    "end": 4.2,
+    "end_date": "2026-12-30",
+    "base": 4.02,
+    "base_date": "2026-12-01",
     "end_from_snapshot": true
    },
    "ONRRP": {
@@ -112,9 +112,9 @@
     "end_from_snapshot": true
    },
    "DXY": {
-    "change": 2.089,
+    "change": 2.203,
     "unit": "pct",
-    "end": 107.03,
+    "end": 107.15,
     "end_date": "2026-12-31",
     "base": 104.84,
     "base_date": "2026-12-02",
@@ -125,10 +125,10 @@
    "US2Y": -0.0167,
    "US10Y": 0.0,
    "SOFR": 0.12,
-   "DXY": -0.6267,
+   "DXY": -0.6609,
    "ONRRP": -0.0002
   },
-  "snapshot_stamp": "Dec 31 15:40 KST",
+  "snapshot_stamp": "Dec 31 22:40 KST",
   "prev_needle": {
    "x": -30.6,
    "y": 32.0,
@@ -157,19 +157,19 @@
    {
     "key": "DXY",
     "axis": "dollar liquidity",
-    "change": 2.089,
+    "change": 2.203,
     "unit": "pct",
     "from_date": "2026-12-02",
     "to_date": "2026-12-31",
-    "text": "DXY +2.1% in 20 sessions: tighter dollar liquidity."
+    "text": "DXY +2.2% in 20 sessions: tighter dollar liquidity."
    },
    {
     "key": "SOFR",
     "axis": "rate pressure",
     "change": 18.0,
     "unit": "bp",
-    "from_date": "2026-11-30",
-    "to_date": "2026-12-29",
+    "from_date": "2026-12-01",
+    "to_date": "2026-12-30",
     "text": "SOFR +18 bp in 20 sessions: more rate pressure."
    },
    {
@@ -183,8 +183,8 @@
    }
   ],
   "note": {
-   "text": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
-   "source_url": "https://en.yna.co.kr/view/AEN20261228005600320",
+   "text": "South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.",
+   "source_url": "https://www.yna.co.kr/view/AKR20261231152800002",
    "kind": "verified_claim"
   }
  },
@@ -207,24 +207,24 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,326.60",
-    "delta": "+0.1% (20 sessions)",
+    "metric_value": "1,329.50",
+    "delta": "+0.3% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 93.9,
-    "flow": -0.7,
-    "tension": 52.7,
-    "priced_in_score": 93.9,
-    "momentum_score": -0.7,
-    "tension_score": 52.7,
-    "concentration": 52.7,
-    "disagreement": 52.7,
-    "claim": "USD/KRW at 1,326.60 on Dec 31; +0.1% over 20 sessions; 6% of its 1-year range.",
+    "priced_in": 92.7,
+    "flow": -2.7,
+    "tension": 47.1,
+    "priced_in_score": 92.7,
+    "momentum_score": -2.7,
+    "tension_score": 47.1,
+    "concentration": 47.1,
+    "disagreement": 47.1,
+    "claim": "USD/KRW at 1,329.50 on Dec 31; +0.3% over 20 sessions; 7% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [
      {
-      "claim": "South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261228005600320",
-      "published_at": "2026-12-28"
+      "claim": "South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.",
+      "source_url": "https://www.yna.co.kr/view/AKR20261231152800002",
+      "published_at": "2026-12-31"
      }
     ],
     "source": "Yahoo Finance (KRW=X)",
@@ -374,65 +374,28 @@
     "detail_url": null
    },
    {
-    "id": "usd",
-    "label": "US dollar (DXY)",
-    "short": "DXY",
-    "group": "FX",
-    "node_id": "rates_funding",
-    "metric_value": "107.03",
-    "delta": "+2.1% (20 sessions)",
-    "range_label": "1-year",
-    "priced_in": 100.0,
-    "flow": 29.6,
-    "tension": 35.8,
-    "priced_in_score": 100.0,
-    "momentum_score": 29.6,
-    "tension_score": 35.8,
-    "concentration": 35.8,
-    "disagreement": 35.8,
-    "claim": "DXY at 107.03 on Dec 31; +2.1% over 20 sessions; 100% of its 1-year range.",
-    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
-    "notes": [],
-    "source": "Yahoo Finance (DX-Y.NYB)",
-    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
-    "published_at": "2026-12-31",
-    "score_method": "deterministic",
-    "stale": false,
-    "held": false,
-    "lagging": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": -0.25,
-     "priced_in_y": 0.2,
-     "flow_x": -0.3,
-     "flow_y": 0.2
-    },
-    "slot": "analysis:usd",
-    "detail_url": null
-   },
-   {
     "id": "eth_lev",
     "label": "ETH leverage (perp funding)",
     "short": "ETH Lev",
     "group": "Crypto",
     "node_id": "crypto_leverage",
-    "metric_value": "0.81 bp/8h",
-    "delta": "+0.64 bp/8h (20 sessions)",
+    "metric_value": "0.91 bp/8h",
+    "delta": "+0.74 bp/8h (20 sessions)",
     "range_label": "175-day",
-    "priced_in": 90.3,
-    "flow": 28.4,
-    "tension": 34.6,
-    "priced_in_score": 90.3,
-    "momentum_score": 28.4,
-    "tension_score": 34.6,
-    "concentration": 34.6,
-    "disagreement": 34.6,
-    "claim": "ETH perp funding at 0.81 bp/8h on Dec 31; +0.64 bp/8h over 20 sessions; 90% of its 175-day range.",
+    "priced_in": 95.1,
+    "flow": 31.4,
+    "tension": 37.8,
+    "priced_in_score": 95.1,
+    "momentum_score": 31.4,
+    "tension_score": 37.8,
+    "concentration": 37.8,
+    "disagreement": 37.8,
+    "claim": "ETH perp funding at 0.91 bp/8h on Dec 31; +0.74 bp/8h over 20 sessions; 95% of its 175-day range.",
     "read": "The higher-beta read on crypto leverage.",
     "notes": [
      {
-      "claim": "Binance’s ETHUSDT perpetual funding rate fell to 0.008122% at 00:00 UTC on December 31, 2026, from 0.009063% at 16:00 UTC on December 30.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798646400000&endTime=1798675259999",
+      "claim": "Binance’s ETHUSDT perpetual funding rate rose to 0.010000% at 08:00 UTC on December 31, 2026, from 0.008122% at 00:00 UTC the same day.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798675200000&endTime=1798704059999",
       "published_at": "2026-12-31"
      }
     ],
@@ -451,6 +414,43 @@
      "flow_y": -0.1
     },
     "slot": "analysis:eth_lev",
+    "detail_url": null
+   },
+   {
+    "id": "usd",
+    "label": "US dollar (DXY)",
+    "short": "DXY",
+    "group": "FX",
+    "node_id": "rates_funding",
+    "metric_value": "107.15",
+    "delta": "+2.2% (20 sessions)",
+    "range_label": "1-year",
+    "priced_in": 100.0,
+    "flow": 30.8,
+    "tension": 37.0,
+    "priced_in_score": 100.0,
+    "momentum_score": 30.8,
+    "tension_score": 37.0,
+    "concentration": 37.0,
+    "disagreement": 37.0,
+    "claim": "DXY at 107.15 on Dec 31; +2.2% over 20 sessions; 100% of its 1-year range.",
+    "read": "A firm dollar tightens global funding and reaches Korea through the won.",
+    "notes": [],
+    "source": "Yahoo Finance (DX-Y.NYB)",
+    "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "published_at": "2026-12-31",
+    "score_method": "deterministic",
+    "stale": false,
+    "held": false,
+    "lagging": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": -0.25,
+     "priced_in_y": 0.2,
+     "flow_x": -0.3,
+     "flow_y": 0.2
+    },
+    "slot": "analysis:usd",
     "detail_url": null
    },
    {
@@ -501,8 +501,8 @@
  "top_tension": [
   "krw",
   "us2y",
-  "usd",
   "eth_lev",
+  "usd",
   "hy",
   "memory",
   "kospi"
@@ -510,9 +510,9 @@
  "editorial_items": [
   {
    "asset_or_theme": "SOFR funding rate",
-   "claim": "The Secured Overnight Financing Rate was 4.21% on December 29, 2026, down one basis point from December 28, on transaction volume of $3.277 trillion.",
-   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-28&endDate=2026-12-29",
-   "published_at": "2026-12-30",
+   "claim": "The Secured Overnight Financing Rate was 4.20% on December 30, 2026, down one basis point from December 29, on transaction volume of $3.247 trillion.",
+   "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-12-29&endDate=2026-12-30",
+   "published_at": "2026-12-31",
    "score_method": "llm"
   },
   {
@@ -528,13 +528,20 @@
    "source_url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
    "published_at": "2026-12-29",
    "score_method": "llm"
+  },
+  {
+   "asset_or_theme": "US jobless claims",
+   "claim": "Seasonally adjusted initial claims for US unemployment insurance were 188,000 in the week ending December 26, 2026, up 6,000 from 182,000 a week earlier, according to Labor Department data published by FRED.",
+   "source_url": "https://fred.stlouisfed.org/series/ICSA",
+   "published_at": "2026-12-31",
+   "score_method": "llm"
   }
  ],
  "scenarios": [
   {
    "id": "current",
    "label": "Current Balance",
-   "x": -27.8,
+   "x": -29.0,
    "y": 5.1,
    "note": "Position from the latest sourced snapshot.",
    "illustrative": false
@@ -570,25 +577,25 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T15:50+09:00",
+    "generated_at": "2026-12-31T22:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T15:50+09:00",
+    "generated_at": "2026-12-31T22:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T15:50+09:00",
+    "generated_at": "2026-12-31T22:50+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2026-12-31T15:50+09:00",
+    "generated_at": "2026-12-31T22:50+09:00",
     "items": 2
    }
   },
@@ -596,7 +603,7 @@
    "WARNING series USDKRW: source has no value for 2026-12-25; kept the stored reading",
    "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
   ],
-  "claims_kept": 10,
+  "claims_kept": 11,
   "claims_dropped": 0,
   "claims_rejected": 0,
   "stale_series": []

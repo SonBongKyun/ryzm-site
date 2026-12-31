@@ -1,13 +1,13 @@
 # RYZM regime draft (not published)
 
-Snapshot: Dec 31 15:40 KST
+Snapshot: Dec 31 22:40 KST
 
-**Stagflation Defense.** Rate pressure +5.1, liquidity flow −27.8.
+**Stagflation Defense.** Rate pressure +5.1, liquidity flow −29.0.
 
-- DXY +2.1% in 20 sessions: tighter dollar liquidity.
+- DXY +2.2% in 20 sessions: tighter dollar liquidity.
 - SOFR +18 bp in 20 sessions: more rate pressure.
 - US 2Y −1 bp in 20 sessions: less rate pressure.
 
-Note: South Korea’s finance ministry said on December 28, 2026, that currency authorities and the National Pension Service had agreed to extend their $65 billion foreign exchange swap arrangement through the end of 2027.
+Note: South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.
 
 _Reads recent market structure. Not a forecast, signal or investment advice._

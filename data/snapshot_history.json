@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-31T15:50+09:00",
- "snapshot_stamp": "Dec 31 15:40 KST",
+ "generated_at": "2026-12-31T22:50+09:00",
+ "snapshot_stamp": "Dec 31 22:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [
@@ -20,7 +20,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -275,7 +275,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -530,12 +530,8 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
-    {
-     "date": "2026-10-01",
-     "value": 3.87
-    },
     {
      "date": "2026-10-02",
      "value": 3.88
@@ -771,6 +767,10 @@
     {
      "date": "2026-12-29",
      "value": 4.21
+    },
+    {
+     "date": "2026-12-30",
+     "value": 4.2
     }
    ]
   },
@@ -785,7 +785,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -1040,7 +1040,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
     {
      "date": "2026-10-07",
@@ -1280,7 +1280,7 @@
     },
     {
      "date": "2026-12-31",
-     "value": 107.033
+     "value": 107.186
     }
    ]
   },
@@ -1297,7 +1297,7 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
     {
      "date": "2026-10-09",
@@ -1537,7 +1537,7 @@
     },
     {
      "date": "2026-12-31",
-     "value": 1327.13
+     "value": 1329.17004
     }
    ]
   },
@@ -1552,7 +1552,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2026-12-31T15:50+09:00",
+   "last_success": "2026-12-31T22:50+09:00",
    "history": [
     {
      "date": "2026-10-06",

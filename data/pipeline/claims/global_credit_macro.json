@@ -1,6 +1,6 @@
 {
   "node_id": "global_credit_macro",
-  "generated_at": "2026-12-31T15:50+09:00",
+  "generated_at": "2026-12-31T22:50+09:00",
   "items": [
     {
       "node_id": "global_credit_macro",
@@ -25,6 +25,18 @@
       "claim": "US house prices fell 0.6% in October 2026 from the previous month and rose 1.5% from a year earlier, according to the FHFA’s seasonally adjusted House Price Index.",
       "source_url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
       "published_at": "2026-12-29"
+    },
+    {
+      "node_id": "global_credit_macro",
+      "asset_or_theme": "US jobless claims",
+      "metric_value": "188,000",
+      "delta": "+6,000 w/w",
+      "priced_in_score": 50,
+      "momentum_score": 0,
+      "tension_score": 50,
+      "claim": "Seasonally adjusted initial claims for US unemployment insurance were 188,000 in the week ending December 26, 2026, up 6,000 from 182,000 a week earlier, according to Labor Department data published by FRED.",
+      "source_url": "https://fred.stlouisfed.org/series/ICSA",
+      "published_at": "2026-12-31"
     }
   ]
 }
