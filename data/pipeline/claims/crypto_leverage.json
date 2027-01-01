@@ -1,29 +1,29 @@
 {
   "node_id": "crypto_leverage",
-  "generated_at": "2027-01-01T22:50+09:00",
+  "generated_at": "2027-01-02T08:50+09:00",
   "items": [
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "BTC leverage (perp funding)",
-      "metric_value": "0.000631%/8h",
-      "delta": "+0.003165 percentage points",
-      "priced_in_score": 21.4,
-      "momentum_score": -6.5,
-      "tension_score": 33.6,
-      "claim": "Binance’s BTCUSDT perpetual funding rate rose to 0.000631% at 08:00 UTC on January 1, 2027, from -0.002534% at 00:00 UTC the same day.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798761600000&endTime=1798790459999",
+      "metric_value": "0.002312%/8h",
+      "delta": "+0.001681 percentage points",
+      "priced_in_score": 29.2,
+      "momentum_score": -0.1,
+      "tension_score": 27.6,
+      "claim": "Binance’s BTCUSDT perpetual funding rate rose to 0.002312% at 16:00 UTC on January 1, 2027, from 0.000631% at 08:00 UTC the same day.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798790400000&endTime=1798819259999",
       "published_at": "2027-01-01"
     },
     {
       "node_id": "crypto_leverage",
       "asset_or_theme": "ETH leverage (perp funding)",
-      "metric_value": "0.003871%/8h",
-      "delta": "+0.000479 percentage points",
-      "priced_in_score": 67.0,
-      "momentum_score": 14.0,
-      "tension_score": 19.1,
-      "claim": "Binance’s ETHUSDT perpetual funding rate rose to 0.003871% at 08:00 UTC on January 1, 2027, from 0.003392% at 00:00 UTC the same day.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798761600000&endTime=1798790459999",
+      "metric_value": "0.007656%/8h",
+      "delta": "+0.003785 percentage points",
+      "priced_in_score": 73.9,
+      "momentum_score": 19.9,
+      "tension_score": 25.8,
+      "claim": "Binance’s ETHUSDT perpetual funding rate rose to 0.007656% at 16:00 UTC on January 1, 2027, from 0.003871% at 08:00 UTC the same day.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1798790400000&endTime=1798819259999",
       "published_at": "2027-01-01"
     }
   ]
