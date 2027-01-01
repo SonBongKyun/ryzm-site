@@ -1,5 +1,5 @@
 {
-  "run_id": "20270101T1551",
+  "run_id": "20270101T2250",
   "verdicts": [
     {
       "claim_id": "c89a2fbb3330",
@@ -17,14 +17,14 @@
       "reason": "English and Korean Yonhap stories give the same export and chip figures, the monthly record and the ministry as source."
     },
     {
-      "claim_id": "940db0f36605",
+      "claim_id": "5229ee7465b3",
       "verdict": "keep",
-      "reason": "Binance API shows 0.00010000 at 16:00 UTC on December 31 and -0.00002534 at 00:00 UTC on January 1."
+      "reason": "Binance API shows -0.00002534 at 00:00 UTC and 0.00000631 at 08:00 UTC on January 1."
     },
     {
-      "claim_id": "780ba45f7b11",
+      "claim_id": "7890d59f0eaa",
       "verdict": "keep",
-      "reason": "Binance API shows 0.00002573 at 16:00 UTC on December 31 and 0.00003392 at 00:00 UTC on January 1."
+      "reason": "Binance API shows 0.00003392 at 00:00 UTC and 0.00003871 at 08:00 UTC on January 1."
     },
     {
       "claim_id": "d7b3e375be73",

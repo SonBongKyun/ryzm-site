@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T15:51+09:00",
- "snapshot_stamp": "Jan 1 15:40 KST",
+ "generated_at": "2027-01-01T22:50+09:00",
+ "snapshot_stamp": "Jan 1 22:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [],
@@ -17,7 +17,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-17",
@@ -1072,7 +1072,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-17",
@@ -2127,7 +2127,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-15",
@@ -3182,7 +3182,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-16",
@@ -4237,7 +4237,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -5282,7 +5282,7 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -6337,7 +6337,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -7350,7 +7350,7 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -8405,7 +8405,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-30",
@@ -9400,7 +9400,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -10443,7 +10443,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -11498,7 +11498,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -12553,7 +12553,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13261,7 +13261,7 @@
     },
     {
      "date": "2027-01-01",
-     "value": -0.2534
+     "value": -0.09515
     }
    ]
   },
@@ -13276,7 +13276,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13984,7 +13984,7 @@
     },
     {
      "date": "2027-01-01",
-     "value": 0.3392
+     "value": 0.36315
     }
    ]
   }

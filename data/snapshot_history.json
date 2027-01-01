@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T15:51+09:00",
- "snapshot_stamp": "Jan 1 15:40 KST",
+ "generated_at": "2027-01-01T22:50+09:00",
+ "snapshot_stamp": "Jan 1 22:40 KST",
  "errors": [],
  "stale_series": [],
  "date_warnings": [],
@@ -17,7 +17,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -272,7 +272,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -527,7 +527,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -782,7 +782,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -1037,7 +1037,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-07",
@@ -1294,7 +1294,7 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-12",
@@ -1549,7 +1549,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T15:51+09:00",
+   "last_success": "2027-01-01T22:50+09:00",
    "history": [
     {
      "date": "2026-10-06",
