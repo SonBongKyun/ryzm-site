@@ -1,6 +1,6 @@
 {
   "node_id": "asia_early_signal",
-  "generated_at": "2027-01-01T08:50+09:00",
+  "generated_at": "2027-01-01T15:51+09:00",
   "items": [
     {
       "node_id": "asia_early_signal",
@@ -19,9 +19,9 @@
       "asset_or_theme": "Korean won (USD/KRW)",
       "metric_value": "$17.999 billion net purchase",
       "delta": "From $9.612 billion net sales in Q2",
-      "priced_in_score": 92.3,
-      "momentum_score": -3.2,
-      "tension_score": 45.5,
+      "priced_in_score": 93.8,
+      "momentum_score": -7.1,
+      "tension_score": 46.7,
       "claim": "South Korea’s foreign exchange authorities bought a net $17.999 billion in the third quarter of 2026, the largest purchase since quarterly disclosures began in 2019, after net sales of $9.612 billion in the second quarter, Yonhap reported, citing Bank of Korea data.",
       "source_url": "https://www.yna.co.kr/view/AKR20261231152800002",
       "published_at": "2026-12-31"
@@ -29,14 +29,14 @@
     {
       "node_id": "asia_early_signal",
       "asset_or_theme": "Memory chips (Samsung, SK hynix)",
-      "metric_value": "-1.9% m/m",
-      "delta": "November chip output",
+      "metric_value": "$74.45bn chip exports",
+      "delta": "+258% y/y",
       "priced_in_score": 21.8,
       "momentum_score": -10.1,
       "tension_score": 14.4,
-      "claim": "South Korea’s semiconductor output fell 1.9% in November 2026 from October, which the Ministry of Data and Statistics attributed to lower production of flash memory and transistors, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261230001351320",
-      "published_at": "2026-12-30"
+      "claim": "South Korea’s exports rose 103.3% from a year earlier to a monthly record of $141.3 billion in December 2026, including $74.45 billion of semiconductors, Yonhap reported, citing the Ministry of Trade, Industry and Resources.",
+      "source_url": "https://en.yna.co.kr/view/AEN20270101001453320",
+      "published_at": "2027-01-01"
     }
   ]
 }

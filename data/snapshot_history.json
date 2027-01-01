@@ -1,13 +1,10 @@
 {
  "version": 1,
- "generated_at": "2027-01-01T08:50+09:00",
- "snapshot_stamp": "Jan 1 08:40 KST",
+ "generated_at": "2027-01-01T15:51+09:00",
+ "snapshot_stamp": "Jan 1 15:40 KST",
  "errors": [],
  "stale_series": [],
- "date_warnings": [
-  "WARNING series USDKRW: source has no value for 2026-12-25; kept the stored reading",
-  "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
- ],
+ "date_warnings": [],
  "series": [
   {
    "key": "US2Y",
@@ -20,7 +17,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -275,7 +272,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -530,7 +527,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -785,7 +782,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -1040,7 +1037,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
     {
      "date": "2026-10-07",
@@ -1280,7 +1277,7 @@
     },
     {
      "date": "2026-12-31",
-     "value": 107.447
+     "value": 107.44
     }
    ]
   },
@@ -1297,12 +1294,8 @@
    "held": [
     "2026-12-25"
    ],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
-    {
-     "date": "2026-10-09",
-     "value": 1342.98999
-    },
     {
      "date": "2026-10-12",
      "value": 1340.83997
@@ -1537,7 +1530,11 @@
     },
     {
      "date": "2026-12-31",
-     "value": 1330.31006
+     "value": 1333.60999
+    },
+    {
+     "date": "2027-01-01",
+     "value": 1326.80005
     }
    ]
   },
@@ -1552,7 +1549,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-01T08:50+09:00",
+   "last_success": "2027-01-01T15:51+09:00",
    "history": [
     {
      "date": "2026-10-06",

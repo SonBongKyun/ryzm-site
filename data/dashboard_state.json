@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2027-01-01T08:53+09:00",
- "run_id": "20270101T0850",
- "as_of": "Jan 1 08:40 KST",
+ "generated_at": "2027-01-01T15:53+09:00",
+ "run_id": "20270101T1551",
+ "as_of": "Jan 1 15:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -128,7 +128,7 @@
    "DXY": -0.747,
    "ONRRP": -0.169
   },
-  "snapshot_stamp": "Jan 1 08:40 KST",
+  "snapshot_stamp": "Jan 1 15:40 KST",
   "prev_needle": {
    "x": -30.6,
    "y": 32.0,
@@ -207,18 +207,18 @@
     "short": "KRW",
     "group": "Korea",
     "node_id": "asia_early_signal",
-    "metric_value": "1,330.30",
-    "delta": "+0.4% (20 sessions)",
+    "metric_value": "1,326.80",
+    "delta": "+0.8% (20 sessions)",
     "range_label": "1-year",
-    "priced_in": 92.3,
-    "flow": -3.2,
-    "tension": 45.5,
-    "priced_in_score": 92.3,
-    "momentum_score": -3.2,
-    "tension_score": 45.5,
-    "concentration": 45.5,
-    "disagreement": 45.5,
-    "claim": "USD/KRW at 1,330.30 on Dec 31; +0.4% over 20 sessions; 8% of its 1-year range.",
+    "priced_in": 93.8,
+    "flow": -7.1,
+    "tension": 46.7,
+    "priced_in_score": 93.8,
+    "momentum_score": -7.1,
+    "tension_score": 46.7,
+    "concentration": 46.7,
+    "disagreement": 46.7,
+    "claim": "USD/KRW at 1,326.80 on Jan 1; +0.8% over 20 sessions; 6% of its 1-year range.",
     "read": "Where US rates and dollar funding meet Korean flows. A higher USD/KRW reads as outflow.",
     "notes": [
      {
@@ -229,7 +229,7 @@
     ],
     "source": "Yahoo Finance (KRW=X)",
     "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-    "published_at": "2026-12-31",
+    "published_at": "2027-01-01",
     "score_method": "deterministic",
     "stale": false,
     "held": false,
@@ -308,9 +308,9 @@
     "read": "AI memory dominates index weight, so the pair moves with US tech funding.",
     "notes": [
      {
-      "claim": "South Korea’s semiconductor output fell 1.9% in November 2026 from October, which the Ministry of Data and Statistics attributed to lower production of flash memory and transistors, Yonhap reported.",
-      "source_url": "https://en.yna.co.kr/view/AEN20261230001351320",
-      "published_at": "2026-12-30"
+      "claim": "South Korea’s exports rose 103.3% from a year earlier to a monthly record of $141.3 billion in December 2026, including $74.45 billion of semiconductors, Yonhap reported, citing the Ministry of Trade, Industry and Resources.",
+      "source_url": "https://en.yna.co.kr/view/AEN20270101001453320",
+      "published_at": "2027-01-01"
      }
     ],
     "source": "Yahoo Finance (005930.KS, 000660.KS)",
@@ -368,6 +368,49 @@
     "detail_url": null
    },
    {
+    "id": "btc_lev",
+    "label": "BTC leverage (perp funding)",
+    "short": "BTC Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "-0.25 bp/8h",
+    "delta": "-0.27 bp/8h (20 sessions)",
+    "range_label": "176-day",
+    "priced_in": 10.0,
+    "flow": -15.4,
+    "tension": 40.3,
+    "priced_in_score": 10.0,
+    "momentum_score": -15.4,
+    "tension_score": 40.3,
+    "concentration": 40.3,
+    "disagreement": 40.3,
+    "claim": "BTC perp funding at -0.25 bp/8h on Jan 1; -0.27 bp/8h over 20 sessions; 10% of its 176-day range.",
+    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "notes": [
+     {
+      "claim": "Binance’s BTCUSDT perpetual funding rate fell to -0.002534% at 00:00 UTC on January 1, 2027, from 0.010000% at 16:00 UTC on December 31.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798732800000&endTime=1798761659999",
+      "published_at": "2027-01-01"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2027-01-01",
+    "score_method": "deterministic",
+    "stale": false,
+    "held": false,
+    "lagging": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": 0.35,
+     "priced_in_y": -0.1,
+     "flow_x": 0.4,
+     "flow_y": -0.1
+    },
+    "slot": "analysis:btc_lev",
+    "detail_url": null
+   },
+   {
     "id": "usd",
     "label": "US dollar (DXY)",
     "short": "DXY",
@@ -402,49 +445,6 @@
      "flow_y": 0.2
     },
     "slot": "analysis:usd",
-    "detail_url": null
-   },
-   {
-    "id": "btc_lev",
-    "label": "BTC leverage (perp funding)",
-    "short": "BTC Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "0.88 bp/8h",
-    "delta": "+0.56 bp/8h (20 sessions)",
-    "range_label": "175-day",
-    "priced_in": 91.3,
-    "flow": 28.9,
-    "tension": 35.0,
-    "priced_in_score": 91.3,
-    "momentum_score": 28.9,
-    "tension_score": 35.0,
-    "concentration": 35.0,
-    "disagreement": 35.0,
-    "claim": "BTC perp funding at 0.88 bp/8h on Dec 31; +0.56 bp/8h over 20 sessions; 91% of its 175-day range.",
-    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-    "notes": [
-     {
-      "claim": "Binance’s BTCUSDT perpetual funding rate was 0.010000% at 16:00 UTC on December 31, 2026, unchanged from 08:00 UTC the same day.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798704000000&endTime=1798732859999",
-      "published_at": "2026-12-31"
-     }
-    ],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2026-12-31",
-    "score_method": "deterministic",
-    "stale": false,
-    "held": false,
-    "lagging": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:btc_lev",
     "detail_url": null
    },
    {
@@ -489,8 +489,8 @@
  "top_tension": [
   "krw",
   "us10y",
-  "usd",
   "btc_lev",
+  "usd",
   "sox",
   "memory",
   "kospi"
@@ -565,32 +565,29 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-01T08:50+09:00",
+    "generated_at": "2027-01-01T15:51+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-01T08:50+09:00",
+    "generated_at": "2027-01-01T15:51+09:00",
     "items": 2
    },
    "asia_early_signal": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-01T08:50+09:00",
+    "generated_at": "2027-01-01T15:51+09:00",
     "items": 5
    },
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-01T08:50+09:00",
+    "generated_at": "2027-01-01T15:51+09:00",
     "items": 2
    }
   },
-  "warnings": [
-   "WARNING series USDKRW: source has no value for 2026-12-25; kept the stored reading",
-   "WARNING series USDJPY: source has no value for 2026-12-25; kept the stored reading"
-  ],
+  "warnings": [],
   "claims_kept": 11,
   "claims_dropped": 0,
   "claims_rejected": 0,
