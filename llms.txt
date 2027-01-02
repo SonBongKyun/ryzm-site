@@ -26,6 +26,7 @@
 
 Full text on ryzm.app. Index: https://ryzm.app/articles/
 
+- [UBS Still Likes AI Memory, but Its AI List Now Holds Less of It](https://ryzm.app/articles/ubs-ai-list-less-memory-more-security/) (Jan 2, 2027, Research Summary): UBS expects AI memory to keep growing, yet its December 31 AI stock list trims SK hynix, Micron and Samsung and adds security names. We checked it against public sources.
 - [US Close | December 31, 2026](https://ryzm.app/articles/us-close-december-31-2026/) (Jan 1, 2027, Market Close): The 10-year Treasury yield jumped 15 basis points to 5.21 percent, and oil rose 7 percent on a report that Trump was weighing strikes on Iran. The S&P 500 fell 0.90 percent.
 - [Korea Sold the World Chips in 2026. The World Sold Korea's Chip Stocks.](https://ryzm.app/articles/korea-markets-2026-review/) (Dec 31, 2026, Market Review): Korea's exports passed $1 trillion in 2026 while foreigners sold a record 262.6 trillion won of its shares. The KOSPI rose 22.9% and ended 43.2% below its June peak.
 - [US Close | December 30, 2026](https://ryzm.app/articles/us-close-december-30-2026/) (Dec 31, 2026, Market Close): The Dow fell 0.98 percent to 49,962.51, and most of the day's selling came before the Fed released its minutes. The 2-year Treasury yield slipped to 4.83 percent.

@@ -1,6 +1,7 @@
 {
  "source": "https://public-api.wordpress.com/rest/v1.1/sites/ryzm9.wordpress.com/posts/",
  "slugs": [
+  "ubs-ai-list-less-memory-more-security",
   "us-close-december-31-2026",
   "korea-markets-2026-review",
   "us-close-december-30-2026",
@@ -103,6 +104,22 @@
   "treasury-term-premium-explained"
  ],
  "items": [
+  {
+   "slug": "ubs-ai-list-less-memory-more-security",
+   "path": "/articles/ubs-ai-list-less-memory-more-security/",
+   "title": "UBS Still Likes AI Memory, but Its AI List Now Holds Less of It",
+   "date": "2027-01-02T19:20:00+09:00",
+   "type": "Research Summary",
+   "category": "Equities",
+   "categories": [
+    "Equities"
+   ],
+   "wp_categories": [
+    "Key Issues",
+    "Equities"
+   ],
+   "source": "local"
+  },
   {
    "slug": "us-close-december-31-2026",
    "path": "/articles/us-close-december-31-2026/",
