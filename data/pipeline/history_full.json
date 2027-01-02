@@ -1,10 +1,16 @@
 {
  "version": 1,
- "generated_at": "2027-01-02T08:50+09:00",
- "snapshot_stamp": "Jan 2 08:40 KST",
- "errors": [],
- "stale_series": [],
- "date_warnings": [],
+ "generated_at": "2027-01-02T15:51+09:00",
+ "snapshot_stamp": "Jan 2 15:40 KST",
+ "errors": [
+  "USDKRW: no Friday price for the weekend"
+ ],
+ "stale_series": [
+  "USDKRW"
+ ],
+ "date_warnings": [
+  "WARNING series USDJPY: source has no value for 2027-01-01; kept the stored reading"
+ ],
  "series": [
   {
    "key": "US2Y",
@@ -17,7 +23,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-17",
@@ -1072,7 +1078,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-17",
@@ -2127,7 +2133,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-15",
@@ -3182,7 +3188,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-16",
@@ -4237,7 +4243,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -5277,11 +5283,9 @@
    "source": "Yahoo Finance (KRW=X)",
    "source_url": "https://finance.yahoo.com/quote/KRW%3DX/",
    "available": true,
-   "stale": false,
+   "stale": true,
    "lagging": false,
-   "held": [
-    "2026-12-25"
-   ],
+   "held": [],
    "last_success": "2027-01-02T08:50+09:00",
    "history": [
     {
@@ -6337,7 +6341,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -7348,9 +7352,10 @@
    "stale": false,
    "lagging": false,
    "held": [
-    "2026-12-25"
+    "2026-12-25",
+    "2027-01-01"
    ],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -8405,7 +8410,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-30",
@@ -9400,7 +9405,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -10443,7 +10448,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -11498,7 +11503,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -12553,7 +12558,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -12597,7 +12602,7 @@
     },
     {
      "date": "2026-07-19",
-     "value": 0.607
+     "value": 0.5235
     },
     {
      "date": "2026-07-20",
@@ -13262,6 +13267,10 @@
     {
      "date": "2027-01-01",
      "value": 0.01363
+    },
+    {
+     "date": "2027-01-02",
+     "value": -0.6064
     }
    ]
   },
@@ -13276,7 +13285,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T08:50+09:00",
+   "last_success": "2027-01-02T15:51+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13320,7 +13329,7 @@
     },
     {
      "date": "2026-07-19",
-     "value": 0.58515
+     "value": 0.7448
     },
     {
      "date": "2026-07-20",
@@ -13985,6 +13994,10 @@
     {
      "date": "2027-01-01",
      "value": 0.4973
+    },
+    {
+     "date": "2027-01-02",
+     "value": -0.1773
     }
    ]
   }
