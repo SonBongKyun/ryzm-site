@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2027-01-02T15:51+09:00",
- "snapshot_stamp": "Jan 2 15:40 KST",
+ "generated_at": "2027-01-02T22:50+09:00",
+ "snapshot_stamp": "Jan 2 22:40 KST",
  "errors": [
   "USDKRW: no Friday price for the weekend"
  ],
@@ -23,7 +23,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-17",
@@ -1078,7 +1078,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-17",
@@ -2133,7 +2133,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-15",
@@ -3188,7 +3188,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-16",
@@ -4243,7 +4243,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -6341,7 +6341,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -7355,7 +7355,7 @@
     "2026-12-25",
     "2027-01-01"
    ],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -8410,7 +8410,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-30",
@@ -9405,7 +9405,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2025-12-23",
@@ -10448,7 +10448,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -11503,7 +11503,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-01-05",
@@ -12558,7 +12558,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13270,7 +13270,7 @@
     },
     {
      "date": "2027-01-02",
-     "value": -0.6064
+     "value": -0.25655
     }
    ]
   },
@@ -13285,7 +13285,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-07-09",
@@ -13997,7 +13997,7 @@
     },
     {
      "date": "2027-01-02",
-     "value": -0.1773
+     "value": -0.0059
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2027-01-02T15:51+09:00",
- "snapshot_stamp": "Jan 2 15:40 KST",
+ "generated_at": "2027-01-02T22:50+09:00",
+ "snapshot_stamp": "Jan 2 22:40 KST",
  "errors": [
   "USDKRW: no Friday price for the weekend"
  ],
@@ -23,7 +23,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -278,7 +278,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -533,7 +533,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-10-02",
@@ -788,7 +788,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-10-05",
@@ -1043,7 +1043,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-10-07",
@@ -1553,7 +1553,7 @@
    "stale": false,
    "lagging": false,
    "held": [],
-   "last_success": "2027-01-02T15:51+09:00",
+   "last_success": "2027-01-02T22:50+09:00",
    "history": [
     {
      "date": "2026-10-06",

@@ -1,8 +1,8 @@
 {
  "version": 3,
- "generated_at": "2027-01-02T15:52+09:00",
- "run_id": "20270102T1551",
- "as_of": "Jan 2 15:40 KST",
+ "generated_at": "2027-01-02T22:51+09:00",
+ "run_id": "20270102T2250",
+ "as_of": "Jan 2 22:40 KST",
  "disclaimer": "Reads recent market structure. Not a forecast, signal or investment advice.",
  "axes": {
   "x": {
@@ -128,7 +128,7 @@
    "DXY": -0.747,
    "ONRRP": -0.169
   },
-  "snapshot_stamp": "Jan 2 15:40 KST",
+  "snapshot_stamp": "Jan 2 22:40 KST",
   "prev_needle": {
    "x": -30.6,
    "y": 32.0,
@@ -331,49 +331,6 @@
     "detail_url": null
    },
    {
-    "id": "btc_lev",
-    "label": "BTC leverage (perp funding)",
-    "short": "BTC Lev",
-    "group": "Crypto",
-    "node_id": "crypto_leverage",
-    "metric_value": "-0.61 bp/8h",
-    "delta": "-0.65 bp/8h (20 sessions)",
-    "range_label": "177-day",
-    "priced_in": 0.0,
-    "flow": -32.2,
-    "tension": 49.1,
-    "priced_in_score": 0.0,
-    "momentum_score": -32.2,
-    "tension_score": 49.1,
-    "concentration": 49.1,
-    "disagreement": 49.1,
-    "claim": "BTC perp funding at -0.61 bp/8h on Jan 2; -0.65 bp/8h over 20 sessions; 0% of its 177-day range.",
-    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
-    "notes": [
-     {
-      "claim": "Binance’s BTCUSDT perpetual funding rate fell to -0.006064% at 00:00 UTC on January 2, 2027, from 0.002312% at 16:00 UTC on January 1.",
-      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798819200000&endTime=1798848059999",
-      "published_at": "2027-01-02"
-     }
-    ],
-    "source": "Binance USD-M futures funding history",
-    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
-    "published_at": "2027-01-02",
-    "score_method": "deterministic",
-    "stale": false,
-    "held": false,
-    "lagging": false,
-    "example": false,
-    "sens": {
-     "priced_in_x": 0.35,
-     "priced_in_y": -0.1,
-     "flow_x": 0.4,
-     "flow_y": -0.1
-    },
-    "slot": "analysis:btc_lev",
-    "detail_url": null
-   },
-   {
     "id": "us10y",
     "label": "US 10Y Treasury",
     "short": "US 10Y",
@@ -448,6 +405,49 @@
     "detail_url": null
    },
    {
+    "id": "btc_lev",
+    "label": "BTC leverage (perp funding)",
+    "short": "BTC Lev",
+    "group": "Crypto",
+    "node_id": "crypto_leverage",
+    "metric_value": "-0.26 bp/8h",
+    "delta": "-0.30 bp/8h (20 sessions)",
+    "range_label": "177-day",
+    "priced_in": 9.8,
+    "flow": -16.9,
+    "tension": 39.3,
+    "priced_in_score": 9.8,
+    "momentum_score": -16.9,
+    "tension_score": 39.3,
+    "concentration": 39.3,
+    "disagreement": 39.3,
+    "claim": "BTC perp funding at -0.26 bp/8h on Jan 2; -0.30 bp/8h over 20 sessions; 10% of its 177-day range.",
+    "read": "Positive funding means longs pay shorts. High funding is crowded leverage.",
+    "notes": [
+     {
+      "claim": "Binance’s BTCUSDT perpetual funding rate rose to 0.000933% at 08:00 UTC on January 2, 2027, from -0.006064% at 00:00 UTC the same day.",
+      "source_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1798848000000&endTime=1798876859999",
+      "published_at": "2027-01-02"
+     }
+    ],
+    "source": "Binance USD-M futures funding history",
+    "source_url": "https://www.binance.com/en/futures/funding-history/perpetual/funding-fee-history",
+    "published_at": "2027-01-02",
+    "score_method": "deterministic",
+    "stale": false,
+    "held": false,
+    "lagging": false,
+    "example": false,
+    "sens": {
+     "priced_in_x": 0.35,
+     "priced_in_y": -0.1,
+     "flow_x": 0.4,
+     "flow_y": -0.1
+    },
+    "slot": "analysis:btc_lev",
+    "detail_url": null
+   },
+   {
     "id": "sox",
     "label": "US semiconductors (SOX)",
     "short": "US Semis",
@@ -487,10 +487,10 @@
   ]
  },
  "top_tension": [
-  "btc_lev",
   "krw",
   "us10y",
   "usd",
+  "btc_lev",
   "sox",
   "memory",
   "kospi"
@@ -565,13 +565,13 @@
    "rates_funding": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-02T15:51+09:00",
+    "generated_at": "2027-01-02T22:50+09:00",
     "items": 3
    },
    "global_credit_macro": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-02T15:51+09:00",
+    "generated_at": "2027-01-02T22:50+09:00",
     "items": 2
    },
    "asia_early_signal": {
@@ -583,7 +583,7 @@
    "crypto_leverage": {
     "status": "ok",
     "source": "current",
-    "generated_at": "2027-01-02T15:51+09:00",
+    "generated_at": "2027-01-02T22:50+09:00",
     "items": 2
    }
   },
